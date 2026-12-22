@@ -1,0 +1,359 @@
+// "Parte por parte": una ficha por elemento del puente, con sus diagramas apilados, su sección
+// acotada y la comprobación de tensiones. Usa S, mk, txt, clear, rich, css, tagEl, fmtF, fmtM de app.js.
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const Emat = { acero: 2.1e8, mixto: 2.1e8, cable: 1.95e8, hormigon: 3.5e7 }; // kN/m²
+  const N_HORM = 6; // el acero es unas 6 veces más rígido que el hormigón
+  const num = (v) => { const x = Number(v); return isFinite(x) && x > 0 ? x : 0; };
+  const es = (v, d) => v.toLocaleString("es-ES", { maximumFractionDigits: d == null ? 2 : d, useGrouping: "min2" });
+  const key = (s) => String(s || "").trim().toLowerCase();
+
+  // Área, inercia y distancias a las fibras extremas, calculadas de la geometría (una pieza × n).
+  function props(sec) {
+    if (!sec) return null;
+    const n = num(sec.n_piezas) || 1, b = num(sec.b_m), h = num(sec.h_m), t = num(sec.t_m), D = num(sec.d_m);
+    const out = (A, I, ys, yi) => (A > 0 ? { A: A * n, I: I * n, ys, yi: yi == null ? ys : yi, n } : null);
+    switch (sec.forma) {
+      case "cordones": return out((num(sec.n_cordones) || 0) * 150e-6, 0, 0);
+      case "circular": return out((Math.PI * D * D) / 4, (Math.PI * D ** 4) / 64, D / 2);
+      case "tubo": { const d = D - 2 * t; return d > 0 ? out((Math.PI * (D * D - d * d)) / 4, (Math.PI * (D ** 4 - d ** 4)) / 64, D / 2) : null; }
+      case "rectangulo": return out(b * h, (b * h ** 3) / 12, h / 2);
+      case "cajon": { const bi = b - 2 * t, hi = h - 2 * t; return bi > 0 && hi > 0 ? out(b * h - bi * hi, (b * h ** 3 - bi * hi ** 3) / 12, h / 2) : null; }
+      case "celosia": { const a = num(sec.a_cordon_cm2) / 1e4; return a && h ? out(4 * a, a * h * h, h / 2) : null; } // cuatro cordones en las esquinas
+      case "doble_t": { const ta = num(sec.t_ala_m) || t, tw = num(sec.t_alma_m) || t, hi = h - 2 * ta; return hi > 0 ? out(b * h - (b - tw) * hi, (b * h ** 3 - (b - tw) * hi ** 3) / 12, h / 2) : null; }
+      case "cajon_losa": { // losa de hormigón pasada a acero equivalente (entre 6) + cajón de acero
+        const tl = num(sec.t_losa_m), bc = num(sec.b_cajon_m), ta = num(sec.t_ala_m) || 0.014, tw = num(sec.t_alma_m) || 0.015, hc = h - tl;
+        if (!(b && tl && bc && hc > 2 * ta)) return null;
+        const p = [[b / N_HORM, tl, tl / 2], [bc, ta, tl + ta / 2], [2 * tw, hc - 2 * ta, tl + hc / 2], [bc, ta, h - ta / 2]];
+        const A = p.reduce((s, q) => s + q[0] * q[1], 0), y = p.reduce((s, q) => s + q[0] * q[1] * q[2], 0) / A;
+        return out(A, p.reduce((s, q) => s + (q[0] * q[1] ** 3) / 12 + q[0] * q[1] * (q[2] - y) ** 2, 0), y, h - y);
+      }
+    }
+    return null;
+  }
+
+  // El modelo usa la misma sección que se dibuja: EA y EI salen de su geometría si son creíbles.
+  function applySections(model, piezas) {
+    if (!model || !Array.isArray(model.barras)) return model;
+    const by = new Map((piezas || []).map((p) => [key(p.elemento), props(p.seccion)]));
+    return { ...model, barras: model.barras.map((b) => {
+      const p = by.get(key(b.elemento)), E = Emat[key(b.material)]; if (!p || !E) return b;
+      const near = (v, ref) => !num(ref) || (v / ref > 0.2 && v / ref < 5);
+      const o = { ...b }; if (near(E * p.A, b.EA_kN)) o.EA_kN = E * p.A; if (p.I && near(E * p.I, b.EI_kNm2)) o.EI_kNm2 = E * p.I; return o;
+    }) };
+  }
+
+  // Cadena de barras seguidas del mismo elemento que contiene la barra dada, de izquierda a derecha.
+  function chain(els, crit) {
+    const adj = new Map(); for (const e of els) for (const n of [e.i, e.j]) adj.set(n, [...(adj.get(n) || []), e]);
+    const walk = (from, e0) => { const out = []; let e = e0, n = from; while (e) { out.push(e); n = e.i === n ? e.j : e.i; const nx = adj.get(n).filter((q) => !out.includes(q)); if (nx.length !== 1 || adj.get(n).length !== 2) break; e = nx[0]; } return out; };
+    if ([...adj.values()].some((a) => a.length > 2)) return [crit];
+    const a = walk(crit.i, crit), b = walk(crit.j, crit);
+    return [...b.slice(1).reverse(), ...a];
+  }
+
+  // Leyes a lo largo de la cadena: s (m), N, T, M con el criterio de signos de los apuntes.
+  function laws(ch, nodes) {
+    let list = ch, start = ch[0].i;
+    if (ch.length > 1) { const e = ch[0], f = ch[1]; start = [f.i, f.j].includes(e.i) ? e.j : e.i; }
+    const last = ch.reduce((n, e) => (e.i === n ? e.j : e.i), start), A = nodes[start], B = nodes[last];
+    const rev = B.x < A.x - 1e-9 || (Math.abs(B.x - A.x) <= 1e-9 && B.y < A.y);
+    let n = start; if (rev) { list = [...ch].reverse(); n = last; }
+    const first = n, pts = [], joints = [{ s: 0, n }]; let s0 = 0;
+    for (const e of list) {
+      const fwd = e.i === n, dir = (fwd ? 1 : -1) * e.o, ps = fwd ? e.pts : [...e.pts].reverse();
+      for (const p of ps) pts.push({ s: s0 + (fwd ? p.x : e.L - p.x), N: p.N, T: p.T, M: dir * p.M, e });
+      s0 += e.L; n = fwd ? e.j : e.i; joints.push({ s: s0, n });
+    }
+    return { pts, joints, L: s0, first, last: n, list };
+  }
+
+  const sigma = (p, q) => { if (!q) return null; const n = p.N / q.A / 1000, k = q.I ? p.M / q.I / 1000 : 0; return { n, ms: -k * q.ys, mi: k * q.yi, sup: n - k * q.ys, inf: n + k * q.yi }; };
+  const worst = (g) => Math.max(Math.abs(g.sup), Math.abs(g.inf));
+
+  let state = null;
+  function render(model, res, r2) {
+    const root = $("partes"); clear(root); state = { model, res, cards: [], uses: [] };
+    const info = new Map((r2.piezas || []).map((p) => [key(p.elemento), p])), groups = new Map();
+    for (const e of res.els) { const k = key(e.bar.elemento) || e.bar.tipo; groups.set(k, [...(groups.get(k) || []), e]); }
+    const Nm = Math.max(...res.els.map((e) => Math.abs(e.Nmax))), Mm = Math.max(1e-9, ...res.els.map((e) => Math.abs(e.Mmax)));
+    const order = [...groups.keys()].sort((a, b) => { const o = (r2.piezas || []).map((p) => key(p.elemento)), i = o.indexOf(a), j = o.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+    for (const k of order) {
+      const els = groups.get(k), inf = info.get(k) || {}, truss = els.every((e) => e.truss);
+      const mat = key(els[0].bar.material) || (truss ? "cable" : "acero"), geo = props(inf.seccion);
+      const E = Emat[mat] || 2.1e8, pr = geo || { A: num(els[0].bar.EA_kN) / E, I: truss ? 0 : num(els[0].bar.EI_kNm2) / E, ys: 0, yi: 0, n: 1 };
+      const sc = (e, p) => (truss ? Math.abs(p.N) : geo ? worst(sigma(p, pr)) : Math.abs(p.N) / Nm + Math.abs(p.M) / Mm);
+      let crit = els[0], best = -1; for (const e of els) for (const p of e.pts) { const v = sc(e, p); if (v > best) { best = v; crit = e; } }
+      const lw = laws(chain(els, crit), res.nodes); let cp = lw.pts[0]; best = -1; for (const p of lw.pts) { const v = sc(p.e, p); if (v > best * 1.0001) { best = v; cp = p; } }
+      const sg = sigma(cp, pr), mx = (q) => Math.max(...lw.pts.map((p) => Math.abs(p[q])));
+      const sM = pr.I && geo ? Math.max(...lw.pts.map((p) => Math.max(Math.abs(sigma(p, pr).ms), Math.abs(sigma(p, pr).mi)))) : null;
+      const sN = mx("N") / pr.A / 1000, showM = !truss && (sM != null ? sM > 0.05 * (sM + sN) : mx("M") > 0.03 * Mm), showN = sM != null ? sN > 0.03 * (sM + sN) : mx("N") > 0.02 * Nm;
+      card(root, { k, els, inf, truss, mat, geo, pr, lw, cp, sg, sM, showM, showN: showN || !showM });
+    }
+  }
+
+  function row(tb, a, b, strong) { const tr = mk("tr", strong ? "sum" : null); tr.append(mk("td", null, a)); const td = mk("td"); td.append(...[].concat(b)); tr.append(td); tb.append(tr); }
+  function mpa(v) { const a = Math.abs(v); return (v < 0 ? "−" : "") + es(a, a < 10 ? 1 : 0) + " MPa"; }
+
+  function card(root, c) {
+    const { inf, els, lw, cp, sg, pr, geo, truss, mat } = c, art = mk("article", "pz");
+    art.append(mk("h3", null, inf.titulo || c.k.charAt(0).toUpperCase() + c.k.slice(1)));
+    const p = mk("div", "que"); rich(p, inf.como_trabaja || (truss ? "Solo trabaja a axil." : "Trabaja a axil y flexión.")); art.append(p);
+
+    // Fila 1: dónde está + diagramas
+    const r1 = mk("div", "pz1"), loc = mk("figure"), dia = mk("figure");
+    const sL = S("svg", { role: "img", "aria-label": "Dónde está esta pieza en la estructura" }), sD = S("svg", { role: "img", "aria-label": "Diagramas de esfuerzos de la pieza" });
+    const many = truss && els.length > 2;
+    loc.append(sL); { const f = mk("figcaption"); f.append(mk("b", null, "Dónde está. "), document.createTextNode(els.length > 1 ? (truss ? "En rojo, todas; en grueso, la " + cp.e.id + ", la más cargada." : "En rojo, la pieza entera; el punto marca la sección más cargada.") : "En rojo.")); loc.append(f); }
+    const rel = [c.showN && "axil", c.showM && "cortante", c.showM && "flector"].filter(Boolean);
+    dia.append(sD); { const f = mk("figcaption"); f.append(mk("b", null, "Diagramas" + (truss && els.length > 1 ? " de la barra " + cp.e.id : "") + ". ")); let t = "La pieza se dibuja en horizontal" + (lw.list.length > 1 ? ", con sus " + lw.list.length + " tramos seguidos" : "") + ". ";
+      if (!c.showM) t += truss ? (mat === "cable" ? "Un cable solo resiste tracción: no tiene cortante ni flector." : "En el modelo está articulada en los extremos y sin carga en medio: solo tiene axil.") : "Solo se dibuja el axil: el flector añade apenas " + (c.sM != null ? mpa(c.sM) : fmtM(Math.max(...lw.pts.map((q) => Math.abs(q.M))))) + ".";
+      else t += (cp.s > 1e-6 * lw.L && cp.s < lw.L * (1 - 1e-6) ? "La línea de puntos del medio marca la sección más cargada." : "La sección más cargada está en el extremo " + (cp.s < lw.L / 2 ? "izquierdo." : "derecho."));
+      f.append(document.createTextNode(t)); dia.append(f); }
+    r1.append(loc, dia); art.append(r1);
+    state.cards.push([sL, () => locator(sL, c)], [sD, () => stacked(sD, c)]);
+    if (many) { const f = mk("figure", "cmp"), s = S("svg", { role: "img", "aria-label": "Axil de cada barra" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Todas trabajan igual, pero no con la misma fuerza. "), document.createTextNode("Axil de cada una.")); f.append(fc); art.append(f); state.cards.push([s, () => compare(s, c)]); }
+
+    // Fila 2: sección, tensiones y números
+    const r2 = mk("div", "pz2");
+    if (geo) { const f = mk("figure", inf.seccion.forma === "cajon_losa" ? "wide" : null), s = S("svg", { role: "img", "aria-label": "Sección acotada" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Sección, cortada y vista de frente. ")); richInline(fc, (inf.nota_seccion || "") + " "); if (inf.etiqueta && !/\[(Fuente|Estimado|Visible)/i.test(inf.nota_seccion || "")) fc.append(tagEl(String(inf.etiqueta))); f.append(fc); r2.append(f); state.cards.push([s, () => section(s, c)]); }
+    if (geo && c.showM && pr.I) { const f = mk("figure", inf.seccion.forma === "cajon_losa" ? "mid" : null), s = S("svg", { role: "img", "aria-label": "Tensiones del axil, del flector y su suma" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Tensiones en la sección más cargada. "), document.createTextNode("Las del axil y las del flector se suman (superposición). Cada cajita dice qué esfuerzo crea esas tensiones; en la suma están los dos." + (mat === "mixto" ? " Dibujadas como si todo fuera acero; en la losa de hormigón son unas " + N_HORM + " veces menores." : ""))); f.append(fc); r2.append(f); state.cards.push([s, () => stress(s, c)]); }
+    const box = mk("div", "num"), t = mk("table"), tb = mk("tbody"); t.append(tb);
+    if (c.showN) row(tb, "Axil N", fmtF(cp.N) + (cp.N >= 0 ? " (tracción)" : " (compresión)"));
+    if (c.showM) { row(tb, "Flector M", fmtM(cp.M)); row(tb, "Cortante máximo", fmtF(Math.max(...lw.pts.map((q) => Math.abs(q.T))))); }
+    row(tb, "Área A", (pr.A < 0.1 ? es(pr.A * 1e4, 0) + " cm²" : es(pr.A) + " m²") + (pr.n > 1 ? " (las " + pr.n + " juntas)" : "") + (mat === "mixto" ? " de acero equivalente" : ""));
+    if (c.showM && pr.I) row(tb, "Inercia I", pr.I < 0.01 ? es(pr.I * 1e8, 0) + " cm⁴" : es(pr.I) + " m⁴");
+    let lim = num(inf.limite_MPa), used = null, sTop = null;
+    if (!c.showM) { row(tb, "Tensión σ = N/A", mpa(sg.n), true); if (lim) used = Math.abs(sg.n) / lim; }
+    else if (geo) {
+      sTop = mat === "mixto" ? sg.sup / N_HORM : sg.sup; const lt = mat === "mixto" ? num(inf.limite_sup_MPa) : lim;
+      row(tb, "Tensión arriba" + (mat === "mixto" ? " (hormigón)" : ""), mpa(sTop) + (lt ? " de " + es(lt, 0) : ""), true); row(tb, "Tensión abajo" + (mat === "mixto" ? " (acero)" : ""), mpa(sg.inf) + (lim ? " de " + es(lim, 0) : ""), true);
+      if (lim) used = Math.max(Math.abs(sg.inf) / lim, lt ? Math.abs(sTop) / lt : 0);
+    }
+    if (lim) row(tb, "Límite en servicio", mpa(lim) + (inf.limite_texto ? " (" + inf.limite_texto + ")" : ""));
+    if (lim && !c.showM) { const A = Math.abs(cp.N) / lim / 1000; row(tb, "Sección mínima N/σ", A < 0.1 ? es(A * 1e4, 0) + " cm²" : es(A) + " m²"); }
+    if (!truss && !c.showM && cp.N < 0 && pr.I) { const P = (Math.PI ** 2 * (Emat[mat] || 2.1e8) * pr.I) / lw.L ** 2; row(tb, "Pandeo (Euler, L = " + es(lw.L, 0) + " m)", fmtF(P) + ": " + es(P / Math.abs(cp.N), 0) + " veces N, en este plano"); }
+    box.append(t);
+    if (used != null) { state.uses.push({ n: inf.titulo || c.k, used, d: c.showM ? "Axil " + fmtF(cp.N) + " · flector " + fmtM(cp.M) : (cp.N >= 0 ? "Tracción " : "Compresión ") + fmtF(Math.abs(cp.N)) + " · " + mpa(Math.abs(sg.n)) }); const m = mk("div", "meter"), i = mk("i"); i.style.width = Math.min(100, used * 100) + "%"; if (used > 1) i.className = "over"; m.append(i); box.append(m, mk("div", "meta", used > 1 ? "Sale un " + es(used * 100, 0) + " % del límite: la sección estimada se queda corta o el modelo exagera." : "Usa un " + es(used * 100, 0) + " % de lo que aguanta en servicio.")); }
+    r2.append(box); art.append(r2);
+    const dl = mk("dl", "facts"); for (const [a, b] of [["Material", inf.material], ["Por qué esa sección", inf.por_que_seccion], ["Lo que no se ve aquí", inf.no_incluye]]) if (b) { const dd = mk("dd"); richInline(dd, b); dl.append(mk("dt", null, a), dd); }
+    if (dl.firstChild) art.append(dl);
+    if (geo && inf.seccion.forma === "cordones" && Math.abs(lim - 837) < 60) { // qué significa el límite del 45 %
+      const f = mk("div", "fat"), fig = mk("figure"), s = S("svg", { role: "img", "aria-label": "Tensión del cable en el tiempo, frente al límite y a la rotura" }), tx = mk("div"), P = (html) => { const q = mk("p"); q.append(...html); tx.append(q); }, B = (t) => mk("b", null, t);
+      fig.append(s); fig.append(mk("figcaption", null, "Esquema: el vaivén es orientativo, no está calculado.")); tx.append(mk("h4", null, "¿Qué significa «45 % de la rotura, por fatiga»?"));
+      P([B("La rotura "), "es la tensión a la que el cordón se parte de un solo tirón: unos 1860 MPa. El límite es menos de la mitad: 0,45 · 1860 ≈ 837 MPa."]);
+      P([B("La fatiga "), "es romperse por repetición. Si doblas un clip muchas veces, se parte, aunque ninguna de esas veces la fuerza bastara para romperlo. A un tirante le pasa algo parecido: cada camión y cada racha de viento suben y bajan un poco su tensión, millones de veces, y eso puede abrir grietas pequeñas, sobre todo en los anclajes."]);
+      const a = mk("a", null, "Astiz, 2021"); a.href = "https://hormigonyacero.com/index.php/ache/article/download/3064/255"; a.target = "_blank"; a.rel = "noopener";
+      P([B("Por eso se deja tanto margen. "), "Lo que más daña es cuánto sube y baja la tensión, y con un límite bajo ese vaivén también queda pequeño. Los cables se ensayan justo así: con el 45 % como tensión máxima, un vaivén de 200 MPa y unos 2 millones de repeticiones (", a, ")."]);
+      const l = mk("a", null, "La fatiga, en general"); l.href = "#fatiga"; P([l]);
+      f.append(fig, tx); art.append(f); state.cards.push([s, () => fatigue(s, c)]);
+    }
+    root.append(art); art.querySelectorAll("svg").forEach((s) => ro2.observe(s));
+  }
+
+  // ---------- Dibujo ----------
+  function pen(svg, H) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = svg.clientWidth || 600; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+    const C = Object.fromEntries(["ink", "mut", "red", "blue", "redt", "bluet", "fig", "steel", "conc"].map((k) => [k, css("--" + k)]));
+    const ln = (x1, y1, x2, y2, c = C.ink, w = 1.4, o = {}) => S("line", { x1, y1, x2, y2, stroke: c, "stroke-width": w, "stroke-linecap": "round", ...o }, svg);
+    const path = (d, c = C.ink, w = 1.4, fill = "none", o = {}) => S("path", { d, stroke: c, "stroke-width": w, fill, "stroke-linejoin": "round", ...o }, svg);
+    const head = (x, y, a, c, s = 7) => path(`M${x} ${y}L${x + s * Math.cos(a + 2.7)} ${y + s * Math.sin(a + 2.7)}L${x + s * Math.cos(a - 2.7)} ${y + s * Math.sin(a - 2.7)}Z`, c, 1, c);
+    const arrow = (x1, y1, x2, y2, c = C.ink, w = 1.6, s = 7) => { ln(x1, y1, x2, y2, c, w); head(x2, y2, Math.atan2(y2 - y1, x2 - x1), c, s); };
+    const text = (x, y, s, o = {}) => { const t = S("text", { x, y, fill: o.c || C.ink, "font-size": o.size || 12.5, "font-weight": o.w || 400, "text-anchor": o.a || "middle", "font-family": o.serif ? "Literata,Georgia,serif" : "Overpass,system-ui,sans-serif", ...(o.serif ? { "font-style": "italic" } : {}), stroke: C.fig, "stroke-width": 4, "paint-order": "stroke" }, svg); t.textContent = s; return t; };
+    const dimH = (x1, x2, y, s) => { ln(x1, y - 4, x1, y + 4, C.mut, 1); ln(x2, y - 4, x2, y + 4, C.mut, 1); ln(x1, y, x2, y, C.mut, 1); if (x2 - x1 > 24) { head(x2, y, 0, C.mut, 5); head(x1, y, Math.PI, C.mut, 5); } text((x1 + x2) / 2, y + 16, s, { w: 600 }); };
+    const dimV = (x, y1, y2, s, a = "start") => { ln(x - 4, y1, x + 4, y1, C.mut, 1); ln(x - 4, y2, x + 4, y2, C.mut, 1); ln(x, y1, x, y2, C.mut, 1); if (y2 - y1 > 24) { head(x, y2, Math.PI / 2, C.mut, 5); head(x, y1, -Math.PI / 2, C.mut, 5); } text(x + (a === "start" ? 8 : -8), (y1 + y2) / 2 + 4, s, { a, w: 600 }); };
+    return { svg, W, C, ln, path, head, arrow, text, dimH, dimV };
+  }
+
+  function locator(svg, c) {
+    const H = 170, { W, C, ln } = pen(svg, H), ns = state.res.nodes, xs = ns.map((n) => n.x), ys = ns.map((n) => n.y);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys), sx = Math.max(...xs) - x0 || 1, sy = Math.max(...ys) - y0 || 1, k = Math.min((W - 32) / sx, (H - 40) / sy);
+    const P = (n) => [(W - sx * k) / 2 + (n.x - x0) * k, H / 2 + (sy * k) / 2 - (n.y - y0) * k];
+    for (const on of [false, true]) for (const e of state.res.els) { const mine = c.els.includes(e); if (mine !== on) continue; const a = P(ns[e.i]), b = P(ns[e.j]), hot = mine && c.truss && e === c.cp.e; ln(...a, ...b, mine ? C.red : C.mut, hot ? 4 : mine ? (c.truss ? 1.2 : 4) : 0.9, mine ? {} : { opacity: 0.55 }); }
+    if (!c.truss) { const e = c.cp.e, a = ns[e.i], b = ns[e.j], p = e.pts.reduce((m, q) => (Math.abs(q.N - c.cp.N) + Math.abs(q.T - c.cp.T) < Math.abs(m.N - c.cp.N) + Math.abs(m.T - c.cp.T) ? q : m)).x / e.L, q = P({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p }); S("circle", { cx: q[0], cy: q[1], r: 6, fill: C.fig, stroke: C.ink, "stroke-width": 2 }, svg); }
+  }
+
+  function endName(n, c) {
+    const sup = (state.model.apoyos || []).find((a) => state.res.idx.get(String(a.nudo)) === n);
+    const o = [...new Set(state.res.els.filter((e) => (e.i === n || e.j === n) && !c.els.includes(e)).map((e) => String(e.bar.elemento || e.bar.tipo)))];
+    const other = o.find((s) => /pilono|torre|pila|arco|tablero|viga/i.test(s));
+    return sup && !other ? "apoyo" : other ? other : sup ? "apoyo" : o[0] || "extremo libre";
+  }
+
+  // Símbolo de signo de los apuntes (rebanada con sus fuerzas o momentos), centrado en x, y con
+  // escala z. Va dentro de la zona de color del diagrama.
+  const HALF = { N: [39, 12], T: [22, 16], M: [24, 17] };
+  function symbol(g, k, pos, x, y, z) {
+    const { C, svg } = g, n0 = svg.childNodes.length, col = pos ? C.red : C.blue, q = Math.PI / 4, d = pos ? 1 : -1;
+    const arc = (a0, a1, ccw) => { const r = 20, at = (a) => [r * Math.cos(a), r * Math.sin(a)], b = at(a1); g.path(`M${at(a0).join(" ")}A${r} ${r} 0 0 ${ccw ? 0 : 1} ${b.join(" ")}`, C.ink, 1.8); g.head(...b, ccw ? a1 - Math.PI / 2 : a1 + Math.PI / 2, C.ink); };
+    const c = k === "N" ? col : C.ink;
+    S("rect", { x: -11, y: -11, width: 22, height: 22, fill: C.fig, stroke: c, "stroke-width": 1.8 }, svg); g.text(0, 5, pos ? "+" : "−", { w: 700, size: 15, c }).setAttribute("stroke", "none");
+    if (k === "N") for (const s of [-1, 1]) pos ? g.arrow(s * 13, 0, s * 38, 0, c, 1.8) : g.arrow(s * 39, 0, s * 14, 0, c, 1.8);
+    else if (k === "T") { g.arrow(-18, 15 * d, -18, -15 * d, C.ink, 1.8); g.arrow(18, -15 * d, 18, 15 * d, C.ink, 1.8); }
+    else if (pos) { arc(3 * q, 5 * q, false); arc(q, -q, true); } else { arc(5 * q, 3 * q, true); arc(-q, q, false); }
+    const own = [...svg.childNodes].slice(n0), G = S("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${z})` }, svg); G.append(...own);
+  }
+
+  // Mayor escala a la que el símbolo cabe dentro de una zona (P: contorno en píxeles; y0: eje).
+  function fit(P, y0, k) {
+    const [hw, hh] = HALF[k], a = P[0][0], b = P.at(-1)[0];
+    const at = (x) => { let m = Infinity; for (let i = 1; i < P.length; i++) { const [x1, v1] = P[i - 1], [x2, v2] = P[i]; if (x < x1 - 1e-6 || x > x2 + 1e-6) continue; const t = x2 - x1 > 1e-6 ? (x - x1) / (x2 - x1) : null; m = Math.min(m, t == null ? Math.min(Math.abs(v1 - y0), Math.abs(v2 - y0)) : Math.abs(v1 + (v2 - v1) * t - y0)); } return m === Infinity ? 0 : m; };
+    for (let z = 1; z >= 0.499; z -= 0.05) {
+      const w = hw * z + 3; let best = null;
+      for (let x = a + w; x <= b - w + 1e-6; x += 1.5) { let m = Infinity; for (let u = -1; u <= 1.001; u += 0.2) m = Math.min(m, at(x + u * w)); if (m >= 2 * hh * z + 4 && (!best || m > best.m + 0.5 || (m > best.m - 0.5 && Math.abs(x - (a + b) / 2) < Math.abs(best.x - (a + b) / 2)))) best = { x, m, z }; }
+      if (best) return best;
+    }
+    return null;
+  }
+
+  // Trozos seguidos del diagrama con el mismo signo, cortados donde la ley pasa por cero.
+  function regions(pts, k) {
+    const out = []; let cur = null; const push = (s, v, sg) => { if (!cur || cur.sg !== sg) { if (cur) out.push(cur); cur = { sg, p: [] }; } cur.p.push([s, v]); };
+    pts.forEach((p, i) => {
+      const v = p[k], a = pts[i - 1];
+      if (a && a[k] * v < 0) { const s0 = a.s + ((p.s - a.s) * a[k]) / (a[k] - v); push(s0, 0, Math.sign(a[k])); push(s0, 0, Math.sign(v)); }
+      if (v) push(p.s, v, Math.sign(v)); else if (cur) push(p.s, 0, cur.sg);
+    });
+    if (cur) out.push(cur); return out;
+  }
+
+  function stacked(svg, c) {
+    const { lw, cp } = c, W0 = svg.clientWidth || 600, nar = W0 < 560, only = c.truss || !c.showM;
+    const rows = [c.showN && ["N", "Axil", fmtF], c.showM && ["T", "Cortante", fmtF], c.showM && ["M", "Flector", fmtM]].filter(Boolean).map(([k, name, fmt]) => {
+      const v = lw.pts.map((p) => p[k]), mx = Math.max(...v, 0), mn = Math.min(...v, 0), ref = Math.max(mx, -mn), sg = [mx > 0.08 * ref, mn < -0.08 * ref];
+      return { k, name, fmt, mx, mn, ref, sg };
+    });
+    const W1 = W0, xa = nar ? 58 : 142, xb = W1 - (nar ? (only ? 58 : 30) : 74), X = (s) => xa + ((xb - xa) * s) / lw.L, y = only ? 52 : 66;
+    const zonesOf = (k, y0, sc) => regions(lw.pts, k).map((q) => ({ sg: q.sg, P: q.p.map(([s, v]) => [X(s), y0 - v * sc]) }));
+    // alturas: primero se busca sitio para cada símbolo y luego se reparte el espacio
+    let yt = only ? 92 : 146;
+    for (const q of rows) {
+      const two = q.sg[0] && q.sg[1], h = two ? (nar ? 136 : 172) : 64, zs = zonesOf(q.k, 0, (q.sc = h / (q.mx - q.mn || 1)));
+      q.place = [1, -1].map((s, i) => { if (!q.sg[i]) return null; const own = zs.filter((z) => z.sg === s); let best = null; for (const z of own) { const f = fit(z.P, 0, q.k); if (f && (!best || f.z > best.z + 1e-6 || (f.z > best.z - 1e-6 && f.m > best.m + 0.5))) best = f; } if (best) return best; const t = own.flatMap((z) => z.P).reduce((m, a) => (Math.abs(a[1]) > Math.abs(m[1]) ? a : m)); const z = own.find((v) => v.P.includes(t)); return { x: (z.P[0][0] + 2 * t[0] + z.P.at(-1)[0]) / 4, h: Math.abs(t[1]) }; });
+      yt += (nar ? 40 : 22) + (q.place[0] && !q.place[0].z ? 12 : 0); q.y0 = yt + Math.max(0, q.mx) * q.sc; yt += h + 24 + (q.place[1] && !q.place[1].z ? 10 : 0);
+    }
+    const H = yt, g = pen(svg, H), { W, C, ln, path, arrow, text } = g;
+    const val = (x, yy, s, o = {}) => text(x, yy, s, { serif: true, w: 700, size: 13.5, ...o });
+    const e0 = lw.list[0], steep = lw.list.length === 1 && Math.abs(e0.s) > 0.7 && !c.truss, up = (n) => state.res.nodes[n].y;
+    const nm = (n) => (steep ? (up(n) >= Math.max(up(lw.first), up(lw.last)) ? "cabeza" : "base") : endName(n, c));
+    text(xa, 16, nm(lw.first), { a: only ? "middle" : "start", c: C.mut }); text(xb, 16, nm(lw.last), { a: only ? "middle" : "end", c: C.mut });
+    // guías: la barra y sus diagramas miden lo mismo
+    for (const x of [xa, xb]) ln(x, y + 12, x, H - 8, C.mut, 0.8, { "stroke-dasharray": "2 4" });
+    // fuerza axil en un extremo: la flecha queda por fuera de la barra
+    const end = (N, right) => { const d = right ? 1 : -1, x = right ? xb : xa, col = N >= 0 ? C.red : C.blue, o = only ? 2 : 9; N >= 0 ? arrow(x + d * o, y, x + d * (o + 38), y, col, 2.4, 9) : arrow(x + d * (o + 38), y, x + d * o, y, col, 2.4, 9); val(x + d * (o + 21), y - 12, fmtF(Math.abs(N)), { c: col }); };
+    if (only) {
+      path(`M${xa} ${y - 7}H${xb}V${y + 7}H${xa}Z`, C.ink, 1.4, C.fig); end(lw.pts[0].N, false); end(lw.pts.at(-1).N, true);
+    } else {
+      ln(xa, y, xb, y, C.ink, 5, { "stroke-linecap": "butt" });
+      const q = (state.model.cargas || []).filter((l) => (l.barras || []).map(String).includes(cp.e.id)).reduce((s, l) => s + (Number(l.q_kN_m) || 0), 0);
+      if (q) { ln(xa, y - 22, xb, y - 22, C.red, 1); const n = Math.max(6, Math.round((xb - xa) / 26)); for (let i = 0; i <= n; i++) arrow(xa + ((xb - xa) * i) / n, y - 22, xa + ((xb - xa) * i) / n, y - 4, C.red, 1, 5); val((xa + xb) / 2, y - 29, "q = " + es(Math.abs(q), 0) + " kN/m", { c: C.red }); }
+      const Nr = Math.max(...lw.pts.map((p) => Math.abs(p.N))); if (c.showN) { if (Math.abs(lw.pts[0].N) > 0.05 * Nr) end(lw.pts[0].N, false); if (!nar && Math.abs(lw.pts.at(-1).N) > 0.05 * Nr) end(lw.pts.at(-1).N, true); }
+      // fuerzas verticales en los nudos: el salto del cortante (solo si la pieza es recta)
+      const straight = lw.list.every((e) => Math.abs(Math.abs(e.c) - Math.abs(e0.c)) < 1e-3 && Math.abs(e.s) < 0.2), eps = 1e-6 * lw.L, f = [];
+      lw.joints.forEach((j, i) => {
+        const x = X(j.s), sup = (state.model.apoyos || []).find((a) => state.res.idx.get(String(a.nudo)) === j.n), at = lw.pts.filter((p) => Math.abs(p.s - j.s) < eps);
+        if (sup) { const t = key(sup.tipo); if (t.startsWith("empotr")) S("rect", { x: x - 5, y: y - 12, width: 10, height: 24, fill: C.ink }, svg); else { path(`M${x} ${y + 3}l-7 11h14Z`, C.ink, 1.4); ln(x - 10, y + 17, x + 10, y + 17, C.ink, 1.2); if (t.startsWith("desliz")) ln(x - 10, y + 20, x + 10, y + 20, C.ink, 1.2); } }
+        if (straight && at.length) f.push({ x, sup, R: i === 0 ? at[0].T : i === lw.joints.length - 1 ? -at.at(-1).T : at.at(-1).T - at[0].T });
+      });
+      const Fm = Math.max(0, ...f.map((q2) => Math.abs(q2.R))), big = Fm >= 1000, gap = (xb - xa) / Math.max(1, f.length - 1);
+      if (Fm) {
+        for (const r of f) { if (Math.abs(r.R) < 0.02 * Fm) continue; const a = y + (r.sup && !(r.x === xa) ? 23 : r.x === xa ? 14 : 5), b = y + 40; r.R > 0 ? arrow(r.x, b, r.x, a, C.steel, 1.8, 6) : arrow(r.x, a, r.x, b, C.steel, 1.8, 6); if (gap > 24) val(r.x, b + 14, big ? nf(Math.abs(r.R) / 1000, 1) : nf(Math.abs(r.R), 0), { c: C.steel, size: nar ? 11.5 : 13 }); }
+        const cab = lw.joints.some((j) => state.res.els.some((e) => e.truss && !c.els.includes(e) && (e.i === j.n || e.j === j.n)));
+        text((xa + xb) / 2, y + 70, (cab ? (nar ? "tirón vertical de cada cable y apoyos, en " : "parte vertical del tirón de cada cable, y reacciones en los extremos, en ") : "fuerzas en apoyos y nudos, en ") + (big ? "MN" : "kN"), { c: C.steel, size: nar ? 11 : 11.5 });
+      }
+    }
+    const NOTE = { N: ["tracción", "compresión"], T: ["", ""], M: ["tracción abajo", "tracción arriba"] };
+    for (const { k, name, fmt, mx, mn, ref, sg, y0, sc, place } of rows) {
+      const notes = NOTE[k].map((t, i2) => [t, i2]).filter(([t, i2]) => t && sg[i2]), col2 = (i2) => (i2 ? C.blue : C.red);
+      if (nar) { const yh = y0 - mx * sc - (place[0] && !place[0].z ? 38 : 26); text(8, yh, name, { a: "start", w: 700 }); notes.forEach(([t, i2], m) => text(notes.length > 1 ? 74 + m * 112 : 48, yh, (i2 ? "− " : "+ ") + t, { a: "start", size: 11.5, c: col2(i2) })); }
+      else { const ym = y0 - ((mx + mn) / 2) * sc - notes.length * 7; text(8, ym + 4, name, { a: "start", w: 700 }); notes.forEach(([t, i2], m) => text(8, ym + 20 + m * 15, (i2 ? "− " : "+ ") + t, { a: "start", size: 11.5, c: col2(i2) })); }
+      const zones = zonesOf(k, y0, sc);
+      for (const { P, sg: s } of zones) path(`M${P[0][0].toFixed(1)} ${y0}` + P.map((q) => `L${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join("") + `L${P.at(-1)[0].toFixed(1)} ${y0}Z`, s > 0 ? C.red : C.blue, 1.2, s > 0 ? C.redt : C.bluet);
+      ln(xa, y0, xb, y0, C.ink, 1.2); val(xa - 14, y0 + 5, k, { size: 15 });
+      const lab = (v, on, above) => { if (!on) return; const ps = lw.pts.filter((p) => Math.abs(p[k] - v) < 1e-6 * ref), p = ps[Math.floor((ps.length - 1) / 2)], s = (v > 0 ? "+" : "") + fmt(v), half = s.length * 3.8; val(Math.min(Math.max(X(p.s), xa + half + 3), xb - half), above ? y0 - v * sc - 6 : y0 - v * sc + 15, s); };
+      lab(mx, sg[0], true); lab(mn, sg[1], false);
+      place.forEach((q, i2) => {
+        if (!q) return; const d = i2 ? 1 : -1;
+        if (q.z) return symbol(g, k, !i2, q.x, y0 + (d * q.m) / 2, q.z);
+        const yy = y0 - (i2 ? mn : mx) * sc + d * 12, xx = Math.min(q.x + (k === "M" ? 90 : 74), xb - 20); ln(q.x, y0 + d * q.h * 0.4, xx - 21, yy - d * 6, C.mut, 1); symbol(g, k, !i2, xx, yy, 0.8); // no cabe: al lado, con una línea
+      });
+    }
+    if (c.showM && cp.s > 1e-6 * lw.L && cp.s < lw.L * (1 - 1e-6)) ln(X(cp.s), y + 80, X(cp.s), H - 6, C.ink, 1.3, { "stroke-dasharray": "2 4" });
+  }
+
+  // Fatiga: tensión que sube y baja con el tráfico, muy por debajo de la rotura.
+  function fatigue(svg, c) {
+    const H = 190, { W, C, ln, path, arrow, text } = pen(svg, H), x0 = 34, x1 = W - 12, yb = 160, Y = (s) => yb - (s / 1860) * 128, lim = num(c.inf.limite_MPa) || 837, s = Math.abs(c.sg.n);
+    arrow(x0, yb, x0, 12, C.ink, 1.4); arrow(x0, yb, x1, yb, C.ink, 1.4); text(x0 - 14, 20, "σ", { serif: true, w: 700, size: 16 }); text(x1, yb + 18, "tiempo", { a: "end", c: C.mut });
+    ln(x0, Y(1860), x1 - 6, Y(1860), C.red, 1.8); text(x1 - 6, Y(1860) - 6, "se rompe de un tirón: 1860 MPa", { a: "end", c: C.red, w: 700 });
+    ln(x0, Y(lim), x1 - 6, Y(lim), C.blue, 1.6, { "stroke-dasharray": "5 4" }); text(x1 - 6, Y(lim) - 6, "límite en servicio: " + es(lim, 0) + " MPa (45 %)", { a: "end", c: C.blue, w: 700 });
+    let d = ""; for (let i = 0; i <= 200; i++) { const t = i / 200; d += (i ? "L" : "M") + (x0 + t * (x1 - x0 - 8)).toFixed(1) + " " + Y(s - 45 + 45 * Math.sin(t * 75) * (0.7 + 0.3 * Math.sin(t * 17))).toFixed(1); }
+    path(d, C.ink, 1.6); text((x0 + x1) / 2, Y(s) + 34, "este tirante: hasta " + es(s, 0) + " MPa, subiendo y bajando", { size: 12 });
+  }
+
+  function compare(svg, c) {
+    const els = c.els, H = els.length * 22 + 16, { W, C, text } = pen(svg, H), mx = Math.max(...els.map((e) => Math.abs(e.Nmax))), x0 = 52, w = W - x0 - 84;
+    els.forEach((e, i) => { const y = 10 + i * 22, hot = e === c.cp.e; text(12, y + 12, e.id, { a: "start", w: hot ? 700 : 400 }); S("rect", { x: x0, y, width: Math.max(1, (w * Math.abs(e.Nmax)) / mx), height: 15, rx: 2, fill: e.Nmax >= 0 ? C.red : C.blue, opacity: hot ? 1 : 0.45 }, svg); text(x0 + (w * Math.abs(e.Nmax)) / mx + 8, y + 12, fmtF(e.Nmax), { a: "start", w: hot ? 700 : 400 }); });
+  }
+
+  function section(svg, c) {
+    const s = c.inf.seccion, H = 200, g = pen(svg, H), { W, C, ln, path, text, dimH, dimV } = g, n = Math.min(c.pr.n, 2), cm = (v) => (v < 1 ? es(v * 100, v < 0.1 ? 1 : 0) + " cm" : es(v) + " m");
+    const R = (x, y, w, h, f, st = C.ink) => S("rect", { x, y, width: w, height: h, fill: f, stroke: st, "stroke-width": 1.2 }, svg), isC = c.mat === "hormigon", fill = isC ? C.conc : C.steel;
+    if (s.forma === "cajon_losa") {
+      const k = Math.min((W - 100) / s.b_m, 60 / s.h_m), x0 = Math.max(24, (W - 60 - s.b_m * k) / 2), y0 = 74, tl = s.t_losa_m * k, h = s.h_m * k, bc = s.b_cajon_m * k, xm = x0 + (s.b_m * k) / 2, xc = xm - bc / 2;
+      for (const d of [-1, 1]) path(`M${xm + d * bc / 2} ${y0 + h - 1}L${xm + d * s.b_m * k * 0.47} ${y0 + tl}`, C.steel, 2);
+      R(xc, y0 + tl, bc, h - tl, C.fig, C.steel).setAttribute("stroke-width", 3); R(x0, y0, s.b_m * k, tl, C.conc);
+      ln(x0, y0 - 28, x0, y0 - 2, C.mut, 0.8); dimH(x0, x0 + s.b_m * k, y0 - 44, "ancho total " + cm(s.b_m)); dimH(xc, xc + bc, y0 + h + 16, "ancho del cajón " + cm(s.b_cajon_m)); dimV(x0 + s.b_m * k + 12, y0, y0 + h, cm(s.h_m)); if (W > 520) { text(xm, y0 + tl + (h - tl) / 2 + 4, "cajón de acero", { size: 12 }); text(xm + bc / 2 + (s.b_m * k - bc) / 4 + 4, y0 + h - 2, "costilla", { size: 11.5, c: C.mut, a: "start" }); }
+      text(x0, y0 - 8, "losa de hormigón, " + cm(s.t_losa_m) + " de espesor", { a: "start", size: 11.5, c: C.mut }); text(x0 + s.b_m * k + 4, y0 - 10, "altura", { a: "start", size: 11.5, c: C.mut }); text(xm, H - 8, "A escala: ancho y muy plano", { size: 11.5, c: C.mut }); return;
+    }
+    const cx = n === 2 ? [W * 0.3, W * 0.68] : [W / 2];
+    const max = 112, D = num(s.d_m), bw = s.forma === "cordones" ? 1 : D || s.b_m, hh = s.forma === "cordones" ? 1 : D || s.h_m, k = Math.min(max / hh, (W / (n === 2 ? 3.4 : 2)) / bw), y0 = 24, w = bw * k, h = hh * k;
+    if (!D && n === 2) { const f = 84 + w / 2 - cx[0]; if (f > 0) { cx[0] += f; cx[1] += f / 2; } }
+    cx.forEach((x, i) => {
+      if (s.forma === "cordones") {
+        const N = Math.round(num(s.n_cordones)), r = 50, y = y0 + r, pts = []; for (let q = -6; q <= 6; q++) for (let p = -6; p <= 6; p++) pts.push([q + p / 2, (p * Math.sqrt(3)) / 2]); pts.sort((a, b) => a[0] ** 2 + a[1] ** 2 - b[0] ** 2 - b[1] ** 2);
+        const use = pts.slice(0, Math.min(N, pts.length)), far = Math.hypot(...use.at(-1)) + 0.5, d = (r - 6) / far; S("circle", { cx: x, cy: y, r, fill: C.fig, stroke: C.red, "stroke-width": 4 }, svg); for (const q of use) S("circle", { cx: x + q[0] * d, cy: y + q[1] * d, r: d * 0.46, fill: C.steel }, svg);
+        if (!i) { dimH(x - r, x + r, y + r + 14, D ? "Ø " + cm(D) : ""); } return;
+      }
+      if (s.forma === "circular") S("circle", { cx: x, cy: y0 + h / 2, r: w / 2, fill, stroke: C.ink }, svg);
+      else if (s.forma === "tubo") { S("circle", { cx: x, cy: y0 + h / 2, r: w / 2 - Math.max(2, s.t_m * k) / 2, fill: C.fig, stroke: fill, "stroke-width": Math.max(2, s.t_m * k) }, svg); }
+      else if (s.forma === "rectangulo") R(x - w / 2, y0, w, h, fill);
+      else if (s.forma === "celosia") { const q = Math.max(7, Math.sqrt(num(s.a_cordon_cm2)) / 100 * k); S("rect", { x: x - w / 2, y: y0, width: w, height: h, fill: "none", stroke: C.mut, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, svg); for (const a of [x - w / 2, x + w / 2 - q]) for (const b of [y0, y0 + h - q]) R(a, b, q, q, fill, fill); }
+      else if (s.forma === "cajon") { const t = Math.max(2.5, s.t_m * k); R(x - w / 2, y0, w, h, fill, fill); R(x - w / 2 + t, y0 + t, w - 2 * t, h - 2 * t, C.fig, fill); }
+      else { const ta = Math.max(2.5, (num(s.t_ala_m) || s.t_m) * k), tw = Math.max(2.5, (num(s.t_alma_m) || s.t_m) * k); R(x - w / 2, y0, w, ta, fill, fill); R(x - w / 2, y0 + h - ta, w, ta, fill, fill); R(x - tw / 2, y0, tw, h, fill, fill); }
+      if (!i) { dimH(x - w / 2, x + w / 2, y0 + h + 14, (D ? "Ø " : "b = ") + cm(bw)); if (!D) dimV(x - w / 2 - 14, y0, y0 + h, "h = " + cm(hh), "end"); }
+    });
+    text(W / 2, H - 8, [c.pr.n > 1 ? c.pr.n + " piezas iguales" : "", s.forma === "cordones" ? Math.round(num(s.n_cordones)) + " cordones de 15,7 mm" + (n > 1 ? " cada una" : "") : s.forma === "celosia" ? "cuatro cordones de " + es(num(s.a_cordon_cm2), 0) + " cm²" : num(s.t_m) && !["rectangulo", "circular"].includes(s.forma) ? "chapa de " + cm(num(s.t_m)) : ""].filter(Boolean).join(" · "), { size: 12, c: C.mut });
+  }
+
+  function stress(svg, c) {
+    const H = 226, g = pen(svg, H), { W, C, ln, path, text } = g, { sg, pr, cp } = c, y0 = 42, h = 132, yn = y0 + (h * pr.ys) / (pr.ys + pr.yi), col = W / 3, mx = Math.max(Math.abs(sg.n), Math.abs(sg.ms), Math.abs(sg.mi), Math.abs(sg.sup), Math.abs(sg.inf)) || 1, k = (col * 0.42) / mx;
+    ln(8, yn, W - 8, yn, C.mut, 1, { "stroke-dasharray": "3 4" }); // fibra neutra, por detrás de las cajitas
+    const bN = ["N", cp.N >= 0], bM = ["M", cp.M >= 0];
+    [["N/A", sg.n, sg.n, [bN]], ["−M·y/I", sg.ms, sg.mi, [bM]], ["suma", sg.sup, sg.inf, [bN, bM]]].forEach(([n, a, b, boxes], i) => {
+      const x = col * (i + 0.5), part = (y1, v1, y2, v2) => path(`M${x} ${y1}L${x + v1 * k} ${y1}L${x + v2 * k} ${y2}L${x} ${y2}Z`, v1 + v2 > 0 ? C.red : C.blue, 1.3, v1 + v2 > 0 ? C.redt : C.bluet);
+      if (a * b < 0) { const ym = y0 + (h * a) / (a - b); part(y0, a, ym, 0); part(ym, 0, y0 + h, b); } else part(y0, a, y0 + h, b);
+      ln(x, y0 - 5, x, y0 + h + 5, C.ink, 1.8); text(x, 14, n, { w: 700 }); text(x + (a > 0 ? 1 : -1) * 4, y0 - 9, mpa(a), { size: 11.5, a: a > 0 ? "start" : "end", c: a > 0 ? C.red : C.blue }); text(x + (b > 0 ? 1 : -1) * 4, y0 + h + 18, mpa(b), { size: 11.5, a: b > 0 ? "start" : "end", c: b > 0 ? C.red : C.blue });
+      if (i < 2) text(col * (i + 1), y0 + h / 2 + 5, i ? "=" : "+", { size: 18, w: 700 });
+      // cajitas de los esfuerzos: dentro de la zona de color si caben; si no, justo al lado del eje
+      const v = (y) => (a + ((b - a) * (y - y0)) / h) * k, side = Math.abs(a) > Math.abs(b) ? Math.sign(a) : Math.sign(b);
+      const room = (y, hw, hh) => { const p1 = v(y - hh), p2 = v(y + hh); return y - hh < y0 + 2 || y + hh > y0 + h - 2 || p1 * p2 <= 0 || Math.min(Math.abs(p1), Math.abs(p2)) < 2 * hw + 6 ? 0 : Math.sign(p1) * Math.min(Math.abs(p1), Math.abs(p2)); };
+      const ys = []; for (let y = y0; y <= y0 + h; y += 2) ys.push(y);
+      let put = null;
+      for (let z = 0.95; z >= 0.499 && !put; z -= 0.05) {
+        const [q, r] = boxes.map(([s]) => HALF[s].map((d) => d * z)), opt = [];
+        for (const y1 of ys) { const w1 = room(y1, ...q); if (!w1) continue; if (!r) opt.push([[y1, w1]]); else for (const y2 of ys) { const w2 = room(y2, ...r); if (w2 && Math.abs(y2 - y1) >= q[1] + r[1] + 5) opt.push([[y1, w1], [y2, w2]]); } }
+        if (opt.length) { const mid = y0 + h / 2, far = (o) => o.reduce((s, [y]) => s + Math.abs(y - mid), 0); put = { z, at: opt.reduce((m, o) => (far(o) < far(m) ? o : m)) }; }
+      }
+      boxes.forEach(([s, pos], m) => { if (put) { const [y, w] = put.at[m]; symbol(g, s, pos, x + w / 2, y, put.z); } else { const z = col < 200 ? 0.62 : 0.8; symbol(g, s, pos, x - side * (HALF.N[0] * z + 9), boxes.length > 1 ? y0 + h * (m ? 0.72 : 0.42) : y0 + h * 0.7, z); } });
+    });
+    text(W / 2, H - 6, "rojo, tracción · azul, compresión · a puntos, fibra neutra", { size: 11, c: C.mut });
+  }
+
+  const drawAll = () => { if (state) state.cards.forEach(([, f]) => f()); };
+  const ro2 = new ResizeObserver((list) => { if (!state) return; for (const en of list) { const w = Math.round(en.contentRect.width), s = en.target; if (s._w === w) continue; s._w = w; const c = state.cards.find((q) => q[0] === s); if (c) c[1](); } });
+  new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  const uses = () => (state ? [...state.uses].sort((a, b) => b.used - a.used) : []);
+  window.Piezas = { uses, render, applySections, props };
+})();

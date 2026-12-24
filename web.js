@@ -116,7 +116,7 @@
   addEventListener("hashchange", () => ve(location.hash.slice(1), true));
   // índice de cada página: marca la sección que se está leyendo
   const marca = () => { const t = document.querySelector(".pag:not([hidden]) .toc"); if (!t) return; let on = null; for (const a of t.querySelectorAll("a")) { const e = by(a.hash.slice(1)); if (e && e.getBoundingClientRect().top < 190) on = a; } t.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a === on)); if (on && on !== t._on) { t._on = on; const w = on.parentElement; w.scrollTo({ left: on.offsetLeft - w.clientWidth / 2 + on.clientWidth / 2, behavior: quieto ? "auto" : "smooth" }); } }; addEventListener("scroll", marca, { passive: true });
-  Cimiento.build(); Grua.build(); Celosia.build(); Nave.build(); by("g-zap").onclick = () => Cimiento.abrir({ carga: "grua", V: 323, e: 2.1, suelo: "arena_media", D: 1.5 });
+  Cimiento.build(); Grua.build(); Celosia.build(); Nave.build(); Nave.pernos(); by("g-zap").onclick = () => Cimiento.abrir({ carga: "grua", V: 323, e: 2.1, suelo: "arena_media", D: 1.5 });
   matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => { document.documentElement.setAttribute("data-theme", ""); document.documentElement.removeAttribute("data-theme"); });
   window.Web = { ve, camion, hero }; ve(location.hash.slice(1));
 })();

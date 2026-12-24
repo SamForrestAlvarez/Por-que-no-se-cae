@@ -323,7 +323,7 @@
 </article>
 <article class="pag" id="p-nave" data-z="estructuras" data-t="Monta una nave industrial" hidden>
 <header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>Monta una nave industrial</h1><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p></div><svg data-arte="nave" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-sim">La nave interactiva</a><a href="#nave-1">Qué hace cada pieza</a><a href="#nave-2">Con qué datos se ha calculado</a><a href="#nave-3">Fuentes</a></div></nav>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-sim">La nave interactiva</a><a href="#nave-1">Qué hace cada pieza</a><a href="#nave-pie">El pie del pilar: articulado o empotrado</a><a href="#nave-pernos">Los pernos: cerca o lejos del centro</a><a href="#nave-elegir">Cuál conviene según lo que busques</a><a href="#nave-5">Con qué datos se ha calculado</a><a href="#nave-6">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
     <p class="lead">Una nave tiene que aguantar en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Prueba a quitar piezas para verlo.</p>
     <div class="sim" id="nave-sim"></div>
@@ -336,9 +336,30 @@
       <dt>Cruces laterales</dt><dd>Reciben ese viento en el alero y lo bajan a la <a href="#cimentaciones">cimentación</a>.</dd>
       <dt>Tirante</dt><dd>Une los dos aleros para que la nieve no los separe. Como la cadena que impide que se abra una escalera de tijera.</dd>
     </dl>
-    <h3 id="nave-2">Con qué datos se ha calculado</h3>
+    <h3 id="nave-pie">El pie del pilar: articulado o empotrado</h3>
+    <p>Un pilar puede unirse a la zapata de dos formas. Si el pie puede girar, es una unión <b>articulada</b> y a la zapata le llegan peso y empuje, pero no momento. Si no puede girar, está <b>empotrada</b> y le llegan las tres cosas.</p>
+    <div class="figs">
+      <figure style="--w:250"><svg data-th="cim-pa" viewBox="0 0 250 190" role="img" aria-label="Pórtico con pies articulados empujado por el viento"></svg><figcaption><b>Articulado.</b> El pilar gira abajo. La nave se mueve más y la zapata es pequeña.</figcaption></figure>
+      <figure style="--w:250"><svg data-th="cim-pe" viewBox="0 0 250 190" role="img" aria-label="Pórtico con pies empotrados empujado por el viento"></svg><figcaption><b>Empotrado.</b> El pilar sale recto del suelo y se dobla en S. Se mueve menos, y la zapata tiene que ser más ancha para no girar.</figcaption></figure>
+      <figure style="--w:250"><svg data-th="cim-pc" viewBox="0 0 250 190" role="img" aria-label="Pilar de hormigón encajado en el cáliz de una zapata"></svg><figcaption><b>En hormigón.</b> El pilar se encaja en un hueco de la zapata, el cáliz, y se rellena con mortero. Queda empotrado sin pernos.</figcaption></figure>
+    </div>
+    <h3 id="nave-pernos">Los pernos: cerca o lejos del centro</h3>
+    <p>En acero, lo que decide es dónde están los pernos. Un momento se sujeta con dos fuerzas separadas: unos pernos tiran y el otro lado aprieta. Si están juntos, casi no hay palanca y el pilar puede girar. Muévelos.</p>
+    <div id="pernos-sim" class="pernos"></div>
+    <p class="meta">Son dos pernos de 24 mm de calidad 8.8 a cada lado, sin coeficientes de seguridad y sin contar el peso que baja por el pilar, que también ayuda. En perfiles pequeños los pernos de un pie articulado se ponen a veces por fuera de las alas, porque dentro no caben: entonces es la placa fina la que deja girar.</p>
+    <h3 id="nave-elegir">Cuál conviene según lo que busques</h3>
+    <div class="scroll"><table><thead><tr><th>Si buscas…</th><th>Mejor</th><th>Por qué</th><th>A cambio</th></tr></thead><tbody>
+      <tr><td>Una zapata pequeña o el suelo es malo</td><td>Pie articulado</td><td>No le llega momento.</td><td>La nave se mueve más y las esquinas tienen que ser rígidas.</td></tr>
+      <tr><td>Que se mueva poco: puente grúa, mucho viento o pilares altos</td><td>Pie empotrado</td><td>El pilar no gira abajo.</td><td>Zapata y placa más grandes y caras.</td></tr>
+      <tr><td>Montar rápido, mucha luz o ampliar después</td><td>Acero</td><td>Pesa poco para lo que aguanta y se atornilla.</td><td>Hay que protegerlo del fuego y del óxido.</td></tr>
+      <tr><td>Aguantar mejor el fuego y los golpes, con poco mantenimiento</td><td>Hormigón</td><td>El hormigón protege las barras de dentro.</td><td>Pesa mucho más: hacen falta grúas y zapatas mayores.</td></tr>
+    </tbody></table></div>
+    <p>Lo que no puede ser es que giren a la vez el pie y la esquina: sin nada rígido, el pórtico se pliega. Pruébalo quitando las esquinas rígidas con el pie articulado.</p>
+    <h3 id="nave-5">Con qué datos se ha calculado</h3>
     <dl class="facts">
-      <dt>La nave</dt><dd>30 m de largo por 20 m de ancho, pórticos cada 6 m, pilares de 6 m y cumbrera a 8 m. Pilares HEB 260, dinteles IPE 400, cruces de angular L 60 × 6 y tirante de 30 mm. Bases articuladas. Son medidas razonables elegidas para el ejemplo, no una nave real.</dd>
+      <dt>La nave</dt><dd>30 m de largo por 20 m de ancho, pórticos cada 6 m, pilares de 6 m y cumbrera a 8 m. Pilares de acero HEB 260 o de hormigón armado de 50 × 50 cm, dinteles IPE 400, cruces de angular L 60 × 6 y tirante de 30 mm. Son medidas razonables elegidas para el ejemplo, no una nave real.</dd>
+      <dt>El pilar de hormigón</dt><dd>Lleva 8 barras de 25 mm y se agota con unos 298 kN·m, algo más con peso encima. El HEB 260 se agota con unos 353. Se cuenta con la mitad de su rigidez, porque el hormigón se fisura. Aun así es casi el triple de rígido que el de acero. El dintel sigue siendo de acero y solo se apoya encima.</dd>
+      <dt>El pie</dt><dd>Se calcula perfecto: o gira libre o no gira nada. Uno real se queda en medio. En el de acero empotrado solo se sujeta el giro en el plano del pórtico, y en el de hormigón, en los dos.</dd>
       <dt>Viento</dt><dd>Presión <span class="f">q = 0,613·v²</span>, con v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. El 70 % empuja una fachada y el resto (30 o 40 %) tira de la contraria.</dd>
       <dt>Nieve</dt><dd>Carga vertical repartida, más 35 kg/m² de peso propio del tejado. Con menos de 30° de inclinación la norma cuenta toda la nieve, porque no resbala.</dd>
       <dt>Lo que falta</dt><dd>La succión del viento sobre el tejado, que en una nave ligera puede levantarlo, la presión interior, el pandeo y los coeficientes de seguridad. Sirve para entender, no para construir.</dd>
@@ -346,10 +367,13 @@
       <dt>El puente grúa</dt><dd>Solo se cuenta en la fatiga. La ménsula es un IPE 300 con la carga a 0,5 m del pilar y una soldadura de categoría 71. Se trabajan 250 días al año.</dd>
       <dt>Comprobación</dt><dd>El mismo pórtico, resuelto aparte con el cálculo en 2D de esta web, da el mismo flector en la esquina: 137 kN·m con el peso propio y la nieve de Madrid.</dd>
     </dl>
-    <h3 id="nave-3">Fuentes</h3>
+    <h3 id="nave-6">Fuentes</h3>
     <ol class="src">
       <li>Código Técnico de la Edificación, DB SE-AE. <a href="https://normatia.com/es/normativa/cte-db-se/ae-2009/3-acciones-variables/" target="_blank" rel="noopener"><i>Acciones variables</i></a>. Viento, tabla 3.5, y nieve por ciudades, tabla 3.8. Los coeficientes de viento son los simplificados de edificios; para una nave real se usa el anejo D.</li>
       <li>Celigüeta, J. T. Tecnun, Universidad de Navarra. <a href="https://dadun.unav.edu/bitstream/10171/57937/5/Dise%c3%b1o%20de%20estructuras%20-%20Tipos%20de%20estructuras%20industriales.pdf" target="_blank" rel="noopener"><i>Diseño de estructuras: tipos de estructuras industriales</i></a>. Función de cada pieza y límite de movimiento, altura / 150.</li>
+      <li>Universidad Politécnica de Cartagena. <a href="https://ocw.bib.upct.es/pluginfile.php/15203/mod_resource/content/8/Tema%2013.Apoyos%20y%20bases.pdf" target="_blank" rel="noopener"><i>Apoyos y bases</i></a>. Pies articulados y empotrados, pernos y cartelas.</li>
+      <li>Infosteel. <a href="https://infosteel.be/images/Steel-Buildings-in-Europe/SSB04/69" target="_blank" rel="noopener"><i>Steel Buildings in Europe, bases de pilares</i></a>. Posición de los pernos y coste de cada tipo.</li>
+      <li>ANDECE. <a href="https://www.andece.org/wp-content/uploads/2021/10/Guia-Tecnica-Estructuras-prefabricadas-de-hormigon-ANDECE.-V4.pdf" target="_blank" rel="noopener"><i>Guía técnica de estructuras prefabricadas de hormigón</i></a>. Cáliz, tamaños y ventajas.</li>
       <li>Infosteel. <a href="https://www.infosteel.be/images/Steel-Buildings-in-Europe/SSB04/54" target="_blank" rel="noopener"><i>Steel Buildings in Europe, naves de una planta</i></a>. Cruces laterales y montaje.</li>
       <li>Fundación MAPFRE. <a href="https://documentacion.fundacionmapfre.org/documentacion/es/media/group/1029014.do" target="_blank" rel="noopener"><i>Colapso de estructuras industriales sencillas</i></a>, de L. Rivero, <i>Gerencia de Riesgos y Seguros</i> 99, 2007. Casos reales, entre ellos el del tirante de Navarra.</li>
     </ol>

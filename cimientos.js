@@ -77,6 +77,19 @@ window.CIM = (function () {
     path("M116 14V118H102M134 14V118H148", C.steel, 2.4); for (let y = 22; y < 92; y += 13) ln(115, y, 135, y, C.steel, 1.3);
     txt(100, 40, "acero del pilar", { a: "end", size: 12 }); ln(170, 128, 170, 160, C.red, 1.1); txt(125, 173, "parrilla de acero", { c: C.red, w: 700, size: 13 }); txt(125, 189, "donde se estira", { size: 12, c: C.mut });
   };
+  // --- El pie del pilar de una nave ---
+  const portico = (d, emp) => { // pórtico empujado por el viento, con su zapata y el momento que le llega
+    const { C, arrow, txt, path, ln } = d, x0 = 62, x1 = 194, y0 = 136, yt = 58, yc = 38, mv = emp ? 9 : 22, zw = emp ? 58 : 32; soil(d, 6, y0, 238, 48);
+    path(`M${x0} ${y0}V${yt}L${(x0 + x1) / 2} ${yc}L${x1} ${yt}V${y0}`, C.mut, 1.3, "none", { "stroke-dasharray": "4 4" }); for (const x of [x0, x1]) conc(d, x - zw / 2, y0 + 1, zw, 17);
+    for (const x of [x0, x1]) path(emp ? `M${x} ${y0}C${x} ${y0 - 34} ${x + mv} ${yt + 34} ${x + mv} ${yt}` : `M${x} ${y0}C${x + mv * 0.42} ${y0 - 28} ${x + mv} ${yt + 30} ${x + mv} ${yt}`, C.steel, 5); path(`M${x0 + mv} ${yt}L${(x0 + x1) / 2 + mv} ${yc}L${x1 + mv} ${yt}`, C.steel, 5);
+    for (const x of [x0, x1]) if (emp) { path(`M${x - 13} ${y0 - 9}A15 15 0 0 1 ${x + 13} ${y0 - 11}`, C.red, 2.2); path(`M${x + 16} ${y0 - 4}l-7 -5l7 -4Z`, C.red, 1, C.red); } else d.el("circle", { cx: x, cy: y0 - 1, r: 4.6, fill: C.soft, stroke: C.ink, "stroke-width": 1.8 }, d.g());
+    for (const y of [70, 92, 114]) arrow(14, y, 42, y, C.ink, 2); txt(28, 52, "viento", { size: 12, w: 700 }); txt(125, 178, emp ? "llega momento: zapata ancha" : "sin momento: zapata pequeña", { size: 12.5, w: 700, c: emp ? C.red : C.ink });
+  };
+  T.pa = (d) => portico(d, false); T.pe = (d) => portico(d, true);
+  T.pc = (d) => { // cáliz
+    const { C, txt, path, ln, arrow } = d; soil(d, 6, 78, 238, 106); d.el("rect", { x: 52, y: 78, width: 146, height: 20, fill: C.soil }, d.g()); path("M46 152H204V130H166V72H150V122H100V72H84V130H46Z", C.ink, 1.5, C.conc); path("M100 73V122H150V73H143V115H107V73Z", C.mut, 1, C.soft); d.el("rect", { x: 107, y: 10, width: 36, height: 105, fill: C.conc, stroke: C.ink, "stroke-width": 1.5 }, d.g());
+    for (const x of [112.5, 137.5]) ln(x, 12, x, 111, C.red, 2.2); for (let y = 20; y < 110; y += 12) ln(112, y, 138, y, C.steel, 1.1); path("M90 24A38 26 0 0 1 160 22", C.red, 2.2); path("M163 27l-8 -4l7 -5Z", C.red, 1, C.red); ln(146.5, 82, 186, 56, C.mut, 1.1); txt(190, 54, "mortero", { a: "start", size: 12 }); ln(158, 104, 200, 112, C.mut, 1.1); txt(203, 116, "cáliz", { a: "start", size: 12, w: 700 }); arrow(180, 84, 151, 84, C.blue, 2.2); arrow(70, 112, 99, 112, C.blue, 2.2); txt(125, 172, "las paredes sujetan el giro", { size: 12.5, w: 700 });
+  };
   // --- Calculadora: las letras y la rotura del suelo ---
   T.k1 = (d) => {
     const { C, arrow, txt, m, ln, cotaH, cotaV } = d; soil(d, 6, 74, 328, 146); d.el("rect", { x: 70, y: 74, width: 180, height: 80, fill: C.soft }, d.g()); d.el("rect", { x: 70, y: 74, width: 180, height: 80, fill: C.soil, opacity: 0.6 }, d.g()); for (const x of [70, 250]) ln(x, 74, x, 124, C.mut, 1, { "stroke-dasharray": "4 3" });

@@ -191,3 +191,4 @@ footer{font-size:16px;padding:48px 0 56px}footer .wrap{display:grid;grid-templat
 :root{--snow2:light-dark(#c9d8e6,#7f93a8)}
 :root{--grieta:light-dark(#17120c,#070605)}
 .cede{padding-right:130px}.csn{position:absolute;right:12px;top:10px;min-height:34px;padding:3px 12px;font-size:13.5px}.ctiempo .ctx{margin:0 0 12px;font-size:15.5px;line-height:1.45}.ctiempo button{margin-bottom:6px}.ctiempo .meta{margin:4px 0 0;font-size:14px}
+.pernos{margin:14px 0}.pernos .sl{max-width:560px}.pernos .por{font-size:17px}.pernos svg{width:100%;display:block}.op:has(+.x),label:has(input:disabled) .op{opacity:.5}

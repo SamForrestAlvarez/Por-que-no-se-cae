@@ -177,3 +177,16 @@ footer{font-size:16px;padding:48px 0 56px}footer .wrap{display:grid;grid-templat
 #cim-fuentes,#gr-fuentes{padding-bottom:56px}.dia{border-left:0!important;background:var(--soft);border-radius:14px;padding:14px 18px!important}
 
 .pausa{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:99px;padding:5px 14px;min-height:34px;margin-top:6px;display:block;cursor:pointer}.todo h3{margin-top:28px}#calc figcaption{font-size:15px;color:var(--mut);margin-top:8px}
+
+/* Colapsos de los simuladores: aviso con cuenta atrás y explicación de lo que ha fallado */
+.cede{position:relative;border-left:6px solid var(--ink);padding:10px 14px 12px;margin-top:10px;min-height:78px;box-sizing:border-box;background:var(--soft)}
+.cede b{display:block;font-size:18px;line-height:1.25;outline-offset:4px}.cede p{margin:3px 0 0;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.cede[data-f=ok]{border-color:var(--blue)}.cede[data-f=justo]{border-color:#c98a00}.cede[data-f=cede],.cede[data-f=cae],.cede[data-f=caida]{border-color:var(--red)}
+.cede[data-f=cede] b,.cede[data-f=cae] b,.cede[data-f=caida] b{color:var(--red)}
+.cbar{height:6px;margin-top:8px;background:var(--rule);visibility:hidden}.cbar i{display:block;height:100%;background:var(--red);transform-origin:0 0}.cede[data-f=cede] .cbar{visibility:visible}
+.informe{padding:6px 0 4px}.informe dl{margin:8px 0 14px;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px}.informe dt{font-weight:700;font-size:15.5px}.informe dd{margin:0;font-size:16px;line-height:1.45}
+@media(max-width:560px){.informe dl{grid-template-columns:minmax(0,1fr);gap:2px}.informe dd{margin-bottom:8px}}
+.cbts{display:flex;flex-wrap:wrap;gap:10px}.cchip{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;background:var(--red);color:#fff;border:0;box-shadow:0 4px 18px rgb(0 0 0/.35)}
+:root{--polvo:light-dark(#bfae92,#8d7d64)}.prt{align-self:center;margin-right:4px}.rec{min-height:38px;padding:4px 14px;font-size:14.5px;margin-top:8px}.calc .pru{grid-column:1/-1}
+:root{--snow2:light-dark(#c9d8e6,#7f93a8)}
+:root{--grieta:light-dark(#17120c,#070605)}

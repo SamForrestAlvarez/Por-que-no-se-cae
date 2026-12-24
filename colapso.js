@@ -1,6 +1,6 @@
 // Motor común de los colapsos. Cada simulador le dice si algo falla y cuánto tarda en ceder, y él lleva el
 // reloj: primero avisa (daño d de 0 a 1), luego deja caer la estructura (tiempo t en segundos) y al final lo explica.
-// Todos los efectos dependen solo del tiempo, así que se pueden repetir, frenar o parar en cualquier instante.
+// Todos los efectos dependen solo del tiempo, así que se pueden repetir o parar en cualquier instante.
 window.Colapso = (function () {
   const quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches, tope = (x, a, b) => Math.min(b, Math.max(a, x)), suave = (x) => { x = tope(x, 0, 1); return x * x * (3 - 2 * x); };
   const azar = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -12,22 +12,24 @@ window.Colapso = (function () {
   }
 
   // ---------- Efectos ----------
-  function polvo(g, x, y, t, s, col, k = 1) { // nube que se levanta y se deshace
-    if (t < 0 || t > 2.8) return; const a = 1 - Math.exp(-2.4 * t), o = 0.5 * (1 - t / 2.8) * Math.min(1, t * 12);
-    onda(g, x, y, t, s); for (let i = 0; i < 17; i++) { const an = Math.PI * (0.02 + 0.96 * azar(i, k)), d = s * a * (0.35 + 0.95 * azar(i, k + 3)); S("circle", { cx: x + Math.cos(an) * d * 1.5, cy: y - Math.sin(an) * d * 0.6, r: s * (0.14 + 0.42 * a * (0.5 + azar(i, k + 7))), fill: col, opacity: o }, g); }
+  // Polvo: bocanadas de borde difuso que salen a ras de suelo, se frenan, crecen y se posan. q: 1 en el aire, 0 ya posado; w: viento en px/s
+  let nsvg = 0;
+  function difuso(g, col) { // degradado redondo de ese color, uno por dibujo
+    const svg = g.ownerSVGElement || g; svg.dataset.n = svg.dataset.n || ++nsvg; const id = "po" + svg.dataset.n + col.replace(/\W/g, ""); if (!svg.querySelector("#" + id)) { const r = S("radialGradient", { id }, S("defs", {}, svg)); for (const [o, a] of [[0, 0.95], [0.4, 0.62], [0.72, 0.2], [1, 0]]) S("stop", { offset: o, "stop-color": col, "stop-opacity": a }, r); } return `url(#${id})`;
   }
-  function onda(g, x, y, t, s) { // anillo que se abre a ras de suelo con el golpe
-    if (t < 0 || t > 0.7) return; const a = 1 - (1 - t / 0.7) ** 2; S("ellipse", { cx: x, cy: y, rx: s * 4 * a, ry: s * 0.75 * a, fill: "none", stroke: css("--polvo"), "stroke-width": 5 * (1 - a) + 0.5, opacity: 0.8 * (1 - a) }, g);
-  }
-  function chispas(g, x, y, t, s, k = 1, n = 16) { // acero que se parte
-    if (t < 0 || t > 0.9) return; for (let i = 0; i < n; i++) { const an = azar(i, k) * 6.28, v = s * (2 + 4 * azar(i, k + 1)), u = Math.max(0, t - 0.05), P = (q) => [x + Math.cos(an) * v * q, y + Math.sin(an) * v * q + s * 7 * q * q], a = P(u), b = P(t); S("path", { d: `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, stroke: i % 3 ? "#ffb020" : "#fff1b8", "stroke-width": 2, "stroke-linecap": "round", opacity: 1 - t / 0.9 }, g); }
+  function polvo(g, x, y, t, s, col, k = 1, { w = 0, q = 1, n = 22 } = {}) {
+    if (t < 0 || t > 4.2 || q <= 0) return; const f = difuso(g, col);
+    for (let i = 0; i < n; i++) {
+      const u = t - azar(i, k + 1) * 0.35; if (u <= 0) continue; const a = 1 - Math.exp(-1.7 * u), sg = i % 2 ? 1 : -1, le = 0.25 + azar(i, k) ** 1.4 * 2.1, al = azar(i, k + 3) ** 2, r = s * (0.22 + (0.42 + 0.5 * azar(i, k + 7)) * a + 0.1 * u), o = 0.52 * Math.min(1, u * 7) * Math.exp(-0.62 * u) * (0.55 + 0.45 * azar(i, k + 9)) * q;
+      S("circle", { cx: (x + sg * le * s * a + w * u * (0.3 + 0.7 * al)).toFixed(1), cy: (y - r * 0.42 - s * al * (0.9 * a + 0.22 * u)).toFixed(1), r: r.toFixed(1), fill: f, opacity: o.toFixed(3) }, g);
+    }
   }
   // Terreno hecho de granos. mueve(x, y) devuelve [dx, dy, presión de 0 a 1]; con mucha presión el grano se parte y se compacta.
   function granos(g, { x0, x1, y0, y1, paso, tipo, mueve, fuera, tono, borde }) {
     const red = css("--red"), n = Math.ceil((x1 - x0) / paso), m = Math.ceil((y1 - y0) / (paso * 0.86)), partes = tipo === "roca" ? 4 : 3, rr = paso * (tipo === "suelta" ? 0.38 : 0.47), px = [], rj = [[], [], []];
     const pol = (x, y, r, k, l = 6, ax = 1, ay = 1) => { let d = ""; for (let i = 0; i < l; i++) { const a = (i / l) * 6.283 + azar(k, 3), q = r * (0.78 + 0.34 * azar(k + i, 5)); d += (i ? "L" : "M") + (x + Math.cos(a) * q * ax).toFixed(1) + " " + (y + Math.sin(a) * q * ay).toFixed(1); } return d + "Z"; };
     for (let j = 0; j < m; j++) for (let i = 0; i <= n; i++) {
-      const k = j * 97 + i, X = x0 + (i + (j % 2) / 2) * paso + (azar(k, 1) - 0.5) * paso * 0.25, Y = y0 + (j + 0.5) * paso * 0.86, bo = borde(X, Y); if (bo <= 0.02 || fuera(X, Y)) continue; const [dx, dy, P] = mueve(X, Y), x = X + dx, y = Y + dy, r = rr * Math.min(1, bo * 2.2) * (0.8 + 0.35 * azar(k, 2));
+      const k = j * 97 + i, X = x0 + (i + (j % 2) / 2) * paso + (azar(k, 1) - 0.5) * paso * 0.5, Y = y0 + (j + 0.5 + (azar(k, 4) - 0.5) * 0.4) * paso * 0.86, bo = borde(X, Y); if (bo <= 0.02 || fuera(X, Y)) continue; const [dx, dy, P] = mueve(X, Y), x = X + dx, y = Y + dy, r = rr * Math.min(1, bo * 2.2) * (0.66 + 0.55 * azar(k, 2));
       if (P > 0.45 + 0.4 * azar(k, 7)) { const q = Math.min(1, (P - 0.45) * 2.2); for (let e = 0; e < partes; e++) { const a = azar(k, 11) * 6 + (e / partes) * 6.28, z = r * (0.45 + 0.35 * q); rj[2].push(pol(x + Math.cos(a) * z, y + Math.sin(a) * z * 0.6 + r * 0.2 * q, r * 0.52, k + e * 13, 4)); } }
       else { const c = P > 0.22 ? 1 : 0; (c ? rj[1] : px).push(tipo === "arcilla" ? pol(x, y, r, k, 6, 1.35, 0.55) : tipo === "roca" ? pol(x, y, r * 1.12, k, 5) : pol(x, y, r, k, tipo === "grava" ? 6 : 8)); }
     }
@@ -68,37 +70,55 @@ window.Colapso = (function () {
     b.onclick = () => { st.fat = st.fat ? false : clave(); update(); }; return { el: f, sync() { for (const [q, i, o] of os) { i.value = st[q.k]; o.textContent = q.fmt(st[q.k]); } const no = puede(); b.disabled = !!no && !st.fat; b.textContent = st.fat ? "Volver al primer día" : "Dejar pasar los años"; n.textContent = no || "Cada sol y cada luna del dibujo son muchos días seguidos."; } };
   }
 
-  function cascotes(g, x, y, t, s, col, k = 1, n = 9) { // trozos que saltan y se quedan en el suelo
-    if (t < 0) return; for (let i = 0; i < n; i++) { const vx = (azar(i, k) - 0.5) * s * 3.4, vy = s * (1 + 2 * azar(i, k + 1)), G = s * 5.2, tf = (2 * vy) / G, u = Math.min(t, tf), z = s * (0.09 + 0.13 * azar(i, k + 2)), r = Math.floor((u / tf) * 300 * (azar(i, k + 4) + 0.3)); S("path", { d: `M${-z} ${z * 0.6}L${-z * 0.5} ${-z}L${z} ${-z * 0.5}L${z * 0.8} ${z * 0.7}Z`, fill: col, stroke: css("--ink"), "stroke-width": 0.8, transform: `translate(${x + vx * u} ${y - vy * u + (G * u * u) / 2 - z * 0.6}) rotate(${r})` }, g); }
+  // Montón de escombro: muchos trozos pequeños y pocos grandes, de forma irregular. Ruedan un poco y se quedan apilados; nada sale volando
+  function escombro(g, x, y, t, s, col, k = 1, n = 26) {
+    if (t < 0) return; const ps = []; for (let i = 0; i < n; i++) { const u = Math.min(1, Math.max(0, t - azar(i, k + 5) * 0.25) / (0.25 + 0.5 * azar(i, k + 6))); if (u <= 0) continue; const b = azar(i, k) + azar(i, k + 1) - 1, z = s * (0.035 + 0.17 * azar(i, k + 2) ** 4), X = x + b * s * 1.5 * (1 - (1 - u) ** 2), alto = s * 0.16 * Math.max(0, 1 - Math.abs(b) * 1.7) * azar(i, k + 3), Y = y - z * 0.45 - alto * u - s * 0.12 * azar(i, k + 8) * 4 * u * (1 - u), m = 5 + Math.floor(azar(i, k + 4) * 3), g0 = azar(i, k + 7) * 6 + b * 3 * u; let d = ""; for (let j = 0; j < m; j++) { const a = g0 + (j / m) * 6.283 + (azar(i * 9 + j, k) - 0.5) * 0.7, r = z * (0.6 + 0.55 * azar(i * 7 + j, k + 1)); d += (j ? "L" : "M") + (X + Math.cos(a) * r * 1.2).toFixed(1) + " " + (Y + Math.sin(a) * r * 0.8).toFixed(1); } ps.push(d + "Z"); }
+    S("path", { d: ps.join(""), fill: col, stroke: css("--grieta"), "stroke-width": 0.6, "stroke-linejoin": "round" }, g);
   }
-  const temblor = (t, a) => (t > 0 && t < 1.2 ? a * Math.exp(-4.5 * t) * Math.sin(t * 58) : 0);
+  // ---------- Cámara ----------
+  // Se acerca despacio mientras cede, se abre cuando cae y vuelve a acercarse a los restos. gol: golpes que la hacen temblar [segundo, fuerza]
+  function camara(svg, W, H, c, { x, y, z = 1.12, x2 = W / 2, y2 = H / 2, z2 = 1.12, zm = 1.05, gol = [] }) {
+    const f = c.f, cae = c.fase === "cae" || c.fase === "caida"; let q = 1, px = W / 2, py = H / 2, dx = 0, dy = 0; if (f.fat && !cae) q = 1; else if (!cae) { const e = suave(c.d) * (f.lim ? 0.6 : 1); q = 1 + (z - 1) * e; px += (x - px) * e; py += (y - py) * e; }
+    else { const a = f.fat ? 1 : suave(c.t / Math.max(0.5, f.cae * 0.6)), b = suave((c.t - f.cae - 0.2) / 2.2), m = zm; q = z + (m - z) * a + (z2 - m) * b; px = x + (W / 2 - x) * a + (x2 - W / 2) * b; py = y + (H / 2 - y) * a + (y2 - H / 2) * b; for (const [t0, k] of gol) { const u = c.t - t0; if (u > 0 && u < 2) { const e = k * Math.exp(-3.4 * u) * Math.min(1, u * 30); dx += e * 0.6 * (Math.sin(27 * u + k) + 0.5 * Math.sin(47 * u)); dy += e * (Math.sin(34 * u) + 0.5 * Math.sin(59 * u + 1)); } } const l = W * 0.022; dx = tope(dx, -l, l); dy = tope(dy, -l * 0.6, l * 0.6); }
+    const w = W / q, h = H / q, X = tope(px - w / 2, 0, W - w) + dx, Y = tope(py - h / 2, 0, H - h) + dy; svg.setAttribute("viewBox", [X, Y, w, h].map((v) => v.toFixed(2)).join(" ")); return { X, Y, w, h };
+  }
+  const oscuro = () => document.documentElement.dataset.theme === "dark" || (matchMedia("(prefers-color-scheme:dark)").matches && document.documentElement.dataset.theme !== "light");
+  const luz = (c) => (c.f.lim || (c.f.fat && c.fase !== "cae") ? 0 : c.fase === "cede" || c.fase === "vuelve" ? suave(c.d) : 1);
+  function ambiente(svg, W, yg, c) { // cielo nublado con luz baja en el horizonte; entra poco a poco según cede
+    const a = luz(c); if (a <= 0 || c.f.fat) return; svg.dataset.n = svg.dataset.n || ++nsvg; const id = "am" + svg.dataset.n, o = oscuro(), l = S("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 }, S("defs", {}, svg)); for (const [p, k] of o ? [[0, "#0c1119"], [0.6, "#2a3340"], [1, "#6b5545"]] : [[0, "#8796a6"], [0.55, "#c3ccd3"], [1, "#f6e6cd"]]) S("stop", { offset: p, "stop-color": k }, l); S("rect", { x: -40, y: -40, width: W + 80, height: yg + 42, fill: `url(#${id})`, opacity: a }, svg);
+  }
+  function cine(svg, v, c) { // esquinas más oscuras y bandas de cine mientras cae
+    const a = luz(c); if (a <= 0) return; const id = "vi" + (svg.dataset.n = svg.dataset.n || ++nsvg), r = S("radialGradient", { id, cx: 0.5, cy: 0.52, r: 0.75 }, S("defs", {}, svg)); S("stop", { offset: 0.55, "stop-color": "#000", "stop-opacity": 0 }, r); S("stop", { offset: 1, "stop-color": "#000", "stop-opacity": 0.42 }, r); S("rect", { x: v.X, y: v.Y, width: v.w, height: v.h, fill: `url(#${id})`, opacity: a }, svg);
+    const b = c.fase === "cede" ? suave((c.d - 0.55) / 0.45) : c.fase === "cae" ? 1 - suave((c.t - c.f.dur + 0.6) / 0.6) : 0, h = v.h * 0.07 * b; if (h > 0.2) for (const y of [v.Y - 1, v.Y + v.h - h]) S("rect", { x: v.X - 1, y, width: v.w + 2, height: h + 1, fill: "#000" }, svg);
+  }
+  const posa = (c) => tope((c.f.dur - c.t) / 1.3, 0, 1); // el polvo se ha posado cuando acaba la caída
   // Línea quebrada entre puntos, para que parezca una grieta y no una curva
   function quiebra(ps, j, k) { const o = [ps[0]]; for (let i = 1; i < ps.length; i++) { const [a, b] = [ps[i - 1], ps[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 11)); for (let q = 1; q <= n; q++) { const f = q / n, z = q === n && i === ps.length - 1 ? 0 : (azar(i * 40 + q, k) - 0.5) * j; o.push([a[0] + (b[0] - a[0]) * f - ((b[1] - a[1]) / l) * z, a[1] + (b[1] - a[1]) * f + ((b[0] - a[0]) / l) * z]); } } return o; }
   function grieta(g, ps, q, w, k = 1, col, j = 9) { if (q <= 0) return; const z = quiebra(ps, j, k); S("path", { d: "M" + z.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L"), pathLength: 1, "stroke-dasharray": `${Math.min(1, q).toFixed(3)} 2`, fill: "none", stroke: col || css("--ink"), "stroke-width": w, "stroke-linejoin": "round" }, g); }
 
   // ---------- Reloj, aviso y explicación ----------
   // fallo: { id, u, T: segundos que aguanta, dur: segundos que tarda en caer, aviso, titulo, que, por, real, fix, arreglar() }
-  function crea({ svg, root, pinta }) {
-    const c = { fase: "ok", d: 0, t: 0, f: null }, caja = mk("div", "cede"), txt = mk("div", "ctxt"), tit = mk("b"), sub = mk("p"), bar = mk("div", "cbar"), bi = mk("i"), inf = mk("div", "informe"), chip = mk("button", "cchip", "Está cediendo. Ver"); let id = 0, ant = 0, vis = true, cerca = true, vel = 1, ku = "", kf = "", nota = null, tardo = 0, tcr = 0; const mudo = mk("button", "alt csn", "Sonido: no"); mudo.type = "button"; mudo.setAttribute("aria-pressed", "false"); mudo.onclick = () => { sonido(!son.on); document.querySelectorAll(".csn").forEach((b) => { b.textContent = "Sonido: " + (son.on ? "sí" : "no"); b.setAttribute("aria-pressed", son.on); }); }; caja.append(mudo);
-    tit.setAttribute("role", "status"); bar.setAttribute("aria-hidden", "true"); bar.append(bi); txt.append(tit, sub); caja.prepend(txt, bar); inf.hidden = chip.hidden = true; chip.type = "button"; svg.after(caja, inf, chip); chip.onclick = () => svg.scrollIntoView({ block: "center", behavior: quieto() ? "auto" : "smooth" });
+  function crea({ svg, vista = svg, root, pinta }) {
+    const c = { fase: "ok", d: 0, t: 0, f: null }, caja = mk("div", "cede"), txt = mk("div", "ctxt"), tit = mk("b"), sub = mk("p"), bar = mk("div", "cbar"), bi = mk("i"), inf = mk("div", "informe"), chip = mk("button", "cchip", "Está cediendo. Ver"); let id = 0, ant = 0, vis = true, cerca = true, ku = "", kf = "", nota = null, tardo = 0, tcr = 0; const mudo = mk("button", "alt csn", "Sonido: no"); mudo.type = "button"; mudo.setAttribute("aria-pressed", "false"); mudo.onclick = () => { sonido(!son.on); document.querySelectorAll(".csn").forEach((b) => { b.textContent = "Sonido: " + (son.on ? "sí" : "no"); b.setAttribute("aria-pressed", son.on); }); }; caja.append(mudo);
+    tit.setAttribute("role", "status"); bar.setAttribute("aria-hidden", "true"); bar.append(bi); txt.append(tit, sub); caja.prepend(txt, bar); inf.hidden = chip.hidden = true; chip.type = "button"; vista.after(caja, inf, chip); chip.onclick = () => vista.scrollIntoView({ block: "center", behavior: quieto() ? "auto" : "smooth" });
     const s1 = (x) => nf(x, 1) + " s", chips = () => { chip.hidden = !(c.fase === "cede" && !vis && cerca); };
     function hud() {
       caja.dataset.f = c.fase === "cede" && c.f.lim ? "justo" : c.fase === "ok" || c.fase === "vuelve" ? (nota && nota.justo ? "justo" : "ok") : c.fase; chips();
-      if (c.fase === "cede") { tit.textContent = c.f.aviso; } else if (c.fase === "cae") { tit.textContent = c.f.titulo; sub.textContent = vel < 1 ? "A cámara lenta." : "Ya no hay marcha atrás."; } else if (c.fase === "caida") { tit.textContent = c.f.titulo; sub.textContent = c.f.fat ? "Aguantó " + edad(c.f.vida) + ", " + muchos(c.f.nf) + " ciclos." : quieto() ? "Aguantaría unos " + s1(c.f.T) + "." : "Aguantó " + s1(tardo || c.f.T) + " y cayó en " + s1(c.f.cae || c.f.dur) + "."; } else { tit.textContent = nota ? nota.t : "Aguanta"; sub.textContent = nota ? nota.p : ""; }
+      if (c.fase === "cede") { tit.textContent = c.f.aviso; } else if (c.fase === "cae") { tit.textContent = c.f.titulo; sub.textContent = "Ya no hay marcha atrás."; } else if (c.fase === "caida") { tit.textContent = c.f.titulo; sub.textContent = c.f.fat ? "Aguantó " + edad(c.f.vida) + ", " + muchos(c.f.nf) + " ciclos." : quieto() ? "Aguantaría unos " + s1(c.f.T) + "." : "Aguantó " + s1(tardo || c.f.T) + " y cayó en " + s1(c.f.cae || c.f.dur) + "."; } else { tit.textContent = nota ? nota.t : "Aguanta"; sub.textContent = nota ? nota.p : ""; }
     }
     function cuenta() { bi.style.transform = `scaleX(${c.fase === "cae" || c.fase === "caida" ? 0 : 1 - (c.f && c.f.lim && !c.f.fat ? 0 : c.d)})`; if (c.fase === "cede" && c.f.cuenta) { const q = c.f.cuenta(c.d); if (sub.textContent !== q) sub.textContent = q; if (c.f.lim && c.d >= c.f.lim && c.f.final) tit.textContent = c.f.final; } else if (c.fase === "cede" && c.f.lim) sub.textContent = c.f.nota; else if (c.fase === "cede") sub.textContent = "Se rompe en " + s1(Math.max(0, (1 - c.d) * c.f.T)) + " si no lo arreglas."; }
     function informe() {
       clear(inf); inf.hidden = c.fase !== "caida"; if (inf.hidden) return; const f = c.f, dl = mk("dl"), add = (a, b) => { if (b) dl.append(mk("dt", null, a), mk("dd", null, b)); }; add("Qué ha fallado", f.que); add("Por qué así", f.por); add("En la realidad", f.real); add("Cómo se evita", f.fix);
-      const bs = mk("div", "cbts"), bt = (t, fn, cl) => { const b = mk("button", cl, t); b.type = "button"; b.onclick = fn; bs.append(b); }; if (!quieto()) { bt("Repetir", () => repite(1), "alt"); bt("A cámara lenta", () => repite(0.3), "alt"); } bt("Arreglar y reconstruir", () => { f.arreglar(); tit.tabIndex = -1; tit.focus({ preventScroll: true }); }); inf.append(dl, bs);
+      const bs = mk("div", "cbts"), bt = (t, fn, cl) => { const b = mk("button", cl, t); b.type = "button"; b.onclick = fn; bs.append(b); }; if (!quieto()) bt("Repetir", repite, "alt"); bt("Arreglar y reconstruir", () => { f.arreglar(); tit.tabIndex = -1; tit.focus({ preventScroll: true }); }); inf.append(dl, bs);
     }
-    function repite(v) { vel = v; c.fase = "cae"; c.t = 0; c.d = 1; informe(); hud(); svg.scrollIntoView({ block: "nearest", behavior: "smooth" }); pide(); }
-    function fin() { c.fase = "caida"; c.t = c.f.dur; kf = ku; vel = 1; hud(); informe(); }
+    function repite() { c.fase = "cae"; c.t = 0; c.d = 1; informe(); hud(); vista.scrollIntoView({ block: "nearest", behavior: "smooth" }); pide(); }
+    function fin() { c.fase = "caida"; c.t = c.f.dur; kf = ku; hud(); informe(); }
     const pide = () => { if (!id) { ant = 0; id = requestAnimationFrame(tic); } };
     function tic(ts) {
       id = 0; const dt = ant ? Math.min(0.05, (ts - ant) / 1000) : 0; ant = ts; if (!vis) return;
       if (c.fase === "cede") { const L = c.f.lim; if (L) { c.d = c.d > L ? Math.max(L, c.d - dt / 2) : Math.min(L, c.d + dt / c.f.T); if (c.d === L) { cuenta(); pinta(); return; } } else c.d += dt / c.f.T; tardo += dt; tcr -= dt; if (tcr < 0 && !c.f.fat) { crac(0.3 + c.d); tcr = (0.5 - 0.42 * c.d) * (0.5 + Math.random()); } if (c.d >= 1) { c.d = 1; c.t = 0; c.fase = "cae"; crac(2); bum(0.35); hud(); } }
       else if (c.fase === "vuelve") { c.d -= dt / 0.8; tardo = 0; if (c.d <= 0) { c.d = 0; c.fase = "ok"; c.f = null; hud(); } }
-      else if (c.fase === "cae") { const t1 = c.t; c.t += dt * vel * (vel === 1 && c.t < 0.3 ? 0.4 : 1); for (const [tg, v] of c.f.gt || [[c.f.cae, 1]]) if (t1 < tg && c.t >= tg) bum(v); if (c.t >= c.f.dur) fin(); }
+      else if (c.fase === "cae") { const t1 = c.t; c.t += dt; for (const [tg, v] of c.f.gt || [[c.f.cae, 1]]) if (t1 < tg && c.t >= tg) bum(v); if (c.t >= c.f.dur) fin(); }
       cuenta(); pinta(); if (c.fase === "cede" || c.fase === "vuelve" || c.fase === "cae") id = requestAnimationFrame(tic);
     }
     // Se llama cada vez que cambian los datos. key identifica los datos: si no han cambiado, no se reconstruye nada.
@@ -110,8 +130,8 @@ window.Colapso = (function () {
       informe(); hud(); cuenta(); if (c.fase !== "ok") pide();
     };
     c.para = () => { cancelAnimationFrame(id); id = 0; }; c.salta = (fase, d, t) => { c.para(); c.fase = fase; c.d = d; c.t = t; hud(); cuenta(); pinta(); }; // para las pruebas
-    new IntersectionObserver((e) => { vis = e.at(-1).intersectionRatio >= 0.35; chips(); if (vis && c.fase !== "ok" && c.fase !== "caida") pide(); }, { threshold: [0, 0.35, 0.7] }).observe(svg); new IntersectionObserver((e) => { cerca = e.at(-1).isIntersecting; chips(); }).observe(root);
+    new IntersectionObserver((e) => { vis = e.at(-1).intersectionRatio >= 0.35; chips(); if (vis && c.fase !== "ok" && c.fase !== "caida") pide(); }, { threshold: [0, 0.35, 0.7] }).observe(vista); new IntersectionObserver((e) => { cerca = e.at(-1).isIntersecting; chips(); }).observe(root);
     return c;
   }
-  return { crea, caida, ciclos, muchos, edad, cansancio, anios, ritmo, onda, chispas, granos, cielo, lupa, polvo, cascotes, grieta, quiebra, temblor, azar, tope, suave };
+  return { crea, caida, ciclos, muchos, edad, cansancio, anios, ritmo, granos, cielo, lupa, polvo, escombro, camara, ambiente, cine, posa, grieta, quiebra, azar, tope, suave };
 })();

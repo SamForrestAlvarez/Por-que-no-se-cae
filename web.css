@@ -190,3 +190,4 @@ footer{font-size:16px;padding:48px 0 56px}footer .wrap{display:grid;grid-templat
 :root{--polvo:light-dark(#bfae92,#8d7d64)}.prt{align-self:center;margin-right:4px}.rec{min-height:38px;padding:4px 14px;font-size:14.5px;margin-top:8px}.calc .pru{grid-column:1/-1}
 :root{--snow2:light-dark(#c9d8e6,#7f93a8)}
 :root{--grieta:light-dark(#17120c,#070605)}
+.cede{padding-right:130px}.csn{position:absolute;right:12px;top:10px;min-height:34px;padding:3px 12px;font-size:13.5px}.ctiempo .ctx{margin:0 0 12px;font-size:15.5px;line-height:1.45}.ctiempo button{margin-bottom:6px}.ctiempo .meta{margin:4px 0 0;font-size:14px}

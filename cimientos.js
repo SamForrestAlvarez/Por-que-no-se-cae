@@ -34,14 +34,18 @@ window.CIM = (function () {
   };
   // --- El suelo ---
   const jar = (d, name, f) => { const g = d.g(); d.el("rect", { x: 14, y: 30, width: 122, height: 88, fill: d.C.soil }, g); f(); d.el("rect", { x: 14, y: 30, width: 122, height: 88, fill: "none", stroke: d.C.ink, "stroke-width": 1.6 }, g); d.txt(75, 20, name, { w: 700, size: 14 }); };
-  T.s1 = (d) => { jar(d, "Grava", () => { for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const x = 25 + c * 20 + (r % 2 ? 4 : -2), y = 41 + r * 22; d.el("circle", { cx: Math.min(x, 126), cy: y, r: 9.5, fill: d.C.conc, stroke: d.C.ink, "stroke-width": 1 }, d.g()); } }); d.txt(75, 138, "como canicas", { size: 12.5 }); d.txt(75, 155, "más de 2 mm", { size: 11, c: d.C.mut }); };
-  T.s2 = (d) => { jar(d, "Arena", () => dots(230, 17, 33, 116, 82, (x, y) => d.el("circle", { cx: x, cy: y, r: 1.7, fill: d.C.mut }, d.g()))); d.txt(75, 138, "como azúcar", { size: 12.5 }); d.txt(75, 155, "de 0,08 a 2 mm", { size: 11, c: d.C.mut }); };
-  T.s3 = (d) => { jar(d, "Arcilla", () => dots(75, 18, 34, 100, 80, (x, y, i) => d.ln(x, y, x + 13, y + ((i % 3) - 1) * 2, d.C.mut, 1.6))); d.txt(75, 138, "una esponja mojada", { size: 12.5 }); d.txt(75, 155, "menos de 0,002 mm", { size: 11, c: d.C.mut }); };
-  T.s4 = (d) => { jar(d, "Roca", () => { d.el("rect", { x: 14, y: 30, width: 122, height: 88, fill: d.C.conc }, d.g()); for (const p of ["M14 62L58 54L92 66L136 56", "M58 54L50 30", "M92 66L84 118", "M14 96L88 92", "M112 60L118 118"]) d.path(p, d.C.ink, 1.3); }); d.txt(75, 138, "un bloque, con grietas", { size: 12.5 }); d.txt(75, 155, "las grietas mandan", { size: 11, c: d.C.mut }); };
-  T.s5 = (d) => { // ensayo SPT
-    const { C, ln, txt, arrow, cotaV } = d, g = d.g(); soil(d, 6, 78, 238, 86); d.el("rect", { x: 66, y: 79, width: 22, height: 46, fill: C.soft, stroke: C.ink, "stroke-width": 1 }, g); ln(77, 58, 77, 148, C.steel, 4); d.path("M72 146L82 146L77 158Z", C.steel, 1, C.steel);
-    ln(70, 58, 84, 58, C.ink, 3); d.el("rect", { x: 62, y: 18, width: 30, height: 18, fill: C.steel, stroke: C.ink }, g); arrow(77, 38, 77, 54, C.red, 2.2); txt(100, 25, "maza de 63,5 kg", { a: "start", size: 12, w: 700 }); txt(100, 41, "cae 76 cm, una y otra vez", { a: "start", size: 11, c: C.mut });
-    cotaV(108, 128, 156, ""); txt(120, 140, "¿cuántos golpes", { a: "start", size: 11.5, w: 700 }); txt(120, 154, "para bajar 30 cm?", { a: "start", size: 11.5, w: 700 });
+  T.s1 = (d) => { jar(d, "Grava", () => { for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const x = 25 + c * 20 + (r % 2 ? 4 : -2), y = 41 + r * 22; d.el("circle", { cx: Math.min(x, 126), cy: y, r: 9.5, fill: d.C.conc, stroke: d.C.ink, "stroke-width": 1 }, d.g()); } }); d.txt(75, 138, "más de 2 mm", { size: 12.5 }); };
+  T.s2 = (d) => { jar(d, "Arena", () => dots(230, 17, 33, 116, 82, (x, y) => d.el("circle", { cx: x, cy: y, r: 1.7, fill: d.C.mut }, d.g()))); d.txt(75, 138, "de 0,08 a 2 mm", { size: 12.5 }); };
+  T.s3 = (d) => { jar(d, "Arcilla", () => dots(75, 18, 34, 100, 80, (x, y, i) => d.ln(x, y, x + 13, y + ((i % 3) - 1) * 2, d.C.mut, 1.6))); d.txt(75, 138, "menos de 0,002 mm", { size: 12.5 }); };
+  T.s4 = (d) => { jar(d, "Roca", () => { d.el("rect", { x: 14, y: 30, width: 122, height: 88, fill: d.C.conc }, d.g()); for (const p of ["M14 62L58 54L92 66L136 56", "M58 54L50 30", "M92 66L84 118", "M14 96L88 92", "M112 60L118 118"]) d.path(p, d.C.ink, 1.3); }); d.txt(75, 138, "un bloque, con grietas", { size: 12.5 }); };
+  T.s5 = (d) => { // ensayo SPT: tres tramos de 15 cm en el fondo de un sondeo
+    const { C, ln, txt, arrow, cotaV } = d, g = d.g(), x = 74, y0 = 82, f = 136, t = 28; soil(d, 6, y0, 288, 152);
+    d.el("rect", { x: x - 17, y: y0 - 1, width: 34, height: f - y0 + 1, fill: C.soft }, g); d.path(`M${x - 17} ${y0}V${f}H${x + 17}V${y0}`, C.ink, 1.4); ln(x, 60, x, f - 14, C.steel, 4);
+    d.el("rect", { x: x - 8, y: f - 16, width: 16, height: 16 + 3 * t, fill: C.soft, stroke: C.steel, "stroke-width": 3 }, g); d.el("rect", { x: x - 6, y: f + 2, width: 12, height: 3 * t - 3, fill: C.hard }, g);
+    ln(x - 9, 60, x + 9, 60, C.ink, 3); d.el("rect", { x: x - 17, y: 12, width: 34, height: 22, fill: C.steel, stroke: C.ink }, g); arrow(x, 36, x, 56, C.red, 2.4);
+    txt(102, 22, "maza de 63,5 kg", { a: "start", size: 13, w: 700 }); txt(102, 39, "cae siempre desde 76 cm", { a: "start", size: 12, c: C.mut }); txt(102, 112, "sondeo", { a: "start", size: 12.5, c: C.mut });
+    [["no cuenta", C.mut, 400], ["se cuentan los golpes", C.red, 700], ["se cuentan los golpes", C.red, 700]].forEach(([s, c, w], i) => { const y = f + i * t; ln(x + 14, y, x + 30, y, C.ink, 1); txt(x + 58, y + t / 2 + 4, "15 cm", { size: 12, w: 700 }); txt(x + 82, y + t / 2 + 4, s, { a: "start", size: 12, c, w }); cotaV(x + 26, y, y + t, ""); });
+    ln(x + 14, f + 3 * t, x + 30, f + 3 * t, C.ink, 1);
   };
   // --- Elegir ---
   T.e1 = (d) => {
@@ -60,6 +64,31 @@ window.CIM = (function () {
   T.z2 = (d) => { const b = iso(d, 74, 58, 11); b.box(0, 0, 0, 9, 4, 1.3); b.box(1.4, 1.4, 1.3, 1.2, 1.2, 4); b.box(6.2, 1.4, 1.3, 1.2, 1.2, 4); };
   T.z3 = (d) => { const b = iso(d, 70, 58, 11); b.box(0, 0, 0, 9.5, 3.6, 1.2); b.box(0, 1.3, 1.2, 9.5, 1, 3.8); };
   T.z4 = (d) => { const b = iso(d, 90, 52, 10.5); b.box(0, 0, 0, 7.6, 7.6, 1); for (const [x, y] of [[1, 1], [5.6, 1], [1, 5.6], [5.6, 5.6]]) b.box(x, y, 1, 1, 1, 3.4); };
+  // --- El acero de la zapata ---
+  T.z5 = (d) => { // se dobla: abajo se estira
+    const { C, arrow, txt, path, ln } = d; soil(d, 6, 60, 238, 134); conc(d, 113, 34, 24, 68); path("M35 88Q125 112 215 88V122Q125 148 35 122Z", C.ink, 1.5, C.conc);
+    path("M35 88Q72 98 112 99.6M138 99.6Q178 98 215 88", C.blue, 4); path("M35 122Q125 148 215 122", C.red, 4); for (const x of [104, 125, 146]) ln(x, 134 - Math.abs(x - 125) * 0.06, x, 123, C.red, 1.6);
+    load(d, 125, 32, 26); for (let i = 0; i < 9; i++) { const x = 41 + i * 21, y = 122 + 13 * (1 - ((x - 125) / 90) ** 2) + 5; arrow(x, y + 20, x, y, C.steel, 1.4); }
+    txt(70, 78, "se aprieta", { c: C.blue, w: 700, size: 13 }); txt(125, 180, "abajo se estira", { c: C.red, w: 700, size: 13 });
+  };
+  T.z6 = (d) => { // parrilla de acero abajo
+    const { C, txt, path, ln } = d; soil(d, 6, 60, 238, 134); d.el("rect", { x: 28, y: 134, width: 194, height: 9, fill: C.soft, stroke: C.ink, "stroke-width": 1 }, d.g()); conc(d, 35, 92, 180, 42); conc(d, 109, 12, 32, 80);
+    d.el("rect", { x: 110, y: 90, width: 30, height: 4, fill: C.conc }, d.g()); path("M43 106V126H207V106", C.red, 3.2); for (let x = 53; x <= 198; x += 18) d.el("circle", { cx: x, cy: 121.5, r: 2.7, fill: C.red }, d.g());
+    path("M116 14V118H102M134 14V118H148", C.steel, 2.4); for (let y = 22; y < 92; y += 13) ln(115, y, 135, y, C.steel, 1.3);
+    txt(100, 40, "acero del pilar", { a: "end", size: 12 }); ln(170, 128, 170, 160, C.red, 1.1); txt(125, 173, "parrilla de acero", { c: C.red, w: 700, size: 13 }); txt(125, 189, "donde se estira", { size: 12, c: C.mut });
+  };
+  // --- Calculadora: las letras y la rotura del suelo ---
+  T.k1 = (d) => {
+    const { C, arrow, txt, m, ln, cotaH, cotaV } = d; soil(d, 6, 74, 328, 146); d.el("rect", { x: 70, y: 74, width: 180, height: 80, fill: C.soft }, d.g()); d.el("rect", { x: 70, y: 74, width: 180, height: 80, fill: C.soil, opacity: 0.6 }, d.g()); for (const x of [70, 250]) ln(x, 74, x, 124, C.mut, 1, { "stroke-dasharray": "4 3" });
+    conc(d, 147, 36, 26, 88); conc(d, 70, 124, 180, 30); load(d, 160, 34, 28); m(172, 20, "V", { c: C.red, w: 700, size: 17, a: "start" }); d.arcArrow(160, 60, 30, -Math.PI * 0.85, -Math.PI * 0.12, C.red, false); m(200, 52, "M", { c: C.red, w: 700, size: 17, a: "start" });
+    for (let i = 0; i < 9; i++) arrow(113 + i * 16.2, 174, 113 + i * 16.2, 157, C.blue, 1.6); m(92, 172, "p", { c: C.blue, w: 700, size: 17 }); cotaH(106, 250, 188, "B*", { size: 15 }); cotaH(70, 250, 210, "B", { size: 15 }); cotaV(304, 74, 154, "D", { size: 15 }); cotaV(268, 124, 154, "h", { size: 15 }); txt(40, 92, "suelo", { size: 12, c: C.mut }); txt(108, 143, "zapata", { size: 12, w: 700 });
+  };
+  T.k2 = (d) => {
+    const { C, arrow, txt, path, m, ln, cotaV } = d, x0 = 130, x1 = 210, y0 = 60, yb = 104; soil(d, 6, y0, 328, 160); d.el("rect", { x: 22, y: y0, width: 296, height: yb - y0, fill: C.hard }, d.g()); ln(6, y0, 334, y0, C.ink, 1.4); ln(22, yb, 318, yb, C.mut, 1, { "stroke-dasharray": "4 3" });
+    path(`M${x0} ${yb}L170 162L${x1} ${yb}Z`, C.red, 1.6, C.redt); path("M170 162Q236 196 318 104M170 162Q104 196 22 104", C.red, 1.8, "none", { "stroke-dasharray": "6 4" }); conc(d, x0, yb - 16, x1 - x0, 16); conc(d, 160, 26, 20, yb - 42); load(d, 170, 25, 22);
+    arrow(170, 116, 170, 142, C.red, 2.4); arrow(238, 150, 272, 122, C.red, 2.2); arrow(102, 150, 68, 122, C.red, 2.2); for (const x of [40, 72, 104, 236, 268, 300]) arrow(x, y0 + 5, x, yb - 5, C.steel, 1.8);
+    txt(262, 38, "el peso de los lados", { size: 12.5, w: 700 }); txt(262, 53, "lo sujeta", { size: 12.5, w: 700 }); txt(170, 212, "al deslizar, los granos rozan y lo frenan", { size: 12.5, w: 700, c: C.red });
+  };
   // --- Ejemplo real: pila de un puente sobre arena ---
   T.x1 = (d) => {
     const { C, txt, arrow, cotaH, cotaV, ln, m } = d, S = 24, xc = 170, yb = 178, w = 8.5 * S; soil(d, 6, yb - 2.5 * S, 340, 78); conc(d, 34, 18, 272, 14); txt(170, 29, "tablero del puente", { size: 11.5 });
@@ -102,6 +131,30 @@ window.CIM = (function () {
   // --- Mejorar el terreno ---
   T.t1 = (d) => { const { C, arrow, txt, ln } = d; soil(d, 6, 78, 208, 68); d.path("M24 78L54 40H166L196 78Z", C.ink, 1.5, C.hard); txt(110, 63, "peso de tierra", { size: 12, w: 700 }); for (let x = 46; x <= 174; x += 32) { ln(x, 80, x, 142, C.blue, 2.6, { "stroke-dasharray": "5 3" }); arrow(x + 9, 128, x + 9, 92, C.blue, 1.5); } d.el("rect", { x: 6, y: 146, width: 208, height: 16, fill: C.hard }, d.g()); txt(110, 24, "el agua sale por las mechas", { size: 12, c: C.blue, w: 700 }); };
   T.t2 = (d) => { const { C, txt } = d; soil(d, 6, 66, 208, 80); d.el("rect", { x: 6, y: 146, width: 208, height: 16, fill: C.hard }, d.g()); for (const x of [40, 87, 134, 181]) { d.el("rect", { x: x - 10, y: 66, width: 20, height: 80, fill: C.conc, stroke: C.ink, "stroke-width": 1.2 }, d.g()); for (let i = 0; i < 9; i++) d.el("circle", { cx: x + (i % 2 ? 4.5 : -4.5), cy: 72 + i * 8.6, r: 4, fill: C.soft, stroke: C.ink, "stroke-width": 0.8 }, d.g()); } conc(d, 16, 50, 188, 14); txt(110, 30, "columnas de grava", { size: 12.5, w: 700 }); };
+  T.t3 = (d) => { // la maza cae cuatro veces y los granos se juntan; en bucle mientras se ve
+    const { C, el, txt } = d, g = d.g(), svg = g.ownerSVGElement, xc = 143, y0 = 104, mw = 46, mh = 28, HU = [0, 17, 27, 33, 36], N = 4; if (svg._para) svg._para();
+    const fondo = el("path", { fill: C.soil, stroke: "none" }, g), zona = el("ellipse", { cx: xc, rx: 64, fill: C.hard }, g), gr = [];
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 22; c++) { const x = 13 + c * 12.6 + (r % 2 ? 5 : 0) + ((c * 7 + r * 3) % 5) - 2, p = 7 + r * 11.6 + ((c * 5 + r * 11) % 5) - 2, k = Math.abs(x - xc), w = k < mw / 2 + 2 ? 1 : Math.exp(-(((k - mw / 2 - 2) / 24) ** 2)); if (x < 278) gr.push({ p, w: w * Math.max(0, 1 - p / 104), e: el("circle", { cx: x, r: 3, fill: C.conc, stroke: C.mut, "stroke-width": 0.8 }, g) }); }
+    const borde = el("path", { fill: "none", stroke: C.ink, "stroke-width": 1.6 }, g), cable = el("line", { x1: xc, x2: xc, y1: 0, stroke: C.ink, "stroke-width": 1.6 }, g), maza = el("rect", { x: xc - mw / 2, width: mw, height: mh, fill: C.steel, stroke: C.ink, "stroke-width": 1.4 }, g), polvo = el("path", { fill: "none", stroke: C.red, "stroke-width": 2, "stroke-linecap": "round" }, g), cuenta = txt(14, 22, "", { a: "start", w: 700, size: 14 }), nota = txt(272, 22, "", { a: "end", size: 12.5, c: C.mut });
+    // h: hundimiento; y: base de la maza; n: golpes dados; p: 0-1, fuerza del golpe que se acaba de dar
+    const pinta = (h, y, n, p) => {
+      const a = xc - mw / 2 - 2, b = xc + mw / 2 + 2, D = `M6 ${y0}H${a - 8}Q${a} ${y0} ${a} ${y0 + Math.min(8, h)}V${y0 + h}H${b}V${y0 + Math.min(8, h)}Q${b} ${y0} ${b + 8} ${y0}H280`;
+      fondo.setAttribute("d", D + "V212H6Z"); borde.setAttribute("d", D); zona.setAttribute("cy", y0 + h + 34); zona.setAttribute("ry", 34); zona.setAttribute("opacity", (h / 36) * 0.9); for (const q of gr) q.e.setAttribute("cy", y0 + q.p + h * q.w);
+      maza.setAttribute("y", y - mh); cable.setAttribute("y2", y - mh); polvo.setAttribute("opacity", p); polvo.setAttribute("d", `M${a - 8} ${y0 - 6}l-12 -9M${a - 12} ${y0 - 2}h-15M${b + 8} ${y0 - 6}l12 -9M${b + 12} ${y0 - 2}h15`); cuenta.textContent = n ? "Golpe " + n + " de " + N : "Suelo suelto"; nota.textContent = n === N ? "granos más juntos" : "";
+    };
+    const ARR = 58, CAE = 0.5, HUN = 0.12, QUI = 0.5, SUB = 0.8, C1 = CAE + HUN + QUI + SUB, INI = 0.7, FIN = 2.2, TOT = INI + N * C1 + FIN;
+    const en = (t) => { t -= INI; if (t < 0) return pinta(0, ARR, 0, 0); const i = Math.floor(t / C1); if (i >= N) return pinta(HU[N], ARR, N, 0); let q = t - i * C1; const a = HU[i], b = HU[i + 1];
+      if (q < CAE) return pinta(a, ARR + (y0 + a - ARR) * (q / CAE) ** 2, i, 0); q -= CAE; if (q < HUN) { const h = a + (b - a) * (q / HUN); return pinta(h, y0 + h, i + 1, 1); } q -= HUN; if (q < QUI) return pinta(b, y0 + b, i + 1, Math.max(0, 1 - q / 0.35)); q = (q - QUI) / SUB; pinta(b, y0 + b + (ARR - y0 - b) * (q * q * (3 - 2 * q)), i + 1, 0); };
+    const bt = document.getElementById("maza-b"), quieto = matchMedia("(prefers-reduced-motion:reduce)").matches; let t = svg._t || 0, ant = 0, raf = 0, ve = false, par = svg._par ?? quieto;
+    const paso = (ms) => { if (ant) t = (t + Math.min(0.1, (ms - ant) / 1000)) % TOT; ant = ms; svg._t = t; en(t); raf = requestAnimationFrame(paso); };
+    const marcha = () => { cancelAnimationFrame(raf); ant = 0; if (ve && !par) raf = requestAnimationFrame(paso); if (bt) bt.textContent = par ? "Ver en movimiento" : "Pausar"; };
+    const io = new IntersectionObserver((e) => { ve = e[e.length - 1].isIntersecting; marcha(); }); io.observe(svg); if (bt) bt.onclick = () => { par = svg._par = !par; marcha(); }; svg._para = () => { cancelAnimationFrame(raf); io.disconnect(); };
+    en(par && !t ? TOT - 1 : t); marcha();
+  };
+  T.t4 = (d) => { // jet grouting
+    const { C, txt, ln, arrow, path, el } = d; soil(d, 6, 56, 208, 106); el("path", { d: "M44 72Q54 78 48 90Q56 100 47 112Q56 124 48 136Q54 146 46 152H84Q92 144 84 134Q92 122 84 110Q92 100 85 90Q92 80 86 72Z", fill: C.conc, stroke: C.ink, "stroke-width": 1.4 }, d.g());
+    el("path", { d: "M134 116Q142 122 136 130Q144 140 135 152H176Q168 142 176 130Q170 122 176 116Z", fill: C.conc, stroke: C.ink, "stroke-width": 1.4 }, d.g()); ln(155, 24, 155, 118, C.steel, 5); for (const s of [-1, 1]) for (const y of [106, 112]) arrow(155 + s * 4, y, 155 + s * 26, y - 1, C.blue, 1.8); arrow(172, 52, 172, 28, C.mut, 1.8); txt(66, 46, "terminada", { size: 12.5 }); txt(146, 18, "cemento a presión", { size: 12.5, w: 700, c: C.blue });
+  };
   // --- Nuestro puente ---
   T.n1 = (d) => {
     const { C, ln, arrow, txt } = d, X = (x) => 128 + x * 2.6, Y = (y) => 128 - y * 2.6; soil(d, 6, 128, 414, 60); for (let i = 1; i <= 9; i++) ln(X(-12), Y(39), X(9 + 9 * i), Y(0), C.mut, 0.9); ln(X(-12), Y(39), X(0), Y(0), C.ink, 5); ln(X(-12), Y(39), X(-30), Y(0), C.red, 3.4); ln(X(0), Y(0), X(102), Y(0), C.ink, 4);

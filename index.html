@@ -454,8 +454,61 @@ u = K\F                 % mm: 1.5 y 4.5</code></pre>
 
 <section id="calculadora"><div class="wrap">
   <h2>Calculadora de zapatas</h2>
-  <p>Elige qué se apoya y sobre qué suelo. Todo está dibujado a la misma escala que la persona, y la mancha roja es la zona del suelo que más trabaja.</p>
+  <p>Elige qué se apoya y sobre qué suelo. La persona mide 1,70 m y sirve de escala. La mancha roja es la zona del suelo que más trabaja.</p>
   <div class="calc" id="calc"></div>
+  <details class="todo th" id="calc-como"><summary>Cómo funciona la calculadora, dato a dato</summary>
+    <p>Busca la zapata cuadrada más pequeña que cumple tres cosas: que el suelo no se rompa, que no baje demasiado y que no vuelque. Empieza con 1 m de lado y suma 10 cm hasta que las tres salen bien.</p>
+    <div class="figs">
+      <figure style="--w:340"><svg data-th="cim-k1" viewBox="0 0 340 226" role="img" aria-label="Zapata con las letras que usa la calculadora"></svg><figcaption><b>Las letras.</b> V es el peso, M lo que intenta volcarla, D la profundidad, h el grosor, B el lado y B* la parte que de verdad trabaja.</figcaption></figure>
+      <figure style="--w:340"><svg data-th="cim-k2" viewBox="0 0 340 226" role="img" aria-label="Cómo se rompe el suelo debajo de una zapata y qué lo impide"></svg><figcaption><b>Cómo se rompe el suelo.</b> La zapata empuja una cuña de suelo hacia abajo, y esa cuña empuja el suelo de los lados hacia arriba.</figcaption></figure>
+    </div>
+    <h3>Lo que eliges tú</h3>
+    <dl class="facts">
+      <dt>Peso que llega (V)</dt><dd>La fuerza vertical que baja por el pilar. Se mide en kilonewtons: 10 kN es más o menos 1 tonelada. La calculadora le suma el peso de la zapata (25 kN por m³ de hormigón) y el de la tierra que tiene encima.</dd>
+      <dt>Cuánto intenta volcarla (M)</dt><dd>Es un momento: fuerza por distancia. Lo provocan el viento o una carga descentrada, como en una grúa. Equivale a mover el peso una distancia <span class="f">e = M / V</span> desde el centro, y eso es lo que cambias con el control.</dd>
+      <dt>Terreno</dt><dd>Cada suelo trae sus propios números. Están en la tabla de abajo.</dd>
+      <dt>Profundidad (D)</dt><dd>De la superficie a la base de la zapata. Más abajo el suelo aguanta más, porque la tierra de los lados pesa y sujeta. A cambio hay que excavar más.</dd>
+      <dt>Agua</dt><dd>El agua hace flotar en parte los granos, así que se aprietan menos entre sí. Al marcarla, el suelo de debajo cuenta con 10 kN/m³ menos de peso.</dd>
+    </dl>
+    <h3>Lo que la calculadora sabe de cada suelo</h3>
+    <dl class="facts">
+      <dt>γ, el peso</dt><dd>Lo que pesa un metro cúbico de suelo, en kN/m³. El agua pesa 10.</dd>
+      <dt>φ, el rozamiento</dt><dd>Un ángulo que mide cuánto se frenan los granos al frotar. Es parecido a la pendiente máxima de un montón de arena seca. Más ángulo, más resistencia. Se usa en arenas y gravas.</dd>
+      <dt>s<sub>u</sub>, la resistencia de la arcilla</dt><dd>La tensión que la rompe deslizando sobre sí misma cuando la carga llega deprisa y el agua no puede salir. En la arcilla sustituye al rozamiento.</dd>
+      <dt>N, los golpes</dt><dd>El resultado del <a href="#spt">ensayo SPT</a>. Dice lo apretada que está la arena y sirve para saber cuánto bajará.</dd>
+      <dt>E, la rigidez</dt><dd>Cuánto cuesta deformar el suelo. Con el doble de E, baja la mitad. El acero tiene unos 210 000 MPa y una arcilla firme, 25.</dd>
+    </dl>
+    <div class="scroll"><table id="calc-suelos"></table></div>
+    <h3>Paso 1. La presión contra el suelo</h3>
+    <p>Si el peso cae en el centro, se reparte por toda la base. Si está movido una distancia e, un lado aprieta más y el otro casi nada. Para simplificar, solo se cuenta una franja centrada bajo el peso: <span class="f">B* = B − 2·e</span>. La presión es <span class="f">p = V / (B* · B)</span>, donde V ya incluye la zapata y la tierra.</p>
+    <h3>Paso 2. Que el suelo no se rompa</h3>
+    <p>Para que una zapata se hunda, el suelo de debajo tiene que deslizar y salir por los lados. La presión que lo consigue se llama <b>presión de hundimiento</b>, p<sub>h</sub>.</p>
+    <p><b>En arena y grava</b> la impiden dos cosas, que se suman:</p>
+    <p><span class="f">p<sub>h</sub> = q · N<sub>q</sub> · s<sub>q</sub> + ½ · γ · B* · N<sub>γ</sub> · s<sub>γ</sub></span></p>
+    <dl class="facts">
+      <dt>q · N<sub>q</sub></dt><dd>El peso de la tierra de los lados, <span class="f">q = γ · D</span>. Para salir, el suelo tendría que levantarla. Por eso ayuda enterrar más la zapata.</dd>
+      <dt>½ · γ · B* · N<sub>γ</sub></dt><dd>El rozamiento del suelo que hay justo debajo. Crece con el ancho: una zapata más grande tiene que mover más suelo.</dd>
+      <dt>N<sub>q</sub> y N<sub>γ</sub></dt><dd>Dos números que solo dependen de φ y dicen cuánto multiplica el rozamiento. Suben muy deprisa: con φ = 30°, N<sub>q</sub> vale 18; con 40°, 64. La fórmula es <span class="f">N<sub>q</sub> = (1 + sen φ) / (1 − sen φ) · e<sup>π·tan φ</sup></span>, y <span class="f">N<sub>γ</sub> = 2 · (N<sub>q</sub> − 1) · tan φ</span>.</dd>
+      <dt>s<sub>q</sub> y s<sub>γ</sub></dt><dd>Correcciones de forma. Las fórmulas se pensaron para zapatas muy largas, y esta es cuadrada.</dd>
+    </dl>
+    <p><b>En arcilla</b>, si la carga llega deprisa, no hay rozamiento que cuente y la fórmula es más corta: <span class="f">p<sub>h</sub> = γ · D + 5,14 · s<sub>u</sub> · s<sub>c</sub></span>. El 5,14 es π + 2 y sale de calcular la forma en que desliza el suelo. s<sub>c</sub> es otra corrección de forma.</p>
+    <p><b>El margen.</b> La presión real no puede pasar de un tercio de p<sub>h</sub>. Se divide entre 3 porque el suelo solo se conoce por unos pocos sondeos.</p>
+    <h3>Paso 3. Que no baje demasiado</h3>
+    <p>Un suelo puede no romperse y aun así bajar tanto que agriete el edificio. El límite que se usa es de 2,5 cm.</p>
+    <p><b>En arena y grava</b>, la presión que da ese descenso se saca de los golpes: <span class="f">p = 8 · N · f<sub>B</sub> · f<sub>D</sub> · f<sub>L</sub></span>. No sale de una teoría, sino de medir muchos cimientos reales. f<sub>B</sub> tiene en cuenta el ancho; f<sub>D</sub>, la profundidad, y f<sub>L</sub>, la forma, que en una zapata cuadrada y sin vuelco vale 1. f<sub>B</sub> y f<sub>D</sub> nunca pasan de 1,5.</p>
+    <p><b>En arcilla</b> se trata el suelo como un muelle: cuanto más rígido (E) y más pequeña la zapata, más presión hace falta para bajar 2,5 cm. La fórmula es <span class="f">p = γ · D + 0,025 · E / (0,88 · B* · (1 − 0,3²))</span>. El 0,025 son los 2,5 cm en metros, el 0,88 es la forma cuadrada y el 0,3 dice cuánto se ensancha el suelo al aplastarlo.</p>
+    <p><b>En roca</b> no se calcula: se toma directamente una presión admisible de 1000 kPa.</p>
+    <h3>Paso 4. Que no vuelque</h3>
+    <p>Si vuelca, gira sobre un borde. El peso la sujeta con un momento <span class="f">V · B / 2</span>, y eso tiene que ser al menos el doble de M. Por eso contra el vuelco ayudan el ancho y el peso, aunque el suelo sea buenísimo.</p>
+    <h3>El grosor, los camiones y el precio</h3>
+    <dl class="facts">
+      <dt>Grosor (h)</dt><dd>Un cuarto de lo que la zapata es más ancha que el pilar, con 50 cm como mínimo. Así es rígida y reparte bien.</dd>
+      <dt>Camiones</dt><dd>Se cuentan 8 m³ por camión hormigonera.</dd>
+      <dt>Precio</dt><dd>200 € por m³ de hormigón armado ya colocado: unos 100 € de hormigón, unos 80 € de acero (50 kg) y el resto, mano de obra y otros costes. No incluye excavar, el encofrado ni los impuestos.</dd>
+    </dl>
+    <h3>Lo que no tiene en cuenta</h3>
+    <p>Fuerzas horizontales, terremotos, capas de suelos distintos, zapatas vecinas ni cuánto acero lleva dentro. Todo eso lo mira un proyecto de verdad.</p>
+  </details>
   <p class="meta" style="margin-top:14px">Para aprender y comparar, no para construir. Usa zapata cuadrada, suelo igual en toda la profundidad y las fórmulas de las guías de carreteras. <a href="#cim-fuentes">Fuentes</a></p>
 </div></section>
 
@@ -464,7 +517,7 @@ u = K\F                 % mm: 1.5 y 4.5</code></pre>
       <figure style="--w:320"><svg data-th="cim-c1" viewBox="0 0 320 176" role="img" aria-label="Una persona de 60 kg apoyada en un tacón, una bota y una raqueta de nieve"></svg><figcaption><b>La misma persona, tres presiones.</b> Apoyada en un solo pie sobre la nieve. Con el mismo peso, a más área, menos presión y menos se hunde.</figcaption></figure>
       <figure style="--w:240"><svg data-th="cim-c2" viewBox="0 0 240 176" role="img" aria-label="Un pilar sobre una zapata que reparte la carga en el suelo"></svg><figcaption><b>La zapata hace de raqueta.</b> Recoge la carga concentrada del pilar y la reparte en mucha más superficie.</figcaption></figure>
     </div>
-    <p>Lo que manda no es el peso, sino la <b>presión</b>: <span class="f">p = V / A</span>, la carga vertical dividida entre el área de apoyo.</p>
+    <p>Lo que manda no es el peso, sino la <b>presión</b>: <span class="f">p = V / A</span>. V es la fuerza vertical que llega y A, el área de apoyo. En cimentaciones se usa la V, tanto en el Eurocódigo 7 como en las guías de carreteras. En otros sitios la verás como F<sub>v</sub>.</p>
     <p>El hormigón de un pilar puede trabajar a unos 16 MPa. Un suelo de arena normal, a unos 0,25 MPa: unas 60 veces menos. Por eso el cimiento tiene que ser mucho más ancho que el pilar.</p>
     <dl class="facts">
       <dt>kPa y MPa</dt><dd>1 MPa = 1000 kPa. Una presión de 100 kPa equivale a unas 10 toneladas en cada metro cuadrado.</dd>
@@ -474,25 +527,42 @@ u = K\F                 % mm: 1.5 y 4.5</code></pre>
 
 <details class="tema th" id="cim-suelo"><summary><div class="wrap"><h2>El suelo: sobre qué construimos</h2><p>Grava, arena, arcilla y roca, y cómo se averigua lo que hay debajo.</p></div></summary><div class="wrap">
     <div class="figs">
-      <figure style="--w:150"><svg data-th="cim-s1" viewBox="0 0 150 166" role="img" aria-label="Grava"></svg><figcaption><b>Grava.</b> Los granos se traban entre sí. Aguanta bien y el agua pasa sin problema.</figcaption></figure>
-      <figure style="--w:150"><svg data-th="cim-s2" viewBox="0 0 150 166" role="img" aria-label="Arena"></svg><figcaption><b>Arena.</b> Aguanta por rozamiento. Si está suelta se compacta con las vibraciones, como el azúcar al golpear el bote.</figcaption></figure>
-      <figure style="--w:150"><svg data-th="cim-s3" viewBox="0 0 150 166" role="img" aria-label="Arcilla"></svg><figcaption><b>Arcilla.</b> Los granos se pegan. El agua sale muy despacio, así que el suelo baja durante años.</figcaption></figure>
-      <figure style="--w:150"><svg data-th="cim-s4" viewBox="0 0 150 166" role="img" aria-label="Roca"></svg><figcaption><b>Roca.</b> Lo mejor para cimentar, si no está muy rota ni alterada.</figcaption></figure>
-      <figure style="--w:250"><svg data-th="cim-s5" viewBox="0 0 250 168" role="img" aria-label="Ensayo SPT"></svg><figcaption><b>Ensayo SPT.</b> Se cuentan los golpes: cuantos más hacen falta, más firme es el suelo.</figcaption></figure>
+      <figure style="--w:150"><svg data-th="cim-s1" viewBox="0 0 150 150" role="img" aria-label="Grava"></svg><figcaption><b>Grava.</b> Los granos se traban entre sí. Aguanta bien y el agua pasa sin problema.</figcaption></figure>
+      <figure style="--w:150"><svg data-th="cim-s2" viewBox="0 0 150 150" role="img" aria-label="Arena"></svg><figcaption><b>Arena.</b> Aguanta por rozamiento. Si está suelta, las vibraciones la aprietan.</figcaption></figure>
+      <figure style="--w:150"><svg data-th="cim-s3" viewBox="0 0 150 150" role="img" aria-label="Arcilla"></svg><figcaption><b>Arcilla.</b> Los granos se pegan. El agua sale muy despacio, como de una esponja mojada, así que el suelo baja durante años.</figcaption></figure>
+      <figure style="--w:150"><svg data-th="cim-s4" viewBox="0 0 150 150" role="img" aria-label="Roca"></svg><figcaption><b>Roca.</b> Lo mejor para cimentar, si no está muy rota ni alterada.</figcaption></figure>
     </div>
-    <div class="dia"><b>La esponja mojada</b><p>Si pones un libro sobre una esponja empapada, al principio lo sostiene el agua. Luego el agua va saliendo y la esponja baja poco a poco. A la arcilla le pasa lo mismo: se llama <b>consolidación</b>, y por eso un edificio puede seguir bajando años después de terminarse.</p></div>
+    <p>Ese descenso lento de la arcilla se llama <b>consolidación</b>. Al principio, el peso del edificio lo sostiene en parte el agua que hay entre los granos. Según va saliendo, la carga pasa a los granos y el suelo se aprieta. Por eso un edificio puede seguir bajando años después de terminarse.</p>
     <dl class="facts">
       <dt>Rozamiento (φ)</dt><dd>Lo que resisten los granos al frotar unos con otros. Es lo que sostiene a la arena.</dd>
       <dt>Cohesión (c)</dt><dd>Lo que se pegan los granos entre sí aunque nada los apriete. Es propia de la arcilla.</dd>
       <dt>Nivel freático</dt><dd>La profundidad a la que aparece el agua en el suelo. Por debajo, el agua hace flotar un poco los granos: se aprietan menos y el suelo aguanta menos.</dd>
-      <dt>Estudio geotécnico</dt><dd>Antes de proyectar se hacen sondeos: agujeros de los que se sacan muestras de cada capa. El ensayo SPT se hace dentro de ellos.</dd>
+      <dt>Estudio geotécnico</dt><dd>Antes de proyectar se hacen sondeos: agujeros de los que se sacan muestras de cada capa. El <a href="#spt">ensayo SPT</a> se hace dentro de ellos.</dd>
     </dl>
+    <h3 id="spt">El ensayo SPT: medir el suelo a golpes</h3>
+    <div class="figs">
+      <figure style="--w:300"><svg data-th="cim-s5" viewBox="0 0 300 240" role="img" aria-label="Ensayo SPT: una maza clava un tubo en el fondo de un sondeo y se cuentan los golpes en tres tramos de 15 cm"></svg><figcaption><b>Ensayo SPT.</b> El tubo se clava 45 cm en el fondo del agujero, en tres tramos. Dibujo sin escala.</figcaption></figure>
+      <div class="ejm"><p>SPT son las siglas en inglés de «ensayo de penetración estándar». La idea es golpear siempre igual y contar: cuantos más golpes hacen falta para clavar un tubo, más firme es el suelo.</p>
+      <ol class="pasos">
+        <li><b>Agujero.</b> Se perfora un sondeo hasta la profundidad que interesa.</li>
+        <li><b>Tubo.</b> Se baja hasta el fondo un tubo de acero hueco, de 5 cm de diámetro, unido a unas varillas que llegan arriba.</li>
+        <li><b>Golpes.</b> Una maza de 63,5 kg cae sobre las varillas desde 76 cm, siempre lo mismo. Así los resultados se pueden comparar entre obras.</li>
+        <li><b>Cuenta.</b> Se clava 45 cm y se cuentan los golpes de cada tramo de 15 cm. El primero no vale, porque el fondo del agujero está removido. <b>N</b> es la suma de los otros dos.</li>
+        <li><b>Repetir.</b> Se hace a varias profundidades, y el tubo sube con una muestra del suelo dentro.</li>
+      </ol></div>
+    </div>
+    <p><b>Ejemplo.</b> Si los tramos necesitan 6, 9 y 11 golpes, N = 9 + 11 = 20: una arena media. Si en un tramo se llega a 50 golpes, se para. Se llama <b>rechazo</b>.</p>
+    <div class="scroll"><table><thead><tr><th>Golpes N</th><th>Cómo está la arena</th></tr></thead><tbody>
+      <tr><td>Menos de 5</td><td>Muy floja</td></tr><tr><td>5 a 10</td><td>Floja</td></tr><tr><td>11 a 30</td><td>Media</td></tr><tr><td>31 a 50</td><td>Densa</td></tr><tr><td>Más de 50</td><td>Muy densa</td></tr>
+    </tbody></table></div>
+    <p class="meta">Con N se calcula qué presión admite una zapata sin bajar demasiado, como hace la <a href="#calculadora">calculadora</a>. Funciona bien en arenas. En arcillas solo orienta, y se prefieren ensayos de laboratorio.</p>
     <h3>La tensión efectiva: lo que de verdad aprieta los granos</h3>
     <div class="figs">
       <figure style="--w:254"><svg data-th="cim-s6" viewBox="0 0 254 166" role="img" aria-label="Granos en seco y con agua"></svg><figcaption><b>El mismo peso, repartido de otra forma.</b> El agua de los huecos empuja hacia arriba y descarga a los granos.</figcaption></figure>
       <div class="ejm"><p>Es la idea más importante de la mecánica del suelo: <span class="f">σ′ = σ − u</span>. La tensión total σ (todo el peso) menos la presión del agua u es la tensión efectiva σ′, la que aprieta unos granos con otros. Y si se aprietan menos, resisten menos.</p>
       <p><b>Ejemplo.</b> A 5 m de profundidad, con un suelo de 20 kN/m³ lleno de agua: σ = 100 kPa, u = 50 kPa y σ′ = 50 kPa. El agua se queda con la mitad.</p>
-      <p><b>En la playa.</b> Si mueves los pies en la orilla, el agua de la arena coge presión, los granos se sueltan y te hundes. Paras, el agua se va y la arena vuelve a estar firme.</p></div>
+      <p><b>En la playa.</b> Estás de pie en la arena mojada de la orilla y no te hundes, porque los granos se tocan y te sostienen. Si mueves los pies deprisa, los granos intentan juntarse, pero el agua que hay entre ellos no tiene tiempo de salir. Durante un momento tu peso lo lleva el agua: u sube, σ′ baja, los granos casi dejan de tocarse y te hundes. Cuando paras, el agua escapa, los granos vuelven a apoyarse unos en otros y la arena se pone firme.</p>
+      <p>En un terremoto puede pasar lo mismo debajo de un edificio. Se llama <b>licuefacción</b>.</p></div>
     </div>
 </div></details>
 
@@ -522,15 +592,21 @@ u = K\F                 % mm: 1.5 y 4.5</code></pre>
       <div class="ejm">
         <ol class="pasos">
           <li><b>Qué carga llega.</b> 5283 kN, unas 540 toneladas. A eso se suman unos 52 kPa por el peso de la zapata y de la tierra que tiene encima.</li>
-          <li><b>Primer intento: 3 × 7,5 m.</b> <span class="f">p = 5283 / 22,5 + 52 ≈ 287 kPa</span>. Con los golpes del ensayo SPT, ese suelo admite 266 kPa. No vale.</li>
-          <li><b>Segundo intento: 3 × 8,5 m.</b> <span class="f">p = 5283 / 25,5 + 52 ≈ 259 kPa</span>. Admite 262 kPa. Vale, justo.</li>
+          <li><b>Primer intento: 3 × 7,5 m.</b> <span class="f">p = 5283 / (3 · 7,5) + 52 ≈ 287 kPa</span>. Con los golpes del <a href="#spt">ensayo SPT</a>, ese suelo admite 266 kPa. No vale.</li>
+          <li><b>Segundo intento: 3 × 8,5 m.</b> <span class="f">p = 5283 / (3 · 8,5) + 52 ≈ 259 kPa</span>. Admite 262 kPa. Vale, justo.</li>
         </ol>
         <p>Así se proyecta de verdad: se prueba un tamaño, se comprueba y se corrige. El canto es de 1 m para que la zapata sea rígida y no se doble como una bandeja fina.</p>
         <p class="meta">Ejemplo 3 de la guía del Ministerio (2020). <a href="#cim-fuentes">Fuentes</a></p>
       </div>
     </div>
+    <h3>Dónde se pone el acero</h3>
+    <div class="figs">
+      <figure style="--w:250"><svg data-th="cim-z5" viewBox="0 0 250 200" role="img" aria-label="La zapata se dobla: la cara de abajo se estira y la de arriba se aprieta"></svg><figcaption><b>Cómo se dobla.</b> El pilar aprieta en el centro y el suelo empuja en toda la base, así que los lados se levantan. Muy exagerado.</figcaption></figure>
+      <figure style="--w:250"><svg data-th="cim-z6" viewBox="0 0 250 200" role="img" aria-label="Zapata cortada con la parrilla de acero en la parte de abajo"></svg><figcaption><b>Dónde va el acero.</b> Una parrilla de barras cruzadas cerca de la cara de abajo. Las del pilar bajan hasta apoyarse en ella.</figcaption></figure>
+    </div>
+    <p>Al doblarse así, la cara de abajo se alarga y la de arriba se acorta. El hormigón aguanta muy bien que lo aprieten, pero se agrieta si lo estiran: resiste unas 10 veces menos. El acero aguanta las dos cosas. Por eso se coloca <b>justo donde se estira</b>, y a la mezcla se la llama hormigón armado. Es lo mismo que le pasa a una viga con el <a href="#e-m">momento flector</a>.</p>
     <dl class="facts">
-      <dt>Cómo trabaja</dt><dd>El suelo empuja hacia arriba y los bordes de la zapata quieren doblarse hacia arriba, como un voladizo al revés. Por eso la armadura de acero va <b>abajo</b>, donde hay tracción. Es el <a href="#e-m">momento flector</a> de siempre.</dd>
+      <dt>Recubrimiento</dt><dd>El acero no llega al borde: queda metido unos 5 cm en el hormigón, que lo protege del óxido.</dd>
       <dt>Hormigón de limpieza</dt><dd>Una capa de unos 10 cm debajo de la zapata, para no apoyar el acero sobre la tierra.</dd>
     </dl>
 </div></details>
@@ -543,8 +619,10 @@ u = K\F                 % mm: 1.5 y 4.5</code></pre>
     </div>
     <p>Lo normal es que trabajen las dos cosas a la vez: <span class="f">Q = q<sub>p</sub>·A<sub>punta</sub> + τ<sub>f</sub>·A<sub>lateral</sub></span>. q<sub>p</sub> es lo que resiste el suelo bajo la punta y τ<sub>f</sub> lo que agarra por cada metro cuadrado de lateral.</p>
     <h3>¿Cuántos pilotes necesita la pila del ejemplo anterior?</h3>
-    <div class="ej"><p>Cambiamos la arena por una arcilla de resistencia s<sub>u</sub> = 100 kPa y ponemos pilotes de 1 m de diámetro y 20 m de largo.</p>
-    <ol class="pasos" style="margin:0"><li><b>Por el fuste:</b> 50 kPa · (π · 1 · 20 m) ≈ 3140 kN.</li><li><b>Por la punta:</b> 600 kPa · (π · 1² / 4) ≈ 470 kN.</li><li><b>Total:</b> unos 3610 kN hasta hundirse. Con un coeficiente de seguridad de 3, cada pilote puede llevar unos 1200 kN.</li><li style="margin:0"><b>Número:</b> 5283 / 1200 ≈ 4,4. Hacen falta 5, y por simetría se pondrían 6.</li></ol></div>
+    <div class="ej"><p>Cambiamos la arena por arcilla y ponemos pilotes de 1 m de diámetro y 20 m de largo.</p>
+    <p><b>El dato del suelo: s<sub>u</sub> = 100 kPa.</b> Es la <b>resistencia al corte sin drenaje</b>: la tensión con la que la arcilla se rompe deslizando sobre sí misma, cuando la carga llega tan deprisa que el agua no tiene tiempo de salir. Se mide en el laboratorio aplastando una muestra: s<sub>u</sub> es la mitad de la presión que la rompe. Aquí hemos elegido 100 kPa, una arcilla firme.</p>
+    <p>De ese dato salen los otros dos, con las fórmulas de la guía de carreteras:</p>
+    <ol class="pasos" style="margin:0"><li><b>Lo que agarra el lateral:</b> <span class="f">τ<sub>f</sub> = s<sub>u</sub> · 100 / (100 + s<sub>u</sub>)</span> = 100 · 100 / 200 = <b>50 kPa</b>. Es menos que s<sub>u</sub>, porque el pilote no se pega del todo a la arcilla.</li><li><b>Lo que resiste la punta:</b> <span class="f">q<sub>p</sub> = 9 · f<sub>D</sub> · s<sub>u</sub></span> = 9 · 2/3 · 100 = <b>600 kPa</b>. Es mucho más que s<sub>u</sub>, porque para hundirse la punta tiene que apartar toda la arcilla que la rodea. f<sub>D</sub> = 1 − D/3 es una rebaja para pilotes gruesos: con 1 m de diámetro, 2/3.</li><li><b>Fuerza del fuste:</b> 50 kPa · (π · 1 · 20) m² ≈ 3140 kN.</li><li><b>Fuerza de la punta:</b> 600 kPa · (π · 1² / 4) m² ≈ 470 kN.</li><li><b>Total:</b> unos 3610 kN hasta hundirse. Con un coeficiente de seguridad de 3, cada pilote puede llevar unos 1200 kN.</li><li style="margin:0"><b>Número:</b> 5283 / 1200 ≈ 4,4. Hacen falta 5, y por simetría se pondrían 6.</li></ol></div>
     <p class="meta" style="margin-top:10px">Cálculo propio, simplificado, con las fórmulas de la guía de 2009 para arcilla a corto plazo. No incluye el peso de los pilotes y del encepado ni el efecto de grupo. Fíjate en que el 87 % lo aguanta el fuste.</p>
     <h3>Dos formas de construirlos</h3>
     <div class="figs">
@@ -556,15 +634,16 @@ u = K\F                 % mm: 1.5 y 4.5</code></pre>
       <dt>Rozamiento negativo</dt><dd>Si el suelo de alrededor baja más que el pilote, se cuelga de él y lo empuja hacia abajo. En vez de ayudar, es una carga más.</dd>
       <dt>Tamaños</dt><dd>Los hay de más de 50 m de profundidad. Los de madera también existen, y duran muchísimo si están siempre bajo el agua.</dd>
     </dl>
+    <div class="dia"><b>Curiosidad: Venecia</b><p>La ciudad se apoya en millones de pilotes de madera cortos, clavados muy juntos en el barro, que aguantan por rozamiento. Sin apenas oxígeno ahí abajo, la madera se degrada tan despacio que muchos llevan siglos en su sitio.</p></div>
 </div></details>
 
 <details class="tema th" id="cim-fallos"><summary><div class="wrap"><h2>Cómo puede fallar un cimiento</h2><p>Cinco formas de fallar, con lo que se comprueba en cada una.</p></div></summary><div class="wrap">
     <div class="figs">
-      <figure style="--w:170"><svg data-th="cim-f1" viewBox="0 0 170 168" role="img" aria-label="Hundimiento"></svg><figcaption><b>Hundimiento.</b> El suelo se rompe y sale por un lado. Como la pata de una silla en el césped mojado.</figcaption></figure>
-      <figure style="--w:170"><svg data-th="cim-f2" viewBox="0 0 170 168" role="img" aria-label="Deslizamiento"></svg><figcaption><b>Deslizamiento.</b> El empuje lateral gana al rozamiento. Como una alfombra que se escurre.</figcaption></figure>
-      <figure style="--w:170"><svg data-th="cim-f3" viewBox="0 0 170 168" role="img" aria-label="Vuelco"></svg><figcaption><b>Vuelco.</b> Gira sobre un borde. Como una estantería cuando te cuelgas de arriba.</figcaption></figure>
-      <figure style="--w:170"><svg data-th="cim-f4" viewBox="0 0 170 168" role="img" aria-label="Asiento diferencial"></svg><figcaption><b>Asiento diferencial.</b> Un apoyo baja más que otro y la estructura se agrieta. Como una mesa coja.</figcaption></figure>
-      <figure style="--w:170"><svg data-th="cim-f5" viewBox="0 0 170 168" role="img" aria-label="Socavación"></svg><figcaption><b>Socavación.</b> El río se lleva el suelo del pie. Como cuando una ola te quita la arena de debajo de los pies.</figcaption></figure>
+      <figure style="--w:170"><svg data-th="cim-f1" viewBox="0 0 170 168" role="img" aria-label="Hundimiento"></svg><figcaption><b>Hundimiento.</b> El suelo se rompe y sale por un lado.</figcaption></figure>
+      <figure style="--w:170"><svg data-th="cim-f2" viewBox="0 0 170 168" role="img" aria-label="Deslizamiento"></svg><figcaption><b>Deslizamiento.</b> El empuje lateral gana al rozamiento.</figcaption></figure>
+      <figure style="--w:170"><svg data-th="cim-f3" viewBox="0 0 170 168" role="img" aria-label="Vuelco"></svg><figcaption><b>Vuelco.</b> Gira sobre un borde.</figcaption></figure>
+      <figure style="--w:170"><svg data-th="cim-f4" viewBox="0 0 170 168" role="img" aria-label="Asiento diferencial"></svg><figcaption><b>Asiento diferencial.</b> Un apoyo baja más que otro y la estructura se agrieta.</figcaption></figure>
+      <figure style="--w:170"><svg data-th="cim-f5" viewBox="0 0 170 168" role="img" aria-label="Socavación"></svg><figcaption><b>Socavación.</b> El río se lleva el suelo del pie.</figcaption></figure>
     </div>
     <p><b>En los puentes sobre ríos, la que más preocupa es la socavación.</b> La guía del Ministerio dice que, quitando esos casos, es muy raro que falle el cimiento de una pila, aunque cuando pasa suele ser grave.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Fallo</th><th>Qué se comprueba</th><th>Valor habitual</th></tr></thead><tbody>
@@ -594,14 +673,20 @@ u = K\F                 % mm: 1.5 y 4.5</code></pre>
 </div></details>
 
 <details class="tema th" id="cim-mejora"><summary><div class="wrap"><h2>Mejorar el terreno</h2><p>Cuando sale mejor arreglar el suelo que ir más abajo.</p></div></summary><div class="wrap">
+    <p>Hay muchos métodos. Estos son cuatro de los más conocidos. Todos valen, pero no para lo mismo: <b>se elige según el suelo</b>, la profundidad y el tiempo que haya.</p>
     <div class="figs">
-      <figure style="--w:220"><svg data-th="cim-t1" viewBox="0 0 220 168" role="img" aria-label="Precarga con mechas drenantes"></svg><figcaption><b>Precarga con mechas.</b> Se pone un montón de tierra encima durante meses para que el suelo baje antes de construir. Las mechas dan al agua un camino corto para salir.</figcaption></figure>
-      <figure style="--w:220"><svg data-th="cim-t2" viewBox="0 0 220 168" role="img" aria-label="Columnas de grava en suelo blando"></svg><figcaption><b>Columnas de grava.</b> Refuerzan el suelo blando y además lo drenan.</figcaption></figure>
+      <figure style="--w:220"><svg data-th="cim-t1" viewBox="0 0 220 168" role="img" aria-label="Precarga con mechas drenantes"></svg><figcaption><b>1. Precarga con mechas.</b> Se pone un montón de tierra encima durante meses para que el suelo baje antes de construir. Las mechas dan al agua un camino corto para salir.</figcaption></figure>
+      <figure style="--w:220"><svg data-th="cim-t2" viewBox="0 0 220 168" role="img" aria-label="Columnas de grava en suelo blando"></svg><figcaption><b>2. Columnas de grava.</b> Refuerzan el suelo blando y además lo drenan.</figcaption></figure>
+      <figure style="--w:286"><svg data-th="cim-t3" viewBox="0 0 286 218" role="img" aria-label="Una maza cae cuatro veces en el mismo sitio y los granos del suelo se van juntando"></svg><figcaption><b>3. Compactación dinámica.</b> Una maza muy pesada cae una y otra vez. Los granos se juntan y el suelo queda más firme. Cada golpe hunde menos que el anterior. <button type="button" class="pausa" id="maza-b">Pausar</button></figcaption></figure>
+      <figure style="--w:220"><svg data-th="cim-t4" viewBox="0 0 220 168" role="img" aria-label="Columna de suelo mezclado con cemento hecha con jet grouting"></svg><figcaption><b>4. Inyecciones y jet grouting.</b> Se mete cemento a presión para rellenar los huecos o para hacer columnas de suelo y cemento.</figcaption></figure>
     </div>
-    <dl class="facts">
-      <dt>Compactación dinámica</dt><dd>Dejar caer una maza muy pesada desde gran altura, una y otra vez.</dd>
-      <dt>Inyecciones y jet grouting</dt><dd>Meter cemento a presión para pegar los granos o hacer columnas de suelo y cemento.</dd>
-    </dl>
+    <div class="scroll"><table class="stack"><thead><tr><th>Método</th><th>Cuándo se usa</th></tr></thead><tbody>
+      <tr><td><b>1. Precarga con mechas</b></td><td>Arcillas y limos blandos, si se puede esperar unos meses</td></tr>
+      <tr><td><b>2. Columnas de grava</b></td><td>Suelos blandos, normalmente hasta unos 20 m</td></tr>
+      <tr><td><b>3. Compactación dinámica</b></td><td>Arenas, gravas y rellenos, lejos de edificios, porque hace vibrar el suelo</td></tr>
+      <tr><td><b>4. Inyecciones y jet grouting</b></td><td>Suelos con huecos y roca agrietada (inyecciones), o casi cualquier suelo, hasta unos 20 m (jet)</td></tr>
+    </tbody></table></div>
+    <p><b>Qué maza hace falta.</b> En un ejemplo de la guía, para mejorar 10 m de arena se usa una de unas 15 toneladas que cae desde 30 m. Se dan cuatro golpes en cada punto, cada 3 m, y se repite todo tres veces.</p>
 </div></details>
 
 <details class="tema th" id="cim-ejemplo"><summary><div class="wrap"><h2>¿Y en el puente de Las Rozas?</h2><p>Lo que nuestro cálculo le pide al suelo, con órdenes de magnitud.</p></div></summary><div class="wrap">
@@ -622,9 +707,11 @@ u = K\F                 % mm: 1.5 y 4.5</code></pre>
 <li>Grupo de Ingeniería Gráfica y Simulación, ETSII, Universidad Politécnica de Madrid (2007). <i>Cimentaciones y Pilotaje</i>. Tipos de zapata, pilotes, encepados y muros.</li>
 </ol>
 <ol class="src" start="4">
-<li>Ministerio de Fomento. <a href="https://normatia.com/es/normativa/cte-db-se/c-2019/anejo-d-criterios-de-clasificacion-correlaciones-y-valores-orientativos-tabulados-de-referencia/" target="_blank" rel="noopener"><i>Código Técnico de la Edificación, DB SE-C, anejo D</i></a>. Valores orientativos de cada suelo: golpes SPT, rozamiento, peso, rigidez y presión en roca.</li>
+<li>Ministerio de Fomento. <a href="https://normatia.com/es/normativa/cte-db-se/c-2019/anejo-d-criterios-de-clasificacion-correlaciones-y-valores-orientativos-tabulados-de-referencia/" target="_blank" rel="noopener"><i>Código Técnico de la Edificación, DB SE-C, anejo D</i></a>. Valores orientativos de cada suelo: golpes del <a href="#spt">ensayo SPT</a>, rozamiento, peso, rigidez y presión en roca.</li>
 <li>Cañizal, J., Fernández, G. y Miranda, M. Universidad de Cantabria, OpenCourseWare. <a href="https://ocw.unican.es/pluginfile.php/2131/course/section/1942/tema_4.pdf" target="_blank" rel="noopener"><i>Tensiones en el terreno</i></a>. Tensión efectiva y notación.</li>
 <li>Universidad del País Vasco, OpenCourseWare. <a href="https://ocw.ehu.eus/file.php/84/tema-7/teoria-tema-7.pdf" target="_blank" rel="noopener"><i>Estado límite último de hundimiento</i></a>. Presión de hundimiento de una zapata.</li>
+<li>CYPE Ingenieros. <a href="https://www.generadordeprecios.info/obra_nueva/Cimentaciones/Superficiales/Zapatas/CSZ010_Zapata_de_cimentacion_de_hormigon_a.html" target="_blank" rel="noopener"><i>Generador de precios: zapata de cimentación de hormigón armado</i></a>. Consultado en diciembre de 2026.</li>
+<li>BBC News Mundo, en El Observador. <a href="https://www.elobservador.com.uy/como-un-bosque-invertido-millones-arboles-sostiene-venecia-hace-1600-anos-n5996078" target="_blank" rel="noopener"><i>Cómo un «bosque invertido» de millones de árboles sostiene Venecia</i></a>.</li>
 </ol>
 <p class="meta">Textos y dibujos propios. Los ejemplos cotidianos, la fórmula del empuje (Rankine), el asiento elástico y la torre de Pisa no salen de estos documentos. Sirve para entender, no para proyectar.</p></div>
 

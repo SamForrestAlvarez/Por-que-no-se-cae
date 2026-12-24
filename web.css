@@ -175,3 +175,5 @@ footer{font-size:16px;padding:48px 0 56px}footer .wrap{display:grid;grid-templat
 @media(min-width:821px){.portadilla:is(.c,.t) svg{--h:max(20px,calc((100vw - 1280px)/2 + 3vw),3vw);width:calc(100% + var(--h));max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%);mask-image:linear-gradient(to right,transparent,#000 16%)}}
 @media(max-width:820px){.portadilla:is(.c,.t) svg{width:calc(100% + 40px);max-width:none;margin-inline:-20px}}
 #cim-fuentes,#gr-fuentes{padding-bottom:56px}.dia{border-left:0!important;background:var(--soft);border-radius:14px;padding:14px 18px!important}
+
+.pausa{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:99px;padding:5px 14px;min-height:34px;margin-top:6px;display:block;cursor:pointer}.todo h3{margin-top:28px}#calc figcaption{font-size:15px;color:var(--mut);margin-top:8px}

@@ -24,6 +24,10 @@ window.Colapso = (function () {
       S("circle", { cx: (x + sg * le * s * a + w * u * (0.3 + 0.7 * al)).toFixed(1), cy: (y - r * 0.42 - s * al * (0.9 * a + 0.22 * u)).toFixed(1), r: r.toFixed(1), fill: f, opacity: o.toFixed(3) }, g);
     }
   }
+  // Cortina de polvo: tras un golpe fuerte, una ola baja y ancha rueda hacia los dos lados y tapa el fondo
+  function cortina(g, x, y, t, s, col, k = 1, q = 1) {
+    if (t < 0.05 || t > 4.6 || q <= 0) return; const f = difuso(g, col), a = 1 - Math.exp(-0.9 * t); for (let i = 0; i < 14; i++) { const sg = i % 2 ? 1 : -1, le = (0.5 + 3.6 * azar(i, k + 21)) * s * a, r = s * (0.45 + 0.95 * a * (0.5 + azar(i, k + 23))), o = 0.34 * Math.min(1, t * 4) * Math.exp(-0.42 * t) * (0.5 + 0.5 * azar(i, k + 25)) * q; S("ellipse", { cx: (x + sg * le).toFixed(1), cy: (y - r * 0.35 - s * 0.5 * azar(i, k + 27) * a).toFixed(1), rx: (r * 1.35).toFixed(1), ry: (r * 0.85).toFixed(1), fill: f, opacity: o.toFixed(3) }, g); }
+  }
   // Terreno hecho de granos. mueve(x, y) devuelve [dx, dy, presión de 0 a 1]; con mucha presión el grano se parte y se compacta.
   function granos(g, { x0, x1, y0, y1, paso, tipo, mueve, fuera, tono, borde }) {
     const red = css("--red"), n = Math.ceil((x1 - x0) / paso), m = Math.ceil((y1 - y0) / (paso * 0.86)), partes = tipo === "roca" ? 4 : 3, rr = paso * (tipo === "suelta" ? 0.38 : 0.47), px = [], rj = [[], [], []];
@@ -84,8 +88,13 @@ window.Colapso = (function () {
   }
   const oscuro = () => document.documentElement.dataset.theme === "dark" || (matchMedia("(prefers-color-scheme:dark)").matches && document.documentElement.dataset.theme !== "light");
   const luz = (c) => (c.f.lim || (c.f.fat && c.fase !== "cae") ? 0 : c.fase === "cede" || c.fase === "vuelve" ? suave(c.d) : 1);
-  function ambiente(svg, W, yg, c) { // cielo nublado con luz baja en el horizonte; entra poco a poco según cede
-    const a = luz(c); if (a <= 0 || c.f.fat) return; svg.dataset.n = svg.dataset.n || ++nsvg; const id = "am" + svg.dataset.n, o = oscuro(), l = S("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 }, S("defs", {}, svg)); for (const [p, k] of o ? [[0, "#0c1119"], [0.6, "#2a3340"], [1, "#6b5545"]] : [[0, "#8796a6"], [0.55, "#c3ccd3"], [1, "#f6e6cd"]]) S("stop", { offset: p, "stop-color": k }, l); S("rect", { x: -40, y: -40, width: W + 80, height: yg + 42, fill: `url(#${id})`, opacity: a }, svg);
+  function ambiente(svg, W, yg, c, { hz = yg, m = 8 } = {}) { // atardecer nublado con una ciudad al fondo; entra poco a poco según cede. hz: horizonte; m: tamaño de los edificios
+    const a = luz(c); if (a <= 0 || c.f.fat) return; svg.dataset.n = svg.dataset.n || ++nsvg; const id = "am" + svg.dataset.n, o = oscuro(), g = S("g", { opacity: a }, svg), df = S("defs", {}, svg), t = c.fase === "cede" || c.fase === "vuelve" ? c.d * 1.5 : 1.5 + c.t, l = S("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 0, y2: hz }, df);
+    for (const [p, k] of o ? [[0, "#0b1018"], [0.55, "#27303f"], [0.85, "#5b4543"], [1, "#a0653f"]] : [[0, "#6f8096"], [0.5, "#aab4be"], [0.82, "#ecd3b0"], [1, "#f8c98d"]]) S("stop", { offset: p, "stop-color": k }, l); S("rect", { x: -40, y: -40, width: W + 80, height: yg + 42, fill: `url(#${id})` }, g);
+    const so = S("radialGradient", { id: id + "s" }, df); for (const [p, k, q] of [[0, "#fff6dc", 1], [0.1, "#ffe2a6", 0.9], [0.3, "#ffc474", 0.4], [1, "#ffb060", 0]]) S("stop", { offset: p, "stop-color": k, "stop-opacity": q }, so); S("circle", { cx: W * 0.74, cy: hz - m * 5, r: Math.max(90, W * 0.3), fill: `url(#${id}s)`, opacity: o ? 0.6 : 0.95 }, g); // sol bajo
+    for (let i = 0; i < 9; i++) { const x = ((azar(i, 61) * 1.4 - 0.2) * W + t * (4 + 5 * azar(i, 62))), y = hz * (0.08 + 0.52 * azar(i, 63)), r = W * (0.1 + 0.13 * azar(i, 64)); for (let j = 0; j < 4; j++) S("ellipse", { cx: x + (azar(i * 4 + j, 65) - 0.5) * r * 1.8, cy: y + (azar(i * 4 + j, 66) - 0.5) * r * 0.16, rx: r * (0.5 + 0.5 * azar(i * 4 + j, 67)), ry: r * 0.13, fill: difuso(svg, j % 2 ? (o ? "#3a4252" : "#f3e6d6") : o ? "#151b26" : "#75818f"), opacity: 0.55 }, g); } // nubes
+    for (const [cap, col, al, v] of [[0, o ? "#3a3a48" : "#c4b8ad", 1.5, 0.6], [1, o ? "#232838" : "#93949c", 1, 1.4]]) { let d = `M-40 ${hz + 1}`, x = -40 - t * v; for (let i = 0; x < W + 60; i++) { const w = m * (1.6 + 3 * azar(i, 70 + cap)), h = m * al * (1.6 + 6.4 * azar(i, 72 + cap) ** 2.2); d += `L${x.toFixed(1)} ${(hz - h).toFixed(1)}`; if (azar(i, 74 + cap) > 0.75) d += `h${(w * 0.3).toFixed(1)}v${(-m * 0.5).toFixed(1)}h${(w * 0.3).toFixed(1)}v${(m * 0.5).toFixed(1)}`; x += w; d += `L${x.toFixed(1)} ${(hz - h).toFixed(1)}`; if (azar(i, 76 + cap) > 0.6) { d += `V${(hz - m * 0.8).toFixed(1)}`; x += m * azar(i, 78); d += `H${x.toFixed(1)}`; } } S("path", { d: d + `V${hz + 1}Z`, fill: col, opacity: cap ? 0.75 : 0.6 }, g); } // dos filas de edificios: la de delante se mueve más
+    const ni = S("linearGradient", { id: id + "n", x1: 0, y1: 0, x2: 0, y2: 1 }, df); S("stop", { offset: 0, "stop-color": o ? "#a0653f" : "#f8d3a2", "stop-opacity": 0 }, ni); S("stop", { offset: 1, "stop-color": o ? "#a0653f" : "#f8d3a2", "stop-opacity": 0.75 }, ni); S("rect", { x: -40, y: hz - m * 6, width: W + 80, height: m * 6 + 1, fill: `url(#${id}n)` }, g); // bruma
   }
   function cine(svg, v, c) { // esquinas más oscuras y bandas de cine mientras cae
     const a = luz(c); if (a <= 0) return; const id = "vi" + (svg.dataset.n = svg.dataset.n || ++nsvg), r = S("radialGradient", { id, cx: 0.5, cy: 0.52, r: 0.75 }, S("defs", {}, svg)); S("stop", { offset: 0.55, "stop-color": "#000", "stop-opacity": 0 }, r); S("stop", { offset: 1, "stop-color": "#000", "stop-opacity": 0.42 }, r); S("rect", { x: v.X, y: v.Y, width: v.w, height: v.h, fill: `url(#${id})`, opacity: a }, svg);
@@ -98,9 +107,9 @@ window.Colapso = (function () {
 
   // ---------- Reloj, aviso y explicación ----------
   // fallo: { id, u, T: segundos que aguanta, dur: segundos que tarda en caer, aviso, titulo, que, por, real, fix, arreglar() }
-  function crea({ svg, vista = svg, root, pinta }) {
+  function crea({ svg, root, pinta }) {
     const c = { fase: "ok", d: 0, t: 0, f: null }, caja = mk("div", "cede"), txt = mk("div", "ctxt"), tit = mk("b"), sub = mk("p"), bar = mk("div", "cbar"), bi = mk("i"), inf = mk("div", "informe"), chip = mk("button", "cchip", "Está cediendo. Ver"); let id = 0, ant = 0, vis = true, cerca = true, ku = "", kf = "", nota = null, tardo = 0, tcr = 0; const mudo = mk("button", "alt csn", "Sonido: no"); mudo.type = "button"; mudo.setAttribute("aria-pressed", "false"); mudo.onclick = () => { sonido(!son.on); document.querySelectorAll(".csn").forEach((b) => { b.textContent = "Sonido: " + (son.on ? "sí" : "no"); b.setAttribute("aria-pressed", son.on); }); }; caja.append(mudo);
-    tit.setAttribute("role", "status"); bar.setAttribute("aria-hidden", "true"); bar.append(bi); txt.append(tit, sub); caja.prepend(txt, bar); inf.hidden = chip.hidden = true; chip.type = "button"; vista.after(caja, inf, chip); chip.onclick = () => vista.scrollIntoView({ block: "center", behavior: quieto() ? "auto" : "smooth" });
+    tit.setAttribute("role", "status"); bar.setAttribute("aria-hidden", "true"); bar.append(bi); txt.append(tit, sub); caja.prepend(txt, bar); inf.hidden = chip.hidden = true; chip.type = "button"; svg.after(caja, inf, chip); chip.onclick = () => svg.scrollIntoView({ block: "center", behavior: quieto() ? "auto" : "smooth" });
     const s1 = (x) => nf(x, 1) + " s", chips = () => { chip.hidden = !(c.fase === "cede" && !vis && cerca); };
     function hud() {
       caja.dataset.f = c.fase === "cede" && c.f.lim ? "justo" : c.fase === "ok" || c.fase === "vuelve" ? (nota && nota.justo ? "justo" : "ok") : c.fase; chips();
@@ -111,7 +120,7 @@ window.Colapso = (function () {
       clear(inf); inf.hidden = c.fase !== "caida"; if (inf.hidden) return; const f = c.f, dl = mk("dl"), add = (a, b) => { if (b) dl.append(mk("dt", null, a), mk("dd", null, b)); }; add("Qué ha fallado", f.que); add("Por qué así", f.por); add("En la realidad", f.real); add("Cómo se evita", f.fix);
       const bs = mk("div", "cbts"), bt = (t, fn, cl) => { const b = mk("button", cl, t); b.type = "button"; b.onclick = fn; bs.append(b); }; if (!quieto()) bt("Repetir", repite, "alt"); bt("Arreglar y reconstruir", () => { f.arreglar(); tit.tabIndex = -1; tit.focus({ preventScroll: true }); }); inf.append(dl, bs);
     }
-    function repite() { c.fase = "cae"; c.t = 0; c.d = 1; informe(); hud(); vista.scrollIntoView({ block: "nearest", behavior: "smooth" }); pide(); }
+    function repite() { c.fase = "cae"; c.t = 0; c.d = 1; informe(); hud(); svg.scrollIntoView({ block: "nearest", behavior: "smooth" }); pide(); }
     function fin() { c.fase = "caida"; c.t = c.f.dur; kf = ku; hud(); informe(); }
     const pide = () => { if (!id) { ant = 0; id = requestAnimationFrame(tic); } };
     function tic(ts) {
@@ -130,8 +139,8 @@ window.Colapso = (function () {
       informe(); hud(); cuenta(); if (c.fase !== "ok") pide();
     };
     c.para = () => { cancelAnimationFrame(id); id = 0; }; c.salta = (fase, d, t) => { c.para(); c.fase = fase; c.d = d; c.t = t; hud(); cuenta(); pinta(); }; // para las pruebas
-    new IntersectionObserver((e) => { vis = e.at(-1).intersectionRatio >= 0.35; chips(); if (vis && c.fase !== "ok" && c.fase !== "caida") pide(); }, { threshold: [0, 0.35, 0.7] }).observe(vista); new IntersectionObserver((e) => { cerca = e.at(-1).isIntersecting; chips(); }).observe(root);
+    new IntersectionObserver((e) => { vis = e.at(-1).intersectionRatio >= 0.35; chips(); if (vis && c.fase !== "ok" && c.fase !== "caida") pide(); }, { threshold: [0, 0.35, 0.7] }).observe(svg); new IntersectionObserver((e) => { cerca = e.at(-1).isIntersecting; chips(); }).observe(root);
     return c;
   }
-  return { crea, caida, ciclos, muchos, edad, cansancio, anios, ritmo, granos, cielo, lupa, polvo, escombro, camara, ambiente, cine, posa, grieta, quiebra, azar, tope, suave };
+  return { crea, caida, ciclos, muchos, edad, cansancio, anios, ritmo, granos, cortina, oscuro, cielo, lupa, polvo, escombro, camara, ambiente, cine, posa, grieta, quiebra, azar, tope, suave };
 })();

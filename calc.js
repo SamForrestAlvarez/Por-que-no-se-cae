@@ -124,7 +124,7 @@ window.Cimiento = (function () {
     // golpes: dónde y cuándo salen polvo y escombro
     const golpes = [], tq = vu && f.giro ? f.giro.T : f.cae * (f.carga === "grua" ? 0.4 : 0.92), z = Math.max(26, Math.min(70, k * 1.5)); if (!vu) golpes.push([x0, y0, 0.05, z * 0.7, 1], [x1, y0, 0.12, z * 0.8, 2], [cx, y0, CEDE[f.suelo][1] * 0.8, z, 3]); else golpes.push([x0, y0, 0.05, z * 0.6, 1], [x1, y0, tq * 0.9, z, 2]);
     if (f.carga === "pila") golpes.push([cx + 5 * k, y0, tq, z * 1.3, 4]); if (f.carga === "pasarela") golpes.push([cx, y0, tq * 0.95, z * 1.2, 4]); if (f.carga === "pilono") golpes.push([Math.min(W - 40, cx + 5 * k), y0, tq * 0.9, z, 4]); if (f.mastil) for (let i = 0; i < 4; i++) golpes.push([cx + (1.5 + i * 1.7) * k, y0, f.mastil.T, z * 1.1, 5 + i]);
-    const gol = cae ? golpes.map((g) => [g[2], 1.6]).concat([[f.mastil ? f.mastil.T : tq, f.mastil ? 9 : 6]]) : [];
+    const gol = cae ? golpes.map((g) => [g[2], 1.6]).concat([[f.mastil ? f.mastil.T : tq, f.mastil ? 13 : 9]]) : [];
     // si te pasas mucho, las grietas se ramifican por todas partes
     if (!vu) for (let i = 0; i < Math.round(mal * 26); i++) { const a = 0.1 + azar(i, 61) * (Math.PI - 0.2), l = bw * (0.5 + 1.5 * azar(i, 62)), sx = cx + (azar(i, 63) - 0.5) * bw * 1.1; G.push([[[sx, yb + 3], [sx + Math.cos(a) * l * 0.55, yb + Math.sin(a) * l * 0.4], [sx + Math.cos(a) * l, yb + Math.sin(a + 0.35 * (azar(i, 64) - 0.5)) * l * 0.8]], d * 1.8 - azar(i, 65) * 0.7, w * 0.6, 70 + i, 14]); }
     // movimiento de cada grano: baja con la zapata, sale por los lados y sube. La presión se concentra debajo o en el borde sobre el que gira
@@ -153,7 +153,7 @@ window.Cimiento = (function () {
     // terreno
     const bw = v.B * k, yb = y0 + v.D * k, yt = yb - v.h * k, x0 = cx - bw / 2, x1 = x0 + bw;
     const Z = col ? ruina(col, { W, H, k, y0, yb, yt, x0, x1, bw, cx, v, o }) : null, mv = Z && Z.d > 0.01, tr = Z && ((Z.d > 0.02 && !col.f.lim) || Z.fat), suelo = Z ? "M" + Z.sup.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") : `M0 ${y0}H${W}`; // tr: algo se mueve ya
-    const cam = col ? Colapso.camara(svg, W, H, col, { x: cx, y: yb - 1.2 * k, z: 1.2, x2: cx + (o.carga === "grua" ? 0 : 1.5 * k), y2: y0, z2: 1.14, gol: Z.gol }) : null; if (col) Colapso.ambiente(svg, W, y0 + 60, col);
+    const cam = col ? Colapso.camara(svg, W, H, col, { x: cx, y: yb - 1.2 * k, z: 1.2, x2: cx + (o.carga === "grua" ? 0 : 1.5 * k), y2: y0, z2: 1.14, gol: Z.gol }) : null; if (col) { Colapso.ambiente(svg, W, y0, col, { hz: y0, m: Math.max(6, k * 0.42) }); for (const [c, op] of [[css(tone), 1], ["#1a120a", 0.42]]) R(-40, y0, W + 80, H, c).setAttribute("opacity", op); } // el fondo del hueco es tierra en sombra
     if (Z && Z.fat) Colapso.cielo(svg, W, y0, H, Z.seg + Z.t * 0.3);
     P(suelo + `V${H + 20}H0Z`, null, 0, css(tone)); P(suelo + `V${H + 20}H0Z`, null, 0, `url(#${id}p)`);
     if (o.agua) { P(`M0 ${yb}` + Array.from({ length: Math.ceil(W / 24) }, (_, i) => `q6 -5 12 0t12 0`).join("") + `V${H}H0Z`, null, 0, css("--water"), { opacity: 0.62 }); T(12, yb + 18, "agua", { "text-anchor": "start", fill: C.blue, "font-size": 12, halo: false }); }
@@ -209,7 +209,7 @@ window.Cimiento = (function () {
     }
     // persona de 1,70 m, para la escala
     const ph = 1.7 * k, px = Math.max(26, W * 0.12), va = Z && !col.f.lim && !(Z.fat && Z.fase === "cede") ? Math.max(0, 1 - Z.d * 3) : 1, hd = ph * 0.075; if (y0 - ph > 4 && va > 0) { S("circle", { cx: px, cy: y0 - ph + hd, r: hd, fill: C.ink, opacity: va }, svg); P(`M${px - ph * 0.11} ${y0 - ph * 0.5}V${y0 - ph * 0.74}Q${px} ${y0 - ph * 0.88} ${px + ph * 0.11} ${y0 - ph * 0.74}V${y0 - ph * 0.5}H${px + ph * 0.07}V${y0 - 1}H${px + ph * 0.012}V${y0 - ph * 0.44}H${px - ph * 0.012}V${y0 - 1}H${px - ph * 0.07}V${y0 - ph * 0.5}Z`, null, 0, C.ink, { opacity: va }); if (!tr) T(px, y0 + 15, "1,70 m", { "font-size": 11, fill: C.ink, halo: true }); }
-    if (Z && Z.fase !== "cede") { const tc = Z.t, pol = css("--polvo"), q = Colapso.posa(col); for (const [x, y, t1, s1, i] of Z.golpes) { Colapso.escombro(svg, x, y + 2, tc - t1, s1 * (0.8 + 0.5 * Z.mal), i === 4 && o.carga === "pila" ? C.conc : css(tone), i, 30); Colapso.polvo(svg, x, y, tc - t1, s1 * (1 + 0.5 * Z.mal), pol, i, { q }); } }
+    if (Z && Z.fase !== "cede") { const tc = Z.t, pol = css("--polvo"), q = Colapso.posa(col); for (const [x, y, t1, s1, i] of Z.golpes) { Colapso.escombro(svg, x, y + 2, tc - t1, s1 * (0.8 + 0.5 * Z.mal), i === 4 && o.carga === "pila" ? C.conc : css(tone), i, 30); Colapso.polvo(svg, x, y, tc - t1, s1 * (1 + 0.5 * Z.mal), pol, i, { q }); if (i > 3) Colapso.cortina(svg, x, y, tc - t1, s1 * 1.2, pol, i, q); } }
     if (col) Colapso.cine(svg, cam, col);
   }
 

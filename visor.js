@@ -122,9 +122,8 @@ function drawSchemes(model, r2) {
     res = Solver.solve(model);
   } catch (e) {
     txt($("calcerr"), "No se ha podido calcular el modelo: " + (e.message || e) + " El resto del análisis sigue siendo válido.");
-    $("schemes").hidden = true; $("s-mat").parentElement.hidden = true; Cimiento.ficha(model, null, r2 || {}); return;
+    $("schemes").hidden = true; Cimiento.ficha(model, null, r2 || {}); return;
   }
-  $("s-mat").parentElement.hidden = false;
   last = { model, res };
   drawAll();
 
@@ -163,9 +162,9 @@ function drawSchemes(model, r2) {
   txt($("mism"), out.length ? "Revisar: " + out.join("; ") + "." : "");
 }
 
-function drawAll() { if (!last) return; ["s-mat", "s-mod", "s-ax", "s-v", "s-m", "s-def"].forEach((id) => drawOne($(id), id)); }
+function drawAll() { if (!last) return; ["s-mod", "s-ax", "s-v", "s-m", "s-def"].forEach((id) => drawOne($(id), id)); }
 const ro = new ResizeObserver(() => drawAll());
-["s-mat", "s-mod", "s-ax", "s-v", "s-m", "s-def"].forEach((id) => ro.observe($(id)));
+["s-mod", "s-ax", "s-v", "s-m", "s-def"].forEach((id) => ro.observe($(id)));
 
 function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888"; }
 function S(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; }
@@ -219,37 +218,6 @@ function drawOne(svg, kind) {
   const label = (x, y, s, st) => { const t = S("text", { x, y, "font-size": 12, fill: ink, "font-family": "Overpass,system-ui,sans-serif", ...st }, g); t.textContent = s; return t; };
   const ends = (e) => [P(res.nodes[e.i].x, res.nodes[e.i].y), P(res.nodes[e.j].x, res.nodes[e.j].y)];
 
-  if (kind === "s-mat") {
-    const steel = css("--steel"), conc = css("--conc");
-    const kindOf = (e) => { const m = String(e.bar.material || "").toLowerCase(); return m.startsWith("cable") || (!m && e.truss) ? "cable" : m.startsWith("horm") ? "hormigon" : m.startsWith("mixt") ? "mixto" : "acero"; };
-    for (const e of res.els) {
-      const [a, b] = ends(e); const kd = kindOf(e);
-      if (kd === "cable") line(a, b, { stroke: steel, "stroke-width": 1.2 });
-      else if (kd === "hormigon") line(a, b, { stroke: conc, "stroke-width": 7 });
-      else if (kd === "mixto") {
-        const nx = -(b[1] - a[1]), ny = b[0] - a[0], l = Math.hypot(nx, ny) || 1, ox2 = (nx / l) * 3, oy2 = (ny / l) * 3;
-        line([a[0] - ox2, a[1] - oy2], [b[0] - ox2, b[1] - oy2], { stroke: conc, "stroke-width": 5, "stroke-linecap": "butt" });
-        line([a[0] + ox2, a[1] + oy2], [b[0] + ox2, b[1] + oy2], { stroke: steel, "stroke-width": 3, "stroke-linecap": "butt" });
-      } else line(a, b, { stroke: steel, "stroke-width": 4 });
-    }
-    drawSupports(model, res, P, g, ink);
-    const groups = new Map();
-    for (const e of res.els) { const k2 = String(e.bar.elemento || e.bar.tipo || "barra"); if (!groups.has(k2)) groups.set(k2, []); groups.get(k2).push(e); }
-    const placed = [];
-    for (const [name, list] of groups) {
-      const e = list[Math.floor(list.length / 2)]; const [a, b] = ends(e);
-      let x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2 - 12;
-      while (placed.some((p) => Math.abs(p[0] - x) < 90 && Math.abs(p[1] - y) < 16)) y -= 18;
-      placed.push([x, y]);
-      label(x, y, name + " · " + kindOf(e).replace("hormigon", "hormigón"), { "text-anchor": "middle", "font-weight": 600, stroke: css("--fig"), "stroke-width": 4, "paint-order": "stroke" });
-    }
-    const cap = $("c-mat"); clear(cap);
-    const leg = mk("div", "legend");
-    for (const [n, st] of [["Acero", "background:" + steel], ["Hormigón", "background:" + conc], ["Mixto (hormigón sobre acero)", "background:linear-gradient(" + conc + " 60%," + steel + " 60%)"], ["Cable de acero", "background:" + steel + ";height:2px"]]) {
-      const sp = mk("span"); const i = mk("i"); i.setAttribute("style", st); sp.append(i, document.createTextNode(n)); leg.append(sp);
-    }
-    cap.append(leg);
-  }
   if (kind === "s-mod") {
     for (const e of res.els) { const [a, b] = ends(e); line(a, b, { stroke: ink, "stroke-width": e.truss ? 1.2 : 3 }); }
     drawSupports(model, res, P, g, ink);

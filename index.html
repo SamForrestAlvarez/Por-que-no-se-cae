@@ -11,32 +11,33 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=701cc973">
+<link rel="stylesheet" href="web.css?v=dceefdfa">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
-<header class="cab"><div class="wrap"><a class="marca" href="#inicio"><svg viewBox="0 0 38 28" aria-hidden="true"><path d="M1 25H37" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M11 4L17 24M11 4L25 24M11 4L33 24" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"/><path d="M4 24L11 3L13 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Por qué no se cae</a><button class="alt" id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Principal"><a href="#puente" data-z="puente">El puente</a><a href="#estructuras" data-z="estructuras">Estructuras</a><a href="#cimentaciones" data-z="cimentaciones">Cimentaciones</a><a href="#gruas" data-z="gruas">Grúas</a></nav></div></header>
+<header class="cab"><div class="wrap"><a class="marca" href="#inicio"><svg viewBox="0 0 38 28" aria-hidden="true"><path d="M1 25H37" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M11 4L17 24M11 4L25 24M11 4L33 24" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"/><path d="M4 24L11 3L13 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Por qué no se cae</a><button class="alt" id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Principal"><a href="#puente" data-z="puente">Puente</a><a href="#nave" data-z="nave">Nave industrial</a><a href="#gruas" data-z="gruas">Grúa</a><a href="#calculadora" data-z="calculadora">Cimentación</a><button type="button" id="bteo" data-z="teoria" aria-expanded="false" aria-controls="mteo">Conceptos teóricos</button><div id="mteo" hidden><a class="todos" href="#teoria">Ver todos los conceptos</a><div><a class="mg" href="#esfuerzos">Esfuerzos</a><a href="#axil">Axil</a><a href="#cortante">Cortante</a><a href="#flector">Momento flector</a><a href="#torsor">Momento torsor</a><a href="#inercia">Momento de inercia</a></div><div><a class="mg" href="#estructuras">Estructuras</a><a href="#celosias">Celosías y arriostramientos</a><a href="#pandeo">El pandeo</a><a href="#pies">Pies de pilar y pernos</a><a href="#grua-teoria">La grúa torre por dentro</a><a href="#fatiga">La fatiga</a><a href="#metodo">El método de la rigidez</a></div><div><a class="mg" href="#cimentaciones">Cimentaciones</a><a href="#cim-idea">Repartir el peso</a><a href="#cim-suelo">El suelo</a><a href="#cim-elegir">¿Superficial o profunda?</a><a href="#cim-zapatas">Zapatas y losas</a><a href="#cim-pilotes">Pilotes</a><a href="#cim-fallos">Cómo puede fallar</a><a href="#cim-muros">Muros</a><a href="#cim-mejora">Mejorar el terreno</a><a href="#gr-zapata">La zapata de una grúa</a><a href="#cim-ejemplo">El puente de Las Rozas</a></div></div></nav></div></header>
 <main>
-<article class="pag" id="p-inicio" data-z="inicio">
+<article class="pag" id="p-inicio" data-z="inicio" data-v="la portada">
 <div class="hero2"><div class="tit"><div class="wrap"><div><h1>¿Por qué no se cae?</h1><p>Arrastra el camión por el puente. Los cables engordan según la fuerza que hace cada uno.</p></div></div></div>
 <svg class="puente" id="hero-p" role="img" aria-label="Puente atirantado con un camión que se puede arrastrar"></svg></div>
 <div class="mando"><div class="wrap"><div><label for="h-x">Mueve un camión de 40 toneladas</label><input type="range" id="h-x" min="3" max="99" step="0.5" value="20"></div>
 <div><b id="h-t">0 mm</b><span>baja el tablero, dibujado 100 veces mayor</span></div><div><b id="h-n">0 kN</b><span id="h-c"></span></div><div><b id="h-r">0 kN</b><span>de más en la pata trasera, que evita el vuelco</span></div></div></div>
 
-<section class="wrap color"><div><h2 class="h2g">Dos colores para leerlo todo</h2><p class="lead">Dentro de cualquier estructura hay barras que se estiran y barras que se aplastan. En toda la web, <b class="t-r">rojo es tracción</b> y <b class="t-b">azul es compresión</b>.</p></div>
+<section class="wrap color"><div><h2 class="h2g">Dos colores para leerlo todo</h2><p class="lead">Dentro de cualquier estructura hay barras que se estiran y barras que se aplastan: es el <a href="#axil">esfuerzo axil</a>. En toda la web, <b class="t-r">rojo es tracción</b> y <b class="t-b">azul es compresión</b>.</p></div>
 <div><svg id="espuma" viewBox="0 0 640 220" role="img" aria-label="Una barra que se estira o se aplasta"></svg><input type="range" id="e-x" min="-100" max="100" value="62" aria-label="Aplastar o estirar la barra"><div class="pie"><span>Aplastar</span><span>Estirar</span></div><p class="dice" id="e-d" aria-live="polite"></p></div></section>
 
-<div class="mos"><div class="pan r"><div><h2>Estructuras</h2><p>Qué ocurre dentro de una viga, por qué hay barras en diagonal y qué hace que una nave aguante el viento.</p><ul class="indice"><li><a href="#esfuerzos">Los 4 esfuerzos</a></li><li><a href="#celosias">Barras en diagonal</a></li><li><a href="#nave">Monta una nave</a></li><li><a href="#metodo">El método de la rigidez</a></li><li><a href="#fatiga">La fatiga</a></li></ul></div><svg class="arte" data-arte="nave" aria-hidden="true"></svg></div>
-<a class="pan c" href="#puente"><h2>El puente</h2><p>Puerta de Las Rozas, analizado pieza a pieza: materiales, cargas y diagramas.</p><svg class="arte" data-arte="puente" aria-hidden="true"></svg></a>
-<a class="pan t" href="#cimentaciones"><h2>Cimentaciones</h2><p>Lo que hay debajo. Con una calculadora de zapatas sobre siete suelos.</p><svg class="arte" data-arte="suelo" aria-hidden="true"></svg></a>
-<a class="pan a" href="#gruas"><h2>Grúas</h2><p>Mueve la carga y el viento de una grúa real y mira cuándo está cerca del límite.</p><svg class="arte" data-arte="grua" aria-hidden="true"></svg></a></div>
+<div class="mos"><a class="pan c" href="#puente"><h2>Puente</h2><p>Puerta de Las Rozas, analizado pieza a pieza: materiales, cargas y diagramas.</p><svg class="arte" data-arte="puente" aria-hidden="true"></svg></a>
+<a class="pan n" href="#nave"><h2>Nave industrial</h2><p>Quita y pon piezas, y mira qué hacen el viento y la nieve.</p><svg class="arte" data-arte="nave" aria-hidden="true"></svg></a>
+<a class="pan a" href="#gruas"><h2>Grúa</h2><p>Mueve la carga y el viento de una grúa real y mira cuándo está cerca del límite.</p><svg class="arte" data-arte="grua" aria-hidden="true"></svg></a>
+<a class="pan t" href="#calculadora"><h2>Cimentación</h2><p>Elige el peso y el suelo, y calcula qué zapata hace falta.</p><svg class="arte" data-arte="suelo" aria-hidden="true"></svg></a>
+<section class="pan r teoria"><div><h2><a href="#teoria">Conceptos teóricos</a></h2><p>Lo necesario para entender lo que aparece en las figuras. Desde cada una hay enlaces a su teoría.</p></div><div class="cols"><div><h3><a href="#esfuerzos">Esfuerzos</a></h3><ul class="indice"><li><a href="#axil">Axil</a></li><li><a href="#cortante">Cortante</a></li><li><a href="#flector">Momento flector</a></li><li><a href="#torsor">Momento torsor</a></li><li><a href="#inercia">Momento de inercia</a></li></ul></div><div><h3><a href="#estructuras">Estructuras</a></h3><ul class="indice"><li><a href="#celosias">Celosías y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#grua-teoria">La grúa torre por dentro</a></li><li><a href="#fatiga">La fatiga</a></li><li><a href="#metodo">El método de la rigidez</a></li></ul></div><div><h3><a href="#cimentaciones">Cimentaciones</a></h3><ul class="indice"><li><a href="#cim-idea">Repartir el peso</a></li><li><a href="#cim-suelo">El suelo</a></li><li><a href="#cim-elegir">¿Superficial o profunda?</a></li><li><a href="#cim-zapatas">Zapatas y losas</a></li><li><a href="#cim-pilotes">Pilotes</a></li><li><a href="#cim-fallos">Cómo puede fallar</a></li><li><a href="#cim-muros">Muros</a></li><li><a href="#cim-mejora">Mejorar el terreno</a></li><li><a href="#gr-zapata">La zapata de una grúa</a></li><li><a href="#cim-ejemplo">El puente de Las Rozas</a></li></ul></div></div></section></div>
 
 <section class="wrap adi"><h2 class="h2g">Adivina antes de mirar</h2><p class="lead">Tres preguntas. Elige y luego compruébalo en el dibujo interactivo.</p><div class="pregs" id="pregs"></div></section>
 
 <div class="como"><div class="wrap"><h2 class="h2g">Los dibujos se calculan, no se inventan</h2><p class="lead">Cada vez que mueves algo, la web vuelve a calcular la estructura con el método de la rigidez, el mismo principio que usan los programas de ingeniería.</p><div class="tres"><div><b>42 nudos</b><p>tiene la nave industrial, resuelta en tres dimensiones cada vez que quitas una pieza.</p></div><div><b>Con fuentes</b><p>Los datos y las fórmulas salen de universidades, normas y guías oficiales, citadas en cada tema.</p></div><div><b>Comprobado</b><p>Los resultados se han contrastado con ejemplos de guías publicadas y con cálculos hechos por otra vía.</p></div></div><p style="margin:30px 0 0"><a class="btn" href="#metodo">Cómo funciona el cálculo</a></p></div></div>
 </article>
-<article class="pag" id="p-puente" data-z="puente" data-t="Puente Puerta de Las Rozas" hidden>
+<article class="pag" id="p-puente" data-z="puente" data-t="Puente Puerta de Las Rozas" data-v="el puente" hidden>
 <header class="portadilla c"><div class="wrap"><div class="txt"><h1>Puerta de Las Rozas</h1><p>Un puente que cruza la A-6 de un salto de 102 metros, sin pilares en medio. Primero, el camino que hace el peso de un camión hasta el suelo. Después, el análisis completo.</p></div><svg data-arte="puente" aria-hidden="true"></svg></div></header>
 <nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#camino">El camino de la carga</a><a href="#resumen">Resumen</a><a href="#materiales">Materiales</a><a href="#cargas">Cargas</a><a href="#esquemas">Esquemas</a><a href="#parte">Parte por parte</a><a href="#cimiento">Cimiento</a><a href="#tecnico">Análisis técnico</a><a href="#historia">Historia</a><a href="#fuentes">Dudas y fuentes</a></div></nav>
 <section class="camino" style="padding:0" id="camino"><div class="wrap"><ol class="pasosc" style="padding-left:0"><li><h3>El camión pisa el tablero</h3><p>Un camión de 40 toneladas pesa unos 400 kN. El tablero se dobla un poco entre un cable y el siguiente, como una balda con libros.</p></li><li><h3>Los cables lo recogen</h3><p>Hay nueve parejas de tirantes, una cada 9 metros. Cada una sube su parte del peso hasta la cabeza de la torre, siempre a tracción. La de la mitad lleva <b data-n="Ti5"></b> con el puente en servicio.</p></li><li><h3>La torre lo baja</h3><p>Todos los cables tiran de la cabeza de la torre. La torre responde comprimida, con unos <b data-n="Py"></b>. Por eso es tan robusta.</p></li><li><h3>La retenida evita el vuelco</h3><p>Como los cables tiran solo de un lado, la torre caería hacia la autovía. La pata de atrás tira de ella con unos <b data-n="Re"></b>, dos tercios de lo que baja por ella.</p></li><li><h3>El suelo cierra el camino</h3><p>Bajo la torre, el cimiento empuja el terreno hacia abajo. Detrás ocurre lo contrario: la retenida intenta arrancar el suyo, y un bloque de hormigón enterrado lo impide con su peso.</p></li></ol><div class="fijo"><svg class="puente" id="cam-p" role="img" aria-label="El puente, con la parte que trabaja en cada paso resaltada"></svg></div></div></section>
@@ -57,10 +58,10 @@
   </div></section>
 
   <section id="materiales"><div class="wrap">
-    <h2>De qué está hecho</h2>
-    <figure style="max-width:980px"><svg id="s-mat" role="img" aria-label="Esquema de materiales"></svg><figcaption id="c-mat"></figcaption></figure>
-    <h3>Cada material, en detalle</h3>
-    <div class="scroll"><table class="stack" id="t-mat"><thead><tr><th>Parte</th><th>Material</th><th>Por qué</th><th>Límites de tensión</th><th>Origen</th></tr></thead><tbody></tbody></table></div>
+    <h2>De qué está hecho</h2><p class="teo"><b>Teoría de esta figura</b> <a href="#axil">Axil</a> <a href="#flector">Momento flector</a> <a href="#inercia">Momento de inercia</a></p>
+<p>Pasa por una pieza o tócala para ver cómo es por dentro y por qué lleva ese material. El puente real va pintado: aquí cada pieza tiene el aspecto de su material.</p>
+    <div class="mats" id="mats"></div>
+    <details class="todo"><summary>Tabla con el detalle de cada material y sus límites</summary><div class="scroll"><table class="stack" id="t-mat"><thead><tr><th>Parte</th><th>Material</th><th>Por qué</th><th>Límites de tensión</th><th>Origen</th></tr></thead><tbody></tbody></table></div></details>
   </div></section>
 
   <section id="cargas"><div class="wrap">
@@ -71,7 +72,7 @@
   </div></section>
 
   <section id="esquemas"><div class="wrap">
-    <h2>Cómo trabaja: esquemas calculados</h2>
+    <h2>Cómo trabaja: esquemas calculados</h2><p class="teo"><b>Teoría de esta figura</b> <a href="#esfuerzos">Cómo se lee un diagrama</a> <a href="#axil">Axil</a> <a href="#cortante">Cortante</a> <a href="#flector">Momento flector</a> <a href="#inercia">Momento de inercia</a> <a href="#fatiga">Fatiga</a> <a href="#metodo">Método de la rigidez</a></p>
     <p class="warn"><b>Modelo 2D aproximado.</b> La geometría y las cargas son una estimación hecha con IA a partir de la foto y las fuentes, y la web lo calcula por el <a href="#metodo">método de la rigidez</a>. Sirve para entender cómo trabaja la estructura y el orden de magnitud, no para diseñar. No incluye efectos 3D, así que no calcula el momento torsor. <span id="tesado"></span> <span id="mconf"></span></p>
     <div class="msg" id="calcerr"></div>
     <div id="schemes">
@@ -97,7 +98,7 @@
   </div></section>
 
   <section id="cimiento"><div class="wrap">
-    <h2>Cómo podría ser su cimiento</h2>
+    <h2>Cómo podría ser su cimiento</h2><p class="teo"><b>Teoría de esta figura</b> <a href="#cim-idea">Repartir el peso</a> <a href="#cim-elegir">¿Superficial o profunda?</a> <a href="#cim-ejemplo">Lo que el puente le pide al suelo</a></p>
     <div id="r-cim"></div>
   </div></section>
 
@@ -127,16 +128,155 @@
     <p class="meta">Etiquetas: <span class="tag f">Fuente n</span> dato de una fuente · <span class="tag v">Visto</span> se ve en la foto · <span class="tag e">Estimado</span> deducción con margen · <span class="tag d">Desconocido</span> no se puede saber.</p>
   </div></section>
 
-<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#inicio"><span>Anterior</span>Portada</a><a href="#esfuerzos"><span>Siguiente</span>Los 4 esfuerzos</a></nav></article>
-<article class="pag" id="p-estructuras" data-z="estructuras" data-t="Estructuras" hidden>
-<header class="portadilla r solo"><div class="wrap"><div class="txt"><h1>Estructuras</h1><p>La teoría que vale para cualquier cosa que tenga que aguantar peso: un puente, una nave o una estantería.</p></div></div></header>
-<div class="mos"><a class="pan r2" href="#esfuerzos"><h2>Los 4 esfuerzos</h2><p>Axil, cortante, flector y torsor: qué son, cómo se dibujan y qué tensiones crean.</p><svg class="arte" data-arte="esfuerzos" aria-hidden="true"></svg></a><a class="pan r2" href="#celosias"><h2>Por qué hay barras en diagonal</h2><p>Celosías y arriostramientos: grúas, naves industriales, andamios y estanterías.</p><svg class="arte" data-arte="celosias" aria-hidden="true"></svg></a><a class="pan r2" href="#nave"><h2>Monta una nave industrial</h2><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p><svg class="arte" data-arte="nave" aria-hidden="true"></svg></a><a class="pan r2" href="#metodo"><h2>Cómo se calcula: el método de la rigidez</h2><p>Cómo calcula un ordenador una estructura, y qué hace ANSYS.</p><svg class="arte" data-arte="metodo" aria-hidden="true"></svg></a><a class="pan r2" href="#fatiga"><h2>La fatiga: romperse por repetición</h2><p>Por qué una pieza se parte con cargas pequeñas si se repiten muchas veces.</p><svg class="arte" data-arte="fatiga" aria-hidden="true"></svg></a></div></article>
-<article class="pag" id="p-esfuerzos" data-z="estructuras" data-t="Los 4 esfuerzos" hidden>
-<header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>Los 4 esfuerzos</h1><p>Axil, cortante, flector y torsor: qué son, cómo se dibujan y qué tensiones crean.</p></div><svg data-arte="esfuerzos" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#esfuerzos-1">Cómo se lee un diagrama de esfuerzos</a><a href="#esfuerzos-2">Antes de empezar: el momento de inercia (I)</a><a href="#esfuerzos-3">Axil (N)</a><a href="#esfuerzos-4">Cortante (T)</a><a href="#esfuerzos-5">Momento flector (Mf)</a><a href="#esfuerzos-6">Momento torsor (Mt)</a><a href="#esfuerzos-7">Resumen</a></div></nav>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#inicio"><span>Anterior</span>Portada</a><a href="#nave"><span>Siguiente</span>Nave industrial</a></nav></article>
+<article class="pag" id="p-nave" data-z="nave" data-t="Nave industrial" data-v="la nave" hidden>
+<header class="portadilla n"><div class="wrap"><div class="txt"><h1>Nave industrial</h1><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p></div><svg data-arte="nave" aria-hidden="true"></svg></div></header>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-sim">La nave interactiva</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
-  <p class="lead">Si cortamos una barra por una sección, cada trozo sigue en equilibrio gracias a unas fuerzas y momentos internos en el corte: los esfuerzos. Proyectados en los ejes de la barra (x a lo largo de la barra, y, z en la sección) dan cuatro tipos: axil, cortante, flector y torsor. Por superposición, se puede estudiar cada uno por separado y sumar sus tensiones y deformadas.</p>
-  <div class="howto">
+    <p class="lead">Una nave tiene que aguantar en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Prueba a quitar piezas para verlo.</p><p class="teo"><b>Teoría de esta figura</b> <a href="#flector">Momento flector</a> <a href="#axil">Axil</a> <a href="#celosias">Cruces y arriostramientos</a> <a href="#pies">Pies de pilar y pernos</a> <a href="#fatiga">Fatiga</a> <a href="#cel-viento">Del viento a la fuerza</a> <a href="#metodo">Método de la rigidez</a></p>
+    <div class="sim" id="nave-sim"></div>
+    <h3 id="nave-piezas">Qué hace cada pieza</h3>
+    <div class="piezas">
+    <figure><svg data-th="cim-b15" viewBox="0 0 410 304" role="img" aria-label="Nave básica con flechas que señalan el pórtico, la esquina rígida, las correas, las cruces en la cubierta, las cruces laterales y el tirante"></svg></figure>
+    <dl class="facts">
+      <dt>Pórtico</dt><dd>Dos pilares y dos dinteles (las vigas inclinadas del tejado). Es la estructura principal, que se repite cada pocos metros. Trabaja sobre todo a <a href="#flector">flector</a>.</dd>
+      <dt>Esquina rígida</dt><dd>Pilar y dintel soldados o atornillados para que no giren entre sí. Como la escuadra de una balda: si se afloja, la balda se cae.</dd>
+      <dt>Correas</dt><dd>Las barras largas del tejado. Sostienen la chapa y, además, unen cada pórtico con el siguiente.</dd>
+      <dt>Cruces en la cubierta</dt><dd>Forman una <a href="#celosias">celosía</a> horizontal en el tejado, la viga contraviento. Recoge el viento de la fachada y lo transmite a los lados.</dd>
+      <dt>Cruces laterales</dt><dd>Reciben ese viento en el alero y lo bajan a la <a href="#cimentaciones">cimentación</a>.</dd>
+      <dt>Tirante</dt><dd>Une los dos aleros para que la nieve no los separe. Como la cadena que impide que se abra una escalera de tijera.</dd>
+    </dl>
+    </div>
+    <h3 id="nave-datos">Con qué datos se ha calculado</h3>
+    <dl class="facts">
+      <dt>La nave</dt><dd>30 m de largo por 20 m de ancho, pórticos cada 6 m, pilares de 6 m y cumbrera a 8 m. Pilares de acero HEB 260 o de hormigón armado de 50 × 50 cm, dinteles IPE 400, cruces de angular L 60 × 6 y tirante de 30 mm. Son medidas razonables elegidas para el ejemplo, no una nave real.</dd>
+      <dt>El pilar de hormigón</dt><dd>Lleva 8 barras de 25 mm y se agota con unos 298 kN·m, algo más con peso encima. El HEB 260 se agota con unos 353. Se cuenta con la mitad de su rigidez, porque el hormigón se fisura. Aun así es casi el triple de rígido que el de acero. El dintel sigue siendo de acero y solo se apoya encima.</dd>
+      <dt>El pie</dt><dd>Se calcula perfecto: o gira libre o no gira nada. Uno real se queda en medio. En el de acero empotrado solo se sujeta el giro en el plano del pórtico, y en el de hormigón, en los dos.</dd>
+      <dt>Viento</dt><dd>Presión <span class="f">q = ½·ρ·v²</span>, con la densidad del aire ρ = 1,225 kg/m³, v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. El 70 % empuja una fachada y el resto (30 o 40 %) tira de la contraria.</dd>
+      <dt>Nieve</dt><dd>Carga vertical repartida, más 35 kg/m² de peso propio del tejado. Con menos de 30° de inclinación la norma cuenta toda la nieve, porque no resbala.</dd>
+      <dt>Lo que falta</dt><dd>La succión del viento sobre el tejado, que en una nave ligera puede levantarlo, la presión interior, el pandeo y los coeficientes de seguridad. Sirve para entender, no para construir.</dd>
+      <dt>Las caídas</dt><dd>La nave cae cuando le falta sujeción, cuando una sección se agota entera (rótula plástica) o cuando se parte el tirante. La caída sigue la física de barras que giran por su propio peso. Los segundos de aviso y el contagio de un pórtico al siguiente están simplificados.</dd>
+      <dt>El puente grúa</dt><dd>Solo se cuenta en la fatiga. La ménsula es un IPE 300 con la carga a 0,5 m del pilar y una soldadura de categoría 71. Se trabajan 250 días al año.</dd>
+      <dt>Comprobación</dt><dd>El mismo pórtico, resuelto aparte con el cálculo en 2D de esta web, da el mismo flector en la esquina: 137 kN·m con el peso propio y la nieve de Madrid.</dd>
+    </dl>
+    <h3 id="nave-fuentes">Fuentes</h3><ol class="src"><li>Código Técnico de la Edificación, DB SE-AE. <a href="https://normatia.com/es/normativa/cte-db-se/ae-2009/3-acciones-variables/" target="_blank" rel="noopener"><i>Acciones variables</i></a>. Viento, tabla 3.5, y nieve por ciudades, tabla 3.8. Los coeficientes de viento son los simplificados de edificios; para una nave real se usa el anejo D.</li><li>Celigüeta, J. T. Tecnun, Universidad de Navarra. <a href="https://dadun.unav.edu/bitstream/10171/57937/5/Dise%c3%b1o%20de%20estructuras%20-%20Tipos%20de%20estructuras%20industriales.pdf" target="_blank" rel="noopener"><i>Diseño de estructuras: tipos de estructuras industriales</i></a>. Función de cada pieza y límite de movimiento, altura / 150.</li><li>Infosteel. <a href="https://www.infosteel.be/images/Steel-Buildings-in-Europe/SSB04/54" target="_blank" rel="noopener"><i>Steel Buildings in Europe, naves de una planta</i></a>. Cruces laterales y montaje.</li><li>Fundación MAPFRE. <a href="https://documentacion.fundacionmapfre.org/documentacion/es/media/group/1029014.do" target="_blank" rel="noopener"><i>Colapso de estructuras industriales sencillas</i></a>, de L. Rivero, <i>Gerencia de Riesgos y Seguros</i> 99, 2007. Casos reales, entre ellos el del tirante de Navarra.</li></ol></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#puente"><span>Anterior</span>Puente</a><a href="#gruas"><span>Siguiente</span>Grúa</a></nav>
+</article>
+<article class="pag" id="p-gruas" data-z="gruas" data-t="Grúa" data-v="la grúa" hidden>
+<header class="portadilla a"><div class="wrap"><div class="txt"><h1>Grúa</h1><p>Una grúa torre es una balanza gigante sobre un mástil muy fino. Casi todo su diseño consiste en no volcar.</p></div><svg data-arte="grua" aria-hidden="true"></svg></div></header>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#grua-calc">Mueve la grúa</a><a href="#gr-partes">Las partes</a><a href="#gr-tipos">Otros tipos</a><a href="#gr-fuentes">Fuentes</a></div></nav>
+<section id="grua-calc"><div class="wrap">
+  <h2>Mueve la grúa</h2>
+  <p>Cambia la carga, el carro y el viento, y mira cómo responden los flectores y la zapata. Los pesos y la tabla de cargas son los de una grúa real de 50 m de pluma, la Liebherr 85 EC-B 5.</p><p class="teo"><b>Teoría de esta figura</b> <a href="#flector">Momento flector</a> <a href="#gr-esfuerzos">Qué esfuerzo aguanta cada parte</a> <a href="#gr-viento">El viento y la veleta</a> <a href="#gr-zapata">La zapata de una grúa</a> <a href="#cim-fallos">El vuelco</a> <a href="#fatiga">Fatiga</a></p>
+  <div id="grua-sim"></div>
+  <p><a class="btn" href="#calculadora" id="g-zap">Calcular su zapata</a></p>
+  <p class="meta">La calculadora se abre con el peso y el flector que tenga la grúa en ese momento.</p>
+</div></section><section id="gr-partes"><div class="wrap th"><h2>Las partes y cómo se equilibran</h2><p>Para qué sirve cada pieza y por qué el lastre pesa tanto.</p>
+    <div class="figs">
+      <figure style="--w:520"><svg data-th="cim-g1" viewBox="0 0 520 212" role="img" aria-label="Partes de una grúa torre"></svg><figcaption><b>Las partes de una grúa torre.</b> La corona de giro permite que todo lo de arriba gire sobre el mástil.</figcaption></figure>
+      <figure style="--w:236"><svg data-th="cim-g2" viewBox="0 0 236 160" role="img" aria-label="La grúa como una balanza"></svg><figcaption><b>Equilibrio de momentos.</b> Mucho peso cerca equilibra poco peso lejos, como cuando un adulto se sienta más cerca del centro.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <dt>Sin carga</dt><dd>El lastre gana y la grúa tira hacia atrás: unos 380 kN·m en el modelo de arriba.</dd>
+      <dt>Con carga en la punta</dt><dd>Gana la pluma y tira hacia delante: unos 340 kN·m.</dd>
+      <dt>El equilibrio</dt><dd>El lastre se elige para que los dos valores se parezcan. Así el mástil recibe unos 420 kN·m como mucho, en vez de los casi 1700 que tendría sin lastre ni contrapluma. Todo esto, sin viento.</dd>
+      <dt>Por qué carga menos lejos</dt><dd>Lo que importa es fuerza por distancia. Esta grúa sube 5 t hasta 15,8 m del mástil, pero solo 1,3 t a 50 m.</dd>
+    </dl>
+</div></section><section id="gr-tipos"><div class="wrap th"><h2>Otros tipos de grúa</h2><p>Torre, móvil y pórtico: cada una evita el vuelco a su manera.</p>
+    <div class="figs">
+      <figure style="--w:170"><svg data-th="cim-g6" viewBox="0 0 170 164" role="img" aria-label="Grúa torre"></svg><figcaption><b>Torre.</b> Lastre arriba y zapata abajo. Está fija mientras dura la obra.</figcaption></figure>
+      <figure style="--w:170"><svg data-th="cim-g7" viewBox="0 0 170 164" role="img" aria-label="Grúa móvil"></svg><figcaption><b>Móvil.</b> Saca patas (estabilizadores) para ensanchar su base. Debajo se ponen placas para repartir la presión, como raquetas de nieve.</figcaption></figure>
+      <figure style="--w:170"><svg data-th="cim-g8" viewBox="0 0 170 164" role="img" aria-label="Grúa pórtico"></svg><figcaption><b>Pórtico.</b> La carga va entre las dos patas, así que casi no hay vuelco. Trabaja como una viga apoyada.</figcaption></figure>
+    </div>
+</div></section><div class="wrap" id="gr-fuentes" style="padding-top:26px"><h3>Fuentes</h3>
+<ol class="src">
+<li>Liebherr (2022). <a href="https://assets-cdn.liebherr.com/assets/api/0970e60f-fb9e-4411-bdaa-7292fad3761d/Original" target="_blank" rel="noopener"><i>85 EC-B 5 FR.tronic, ficha técnica</i></a>. Pesos, longitudes, lastre y tabla de cargas.</li>
+<li>Oliver, I., Fuentes, B. y Rodríguez, I. Universitat Politècnica de València. <a href="https://riunet.upv.es/server/api/core/bitstreams/093673ba-9254-4198-8524-1b22984e89ac/content" target="_blank" rel="noopener"><i>Guía para el cálculo de la cimentación de una grúa torre</i></a>. Empuje del viento y comprobación del vuelco.</li>
+<li>BOE. <a href="https://boe.es/buscar/pdf/2003/BOE-A-2003-14326-consolidado.pdf" target="_blank" rel="noopener"><i>Real Decreto 836/2003, instrucción MIE-AEM-2 sobre grúas torre</i></a>. Límites de viento, veleta y cálculo de la fundación.</li>
+<li>INSST. <a href="https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/20-serie-ntp-numeros-681-a-715-ano-2005/ntp-701-gruas-torre.-recomendaciones-de-seguridad-en-su-manipulacion" target="_blank" rel="noopener"><i>NTP 701: Grúas torre</i></a>. Seguridad en el uso.</li>
+<li>SafeWork NSW. <a href="https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/tower-crane-collapse" target="_blank" rel="noopener"><i>Tower crane collapse</i></a>. Grúa de Sídney, 2019, con tornillos agrietados por fatiga.</li>
+<li>OSHA (2018). <a href="https://www.osha.gov/sites/default/files/2019-12/2018_r_03.pdf" target="_blank" rel="noopener"><i>Investigación de tres grúas torre caídas en el huracán Irma</i></a>. Orden en que fallaron la pluma y el mástil.</li>
+</ol>
+<p class="meta">El cálculo es propio y simplificado: solo en el plano de la pluma, viento sobre el mástil como si fuera macizo y sin efectos dinámicos. Las fuerzas para una obra real las da el fabricante. En los colapsos se supone que la pluma rompe a 1,5 veces su flector máximo de trabajo y que, al soltarse la carga, la grúa rebota con la mitad del cambio. El suelo bajo la zapata se toma como rígido. En la fatiga se supone que la pluma trabaja a 237 MPa con su flector máximo, soldaduras de categoría 71 y 250 días de trabajo al año, sin coeficientes de seguridad.</p></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#nave"><span>Anterior</span>Nave industrial</a><a href="#calculadora"><span>Siguiente</span>Cimentación</a></nav>
+</article>
+<article class="pag" id="p-calculadora" data-z="calculadora" data-t="Cimentación" data-v="la calculadora de zapatas" hidden>
+<header class="portadilla t"><div class="wrap"><div class="txt"><h1>Cimentación</h1><p>Una cimentación transmite las cargas al terreno. Aquí se calcula la más habitual, la zapata: elige qué se apoya y sobre qué suelo.</p></div><svg data-arte="suelo" aria-hidden="true"></svg></div></header>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#calc-zapata">Calculadora de zapatas</a><a href="#calc-como">Cómo se calcula</a><a href="#cimentaciones">Teoría de cimentaciones</a></div></nav>
+<section id="calc-zapata"><div class="wrap"><h2>Calculadora de zapatas</h2><p>La persona mide 1,70 m y sirve de escala. La mancha roja es la zona del suelo que más trabaja.</p>
+  <p class="teo"><b>Teoría de esta figura</b> <a href="#cim-idea">Repartir el peso</a> <a href="#cim-suelo">El suelo</a> <a href="#cim-fallos">Hundimiento, asiento y vuelco</a> <a href="#cim-zapatas">Zapatas y losas</a> <a href="#calc-como">Cómo se calcula</a></p>
+  <div class="calc" id="calc"></div>
+  
+  <p class="meta" style="margin-top:14px">Para aprender y comparar, no para construir. Usa zapata cuadrada, suelo igual en toda la profundidad y las fórmulas de las guías de carreteras. <a href="#cim-fuentes">Fuentes</a></p>
+<details class="todo th" id="calc-como"><summary>Cómo funciona la calculadora, dato a dato</summary>
+    <p>Busca la zapata cuadrada más pequeña que cumple tres cosas: que el suelo no se rompa, que no baje demasiado y que no vuelque. Empieza con 1 m de lado y suma 10 cm hasta que las tres salen bien.</p>
+    <div class="figs">
+      <figure style="--w:340"><svg data-th="cim-k1" viewBox="0 0 340 226" role="img" aria-label="Zapata con las letras que usa la calculadora"></svg><figcaption><b>Las letras.</b> V es el peso, M es el par que intenta volcarla, D la profundidad, h el grosor, B el lado y B* la parte que de verdad trabaja.</figcaption></figure>
+      <figure style="--w:340"><svg data-th="cim-k2" viewBox="0 0 340 226" role="img" aria-label="Cómo se rompe el suelo debajo de una zapata y qué lo impide"></svg><figcaption><b>Cómo se rompe el suelo.</b> La zapata empuja una cuña de suelo hacia abajo, y esa cuña empuja el suelo de los lados hacia arriba.</figcaption></figure>
+    </div>
+    <h3>Lo que eliges tú</h3>
+    <dl class="facts">
+      <dt>Lado de la zapata (B)</dt><dd>Al empezar es el recomendado. Si lo mueves, eliges tú el tamaño, y si te quedas muy corto el suelo se rompe.</dd>
+      <dt>Peso que llega (V)</dt><dd>La fuerza vertical que baja por el pilar. Se mide en kilonewtons: 10 kN es más o menos 1 tonelada. La calculadora le suma el peso de la zapata (25 kN por m³ de hormigón) y el de la tierra que tiene encima.</dd>
+      <dt>Par que intenta volcarla (M)</dt><dd>Es un momento: fuerza por distancia. Lo provocan el viento o una carga descentrada, como en una grúa. Equivale a mover el peso una distancia <span class="f">e = M / V</span> desde el centro, y eso es lo que cambias con el control.</dd>
+      <dt>Terreno</dt><dd>Cada suelo trae sus propios números. Están en la tabla de abajo.</dd>
+      <dt>Profundidad (D)</dt><dd>De la superficie a la base de la zapata. Más abajo el suelo aguanta más, porque la tierra de los lados pesa y sujeta. A cambio hay que excavar más.</dd>
+      <dt>Agua</dt><dd>El agua hace flotar en parte los granos, así que se aprietan menos entre sí. Al marcarla, el suelo de debajo cuenta con 10 kN/m³ menos de peso.</dd>
+    </dl>
+    <h3>Lo que la calculadora sabe de cada suelo</h3>
+    <dl class="facts">
+      <dt>γ, el peso</dt><dd>Lo que pesa un metro cúbico de suelo, en kN/m³. El agua pesa 10.</dd>
+      <dt>φ, el rozamiento</dt><dd>Un ángulo que mide cuánto se frenan los granos al frotar. Es parecido a la pendiente máxima de un montón de arena seca. Más ángulo, más resistencia. Se usa en arenas y gravas.</dd>
+      <dt>s<sub>u</sub>, la resistencia de la arcilla</dt><dd>La tensión que la rompe deslizando sobre sí misma cuando la carga llega deprisa y el agua no puede salir. En la arcilla sustituye al rozamiento.</dd>
+      <dt>N, los golpes</dt><dd>El resultado del <a href="#spt">ensayo SPT</a>. Dice lo apretada que está la arena y sirve para saber cuánto bajará.</dd>
+      <dt>E, la rigidez</dt><dd>Cuánto cuesta deformar el suelo. Con el doble de E, baja la mitad. El acero tiene unos 210 000 MPa y una arcilla firme, 25.</dd>
+    </dl>
+    <div class="scroll"><table id="calc-suelos"></table></div>
+    <h3>Paso 1. La presión contra el suelo</h3>
+    <p>Si el peso cae en el centro, se reparte por toda la base. Si está movido una distancia e, un lado aprieta más y el otro casi nada. Para simplificar, solo se cuenta una franja centrada bajo el peso: <span class="f">B* = B − 2·e</span>. La presión es <span class="f">p = V / (B* · B)</span>, donde V ya incluye la zapata y la tierra.</p>
+    <h3>Paso 2. Que el suelo no se rompa</h3>
+    <p>Para que una zapata se hunda, el suelo de debajo tiene que deslizar y salir por los lados. La presión que lo consigue se llama <b>presión de hundimiento</b>, p<sub>h</sub>.</p>
+    <p><b>En arena y grava</b> la impiden dos cosas, que se suman:</p>
+    <p><span class="f">p<sub>h</sub> = q · N<sub>q</sub> · s<sub>q</sub> + ½ · γ · B* · N<sub>γ</sub> · s<sub>γ</sub></span></p>
+    <dl class="facts">
+      <dt>q · N<sub>q</sub></dt><dd>El peso de la tierra de los lados, <span class="f">q = γ · D</span>. Para salir, el suelo tendría que levantarla. Por eso ayuda enterrar más la zapata.</dd>
+      <dt>½ · γ · B* · N<sub>γ</sub></dt><dd>El rozamiento del suelo que hay justo debajo. Crece con el ancho: una zapata más grande tiene que mover más suelo.</dd>
+      <dt>N<sub>q</sub> y N<sub>γ</sub></dt><dd>Dos números que solo dependen de φ y dicen cuánto multiplica el rozamiento. Suben muy deprisa: con φ = 30°, N<sub>q</sub> vale 18; con 40°, 64. La fórmula es <span class="f">N<sub>q</sub> = (1 + sen φ) / (1 − sen φ) · e<sup>π·tan φ</sup></span>, y <span class="f">N<sub>γ</sub> = 2 · (N<sub>q</sub> − 1) · tan φ</span>.</dd>
+      <dt>s<sub>q</sub> y s<sub>γ</sub></dt><dd>Correcciones de forma. Las fórmulas se pensaron para zapatas muy largas, y esta es cuadrada.</dd>
+    </dl>
+    <p><b>En arcilla</b>, si la carga llega deprisa, no hay rozamiento que cuente y la fórmula es más corta: <span class="f">p<sub>h</sub> = γ · D + 5,14 · s<sub>u</sub> · s<sub>c</sub></span>. El 5,14 es π + 2 y sale de calcular la forma en que desliza el suelo. s<sub>c</sub> es otra corrección de forma.</p>
+    <p><b>El margen.</b> La presión real no puede pasar de un tercio de p<sub>h</sub>. Se divide entre 3 porque el suelo solo se conoce por unos pocos sondeos.</p>
+    <h3>Paso 3. Que no baje demasiado</h3>
+    <p>Un suelo puede no romperse y aun así bajar tanto que agriete el edificio. El límite que se usa es de 2,5 cm.</p>
+    <p><b>En arena y grava</b>, la presión que da ese descenso se saca de los golpes: <span class="f">p = 8 · N · f<sub>B</sub> · f<sub>D</sub> · f<sub>L</sub></span>. No sale de una teoría, sino de medir muchos cimientos reales. f<sub>B</sub> tiene en cuenta el ancho; f<sub>D</sub>, la profundidad, y f<sub>L</sub>, la forma, que en una zapata cuadrada y sin vuelco vale 1. f<sub>B</sub> y f<sub>D</sub> nunca pasan de 1,5.</p>
+    <p><b>En arcilla</b> se trata el suelo como un muelle: cuanto más rígido (E) y más pequeña la zapata, más presión hace falta para bajar 2,5 cm. La fórmula es <span class="f">p = γ · D + 0,025 · E / (0,88 · B* · (1 − 0,3²))</span>. El 0,025 son los 2,5 cm en metros, el 0,88 es la forma cuadrada y el 0,3 dice cuánto se ensancha el suelo al aplastarlo.</p>
+    <p><b>En roca</b> no se calcula: se toma directamente una presión admisible de 1000 kPa.</p>
+    <h3>Paso 4. Que no vuelque</h3>
+    <p>Si vuelca, gira sobre un borde. El peso la sujeta con un momento <span class="f">V · B / 2</span>, y eso tiene que ser al menos el doble de M. Por eso contra el vuelco ayudan el ancho y el peso, aunque el suelo sea buenísimo.</p>
+    <h3>Cuándo se cae de verdad</h3>
+    <p>No cumplir no es lo mismo que caerse. Los pasos anteriores llevan margen, y ese margen está para los errores y las sorpresas. En el dibujo el suelo se rompe cuando la presión llega a p<sub>h</sub> entera, sin dividir entre 3, y la zapata vuelca cuando M iguala lo que la sujeta. Si solo falla el asiento, la estructura baja y se inclina, pero no se cae.</p>
+    <p>Cuanto más te pasas, menos aguanta. Los segundos son del dibujo: en un suelo real pueden ser minutos, horas o días. Lo que sí se respeta es el orden: la roca avisa poco y la arcilla mucho.</p>
+    <h3>¿Se rompe una zapata por fatiga?</h3>
+    <p>El suelo no se rompe por repetición, pero sí se asienta un poco más con cada ciclo, y cada vez menos. El dibujo suma un 20 % de la parte que va y viene cada vez que los ciclos se multiplican por 10, un valor orientativo.</p>
+    <p>La que acumula daño por fatiga es la armadura. Se supone que está justa: trabaja a 310 MPa con toda la carga. Con la curva del Eurocódigo 2 para barras rectas, aguanta un millón de ciclos si la tensión varía 162,5 MPa. Con las cargas normales de un puente casi nunca manda. Para verla romper hay que subir mucho la parte del peso que va y viene.</p>
+    <h3>El grosor, los camiones y el precio</h3>
+    <dl class="facts">
+      <dt>Grosor (h)</dt><dd>Un cuarto de lo que la zapata es más ancha que el pilar, con 50 cm como mínimo. Así es rígida y reparte bien.</dd>
+      <dt>Camiones</dt><dd>Se cuentan 8 m³ por camión hormigonera.</dd>
+      <dt>Precio</dt><dd>200 € por m³ de hormigón armado ya colocado: unos 100 € de hormigón, unos 80 € de acero (50 kg) y el resto, mano de obra y otros costes. No incluye excavar, el encofrado ni los impuestos.</dd>
+    </dl>
+    <h3>Lo que no tiene en cuenta</h3>
+    <p>Fuerzas horizontales, terremotos, capas de suelos distintos, zapatas vecinas ni cuánto acero lleva dentro. Todo eso lo mira un proyecto de verdad.</p>
+  </details></div></section>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#gruas"><span>Anterior</span>Grúa</a><a href="#teoria"><span>Siguiente</span>Conceptos teóricos</a></nav>
+</article>
+<article class="pag" id="p-teoria" data-z="teoria" data-t="Conceptos teóricos" hidden>
+<header class="portadilla r solo"><div class="wrap"><div class="txt"><h1>Conceptos teóricos</h1><p>Todo lo necesario para entender lo que aparece en las figuras interactivas del puente, la nave, la grúa y la cimentación.</p></div></div></header>
+<div class="mos"><section class="pan r2"><h2><a href="#esfuerzos">Esfuerzos</a></h2><p>Lo que ocurre dentro de una barra: axil, cortante, flector y torsor.</p><ul class="indice"><li><a href="#esfuerzos">Qué son y cómo se leen</a></li><li><a href="#axil">Axil</a></li><li><a href="#cortante">Cortante</a></li><li><a href="#flector">Momento flector</a></li><li><a href="#torsor">Momento torsor</a></li><li><a href="#inercia">Momento de inercia</a></li></ul><svg class="arte" data-arte="esfuerzos" aria-hidden="true"></svg></section><section class="pan r2"><h2><a href="#estructuras">Estructuras</a></h2><p>Cómo se disponen y se unen las piezas, y de qué formas fallan.</p><ul class="indice"><li><a href="#estructuras">Visión general</a></li><li><a href="#celosias">Celosías y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#grua-teoria">La grúa torre por dentro</a></li><li><a href="#fatiga">La fatiga</a></li><li><a href="#metodo">El método de la rigidez</a></li></ul><svg class="arte" data-arte="celosias" aria-hidden="true"></svg></section><section class="pan t"><h2><a href="#cimentaciones">Cimentaciones</a></h2><p>Cómo pasa la carga al suelo, según el terreno y el tipo de cimiento.</p><ul class="indice"><li><a href="#cimentaciones">Visión general</a></li><li><a href="#cim-idea">Repartir el peso</a></li><li><a href="#cim-suelo">El suelo</a></li><li><a href="#cim-elegir">¿Superficial o profunda?</a></li><li><a href="#cim-zapatas">Zapatas y losas</a></li><li><a href="#cim-pilotes">Pilotes</a></li><li><a href="#cim-fallos">Cómo puede fallar</a></li><li><a href="#cim-muros">Muros</a></li><li><a href="#cim-mejora">Mejorar el terreno</a></li><li><a href="#gr-zapata">La zapata de una grúa</a></li><li><a href="#cim-ejemplo">El puente de Las Rozas</a></li></ul><svg class="arte" data-arte="suelo" aria-hidden="true"></svg></section></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#calculadora"><span>Anterior</span>Cimentación</a><a href="#esfuerzos"><span>Siguiente</span>Esfuerzos</a></nav></article>
+<article class="pag" id="p-esfuerzos" data-z="teoria" data-g="esfuerzos" data-t="Esfuerzos" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a></p><h1>Esfuerzos</h1><p>Axil, cortante, flector y torsor: qué son, cómo se dibujan y qué tensiones crean.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th"><p class="lead">Si cortamos una barra por una sección, cada trozo sigue en equilibrio gracias a unas fuerzas y momentos internos en el corte: los esfuerzos. Proyectados en los ejes de la barra (x a lo largo de la barra, y, z en la sección) dan cuatro tipos: axil, cortante, flector y torsor. Por superposición, se puede estudiar cada uno por separado y sumar sus tensiones y deformadas.</p><div class="fichas"><a href="#axil"><svg data-th="n3" viewBox="10 0 220 168" aria-hidden="true"></svg><b>Axil (N)</b><span>Estira o encoge la barra.</span></a><a href="#cortante"><svg data-th="t3" viewBox="28 0 170 168" aria-hidden="true"></svg><b>Cortante (T)</b><span>Desliza una sección respecto a la siguiente.</span></a><a href="#flector"><svg data-th="m5" viewBox="20 0 200 168" aria-hidden="true"></svg><b>Momento flector (M<sub>f</sub>)</b><span>Curva la barra.</span></a><a href="#torsor"><svg data-th="q3" viewBox="10 10 230 161" aria-hidden="true"></svg><b>Momento torsor (M<sub>t</sub>)</b><span>Retuerce la barra.</span></a><a href="#inercia"><svg data-th="i6" viewBox="0 0 132 168" aria-hidden="true"></svg><b>Momento de inercia (I)</b><span>Cuánto se opone una sección a girar. Sale en casi todas las fórmulas.</span></a></div><div class="howto">
     <h3 id="esfuerzos-1">Cómo se lee un diagrama de esfuerzos</h3>
     <ul>
       <li>El eje horizontal es la barra; el vertical, el valor del esfuerzo en cada sección. Los positivos se dibujan hacia arriba.</li>
@@ -145,11 +285,97 @@
       <li>Un extremo libre sin carga tiene esfuerzos nulos. Una carga puntual provoca un salto de su mismo valor en el diagrama que le corresponde.</li>
       <li>En 3D hay seis componentes (N, T<sub>y</sub>, T<sub>z</sub>, M<sub>t</sub>, M<sub>y</sub>, M<sub>z</sub>). En un modelo plano como el de esta web solo quedan N, T y M<sub>f</sub>; el torsor aparece cuando las cargas salen del plano.</li>
     </ul>
-  </div>
-
-  <article class="esf" id="e-i">
-    <h3 id="esfuerzos-2">Antes de empezar: el momento de inercia (I)</h3>
-    <p>El momento de inercia mide cuánto se opone una sección a girar, es decir, a que la barra se doble. No depende del material ni de la carga, solo de la forma de la sección. Cada trocito de área cuenta multiplicado por su distancia al eje <b>al cuadrado</b>, así que el material alejado del eje ayuda mucho más que el que está cerca.</p>
+  </div><h3 id="esfuerzos-2">Resumen</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Esfuerzo</th><th>Tensión que crea</th><th>Fórmula de tensión</th><th>Deformación</th><th>Fórmula de deformación</th></tr></thead><tbody>
+    <tr><td>Axil N</td><td>Normal, uniforme</td><td>σ = N/A</td><td>Alargamiento</td><td>δ = ∫ N/(EA) dx</td></tr>
+    <tr><td>Cortante T</td><td>Tangencial, máxima en la fibra neutra</td><td>τ = T·m<sub>z</sub>*/(b·I<sub>z</sub>)</td><td>Distorsión (casi siempre despreciable)</td><td>γ = τ/G</td></tr>
+    <tr><td>Flector M<sub>f</sub></td><td>Normal, lineal en el canto</td><td>σ = −M<sub>z</sub>·y/I<sub>z</sub></td><td>Curvatura (flecha)</td><td>E·I<sub>z</sub>·y″ = M<sub>z</sub></td></tr>
+    <tr><td>Torsor M<sub>t</sub></td><td>Tangencial, crece con el radio</td><td>τ = M<sub>t</sub>·r/I<sub>0</sub></td><td>Giro de las secciones</td><td>Δθ = ∫ M<sub>t</sub>/(G·I<sub>0</sub>) dx</td></tr>
+  </tbody></table></div>
+  <p class="meta">Notación y criterio de signos según los apuntes de Resistencia de Materiales (UPM): módulos I (torsión), II (cortante), VI (esfuerzos y diagramas), VII (esfuerzo normal) y VIII (momento flector). Textos y dibujos propios.</p>
+</div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#teoria"><span>Anterior</span>Conceptos teóricos</a><a href="#axil"><span>Siguiente</span>Axil</a></nav>
+</article>
+<article class="pag" id="p-axil" data-z="teoria" data-g="esfuerzos" data-t="Axil (N)" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#esfuerzos">Esfuerzos</a></p><h1>Axil (N)</h1><p>Es la fuerza interna a lo largo del eje de la barra. Estira o encoge la barra sin curvarla.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
+    <div class="figs">
+      <figure style="--w:90"><svg data-th="n1" viewBox="0 0 90 168" role="img" aria-label="Criterio de signos del axil"></svg><figcaption><b>Signo.</b> Positivo si las flechas salen.</figcaption></figure>
+      <figure style="--w:240"><svg data-th="n2" viewBox="0 0 240 168" role="img" aria-label="Diagrama de axil de una barra traccionada"></svg><figcaption><b>Diagrama.</b> Barra empotrada de longitud L con una fuerza P hacia fuera: N = +P en toda la barra.</figcaption></figure>
+      <figure style="--w:220"><svg data-th="n3" viewBox="10 0 220 168" role="img" aria-label="Deformada por axil"></svg><figcaption><b>Deformada.</b> La barra se alarga δ y adelgaza un poco. Las secciones siguen planas.</figcaption></figure>
+      <figure style="--w:212"><svg data-th="n4" viewBox="10 0 212 168" role="img" aria-label="Tensiones por axil"></svg><figcaption><b>Tensiones.</b> Se reparten por igual en toda la sección.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <dt>Tensiones</dt><dd>Normales e iguales en toda la sección: <span class="f">σ = N / A</span>.</dd>
+      <dt>Deformación</dt><dd>Alargamiento <span class="f">δ = ∫ N / (E·A) dx</span>; con N, E y A constantes, <span class="f">δ = N·L / (E·A)</span>.</dd>
+      <dt>En un puente</dt><dd>Tirantes y péndolas trabajan a tracción; pilonos, pilas y arcos, a compresión. Una pieza esbelta comprimida puede pandear antes de agotar el material: carga crítica de Euler <span class="f">P<sub>cr</sub> = π²·E·I / L<sub>p</sub>²</span>.</dd>
+    </dl>
+  <p class="meta">Notación y signos según los apuntes de Resistencia de Materiales (UPM). <a href="#esfuerzos">Cómo se lee un diagrama</a></p><p class="teo"><b>Dónde se ve</b> <a href="#puente">Los tirantes del puente</a> <a href="#celosias">La diagonal del marco</a> <a href="#nave">Las cruces de la nave</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#esfuerzos"><span>Anterior</span>Esfuerzos</a><a href="#cortante"><span>Siguiente</span>Cortante</a></nav>
+</article>
+<article class="pag" id="p-cortante" data-z="teoria" data-g="esfuerzos" data-t="Cortante (T)" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#esfuerzos">Esfuerzos</a></p><h1>Cortante (T)</h1><p>Es la fuerza interna perpendicular al eje, contenida en la sección. Tiende a deslizar una sección respecto a la siguiente.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
+    <div class="figs">
+      <figure style="--w:90"><svg data-th="t1" viewBox="0 0 90 168" role="img" aria-label="Criterio de signos del cortante"></svg><figcaption><b>Signo.</b> Positivo si la cara izquierda sube.</figcaption></figure>
+      <figure style="--w:240"><svg data-th="t2" viewBox="0 0 240 168" role="img" aria-label="Viga biapoyada de longitud L con carga q y su diagrama de cortante"></svg><figcaption><b>Diagrama.</b> Viga de longitud L sobre dos apoyos, con una carga repartida q (kN por metro): recta de +qL/2 a −qL/2.</figcaption></figure>
+      <figure style="--w:170"><svg data-th="t3" viewBox="28 0 170 168" role="img" aria-label="Deformada por cortante"></svg><figcaption><b>Deformada.</b> La cara derecha se desliza hacia abajo y el ángulo recto cambia en γ.</figcaption></figure>
+      <figure style="--w:232"><svg data-th="t4" viewBox="8 0 232 168" role="img" aria-label="Sección de ancho b y canto h con la distribución de tensiones tangenciales"></svg><figcaption><b>Tensiones.</b> b es el ancho de la sección y h su canto. τ vale cero en los bordes de arriba y abajo, y es máxima en la fibra neutra.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <dt>Tensiones</dt><dd>Tangenciales, por la fórmula de Collignon: <span class="f">τ = T·m<sub>z</sub>* / (b·I<sub>z</sub>)</span>, con m<sub>z</sub>* el momento estático, b el ancho de la sección a esa altura e I<sub>z</sub> el <a href="#inercia">momento de inercia</a>. En una sección rectangular, <span class="f">τ<sub>máx</sub> = 1,5·T / A</span>.</dd>
+      <dt>Deformación</dt><dd>Distorsión <span class="f">γ = τ / G</span>. En vigas esbeltas, su flecha es despreciable frente a la del flector.</dd>
+      <dt>En un puente</dt><dd>Es mayor junto a los apoyos. Lo resisten sobre todo las almas (las chapas o paredes verticales) de vigas y cajones.</dd>
+    </dl>
+  <p class="meta">Notación y signos según los apuntes de Resistencia de Materiales (UPM). <a href="#esfuerzos">Cómo se lee un diagrama</a></p><p class="teo"><b>Dónde se ve</b> <a href="#parte">El tablero del puente</a> <a href="#gr-esfuerzos">Las diagonales de la grúa</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#axil"><span>Anterior</span>Axil</a><a href="#flector"><span>Siguiente</span>Momento flector</a></nav>
+</article>
+<article class="pag" id="p-flector" data-z="teoria" data-g="esfuerzos" data-t="Momento flector (Mf)" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#esfuerzos">Esfuerzos</a></p><h1>Momento flector (M<sub>f</sub>)</h1><p>Es el momento interno que curva la barra: comprime unas fibras y tracciona las del otro lado.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
+    <div class="figs">
+      <figure style="--w:90"><svg data-th="m1" viewBox="0 0 90 168" role="img" aria-label="Criterio de signos del flector"></svg><figcaption><b>Signo.</b> Positivo si tracciona la fibra inferior.</figcaption></figure>
+      <figure style="--w:240"><svg data-th="m2" viewBox="0 0 240 168" role="img" aria-label="Viga biapoyada de longitud L con carga q y su diagrama de flector"></svg><figcaption><b>Diagrama.</b> La misma viga de longitud L con carga q: parábola con máximo qL²/8 en el centro. Aquí el positivo se dibuja hacia arriba, en el lado comprimido. Muchos libros en España lo dibujan en el lado que se estira: los valores son los mismos.</figcaption></figure>
+      <figure style="--w:341"><svg data-th="m4" viewBox="20 6 394 194" role="img" aria-label="Barra cortada vista de lado con sus tensiones y la sección de frente"></svg><figcaption><b>Tensiones, con M &gt; 0.</b> A la izquierda, la barra vista de lado y cortada: las flechas son las tensiones en la cara del corte. A la derecha, esa misma cara vista de frente, con el mismo canto h. Cuanto más lejos de la fibra neutra, mayor es la tensión.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <dt>Tensiones</dt><dd>Normales, lineales en el canto (ley de Navier): <span class="f">σ = −M<sub>z</sub>·y / I<sub>z</sub></span>, donde y es la altura desde la fibra neutra (positiva hacia arriba) e I<sub>z</sub> el <a href="#inercia">momento de inercia</a>. El signo menos sale porque con M &gt; 0 la parte de arriba se comprime. Máximas en las fibras extremas: <span class="f">σ<sub>máx</sub> = M / W<sub>z</sub></span>.</dd>
+      <dt>En un puente</dt><dd>Es lo que más trabaja en los tableros: positivo en el centro de cada vano y negativo sobre las pilas de una viga continua o en el arranque de un voladizo. Por eso los cantos (alturas de la sección) crecen donde el flector es mayor.</dd>
+    </dl>
+    <h4>Cómo se deforma, paso a paso</h4>
+    <div class="figs">
+      <figure style="--w:200"><svg data-th="m5" viewBox="20 0 200 168" role="img" aria-label="Curvatura de una barra flectada"></svg><figcaption><b>Curvatura.</b> Un trozo de barra doblado es un arco de circunferencia de radio ρ.</figcaption></figure>
+      <figure style="--w:240"><svg data-th="m6" viewBox="0 0 240 168" role="img" aria-label="Elástica y flecha de una viga biapoyada"></svg><figcaption><b>Elástica y flecha.</b> y(x) es lo que se mueve cada punto; f, el máximo, en el centro.</figcaption></figure>
+    </div>
+    <ol class="pasos">
+      <li><b>Curvatura: cuánto se dobla en cada punto.</b> <span class="f">1/ρ = M / (E·I)</span><br>ρ es el radio del arco que forma la barra. Si se dobla mucho, el radio es pequeño y 1/ρ es grande. Más momento M, más curvatura; más E·I, menos. A E·I se le llama rigidez a flexión: junta el material (E) y la forma de la sección (I).</li>
+      <li><b>Elástica: la forma de toda la viga doblada.</b> <span class="f">E·I<sub>z</sub>·y″ = M<sub>z</sub></span><br>y(x) es el desplazamiento vertical de cada punto x de la viga. y″ es su segunda derivada, que con desplazamientos pequeños es prácticamente la curvatura; así que es la misma fórmula de antes. Se conoce M en cada punto y se integra dos veces: la primera da el giro y′ y la segunda, el desplazamiento y. Las dos constantes que aparecen salen de los apoyos, donde la viga no puede bajar (y = 0).</li>
+      <li><b>Flecha: lo máximo que baja.</b> <span class="f">f = 5·q·L⁴ / (384·E·I)</span><br>Es el resultado de esa integración en el centro de una viga con dos apoyos y carga repartida q; con otros apoyos o cargas cambia la fórmula. Lo importante es que L va elevada a 4: con el doble de longitud, la viga baja 16 veces más.</li>
+    </ol>
+    <p class="ej"><b>Ejemplo.</b> Viga de acero con L = 10 m, q = 10 kN/m, E = 210 GPa e I = 20 000 cm⁴. El momento máximo es 10·10²/8 = 125 kN·m; el radio de curvatura en el centro, 336 m; y la flecha, 31 mm. La viga se dobla tan poco que a simple vista parece recta.</p>
+  <p class="meta">Notación y signos según los apuntes de Resistencia de Materiales (UPM). <a href="#esfuerzos">Cómo se lee un diagrama</a></p><p class="teo"><b>Dónde se ve</b> <a href="#nave">Los pórticos de la nave</a> <a href="#gruas">La pluma y el mástil de la grúa</a> <a href="#parte">El tablero del puente</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cortante"><span>Anterior</span>Cortante</a><a href="#torsor"><span>Siguiente</span>Momento torsor</a></nav>
+</article>
+<article class="pag" id="p-torsor" data-z="teoria" data-g="esfuerzos" data-t="Momento torsor (Mt)" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#esfuerzos">Esfuerzos</a></p><h1>Momento torsor (M<sub>t</sub>)</h1><p>Es el momento interno alrededor del eje de la barra. Retuerce la barra: cada sección gira un poco respecto a la anterior.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
+    <div class="figs">
+      <figure style="--w:120"><svg data-th="q1" viewBox="0 0 120 168" role="img" aria-label="Criterio de signos del torsor"></svg><figcaption><b>Signo.</b> Doble flecha, positiva si sale de la cara. En rojo, el giro (regla de la mano derecha).</figcaption></figure>
+      <figure style="--w:240"><svg data-th="q2" viewBox="0 0 240 168" role="img" aria-label="Diagrama de torsor de un voladizo"></svg><figcaption><b>Diagrama.</b> Barra empotrada con un par M<sub>t</sub> en el extremo: torsor constante.</figcaption></figure>
+      <figure style="--w:240"><svg data-th="q3" viewBox="10 10 230 161" role="img" aria-label="Deformada por torsor"></svg><figcaption><b>Deformada.</b> Una línea recta de la superficie pasa a ser una hélice; el extremo gira Δθ.</figcaption></figure>
+      <figure style="--w:148"><svg data-th="q4" viewBox="28 6 196 222" role="img" aria-label="Tensiones tangenciales en una sección circular"></svg><figcaption><b>Tensiones.</b> La sección vista de frente. Las flechas son perpendiculares al radio: cero en el centro y máximas en el borde.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <dt>Tensiones</dt><dd>Tangenciales. En sección circular crecen con el radio: <span class="f">τ = M<sub>t</sub>·r / I<sub>0</sub></span>, <span class="f">τ<sub>máx</sub> = M<sub>t</sub> / W<sub>t</sub></span>. En una sección cerrada de pared delgada (un cajón), fórmula de Bredt: <span class="f">τ = M<sub>t</sub> / (2·Ω·e)</span>, con Ω el área encerrada por la línea media y e el espesor.</dd>
+      <dt>Deformación</dt><dd>Giro <span class="f">Δθ = ∫ M<sub>t</sub> / (G·I<sub>0</sub>) dx</span>; en secciones no circulares se usa la inercia torsional I<sub>t</sub> y la sección alabea (deja de ser plana).</dd>
+      <dt>En un puente</dt><dd>Aparece en tableros curvos en planta (como una glorieta elevada) y con cargas descentradas (un solo carril lleno). Por eso muchos tableros son cajones cerrados: a igualdad de material, su rigidez a torsión es muchísimo mayor que la de un perfil abierto.</dd>
+    </dl>
+  <p class="meta">Notación y signos según los apuntes de Resistencia de Materiales (UPM). <a href="#esfuerzos">Cómo se lee un diagrama</a></p><p class="teo"><b>Dónde se ve</b> <a href="#gr-esfuerzos">El mástil de la grúa al girar</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#flector"><span>Anterior</span>Momento flector</a><a href="#inercia"><span>Siguiente</span>Momento de inercia</a></nav>
+</article>
+<article class="pag" id="p-inercia" data-z="teoria" data-g="esfuerzos" data-t="Momento de inercia (I)" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#esfuerzos">Esfuerzos</a></p><h1>Momento de inercia (I)</h1><p>El momento de inercia mide cuánto se opone una sección a girar, es decir, a que la barra se doble. No depende del material ni de la carga, solo de la forma de la sección. Cada trocito de área cuenta multiplicado por su distancia al eje <b>al cuadrado</b>, así que el material alejado del eje ayuda mucho más que el que está cerca.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:132"><svg data-th="i1" viewBox="0 0 132 168" role="img" aria-label="Sección: Rectángulo de canto"></svg><figcaption><b>Rectángulo de canto.</b><br>b·h³ / 12</figcaption></figure>
       <figure style="--w:132"><svg data-th="i2" viewBox="0 0 132 168" role="img" aria-label="Sección: Rectángulo tumbado"></svg><figcaption><b>Rectángulo tumbado.</b><br>b·h³ / 12</figcaption></figure>
@@ -172,101 +398,22 @@
       <dt>W<sub>z</sub></dt><dd>Módulo resistente: la inercia dividida entre la distancia a la fibra más alejada, <span class="f">W<sub>z</sub> = I<sub>z</sub> / y<sub>máx</sub></span>.</dd>
       <dt>I<sub>0</sub></dt><dd>Inercia polar: la misma idea, pero midiendo la distancia r al centro. Se usa en torsión. En un círculo macizo de radio R, <span class="f">I<sub>0</sub> = π·R⁴ / 2</span>.</dd>
     </dl>
-  </article>
-
-  <article class="esf" id="e-n">
-    <h3 id="esfuerzos-3">1. Axil (N)</h3>
-    <p>Es la fuerza interna a lo largo del eje de la barra. Estira o encoge la barra sin curvarla.</p>
-    <div class="figs">
-      <figure style="--w:90"><svg data-th="n1" viewBox="0 0 90 168" role="img" aria-label="Criterio de signos del axil"></svg><figcaption><b>Signo.</b> Positivo si las flechas salen.</figcaption></figure>
-      <figure style="--w:240"><svg data-th="n2" viewBox="0 0 240 168" role="img" aria-label="Diagrama de axil de una barra traccionada"></svg><figcaption><b>Diagrama.</b> Barra empotrada de longitud L con una fuerza P hacia fuera: N = +P en toda la barra.</figcaption></figure>
-      <figure style="--w:220"><svg data-th="n3" viewBox="10 0 220 168" role="img" aria-label="Deformada por axil"></svg><figcaption><b>Deformada.</b> La barra se alarga δ y adelgaza un poco. Las secciones siguen planas.</figcaption></figure>
-      <figure style="--w:212"><svg data-th="n4" viewBox="10 0 212 168" role="img" aria-label="Tensiones por axil"></svg><figcaption><b>Tensiones.</b> Se reparten por igual en toda la sección.</figcaption></figure>
-    </div>
-    <dl class="facts">
-      <dt>Tensiones</dt><dd>Normales e iguales en toda la sección: <span class="f">σ = N / A</span>.</dd>
-      <dt>Deformación</dt><dd>Alargamiento <span class="f">δ = ∫ N / (E·A) dx</span>; con N, E y A constantes, <span class="f">δ = N·L / (E·A)</span>.</dd>
-      <dt>En un puente</dt><dd>Tirantes y péndolas trabajan a tracción; pilonos, pilas y arcos, a compresión. Una pieza esbelta comprimida puede pandear antes de agotar el material: carga crítica de Euler <span class="f">P<sub>cr</sub> = π²·E·I / L<sub>p</sub>²</span>.</dd>
-    </dl>
-  </article>
-
-  <article class="esf" id="e-t">
-    <h3 id="esfuerzos-4">2. Cortante (T)</h3>
-    <p>Es la fuerza interna perpendicular al eje, contenida en la sección. Tiende a deslizar una sección respecto a la siguiente.</p>
-    <div class="figs">
-      <figure style="--w:90"><svg data-th="t1" viewBox="0 0 90 168" role="img" aria-label="Criterio de signos del cortante"></svg><figcaption><b>Signo.</b> Positivo si la cara izquierda sube.</figcaption></figure>
-      <figure style="--w:240"><svg data-th="t2" viewBox="0 0 240 168" role="img" aria-label="Viga biapoyada de longitud L con carga q y su diagrama de cortante"></svg><figcaption><b>Diagrama.</b> Viga de longitud L sobre dos apoyos, con una carga repartida q (kN por metro): recta de +qL/2 a −qL/2.</figcaption></figure>
-      <figure style="--w:170"><svg data-th="t3" viewBox="28 0 170 168" role="img" aria-label="Deformada por cortante"></svg><figcaption><b>Deformada.</b> La cara derecha se desliza hacia abajo y el ángulo recto cambia en γ.</figcaption></figure>
-      <figure style="--w:232"><svg data-th="t4" viewBox="8 0 232 168" role="img" aria-label="Sección de ancho b y canto h con la distribución de tensiones tangenciales"></svg><figcaption><b>Tensiones.</b> b es el ancho de la sección y h su canto. τ vale cero en los bordes de arriba y abajo, y es máxima en la fibra neutra.</figcaption></figure>
-    </div>
-    <dl class="facts">
-      <dt>Tensiones</dt><dd>Tangenciales, por la fórmula de Collignon: <span class="f">τ = T·m<sub>z</sub>* / (b·I<sub>z</sub>)</span>, con m<sub>z</sub>* el momento estático, b el ancho de la sección a esa altura e I<sub>z</sub> el <a href="#e-i">momento de inercia</a>. En una sección rectangular, <span class="f">τ<sub>máx</sub> = 1,5·T / A</span>.</dd>
-      <dt>Deformación</dt><dd>Distorsión <span class="f">γ = τ / G</span>. En vigas esbeltas, su flecha es despreciable frente a la del flector.</dd>
-      <dt>En un puente</dt><dd>Es mayor junto a los apoyos. Lo resisten sobre todo las almas (las chapas o paredes verticales) de vigas y cajones.</dd>
-    </dl>
-  </article>
-
-  <article class="esf" id="e-m">
-    <h3 id="esfuerzos-5">3. Momento flector (M<sub>f</sub>)</h3>
-    <p>Es el momento interno que curva la barra: comprime unas fibras y tracciona las del otro lado.</p>
-    <div class="figs">
-      <figure style="--w:90"><svg data-th="m1" viewBox="0 0 90 168" role="img" aria-label="Criterio de signos del flector"></svg><figcaption><b>Signo.</b> Positivo si tracciona la fibra inferior.</figcaption></figure>
-      <figure style="--w:240"><svg data-th="m2" viewBox="0 0 240 168" role="img" aria-label="Viga biapoyada de longitud L con carga q y su diagrama de flector"></svg><figcaption><b>Diagrama.</b> La misma viga de longitud L con carga q: parábola con máximo qL²/8 en el centro. Aquí el positivo se dibuja hacia arriba, en el lado comprimido. Muchos libros en España lo dibujan en el lado que se estira: los valores son los mismos.</figcaption></figure>
-      <figure style="--w:341"><svg data-th="m4" viewBox="20 6 394 194" role="img" aria-label="Barra cortada vista de lado con sus tensiones y la sección de frente"></svg><figcaption><b>Tensiones, con M &gt; 0.</b> A la izquierda, la barra vista de lado y cortada: las flechas son las tensiones en la cara del corte. A la derecha, esa misma cara vista de frente, con el mismo canto h. Cuanto más lejos de la fibra neutra, mayor es la tensión.</figcaption></figure>
-    </div>
-    <dl class="facts">
-      <dt>Tensiones</dt><dd>Normales, lineales en el canto (ley de Navier): <span class="f">σ = −M<sub>z</sub>·y / I<sub>z</sub></span>, donde y es la altura desde la fibra neutra (positiva hacia arriba) e I<sub>z</sub> el <a href="#e-i">momento de inercia</a>. El signo menos sale porque con M &gt; 0 la parte de arriba se comprime. Máximas en las fibras extremas: <span class="f">σ<sub>máx</sub> = M / W<sub>z</sub></span>.</dd>
-      <dt>En un puente</dt><dd>Es lo que más trabaja en los tableros: positivo en el centro de cada vano y negativo sobre las pilas de una viga continua o en el arranque de un voladizo. Por eso los cantos (alturas de la sección) crecen donde el flector es mayor.</dd>
-    </dl>
-    <h4>Cómo se deforma, paso a paso</h4>
-    <div class="figs">
-      <figure style="--w:200"><svg data-th="m5" viewBox="20 0 200 168" role="img" aria-label="Curvatura de una barra flectada"></svg><figcaption><b>Curvatura.</b> Un trozo de barra doblado es un arco de circunferencia de radio ρ.</figcaption></figure>
-      <figure style="--w:240"><svg data-th="m6" viewBox="0 0 240 168" role="img" aria-label="Elástica y flecha de una viga biapoyada"></svg><figcaption><b>Elástica y flecha.</b> y(x) es lo que se mueve cada punto; f, el máximo, en el centro.</figcaption></figure>
-    </div>
-    <ol class="pasos">
-      <li><b>Curvatura: cuánto se dobla en cada punto.</b> <span class="f">1/ρ = M / (E·I)</span><br>ρ es el radio del arco que forma la barra. Si se dobla mucho, el radio es pequeño y 1/ρ es grande. Más momento M, más curvatura; más E·I, menos. A E·I se le llama rigidez a flexión: junta el material (E) y la forma de la sección (I).</li>
-      <li><b>Elástica: la forma de toda la viga doblada.</b> <span class="f">E·I<sub>z</sub>·y″ = M<sub>z</sub></span><br>y(x) es el desplazamiento vertical de cada punto x de la viga. y″ es su segunda derivada, que con desplazamientos pequeños es prácticamente la curvatura; así que es la misma fórmula de antes. Se conoce M en cada punto y se integra dos veces: la primera da el giro y′ y la segunda, el desplazamiento y. Las dos constantes que aparecen salen de los apoyos, donde la viga no puede bajar (y = 0).</li>
-      <li><b>Flecha: lo máximo que baja.</b> <span class="f">f = 5·q·L⁴ / (384·E·I)</span><br>Es el resultado de esa integración en el centro de una viga con dos apoyos y carga repartida q; con otros apoyos o cargas cambia la fórmula. Lo importante es que L va elevada a 4: con el doble de longitud, la viga baja 16 veces más.</li>
-    </ol>
-    <p class="ej"><b>Ejemplo.</b> Viga de acero con L = 10 m, q = 10 kN/m, E = 210 GPa e I = 20 000 cm⁴. El momento máximo es 10·10²/8 = 125 kN·m; el radio de curvatura en el centro, 336 m; y la flecha, 31 mm. La viga se dobla tan poco que a simple vista parece recta.</p>
-  </article>
-
-  <article class="esf" id="e-mt">
-    <h3 id="esfuerzos-6">4. Momento torsor (M<sub>t</sub>)</h3>
-    <p>Es el momento interno alrededor del eje de la barra. Retuerce la barra: cada sección gira un poco respecto a la anterior.</p>
-    <div class="figs">
-      <figure style="--w:120"><svg data-th="q1" viewBox="0 0 120 168" role="img" aria-label="Criterio de signos del torsor"></svg><figcaption><b>Signo.</b> Doble flecha, positiva si sale de la cara. En rojo, el giro (regla de la mano derecha).</figcaption></figure>
-      <figure style="--w:240"><svg data-th="q2" viewBox="0 0 240 168" role="img" aria-label="Diagrama de torsor de un voladizo"></svg><figcaption><b>Diagrama.</b> Barra empotrada con un par M<sub>t</sub> en el extremo: torsor constante.</figcaption></figure>
-      <figure style="--w:240"><svg data-th="q3" viewBox="10 10 230 161" role="img" aria-label="Deformada por torsor"></svg><figcaption><b>Deformada.</b> Una línea recta de la superficie pasa a ser una hélice; el extremo gira Δθ.</figcaption></figure>
-      <figure style="--w:148"><svg data-th="q4" viewBox="28 6 196 222" role="img" aria-label="Tensiones tangenciales en una sección circular"></svg><figcaption><b>Tensiones.</b> La sección vista de frente. Las flechas son perpendiculares al radio: cero en el centro y máximas en el borde.</figcaption></figure>
-    </div>
-    <dl class="facts">
-      <dt>Tensiones</dt><dd>Tangenciales. En sección circular crecen con el radio: <span class="f">τ = M<sub>t</sub>·r / I<sub>0</sub></span>, <span class="f">τ<sub>máx</sub> = M<sub>t</sub> / W<sub>t</sub></span>. En una sección cerrada de pared delgada (un cajón), fórmula de Bredt: <span class="f">τ = M<sub>t</sub> / (2·Ω·e)</span>, con Ω el área encerrada por la línea media y e el espesor.</dd>
-      <dt>Deformación</dt><dd>Giro <span class="f">Δθ = ∫ M<sub>t</sub> / (G·I<sub>0</sub>) dx</span>; en secciones no circulares se usa la inercia torsional I<sub>t</sub> y la sección alabea (deja de ser plana).</dd>
-      <dt>En un puente</dt><dd>Aparece en tableros curvos en planta (como una glorieta elevada) y con cargas descentradas (un solo carril lleno). Por eso muchos tableros son cajones cerrados: a igualdad de material, su rigidez a torsión es muchísimo mayor que la de un perfil abierto.</dd>
-    </dl>
-  </article>
-
-  <h3 id="esfuerzos-7">Resumen</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Esfuerzo</th><th>Tensión que crea</th><th>Fórmula de tensión</th><th>Deformación</th><th>Fórmula de deformación</th></tr></thead><tbody>
-    <tr><td>Axil N</td><td>Normal, uniforme</td><td>σ = N/A</td><td>Alargamiento</td><td>δ = ∫ N/(EA) dx</td></tr>
-    <tr><td>Cortante T</td><td>Tangencial, máxima en la fibra neutra</td><td>τ = T·m<sub>z</sub>*/(b·I<sub>z</sub>)</td><td>Distorsión (casi siempre despreciable)</td><td>γ = τ/G</td></tr>
-    <tr><td>Flector M<sub>f</sub></td><td>Normal, lineal en el canto</td><td>σ = −M<sub>z</sub>·y/I<sub>z</sub></td><td>Curvatura (flecha)</td><td>E·I<sub>z</sub>·y″ = M<sub>z</sub></td></tr>
-    <tr><td>Torsor M<sub>t</sub></td><td>Tangencial, crece con el radio</td><td>τ = M<sub>t</sub>·r/I<sub>0</sub></td><td>Giro de las secciones</td><td>Δθ = ∫ M<sub>t</sub>/(G·I<sub>0</sub>) dx</td></tr>
-  </tbody></table></div>
-  <p class="meta">Notación y criterio de signos según los apuntes de Resistencia de Materiales (UPM): módulos I (torsión), II (cortante), VI (esfuerzos y diagramas), VII (esfuerzo normal) y VIII (momento flector). Textos y dibujos propios.</p>
-</div>
-<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#puente"><span>Anterior</span>El puente</a><a href="#celosias"><span>Siguiente</span>Barras en diagonal</a></nav>
+  <p class="meta">Notación y signos según los apuntes de Resistencia de Materiales (UPM). <a href="#esfuerzos">Cómo se lee un diagrama</a></p><p class="teo"><b>Dónde se ve</b> <a href="#parte">Las secciones del puente</a> <a href="#celosias">Los tubos y pletinas del marco</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#torsor"><span>Anterior</span>Momento torsor</a><a href="#estructuras"><span>Siguiente</span>Estructuras</a></nav>
 </article>
-<article class="pag" id="p-celosias" data-z="estructuras" data-t="Por qué hay barras en diagonal" hidden>
-<header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>Por qué hay barras en diagonal</h1><p>Celosías y arriostramientos: grúas, naves industriales, andamios y estanterías.</p></div><svg data-arte="celosias" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#celosias-1">Prueba distintos arriostramientos</a><a href="#celosias-2">Dos nombres para dos usos</a><a href="#celosias-3">Celosías: cada barra, solo a axil</a><a href="#celosias-4">En una nave industrial</a><a href="#celosias-5">La otra razón: el pandeo</a><a href="#celosias-6">¿Qué ángulo conviene?</a><a href="#celosias-7">Fuentes</a></div></nav>
-<div class="wrap cuerpo th">
+<article class="pag" id="p-estructuras" data-z="teoria" data-g="estructuras" data-t="Estructuras" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a></p><h1>Estructuras</h1><p>La teoría que vale para cualquier estructura que tenga que soportar cargas: un puente, una nave, una grúa o una estantería.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th"><p class="lead">Una estructura es el conjunto de piezas que recibe las cargas y las transmite a la <a href="#cimentaciones">cimentación</a>. Aquí está cómo se disponen esas piezas, cómo se unen, de qué formas fallan y cómo se calculan.</p><div class="mos dos"><a class="pan r2" href="#celosias"><h2>Barras en diagonal</h2><p>Celosías y arriostramientos: grúas, naves industriales, andamios y estanterías.</p><svg class="arte" data-arte="celosias" data-c="#fff" aria-hidden="true"></svg></a><a class="pan r2" href="#pandeo"><h2>El pandeo</h2><p>Por qué una barra fina comprimida se dobla antes de agotar el acero.</p><svg class="arte" data-arte="pandeo" data-c="#fff" aria-hidden="true"></svg></a><a class="pan r2" href="#pies"><h2>Pies de pilar</h2><p>Articulado o empotrado, y dónde van los pernos.</p><svg class="arte" data-arte="pies" data-c="#fff" aria-hidden="true"></svg></a><a class="pan r2" href="#grua-teoria"><h2>La grúa por dentro</h2><p>Qué esfuerzo aguanta cada parte y qué hace el viento.</p><svg class="arte" data-arte="grua" data-c="#fff" aria-hidden="true"></svg></a><a class="pan r2" href="#fatiga"><h2>La fatiga</h2><p>Por qué una pieza se parte con cargas pequeñas si se repiten muchas veces.</p><svg class="arte" data-arte="fatiga" data-c="#fff" aria-hidden="true"></svg></a><a class="pan r2" href="#metodo"><h2>El método de la rigidez</h2><p>Cómo calcula un ordenador una estructura, y qué hace ANSYS.</p><svg class="arte" data-arte="metodo" data-c="#fff" aria-hidden="true"></svg></a></div></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#inercia"><span>Anterior</span>Momento de inercia</a><a href="#celosias"><span>Siguiente</span>Celosías y arriostramientos</a></nav>
+</article>
+<article class="pag" id="p-celosias" data-z="teoria" data-g="estructuras" data-t="Por qué hay barras en diagonal" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#estructuras">Estructuras</a></p><h1>Por qué hay barras en diagonal</h1><p>Celosías y arriostramientos: grúas, naves industriales, andamios y estanterías.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <p class="lead">Porque un cuadrado articulado se deforma y un triángulo no. Cada diagonal convierte un cuadrado en dos triángulos, y a partir de ahí la estructura ya no puede cambiar de forma sin estirar o acortar alguna barra. Y una barra de acero es mucho más rígida a axil que a flexión.</p>
     <div class="figs">
       <figure style="--w:492"><svg data-th="cim-b1" viewBox="0 0 492 164" role="img" aria-label="Un cuadrado de bisagras se deforma; con diagonal o en triángulo, no"></svg><figcaption><b>La idea entera.</b> Las esquinas son bisagras. El triángulo es la forma rígida más sencilla que se puede hacer con barras.</figcaption></figure>
     </div>
-    <h3 id="celosias-1">Prueba distintos arriostramientos</h3>
+    <h3 id="celosias-1">Prueba distintos arriostramientos</h3><p class="teo"><b>Teoría de esta figura</b> <a href="#axil">Axil</a> <a href="#pandeo">El pandeo</a> <a href="#inercia">Momento de inercia</a> <a href="#cel-viento">Del viento a la fuerza</a></p>
     <p>Los dos pilares están <b>articulados</b> en el suelo, no empotrados: pueden girar sobre su pie. Las uniones de arriba también giran, salvo en «Esquinas rígidas». Así, lo único que impide que el marco se pliegue es la diagonal. Quítala con viento y tendrás unos segundos para volver a ponerla.</p>
     <p>Elige también qué barra es la diagonal. Estirada, casi da igual la forma. Comprimida puede <b>pandear</b>, y entonces la forma lo decide todo: con el mismo acero, un tubo aguanta casi 100 veces más que una pletina.</p>
     <div class="sim" id="cel-sim"></div>
@@ -312,7 +459,7 @@
     </div>
     <p class="meta">¿Por qué no se cambian? Un cable comprimido se afloja y no sujeta nada. La madera sí puede trabajar a tracción, pero entonces todo el esfuerzo pasa por los clavos o tornillos de las puntas, que se van aflojando. Comprimida, se apoya directamente en los travesaños.</p>
     <h3 id="celosias-3">Celosías: cada barra, solo a axil</h3>
-    <p>Si las cargas llegan a los nudos, las barras de una celosía no se doblan: solo se estiran o se acortan. Es la forma más barata de usar el material, porque en <a href="#e-n">axil</a> toda la sección trabaja igual. Los cordones de arriba y abajo hacen el papel del <a href="#e-m">flector</a>, y las diagonales, el del <a href="#e-t">cortante</a>.</p>
+    <p>Si las cargas llegan a los nudos, las barras de una celosía no se doblan: solo se estiran o se acortan. Es la forma más barata de usar el material, porque en <a href="#axil">axil</a> toda la sección trabaja igual. Los cordones de arriba y abajo hacen el papel del <a href="#flector">flector</a>, y las diagonales, el del <a href="#cortante">cortante</a>.</p>
     <div class="figs">
       <figure style="--w:300"><svg data-th="cim-b4" viewBox="0 0 300 148" role="img" aria-label="Celosía Pratt con sus axiles"></svg><figcaption><b>Pratt.</b> Diagonales a tracción y montantes (los verticales) a compresión. Buena en acero: lo comprimido es lo más corto, que pandea menos.</figcaption></figure>
       <figure style="--w:300"><svg data-th="cim-b5" viewBox="0 0 300 148" role="img" aria-label="Celosía Howe con sus axiles"></svg><figcaption><b>Howe.</b> Al revés: diagonales a compresión. Típica en madera, que se une mejor comprimida.</figcaption></figure>
@@ -327,14 +474,7 @@
       <p>Las cruces sirven además durante el montaje, cuando todavía no hay paredes y la nave es más vulnerable al viento.</p>
       <p><a class="btn" href="#nave">Monta tu nave y prueba</a></p></div>
     </div>
-    <h3 id="celosias-5">La otra razón: el pandeo</h3>
-    <div class="figs">
-      <figure style="--w:250"><svg data-th="cim-b8" viewBox="0 0 250 160" role="img" aria-label="Un pilar sujeto a media altura aguanta cuatro veces más"></svg><figcaption><b>Sujetar a media altura.</b> Si no puede moverse en el centro, el pilar aguanta 4 veces más antes de pandear.</figcaption></figure>
-      <div class="ejm"><p>Aprieta una regla de plástico por las puntas: se dobla de repente hacia un lado. Eso es el pandeo. Ahora sujétala por el centro con un dedo: cuesta mucho más.</p>
-      <p>La carga crítica de Euler es <span class="f">P<sub>cr</sub> = π²·E·I / L²</span>. La longitud va al cuadrado: con la mitad de longitud libre, cuatro veces más carga. Y el dedo casi no hace fuerza: las barras que arriostran pueden ser finas.</p>
-      <p>En el mástil de una grúa pasa lo mismo: las diagonales sujetan cada cordón en muchos puntos de su altura, y por eso puede ser tan delgado y tan alto.</p></div>
-    </div>
-    <h3 id="celosias-6">¿Qué ángulo conviene?</h3>
+    <h3 id="celosias-5">La otra razón: el pandeo</h3><p>Las diagonales también sujetan a las barras comprimidas en varios puntos de su longitud. Un pilar sujeto a media altura aguanta 4 veces más antes de doblarse hacia un lado. <a href="#pandeo">Qué es el pandeo y de qué depende</a></p><h3 id="celosias-6">¿Qué ángulo conviene?</h3>
     <p>Cerca de 45°, y normalmente entre 30° y 60°. En los tres marcos el viento empuja con 10 kN y la altura es de 5 m. Solo cambia el ángulo θ de la diagonal con la horizontal.</p>
     <div class="figs">
       <figure style="--w:416"><svg data-th="cim-b14" viewBox="0 0 416 174" role="img" aria-label="La misma fuerza con la diagonal a 20, 45 y 70 grados: 10,6 kN y 14,6 m; 14,1 kN y 7,1 m; 29,2 kN y 5,3 m"></svg><figcaption><b>Misma fuerza, tres ángulos.</b> Debajo de cada ángulo, el axil de la diagonal y su longitud.</figcaption></figure>
@@ -362,28 +502,30 @@
       <li>Código Técnico de la Edificación, DB SE-AE. <a href="https://normatia.com/es/normativa/cte-db-se/ae-2009/3-acciones-variables/" target="_blank" rel="noopener"><i>Acciones variables</i></a>. Presión y succión del viento, tabla 3.5.</li>
     </ol>
     <p class="meta">Textos, dibujos y cálculos propios. Los demás ejemplos cotidianos no salen de estas fuentes.</p>
-</div>
-<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#esfuerzos"><span>Anterior</span>Los 4 esfuerzos</a><a href="#nave"><span>Siguiente</span>Monta una nave</a></nav>
+<p class="teo"><b>Dónde se ve</b> <a href="#nave">La nave</a> <a href="#gruas">La grúa</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#estructuras"><span>Anterior</span>Estructuras</a><a href="#pandeo"><span>Siguiente</span>El pandeo</a></nav>
 </article>
-<article class="pag" id="p-nave" data-z="estructuras" data-t="Monta una nave industrial" hidden>
-<header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>Monta una nave industrial</h1><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p></div><svg data-arte="nave" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-sim">La nave interactiva</a><a href="#nave-1">Qué hace cada pieza</a><a href="#nave-pie">El pie del pilar: articulado o empotrado</a><a href="#nave-pernos">Los pernos: cerca o lejos del centro</a><a href="#nave-elegir">Cuál conviene según lo que busques</a><a href="#nave-5">Con qué datos se ha calculado</a><a href="#nave-6">Fuentes</a></div></nav>
-<div class="wrap cuerpo th">
-    <p class="lead">Una nave tiene que aguantar en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Prueba a quitar piezas para verlo.</p>
-    <div class="sim" id="nave-sim"></div>
-    <h3 id="nave-1">Qué hace cada pieza</h3>
-    <div class="piezas">
-    <figure><svg data-th="cim-b15" viewBox="0 0 410 304" role="img" aria-label="Nave básica con flechas que señalan el pórtico, la esquina rígida, las correas, las cruces en la cubierta, las cruces laterales y el tirante"></svg></figure>
-    <dl class="facts">
-      <dt>Pórtico</dt><dd>Dos pilares y dos dinteles (las vigas inclinadas del tejado). Es la estructura principal, que se repite cada pocos metros. Trabaja sobre todo a <a href="#e-m">flector</a>.</dd>
-      <dt>Esquina rígida</dt><dd>Pilar y dintel soldados o atornillados para que no giren entre sí. Como la escuadra de una balda: si se afloja, la balda se cae.</dd>
-      <dt>Correas</dt><dd>Las barras largas del tejado. Sostienen la chapa y, además, unen cada pórtico con el siguiente.</dd>
-      <dt>Cruces en la cubierta</dt><dd>Forman una <a href="#celosias">celosía</a> horizontal en el tejado, la viga contraviento. Recoge el viento de la fachada y lo transmite a los lados.</dd>
-      <dt>Cruces laterales</dt><dd>Reciben ese viento en el alero y lo bajan a la <a href="#cimentaciones">cimentación</a>.</dd>
-      <dt>Tirante</dt><dd>Une los dos aleros para que la nieve no los separe. Como la cadena que impide que se abra una escalera de tijera.</dd>
-    </dl>
+<article class="pag" id="p-pandeo" data-z="teoria" data-g="estructuras" data-t="El pandeo" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#estructuras">Estructuras</a></p><h1>El pandeo</h1><p>Una barra fina y comprimida se dobla hacia un lado mucho antes de agotar la resistencia del material.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th"><div class="figs">
+      <figure style="--w:250"><svg data-th="cim-b8" viewBox="0 0 250 160" role="img" aria-label="Un pilar sujeto a media altura aguanta cuatro veces más"></svg><figcaption><b>Sujetar a media altura.</b> Si no puede moverse en el centro, el pilar aguanta 4 veces más antes de pandear.</figcaption></figure>
+      <div class="ejm"><p>Aprieta una regla de plástico por las puntas: se dobla de repente hacia un lado. Eso es el pandeo. Ahora sujétala por el centro con un dedo: cuesta mucho más.</p>
+      <p>La carga crítica de Euler es <span class="f">P<sub>cr</sub> = π²·E·I / L²</span>. La longitud va al cuadrado: con la mitad de longitud libre, cuatro veces más carga. Y el dedo casi no hace fuerza: las barras que arriostran pueden ser finas.</p>
+      <p>En el mástil de una grúa pasa lo mismo: las diagonales sujetan cada cordón en muchos puntos de su altura, y por eso puede ser tan delgado y tan alto.</p></div>
     </div>
-    <h3 id="nave-pie">El pie del pilar: articulado o empotrado</h3>
+    <h3 id="pandeo-1">De qué depende</h3>
+<dl class="facts"><dt>La longitud (L)</dt><dd>Va al cuadrado: con el doble de longitud libre, la barra aguanta 4 veces menos.</dd>
+<dt>La sección (I)</dt><dd>Cuenta el <a href="#inercia">momento de inercia</a> menor, porque la barra se dobla por su lado débil. Por eso un tubo aguanta mucho más que una pletina con el mismo acero.</dd>
+<dt>El material (E)</dt><dd>Cuenta su rigidez, no su resistencia. Un acero más resistente no retrasa el pandeo de una barra esbelta, porque todos los aceros tienen casi la misma E.</dd>
+<dt>Los extremos</dt><dd>La L de la fórmula es la longitud de pandeo, L<sub>p</sub>. Con las dos puntas articuladas es la longitud de la barra. Con las dos empotradas, la mitad. En una ménsula, el doble.</dd>
+<dt>Barras reales</dt><dd>Ninguna es perfectamente recta, así que pandean un poco antes de lo que dice Euler. En un proyecto se usan las curvas de pandeo de la norma y coeficientes de seguridad.</dd></dl>
+<p><a class="btn" href="#celosias-1">Cambia el tubo por una pletina y pruébalo</a></p>
+<p class="meta">Fuentes: apuntes de Resistencia de Materiales (UPM), módulo V, y Código Técnico de la Edificación, DB SE-A. Dibujos propios.</p><p class="teo"><b>Dónde se ve</b> <a href="#celosias-1">La diagonal del marco</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#celosias"><span>Anterior</span>Celosías y arriostramientos</a><a href="#pies"><span>Siguiente</span>Pies de pilar y pernos</a></nav>
+</article>
+<article class="pag" id="p-pies" data-z="teoria" data-g="estructuras" data-t="Pies de pilar y pernos" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#estructuras">Estructuras</a></p><h1>Pies de pilar y pernos</h1><p>Cómo se une un pilar a su zapata: si puede girar o no, y qué cambia en la estructura.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th"><h3 id="nave-pie">El pie del pilar: articulado o empotrado</h3>
     <p>Un pilar puede unirse a la zapata de dos formas. Si el pie puede girar, es una unión <b>articulada</b> y a la zapata le llegan peso y empuje, pero no momento. Si no puede girar, está <b>empotrada</b> y le llegan las tres cosas.</p>
     <div class="figs">
       <figure style="--w:250"><svg data-th="cim-pa" viewBox="0 0 250 190" role="img" aria-label="Pórtico con pies articulados empujado por el viento"></svg><figcaption><b>Articulado.</b> El pilar gira abajo. La nave se desplaza más y la zapata es pequeña.</figcaption></figure>
@@ -401,36 +543,65 @@
       <tr><td>Montar rápido, mucha luz o ampliar después</td><td>Acero</td><td>Pesa poco para lo que aguanta y se atornilla.</td><td>Hay que protegerlo del fuego y del óxido.</td></tr>
       <tr><td>Aguantar mejor el fuego y los golpes, con poco mantenimiento</td><td>Hormigón</td><td>El hormigón protege las barras de dentro.</td><td>Pesa mucho más: hacen falta grúas y zapatas mayores.</td></tr>
     </tbody></table></div>
-    <p>Lo que no puede ser es que giren a la vez el pie y la esquina: sin nada rígido, el pórtico se pliega. Pruébalo quitando las esquinas rígidas con el pie articulado.</p>
-    <h3 id="nave-5">Con qué datos se ha calculado</h3>
-    <dl class="facts">
-      <dt>La nave</dt><dd>30 m de largo por 20 m de ancho, pórticos cada 6 m, pilares de 6 m y cumbrera a 8 m. Pilares de acero HEB 260 o de hormigón armado de 50 × 50 cm, dinteles IPE 400, cruces de angular L 60 × 6 y tirante de 30 mm. Son medidas razonables elegidas para el ejemplo, no una nave real.</dd>
-      <dt>El pilar de hormigón</dt><dd>Lleva 8 barras de 25 mm y se agota con unos 298 kN·m, algo más con peso encima. El HEB 260 se agota con unos 353. Se cuenta con la mitad de su rigidez, porque el hormigón se fisura. Aun así es casi el triple de rígido que el de acero. El dintel sigue siendo de acero y solo se apoya encima.</dd>
-      <dt>El pie</dt><dd>Se calcula perfecto: o gira libre o no gira nada. Uno real se queda en medio. En el de acero empotrado solo se sujeta el giro en el plano del pórtico, y en el de hormigón, en los dos.</dd>
-      <dt>Viento</dt><dd>Presión <span class="f">q = ½·ρ·v²</span>, con la densidad del aire ρ = 1,225 kg/m³, v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. El 70 % empuja una fachada y el resto (30 o 40 %) tira de la contraria.</dd>
-      <dt>Nieve</dt><dd>Carga vertical repartida, más 35 kg/m² de peso propio del tejado. Con menos de 30° de inclinación la norma cuenta toda la nieve, porque no resbala.</dd>
-      <dt>Lo que falta</dt><dd>La succión del viento sobre el tejado, que en una nave ligera puede levantarlo, la presión interior, el pandeo y los coeficientes de seguridad. Sirve para entender, no para construir.</dd>
-      <dt>Las caídas</dt><dd>La nave cae cuando le falta sujeción, cuando una sección se agota entera (rótula plástica) o cuando se parte el tirante. La caída sigue la física de barras que giran por su propio peso. Los segundos de aviso y el contagio de un pórtico al siguiente están simplificados.</dd>
-      <dt>El puente grúa</dt><dd>Solo se cuenta en la fatiga. La ménsula es un IPE 300 con la carga a 0,5 m del pilar y una soldadura de categoría 71. Se trabajan 250 días al año.</dd>
-      <dt>Comprobación</dt><dd>El mismo pórtico, resuelto aparte con el cálculo en 2D de esta web, da el mismo flector en la esquina: 137 kN·m con el peso propio y la nieve de Madrid.</dd>
-    </dl>
-    <h3 id="nave-6">Fuentes</h3>
-    <ol class="src">
-      <li>Código Técnico de la Edificación, DB SE-AE. <a href="https://normatia.com/es/normativa/cte-db-se/ae-2009/3-acciones-variables/" target="_blank" rel="noopener"><i>Acciones variables</i></a>. Viento, tabla 3.5, y nieve por ciudades, tabla 3.8. Los coeficientes de viento son los simplificados de edificios; para una nave real se usa el anejo D.</li>
-      <li>Celigüeta, J. T. Tecnun, Universidad de Navarra. <a href="https://dadun.unav.edu/bitstream/10171/57937/5/Dise%c3%b1o%20de%20estructuras%20-%20Tipos%20de%20estructuras%20industriales.pdf" target="_blank" rel="noopener"><i>Diseño de estructuras: tipos de estructuras industriales</i></a>. Función de cada pieza y límite de movimiento, altura / 150.</li>
-      <li>Universidad Politécnica de Cartagena. <a href="https://ocw.bib.upct.es/pluginfile.php/15203/mod_resource/content/8/Tema%2013.Apoyos%20y%20bases.pdf" target="_blank" rel="noopener"><i>Apoyos y bases</i></a>. Pies articulados y empotrados, pernos y cartelas.</li>
-      <li>Infosteel. <a href="https://infosteel.be/images/Steel-Buildings-in-Europe/SSB04/69" target="_blank" rel="noopener"><i>Steel Buildings in Europe, bases de pilares</i></a>. Posición de los pernos y coste de cada tipo.</li>
-      <li>ANDECE. <a href="https://www.andece.org/wp-content/uploads/2021/10/Guia-Tecnica-Estructuras-prefabricadas-de-hormigon-ANDECE.-V4.pdf" target="_blank" rel="noopener"><i>Guía técnica de estructuras prefabricadas de hormigón</i></a>. Cáliz, tamaños y ventajas.</li>
-      <li>Infosteel. <a href="https://www.infosteel.be/images/Steel-Buildings-in-Europe/SSB04/54" target="_blank" rel="noopener"><i>Steel Buildings in Europe, naves de una planta</i></a>. Cruces laterales y montaje.</li>
-      <li>Fundación MAPFRE. <a href="https://documentacion.fundacionmapfre.org/documentacion/es/media/group/1029014.do" target="_blank" rel="noopener"><i>Colapso de estructuras industriales sencillas</i></a>, de L. Rivero, <i>Gerencia de Riesgos y Seguros</i> 99, 2007. Casos reales, entre ellos el del tirante de Navarra.</li>
-    </ol>
-</div>
-<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#celosias"><span>Anterior</span>Barras en diagonal</a><a href="#metodo"><span>Siguiente</span>El método de la rigidez</a></nav>
+    <p>Lo que no puede ser es que giren a la vez el pie y la esquina: sin nada rígido, el pórtico se pliega. Pruébalo en <a href="#nave">la nave</a>, quitando las esquinas rígidas con el pie articulado.</p>
+    <h3 id="pies-fuentes">Fuentes</h3><ol class="src"><li>Universidad Politécnica de Cartagena. <a href="https://ocw.bib.upct.es/pluginfile.php/15203/mod_resource/content/8/Tema%2013.Apoyos%20y%20bases.pdf" target="_blank" rel="noopener"><i>Apoyos y bases</i></a>. Pies articulados y empotrados, pernos y cartelas.</li><li>Infosteel. <a href="https://infosteel.be/images/Steel-Buildings-in-Europe/SSB04/69" target="_blank" rel="noopener"><i>Steel Buildings in Europe, bases de pilares</i></a>. Posición de los pernos y coste de cada tipo.</li><li>ANDECE. <a href="https://www.andece.org/wp-content/uploads/2021/10/Guia-Tecnica-Estructuras-prefabricadas-de-hormigon-ANDECE.-V4.pdf" target="_blank" rel="noopener"><i>Guía técnica de estructuras prefabricadas de hormigón</i></a>. Cáliz, tamaños y ventajas.</li></ol><p class="teo"><b>Dónde se ve</b> <a href="#nave">La nave</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#pandeo"><span>Anterior</span>El pandeo</a><a href="#grua-teoria"><span>Siguiente</span>La grúa torre por dentro</a></nav>
 </article>
-<article class="pag" id="p-metodo" data-z="estructuras" data-t="Cómo se calcula: el método de la rigidez" hidden>
-<header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>Cómo se calcula: el método de la rigidez</h1><p>Cómo calcula un ordenador una estructura, y qué hace ANSYS.</p></div><svg data-arte="metodo" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#metodo-1">La idea: cada barra es un muelle</a><a href="#metodo-2">Los pasos</a><a href="#metodo-3">Un ejemplo que puedes hacer a mano</a><a href="#metodo-4">ANSYS hace lo mismo, con piezas más pequeñas</a></div></nav>
-<div class="wrap cuerpo th">
+<article class="pag" id="p-grua-teoria" data-z="teoria" data-g="estructuras" data-t="La grúa torre por dentro" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#estructuras">Estructuras</a></p><h1>La grúa torre por dentro</h1><p>Qué esfuerzo resiste cada parte y por qué, sin trabajar, se deja girar con el viento.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th"><h3 id="gr-esfuerzos">Qué esfuerzo aguanta cada parte</h3><p>Pluma, mástil y por qué son de celosía.</p>
+    <div class="figs">
+      <figure style="--w:250"><svg data-th="cim-g3" viewBox="0 0 250 172" role="img" aria-label="Pluma con el cordón de arriba traccionado y el de abajo comprimido"></svg><figcaption><b>La pluma es un voladizo.</b> Como una estantería sujeta solo por un lado: se estira por arriba y se comprime por abajo.</figcaption></figure>
+      <figure style="--w:166"><svg data-th="cim-g4" viewBox="0 0 166 156" role="img" aria-label="Sección del mástil con la fuerza de cada cordón"></svg><figcaption><b>El mástil, cortado.</b> Compresión por el peso y flexión por el desequilibrio. Con viento de 150 km/h, unos cordones tiran y otros empujan.</figcaption></figure>
+    </div>
+    <h4>Los números del mástil</h4>
+    <div class="ej"><p>Con 690 kN·m en la base, 323 kN de peso y cuatro cordones separados 1,2 m:</p>
+    <ol class="pasos" style="margin:0"><li><b>Por el flector:</b> 690 / 1,2 = 575 kN en cada cara, 288 kN por cordón.</li><li><b>Por el peso:</b> 323 / 4 ≈ 81 kN de compresión por cordón.</li><li style="margin:0"><b>Suma:</b> 288 − 81 ≈ 207 kN de tracción en un lado y 288 + 81 ≈ 368 kN de compresión en el otro.</li></ol></div>
+    <dl class="facts">
+      <dt>Por qué celosía</dt><dd>El material se pone lejos del eje, donde más ayuda, igual que en una <a href="#inercia">doble T</a>. Y por los huecos pasa el viento.</dd>
+      <dt>Las diagonales</dt><dd>Resisten el <a href="#cortante">cortante</a>. Sin ellas, los cordones se moverían cada uno por su lado. <a href="#celosias">Por qué hay barras en diagonal</a></dd>
+      <dt>Torsión</dt><dd>Al girar o frenar la pluma, el mástil se retuerce. Es el <a href="#torsor">momento torsor</a>.</dd>
+      <dt>Fatiga</dt><dd>Una grúa sube y baja cargas miles de veces: es un caso típico de <a href="#fatiga">fatiga</a>, sobre todo en uniones y soldaduras.</dd>
+    </dl>
+<h3 id="gr-viento">El viento: por qué se deja girar sola</h3><p>Qué es dejar la grúa en veleta y por qué salva a la grúa.</p>
+    <div class="figs">
+      <figure style="--w:256"><svg data-th="cim-g5" viewBox="0 0 256 150" role="img" aria-label="Grúa vista desde arriba girando con el viento"></svg><figcaption><b>En veleta, vista desde arriba.</b> Con el freno de giro suelto, la pluma se coloca a favor del viento, como una veleta de tejado.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <dt>Cuándo se para</dt><dd>En España, el límite para trabajar es de 72 km/h, o menos si lo dice el fabricante. La alarma avisa de forma intermitente a 50 km/h y continua a 70 km/h.</dd>
+      <dt>Por qué en veleta</dt><dd>Presenta menos superficie al viento. Además, el viento empuja hacia la pluma mientras el lastre tira hacia atrás, y parte se compensa. Pruébalo en <a href="#gruas">la grúa</a>: súbelo despacio de 73 a 150 km/h.</dd>
+      <dt>Crece al cuadrado</dt><dd>El doble de viento empuja cuatro veces más.</dd>
+    </dl>
+<p class="meta"><a href="#gr-fuentes">Fuentes de la grúa</a></p><p class="teo"><b>Dónde se ve</b> <a href="#gruas">La grúa</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#pies"><span>Anterior</span>Pies de pilar y pernos</a><a href="#fatiga"><span>Siguiente</span>La fatiga</a></nav>
+</article>
+<article class="pag" id="p-fatiga" data-z="teoria" data-g="estructuras" data-t="La fatiga: romperse por repetición" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#estructuras">Estructuras</a></p><h1>La fatiga: romperse por repetición</h1><p>Por qué una pieza se parte con cargas pequeñas si se repiten muchas veces.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
+  <p class="lead">Una pieza puede romperse con una tensión muy por debajo de su resistencia si esa tensión sube y baja muchas veces. Es lo que pasa al doblar un clip una y otra vez. En los puentes metálicos es un fallo muy importante, porque ocurre con las cargas de cada día y sin apenas avisar.</p>
+  <div class="figs">
+      <figure style="--w:240"><svg data-th="f1" viewBox="0 0 240 168" role="img" aria-label="Tensión que oscila entre un máximo y un mínimo"></svg><figcaption><b>El vaivén.</b> Cada camión hace subir y bajar la tensión. Δσ = σ<sub>máx</sub> − σ<sub>mín</sub> es lo que más cuenta.</figcaption></figure>
+      <figure style="--w:264"><svg data-th="f2" viewBox="0 0 264 168" role="img" aria-label="Una grieta nace, crece y parte la pieza"></svg><figcaption><b>La grieta.</b> Nace muy pequeña, crece un poco en cada ciclo y, cuando queda poca sección, la pieza se rompe de repente.</figcaption></figure>
+      <figure style="--w:240"><svg data-th="f4" viewBox="0 0 240 168" role="img" aria-label="Líneas de fuerza alrededor de un agujero"></svg><figcaption><b>Dónde nace.</b> En agujeros, soldaduras, esquinas y anclajes, porque ahí se concentran las tensiones.</figcaption></figure>
+      <figure style="--w:284"><svg data-th="f3" viewBox="0 0 284 168" role="img" aria-label="Curva S-N de un detalle de categoría 80"></svg><figcaption><b>Cuánto dura (curva S-N).</b> Ciclos N que aguanta un detalle soldado de categoría 80 según el vaivén Δσ. Los dos ejes son logarítmicos.</figcaption></figure>
+  </div>
+  <dl class="facts">
+    <dt>De qué depende</dt><dd>De tres cosas: cuánto varía la tensión (Δσ), cuántas veces (N) y cómo es el detalle (chapa lisa, agujero, soldadura). En piezas soldadas, usar un acero más resistente apenas ayuda: hay que bajar Δσ o mejorar el detalle.</dd>
+    <dt>Fórmula</dt><dd><span class="f">N = 2·10⁶ · (Δσ<sub>C</sub> / Δσ)³</span>, válida hasta 5 millones de ciclos. Δσ<sub>C</sub> es la categoría del detalle: el vaivén, en MPa, que aguanta 2 millones de veces. Un rigidizador transversal soldado suele ser categoría 80. Como va al cubo, <b>el doble de vaivén dura 8 veces menos</b>.</dd>
+    <dt>Ejemplo</dt><dd>Un detalle de categoría 80, con 2000 camiones al día y un ciclo por camión. Si cada uno provoca Δσ = 80 MPa, llega a 2 millones de ciclos en menos de 3 años. Si provoca 40 MPa, aguanta unos 35 millones: casi 50 años. (Por encima de 5 millones de ciclos la curva es más suave, con exponente 5 en vez de 3.) Sin coeficientes de seguridad.</dd>
+    <dt>¿Es un fallo en servicio?</dt><dd>Aparece con las cargas de servicio, las de uso normal, y por eso se calcula con ellas. Pero la pieza se rompe, así que la norma lo trata como un estado límite último, no como un problema de uso (que serían la flecha o las vibraciones).</dd>
+    <dt>En un puente</dt><dd>Lo sufren sobre todo los anclajes de los tirantes, las soldaduras de los cajones de acero y las losas metálicas bajo las ruedas. Se evita con detalles suaves, buenas soldaduras, tensiones bajas e inspecciones para encontrar las grietas cuando aún son pequeñas.</dd>
+    <dt>¿El sol y la luna producen fatiga?</dt><dd>Muy poco. El calor del día dilata el acero y el frío de la noche lo encoge. Si la barra no puede moverse, con 20 °C de diferencia la tensión cambia unos 50 MPa (<span class="f">Δσ = E · α · ΔT</span>). Pero eso es un ciclo al día: una soldadura de categoría 71 tardaría miles de años en romperse así. Lo que acumula daño es lo que se repite cientos de veces al día, como los camiones o los izados.</dd>
+    <dt>Pruébalo</dt><dd>En <a href="#gruas">la grúa</a>, <a href="#nave">la nave</a> y <a href="#calculadora">la calculadora de zapatas</a> puedes dejar pasar los años y ver crecer la grieta. Se suma el daño ciclo a ciclo: cuando llega al 100 %, rompe.</dd>
+    <dt>Un caso real</dt><dd>El Silver Bridge (Estados Unidos) se hundió el 15 de diciembre de 1967 y murieron 46 personas. Una sola pieza de la cadena que lo sostenía se partió por una grieta que había crecido durante 40 años, por la acción conjunta de la corrosión bajo tensión y la fatiga con corrosión.</dd>
+  </dl>
+  <p class="meta">Fuentes: <a href="https://infoscience.epfl.ch/record/116049/files/Nussbaumer%20-%20European%20standard%20for%20fatigue%20design%20of%20steel%20stru.pdf" target="_blank" rel="noopener">Nussbaumer, norma europea de fatiga en acero (EN 1993-1-9)</a>, <a href="https://www.ideastatica.com/support-center/support-center-knowledge-base/fatigue-analysis-according-to-en-1993-1-9" target="_blank" rel="noopener">IDEA StatiCa, curvas S-N</a> y <a href="https://www.ntsb.gov/investigations/pages/80267.aspx" target="_blank" rel="noopener">NTSB, Silver Bridge</a>. Dibujos propios.</p>
+<p class="teo"><b>Dónde se ve</b> <a href="#gruas">La grúa</a> <a href="#nave">La nave</a> <a href="#calculadora">La calculadora de zapatas</a> <a href="#parte">Los tirantes del puente</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#grua-teoria"><span>Anterior</span>La grúa torre por dentro</a><a href="#metodo"><span>Siguiente</span>El método de la rigidez</a></nav>
+</article>
+<article class="pag" id="p-metodo" data-z="teoria" data-g="estructuras" data-t="Cómo se calcula: el método de la rigidez" hidden>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#estructuras">Estructuras</a></p><h1>Cómo se calcula: el método de la rigidez</h1><p>Cómo calcula un ordenador una estructura, y qué hace ANSYS.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
   <p class="lead">Es la forma en que un ordenador calcula una estructura: primero averigua cuánto se mueve cada punto y, a partir de ahí, saca los esfuerzos. Lo usa esta web, y ANSYS parte de la misma idea.</p>
 
   <article class="esf">
@@ -510,108 +681,33 @@
     </tbody></table></div>
     <p style="margin-top:14px"><b>Lo que ninguno de los dos hace por ti:</b> elegir bien los apoyos, las cargas y el material. Si eso está mal, el resultado también, aunque la malla sea perfecta. Por eso conviene hacer antes un cálculo sencillo y comprobar que ANSYS da algo parecido.</p>
   </article>
-</div>
-<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#nave"><span>Anterior</span>Monta una nave</a><a href="#fatiga"><span>Siguiente</span>La fatiga</a></nav>
+<p class="teo"><b>Dónde se ve</b> <a href="#esquemas">Los esquemas del puente</a> <a href="#nave">La nave</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#fatiga"><span>Anterior</span>La fatiga</a><a href="#cimentaciones"><span>Siguiente</span>Cimentaciones</a></nav>
 </article>
-<article class="pag" id="p-fatiga" data-z="estructuras" data-t="La fatiga: romperse por repetición" hidden>
-<header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>La fatiga: romperse por repetición</h1><p>Por qué una pieza se parte con cargas pequeñas si se repiten muchas veces.</p></div><svg data-arte="fatiga" data-c="#fff" aria-hidden="true"></svg></div></header>
-
-<div class="wrap cuerpo th">
-  <p class="lead">Una pieza puede romperse con una tensión muy por debajo de su resistencia si esa tensión sube y baja muchas veces. Es lo que pasa al doblar un clip una y otra vez. En los puentes metálicos es un fallo muy importante, porque ocurre con las cargas de cada día y sin apenas avisar.</p>
-  <div class="figs">
-      <figure style="--w:240"><svg data-th="f1" viewBox="0 0 240 168" role="img" aria-label="Tensión que oscila entre un máximo y un mínimo"></svg><figcaption><b>El vaivén.</b> Cada camión hace subir y bajar la tensión. Δσ = σ<sub>máx</sub> − σ<sub>mín</sub> es lo que más cuenta.</figcaption></figure>
-      <figure style="--w:264"><svg data-th="f2" viewBox="0 0 264 168" role="img" aria-label="Una grieta nace, crece y parte la pieza"></svg><figcaption><b>La grieta.</b> Nace muy pequeña, crece un poco en cada ciclo y, cuando queda poca sección, la pieza se rompe de repente.</figcaption></figure>
-      <figure style="--w:240"><svg data-th="f4" viewBox="0 0 240 168" role="img" aria-label="Líneas de fuerza alrededor de un agujero"></svg><figcaption><b>Dónde nace.</b> En agujeros, soldaduras, esquinas y anclajes, porque ahí se concentran las tensiones.</figcaption></figure>
-      <figure style="--w:284"><svg data-th="f3" viewBox="0 0 284 168" role="img" aria-label="Curva S-N de un detalle de categoría 80"></svg><figcaption><b>Cuánto dura (curva S-N).</b> Ciclos N que aguanta un detalle soldado de categoría 80 según el vaivén Δσ. Los dos ejes son logarítmicos.</figcaption></figure>
-  </div>
-  <dl class="facts">
-    <dt>De qué depende</dt><dd>De tres cosas: cuánto varía la tensión (Δσ), cuántas veces (N) y cómo es el detalle (chapa lisa, agujero, soldadura). En piezas soldadas, usar un acero más resistente apenas ayuda: hay que bajar Δσ o mejorar el detalle.</dd>
-    <dt>Fórmula</dt><dd><span class="f">N = 2·10⁶ · (Δσ<sub>C</sub> / Δσ)³</span>, válida hasta 5 millones de ciclos. Δσ<sub>C</sub> es la categoría del detalle: el vaivén, en MPa, que aguanta 2 millones de veces. Un rigidizador transversal soldado suele ser categoría 80. Como va al cubo, <b>el doble de vaivén dura 8 veces menos</b>.</dd>
-    <dt>Ejemplo</dt><dd>Un detalle de categoría 80, con 2000 camiones al día y un ciclo por camión. Si cada uno provoca Δσ = 80 MPa, llega a 2 millones de ciclos en menos de 3 años. Si provoca 40 MPa, aguanta unos 35 millones: casi 50 años. (Por encima de 5 millones de ciclos la curva es más suave, con exponente 5 en vez de 3.) Sin coeficientes de seguridad.</dd>
-    <dt>¿Es un fallo en servicio?</dt><dd>Aparece con las cargas de servicio, las de uso normal, y por eso se calcula con ellas. Pero la pieza se rompe, así que la norma lo trata como un estado límite último, no como un problema de uso (que serían la flecha o las vibraciones).</dd>
-    <dt>En un puente</dt><dd>Lo sufren sobre todo los anclajes de los tirantes, las soldaduras de los cajones de acero y las losas metálicas bajo las ruedas. Se evita con detalles suaves, buenas soldaduras, tensiones bajas e inspecciones para encontrar las grietas cuando aún son pequeñas.</dd>
-    <dt>¿El sol y la luna producen fatiga?</dt><dd>Muy poco. El calor del día dilata el acero y el frío de la noche lo encoge. Si la barra no puede moverse, con 20 °C de diferencia la tensión cambia unos 50 MPa (<span class="f">Δσ = E · α · ΔT</span>). Pero eso es un ciclo al día: una soldadura de categoría 71 tardaría miles de años en romperse así. Lo que acumula daño es lo que se repite cientos de veces al día, como los camiones o los izados.</dd>
-    <dt>Pruébalo</dt><dd>En <a href="#gruas">la grúa</a>, <a href="#nave">la nave</a> y <a href="#calculadora">la calculadora de zapatas</a> puedes dejar pasar los años y ver crecer la grieta. Se suma el daño ciclo a ciclo: cuando llega al 100 %, rompe.</dd>
-    <dt>Un caso real</dt><dd>El Silver Bridge (Estados Unidos) se hundió el 15 de diciembre de 1967 y murieron 46 personas. Una sola pieza de la cadena que lo sostenía se partió por una grieta que había crecido durante 40 años, por la acción conjunta de la corrosión bajo tensión y la fatiga con corrosión.</dd>
-  </dl>
-  <p class="meta">Fuentes: <a href="https://infoscience.epfl.ch/record/116049/files/Nussbaumer%20-%20European%20standard%20for%20fatigue%20design%20of%20steel%20stru.pdf" target="_blank" rel="noopener">Nussbaumer, norma europea de fatiga en acero (EN 1993-1-9)</a>, <a href="https://www.ideastatica.com/support-center/support-center-knowledge-base/fatigue-analysis-according-to-en-1993-1-9" target="_blank" rel="noopener">IDEA StatiCa, curvas S-N</a> y <a href="https://www.ntsb.gov/investigations/pages/80267.aspx" target="_blank" rel="noopener">NTSB, Silver Bridge</a>. Dibujos propios.</p>
-</div>
-<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#metodo"><span>Anterior</span>El método de la rigidez</a><a href="#cimentaciones"><span>Siguiente</span>Cimentaciones</a></nav>
+<article class="pag" id="p-cimentaciones" data-z="teoria" data-g="cimentaciones" data-t="Cimentaciones" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a></p><h1>Cimentaciones</h1><p>La parte de la estructura que pasa las cargas al terreno. Casi nunca se ve, pero todo lo demás se apoya en ella.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th"><div class="fichas"><a href="#cim-idea"><svg data-th="cim-c2" viewBox="0 0 240 176" aria-hidden="true"></svg><b>Repartir el peso</b><span>Por qué un pilar no puede apoyarse directamente en el suelo.</span></a><a href="#cim-suelo"><svg data-th="cim-s1" viewBox="0 0 150 150" aria-hidden="true"></svg><b>El suelo</b><span>Grava, arena, arcilla y roca, y cómo se averigua lo que hay debajo.</span></a><a href="#cim-elegir"><svg data-th="cim-e1" viewBox="0 0 516 196" aria-hidden="true"></svg><b>¿Superficial o profunda?</b><span>Cómo se decide entre zapatas, losa y pilotes.</span></a><a href="#cim-zapatas"><svg data-th="cim-z1" viewBox="0 0 180 134" aria-hidden="true"></svg><b>Zapatas y losas</b><span>Los cuatro tipos y un ejemplo real de la pila de un puente.</span></a><a href="#cim-pilotes"><svg data-th="cim-p1" viewBox="0 0 170 170" aria-hidden="true"></svg><b>Pilotes</b><span>Cómo aguantan, cómo se construyen y cuántos hacen falta.</span></a><a href="#cim-fallos"><svg data-th="cim-f3" viewBox="0 0 170 168" aria-hidden="true"></svg><b>Cómo puede fallar</b><span>Cinco formas de fallar, con lo que se comprueba en cada una.</span></a><a href="#cim-muros"><svg data-th="cim-m2" viewBox="0 0 260 168" aria-hidden="true"></svg><b>Muros</b><span>Por qué empuja la tierra y qué forma tiene un muro de contención.</span></a><a href="#cim-mejora"><svg data-th="cim-t2" viewBox="0 0 220 168" aria-hidden="true"></svg><b>Mejorar el terreno</b><span>Cuando sale mejor arreglar el suelo que ir más abajo.</span></a><a href="#gr-zapata"><svg data-th="cim-g6" viewBox="0 0 170 164" aria-hidden="true"></svg><b>La zapata de una grúa</b><span>Por qué es tan grande si la grúa pesa poco.</span></a><a href="#cim-ejemplo"><svg data-th="cim-n1" viewBox="0 0 428 188" aria-hidden="true"></svg><b>El puente de Las Rozas</b><span>Lo que nuestro cálculo le pide al suelo, con órdenes de magnitud.</span></a></div><div id="cim-fuentes"><h3>Fuentes</h3>
+<ol class="src">
+<li>Ministerio de Fomento, Dirección General de Carreteras (2009). <i>Guía de cimentaciones en obras de carretera</i>. Tipos, comprobaciones, coeficientes de seguridad, fórmulas de pilotes y mejora del terreno.</li>
+<li>Pasten, C., Shin, H. y Santamarina, J. C. (2014). <a href="https://egel.kaust.edu.sa/docs/default-source/publications-files/pasten-2014-long-term-foundation-respones-to-repetitive-loading.pdf" target="_blank" rel="noopener"><i>Long-term foundation response to repetitive loading</i></a>. Cómo se acumula el asiento con los ciclos.</li>
+<li>TNO (2016). <a href="https://publications.tno.nl/publication/34639490/jcp3mt/TNO-2016-R10819-public.pdf" target="_blank" rel="noopener"><i>Informe R10819</i></a>. Curva de fatiga de las barras de armadura del Eurocódigo 2.</li>
+<li>Geotech.hr. <a href="https://www.geotech.hr/en/case-of-foundation-soil-failure-transcona-grain-elevator" target="_blank" rel="noopener"><i>El silo de Transcona</i></a>. Cómo se hundió en 1913 un silo apoyado en arcilla.</li>
+<li>Ministerio de Transportes, Movilidad y Agenda Urbana (2020). <i>Guía para el proyecto de cimentaciones en obras de carretera con Eurocódigo 7: ejemplos de aplicación de cimentaciones superficiales</i>. Ejemplo de la pila sobre arena.</li>
+<li>Grupo de Ingeniería Gráfica y Simulación, ETSII, Universidad Politécnica de Madrid (2007). <i>Cimentaciones y Pilotaje</i>. Tipos de zapata, pilotes, encepados y muros.</li>
+</ol>
+<ol class="src" start="7">
+<li>Ministerio de Fomento. <a href="https://normatia.com/es/normativa/cte-db-se/c-2019/anejo-d-criterios-de-clasificacion-correlaciones-y-valores-orientativos-tabulados-de-referencia/" target="_blank" rel="noopener"><i>Código Técnico de la Edificación, DB SE-C, anejo D</i></a>. Valores orientativos de cada suelo: golpes del <a href="#spt">ensayo SPT</a>, rozamiento, peso, rigidez y presión en roca.</li>
+<li>Cañizal, J., Fernández, G. y Miranda, M. Universidad de Cantabria, OpenCourseWare. <a href="https://ocw.unican.es/pluginfile.php/2131/course/section/1942/tema_4.pdf" target="_blank" rel="noopener"><i>Tensiones en el terreno</i></a>. Tensión efectiva y notación.</li>
+<li>Universidad del País Vasco, OpenCourseWare. <a href="https://ocw.ehu.eus/file.php/84/tema-7/teoria-tema-7.pdf" target="_blank" rel="noopener"><i>Estado límite último de hundimiento</i></a>. Presión de hundimiento de una zapata.</li>
+<li>CYPE Ingenieros. <a href="https://www.generadordeprecios.info/obra_nueva/Cimentaciones/Superficiales/Zapatas/CSZ010_Zapata_de_cimentacion_de_hormigon_a.html" target="_blank" rel="noopener"><i>Generador de precios: zapata de cimentación de hormigón armado</i></a>. Consultado en diciembre de 2026.</li>
+<li>BBC News Mundo, en El Observador. <a href="https://www.elobservador.com.uy/como-un-bosque-invertido-millones-arboles-sostiene-venecia-hace-1600-anos-n5996078" target="_blank" rel="noopener"><i>Cómo un «bosque invertido» de millones de árboles sostiene Venecia</i></a>.</li>
+</ol>
+<p class="meta">Textos y dibujos propios. Los ejemplos cotidianos, la fórmula del empuje (Rankine), el asiento elástico y la torre de Pisa no salen de estos documentos. Sirve para entender, no para proyectar.</p></div><p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a> <a href="#cimiento">El cimiento del puente</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#metodo"><span>Anterior</span>El método de la rigidez</a><a href="#cim-idea"><span>Siguiente</span>Repartir el peso</a></nav>
 </article>
-<article class="pag" id="p-cimentaciones" data-z="cimentaciones" data-t="Cimentaciones" hidden>
-<header class="portadilla t"><div class="wrap"><div class="txt"><h1>Cimentaciones</h1><p>La parte de la estructura que pasa las cargas al terreno. Casi nunca se ve, pero todo lo demás se apoya en ella.</p></div><svg data-arte="suelo" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#calculadora">Calculadora</a><a href="#cim-idea">La idea</a><a href="#cim-suelo">El suelo</a><a href="#cim-elegir">¿Superficial o profunda?</a><a href="#cim-zapatas">Zapatas</a><a href="#cim-pilotes">Pilotes</a><a href="#cim-fallos">Cómo falla</a><a href="#cim-muros">Muros</a><a href="#cim-mejora">Mejorar el terreno</a><a href="#cim-ejemplo">El puente de Las Rozas</a></div></nav>
-
-
-
-<section id="calculadora"><div class="wrap">
-  <h2>Calculadora de zapatas</h2>
-  <p>Elige qué se apoya y sobre qué suelo. La persona mide 1,70 m y sirve de escala. La mancha roja es la zona del suelo que más trabaja.</p>
-  <div class="calc" id="calc"></div>
-  <details class="todo th" id="calc-como"><summary>Cómo funciona la calculadora, dato a dato</summary>
-    <p>Busca la zapata cuadrada más pequeña que cumple tres cosas: que el suelo no se rompa, que no baje demasiado y que no vuelque. Empieza con 1 m de lado y suma 10 cm hasta que las tres salen bien.</p>
-    <div class="figs">
-      <figure style="--w:340"><svg data-th="cim-k1" viewBox="0 0 340 226" role="img" aria-label="Zapata con las letras que usa la calculadora"></svg><figcaption><b>Las letras.</b> V es el peso, M es el par que intenta volcarla, D la profundidad, h el grosor, B el lado y B* la parte que de verdad trabaja.</figcaption></figure>
-      <figure style="--w:340"><svg data-th="cim-k2" viewBox="0 0 340 226" role="img" aria-label="Cómo se rompe el suelo debajo de una zapata y qué lo impide"></svg><figcaption><b>Cómo se rompe el suelo.</b> La zapata empuja una cuña de suelo hacia abajo, y esa cuña empuja el suelo de los lados hacia arriba.</figcaption></figure>
-    </div>
-    <h3>Lo que eliges tú</h3>
-    <dl class="facts">
-      <dt>Lado de la zapata (B)</dt><dd>Al empezar es el recomendado. Si lo mueves, eliges tú el tamaño, y si te quedas muy corto el suelo se rompe.</dd>
-      <dt>Peso que llega (V)</dt><dd>La fuerza vertical que baja por el pilar. Se mide en kilonewtons: 10 kN es más o menos 1 tonelada. La calculadora le suma el peso de la zapata (25 kN por m³ de hormigón) y el de la tierra que tiene encima.</dd>
-      <dt>Par que intenta volcarla (M)</dt><dd>Es un momento: fuerza por distancia. Lo provocan el viento o una carga descentrada, como en una grúa. Equivale a mover el peso una distancia <span class="f">e = M / V</span> desde el centro, y eso es lo que cambias con el control.</dd>
-      <dt>Terreno</dt><dd>Cada suelo trae sus propios números. Están en la tabla de abajo.</dd>
-      <dt>Profundidad (D)</dt><dd>De la superficie a la base de la zapata. Más abajo el suelo aguanta más, porque la tierra de los lados pesa y sujeta. A cambio hay que excavar más.</dd>
-      <dt>Agua</dt><dd>El agua hace flotar en parte los granos, así que se aprietan menos entre sí. Al marcarla, el suelo de debajo cuenta con 10 kN/m³ menos de peso.</dd>
-    </dl>
-    <h3>Lo que la calculadora sabe de cada suelo</h3>
-    <dl class="facts">
-      <dt>γ, el peso</dt><dd>Lo que pesa un metro cúbico de suelo, en kN/m³. El agua pesa 10.</dd>
-      <dt>φ, el rozamiento</dt><dd>Un ángulo que mide cuánto se frenan los granos al frotar. Es parecido a la pendiente máxima de un montón de arena seca. Más ángulo, más resistencia. Se usa en arenas y gravas.</dd>
-      <dt>s<sub>u</sub>, la resistencia de la arcilla</dt><dd>La tensión que la rompe deslizando sobre sí misma cuando la carga llega deprisa y el agua no puede salir. En la arcilla sustituye al rozamiento.</dd>
-      <dt>N, los golpes</dt><dd>El resultado del <a href="#spt">ensayo SPT</a>. Dice lo apretada que está la arena y sirve para saber cuánto bajará.</dd>
-      <dt>E, la rigidez</dt><dd>Cuánto cuesta deformar el suelo. Con el doble de E, baja la mitad. El acero tiene unos 210 000 MPa y una arcilla firme, 25.</dd>
-    </dl>
-    <div class="scroll"><table id="calc-suelos"></table></div>
-    <h3>Paso 1. La presión contra el suelo</h3>
-    <p>Si el peso cae en el centro, se reparte por toda la base. Si está movido una distancia e, un lado aprieta más y el otro casi nada. Para simplificar, solo se cuenta una franja centrada bajo el peso: <span class="f">B* = B − 2·e</span>. La presión es <span class="f">p = V / (B* · B)</span>, donde V ya incluye la zapata y la tierra.</p>
-    <h3>Paso 2. Que el suelo no se rompa</h3>
-    <p>Para que una zapata se hunda, el suelo de debajo tiene que deslizar y salir por los lados. La presión que lo consigue se llama <b>presión de hundimiento</b>, p<sub>h</sub>.</p>
-    <p><b>En arena y grava</b> la impiden dos cosas, que se suman:</p>
-    <p><span class="f">p<sub>h</sub> = q · N<sub>q</sub> · s<sub>q</sub> + ½ · γ · B* · N<sub>γ</sub> · s<sub>γ</sub></span></p>
-    <dl class="facts">
-      <dt>q · N<sub>q</sub></dt><dd>El peso de la tierra de los lados, <span class="f">q = γ · D</span>. Para salir, el suelo tendría que levantarla. Por eso ayuda enterrar más la zapata.</dd>
-      <dt>½ · γ · B* · N<sub>γ</sub></dt><dd>El rozamiento del suelo que hay justo debajo. Crece con el ancho: una zapata más grande tiene que mover más suelo.</dd>
-      <dt>N<sub>q</sub> y N<sub>γ</sub></dt><dd>Dos números que solo dependen de φ y dicen cuánto multiplica el rozamiento. Suben muy deprisa: con φ = 30°, N<sub>q</sub> vale 18; con 40°, 64. La fórmula es <span class="f">N<sub>q</sub> = (1 + sen φ) / (1 − sen φ) · e<sup>π·tan φ</sup></span>, y <span class="f">N<sub>γ</sub> = 2 · (N<sub>q</sub> − 1) · tan φ</span>.</dd>
-      <dt>s<sub>q</sub> y s<sub>γ</sub></dt><dd>Correcciones de forma. Las fórmulas se pensaron para zapatas muy largas, y esta es cuadrada.</dd>
-    </dl>
-    <p><b>En arcilla</b>, si la carga llega deprisa, no hay rozamiento que cuente y la fórmula es más corta: <span class="f">p<sub>h</sub> = γ · D + 5,14 · s<sub>u</sub> · s<sub>c</sub></span>. El 5,14 es π + 2 y sale de calcular la forma en que desliza el suelo. s<sub>c</sub> es otra corrección de forma.</p>
-    <p><b>El margen.</b> La presión real no puede pasar de un tercio de p<sub>h</sub>. Se divide entre 3 porque el suelo solo se conoce por unos pocos sondeos.</p>
-    <h3>Paso 3. Que no baje demasiado</h3>
-    <p>Un suelo puede no romperse y aun así bajar tanto que agriete el edificio. El límite que se usa es de 2,5 cm.</p>
-    <p><b>En arena y grava</b>, la presión que da ese descenso se saca de los golpes: <span class="f">p = 8 · N · f<sub>B</sub> · f<sub>D</sub> · f<sub>L</sub></span>. No sale de una teoría, sino de medir muchos cimientos reales. f<sub>B</sub> tiene en cuenta el ancho; f<sub>D</sub>, la profundidad, y f<sub>L</sub>, la forma, que en una zapata cuadrada y sin vuelco vale 1. f<sub>B</sub> y f<sub>D</sub> nunca pasan de 1,5.</p>
-    <p><b>En arcilla</b> se trata el suelo como un muelle: cuanto más rígido (E) y más pequeña la zapata, más presión hace falta para bajar 2,5 cm. La fórmula es <span class="f">p = γ · D + 0,025 · E / (0,88 · B* · (1 − 0,3²))</span>. El 0,025 son los 2,5 cm en metros, el 0,88 es la forma cuadrada y el 0,3 dice cuánto se ensancha el suelo al aplastarlo.</p>
-    <p><b>En roca</b> no se calcula: se toma directamente una presión admisible de 1000 kPa.</p>
-    <h3>Paso 4. Que no vuelque</h3>
-    <p>Si vuelca, gira sobre un borde. El peso la sujeta con un momento <span class="f">V · B / 2</span>, y eso tiene que ser al menos el doble de M. Por eso contra el vuelco ayudan el ancho y el peso, aunque el suelo sea buenísimo.</p>
-    <h3>Cuándo se cae de verdad</h3>
-    <p>No cumplir no es lo mismo que caerse. Los pasos anteriores llevan margen, y ese margen está para los errores y las sorpresas. En el dibujo el suelo se rompe cuando la presión llega a p<sub>h</sub> entera, sin dividir entre 3, y la zapata vuelca cuando M iguala lo que la sujeta. Si solo falla el asiento, la estructura baja y se inclina, pero no se cae.</p>
-    <p>Cuanto más te pasas, menos aguanta. Los segundos son del dibujo: en un suelo real pueden ser minutos, horas o días. Lo que sí se respeta es el orden: la roca avisa poco y la arcilla mucho.</p>
-    <h3>¿Se rompe una zapata por fatiga?</h3>
-    <p>El suelo no se rompe por repetición, pero sí se asienta un poco más con cada ciclo, y cada vez menos. El dibujo suma un 20 % de la parte que va y viene cada vez que los ciclos se multiplican por 10, un valor orientativo.</p>
-    <p>La que acumula daño por fatiga es la armadura. Se supone que está justa: trabaja a 310 MPa con toda la carga. Con la curva del Eurocódigo 2 para barras rectas, aguanta un millón de ciclos si la tensión varía 162,5 MPa. Con las cargas normales de un puente casi nunca manda. Para verla romper hay que subir mucho la parte del peso que va y viene.</p>
-    <h3>El grosor, los camiones y el precio</h3>
-    <dl class="facts">
-      <dt>Grosor (h)</dt><dd>Un cuarto de lo que la zapata es más ancha que el pilar, con 50 cm como mínimo. Así es rígida y reparte bien.</dd>
-      <dt>Camiones</dt><dd>Se cuentan 8 m³ por camión hormigonera.</dd>
-      <dt>Precio</dt><dd>200 € por m³ de hormigón armado ya colocado: unos 100 € de hormigón, unos 80 € de acero (50 kg) y el resto, mano de obra y otros costes. No incluye excavar, el encofrado ni los impuestos.</dd>
-    </dl>
-    <h3>Lo que no tiene en cuenta</h3>
-    <p>Fuerzas horizontales, terremotos, capas de suelos distintos, zapatas vecinas ni cuánto acero lleva dentro. Todo eso lo mira un proyecto de verdad.</p>
-  </details>
-  <p class="meta" style="margin-top:14px">Para aprender y comparar, no para construir. Usa zapata cuadrada, suelo igual en toda la profundidad y las fórmulas de las guías de carreteras. <a href="#cim-fuentes">Fuentes</a></p>
-</div></section>
-
-<details class="tema th" id="cim-idea"><summary><div class="wrap"><h2>La idea: repartir el peso</h2><p>Por qué un pilar no puede apoyarse directamente en el suelo.</p></div></summary><div class="wrap">
+<article class="pag" id="p-cim-idea" data-z="teoria" data-g="cimentaciones" data-t="La idea: repartir el peso" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>La idea: repartir el peso</h1><p>Por qué un pilar no puede apoyarse directamente en el suelo.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:320"><svg data-th="cim-c1" viewBox="0 0 320 176" role="img" aria-label="Una persona de 60 kg apoyada en un tacón, una bota y una raqueta de nieve"></svg><figcaption><b>La misma persona, tres presiones.</b> Apoyada en un solo pie sobre la nieve. Con el mismo peso, a más área, menos presión y menos se hunde.</figcaption></figure>
       <figure style="--w:240"><svg data-th="cim-c2" viewBox="0 0 240 176" role="img" aria-label="Un pilar sobre una zapata que reparte la carga en el suelo"></svg><figcaption><b>La zapata hace de raqueta.</b> Recoge la carga concentrada del pilar y la reparte en mucha más superficie.</figcaption></figure>
@@ -622,9 +718,12 @@
       <dt>kPa y MPa</dt><dd>1 MPa = 1000 kPa. Una presión de 100 kPa equivale a unas 10 toneladas en cada metro cuadrado.</dd>
       <dt>Dos preguntas</dt><dd>Al cimentar siempre se comprueban dos cosas: que el suelo no se rompa (hundimiento) y que no baje demasiado (asiento).</dd>
     </dl>
-</div></details>
-
-<details class="tema th" id="cim-suelo"><summary><div class="wrap"><h2>El suelo: sobre qué construimos</h2><p>Grava, arena, arcilla y roca, y cómo se averigua lo que hay debajo.</p></div></summary><div class="wrap">
+<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cimentaciones"><span>Anterior</span>Cimentaciones</a><a href="#cim-suelo"><span>Siguiente</span>El suelo</a></nav>
+</article>
+<article class="pag" id="p-cim-suelo" data-z="teoria" data-g="cimentaciones" data-t="El suelo: sobre qué construimos" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>El suelo: sobre qué construimos</h1><p>Grava, arena, arcilla y roca, y cómo se averigua lo que hay debajo.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:150"><svg data-th="cim-s1" viewBox="0 0 150 150" role="img" aria-label="Grava"></svg><figcaption><b>Grava.</b> Los granos se traban entre sí. Aguanta bien y el agua pasa sin problema.</figcaption></figure>
       <figure style="--w:150"><svg data-th="cim-s2" viewBox="0 0 150 150" role="img" aria-label="Arena"></svg><figcaption><b>Arena.</b> Aguanta por rozamiento. Si está suelta, las vibraciones la aprietan.</figcaption></figure>
@@ -655,7 +754,7 @@
       <tr><td>Menos de 5</td><td>Muy floja</td></tr><tr><td>5 a 10</td><td>Floja</td></tr><tr><td>11 a 30</td><td>Media</td></tr><tr><td>31 a 50</td><td>Densa</td></tr><tr><td>Más de 50</td><td>Muy densa</td></tr>
     </tbody></table></div>
     <p class="meta">Con N se calcula qué presión admite una zapata sin bajar demasiado, como hace la <a href="#calculadora">calculadora</a>. Funciona bien en arenas. En arcillas solo orienta, y se prefieren ensayos de laboratorio.</p>
-    <h3>La tensión efectiva: lo que de verdad aprieta los granos</h3>
+    <h3 id="cim-suelo-2">La tensión efectiva: lo que de verdad aprieta los granos</h3>
     <div class="figs">
       <figure style="--w:254"><svg data-th="cim-s6" viewBox="0 0 254 166" role="img" aria-label="Granos en seco y con agua"></svg><figcaption><b>El mismo peso, repartido de otra forma.</b> El agua de los huecos empuja hacia arriba y descarga a los granos.</figcaption></figure>
       <div class="ejm"><p>Es la idea más importante de la mecánica del suelo: <span class="f">σ′ = σ − u</span>. La tensión total σ (todo el peso) menos la presión del agua u es la tensión efectiva σ′, la que aprieta unos granos con otros. Y si se aprietan menos, resisten menos.</p>
@@ -663,9 +762,12 @@
       <p><b>En la playa.</b> Estás de pie en la arena mojada de la orilla y no te hundes, porque los granos se tocan y te sostienen. Si mueves los pies deprisa, los granos intentan juntarse, pero el agua que hay entre ellos no tiene tiempo de salir. Durante un momento tu peso lo soporta el agua: u sube, σ′ baja, los granos casi dejan de tocarse y te hundes. Cuando paras, el agua escapa, los granos vuelven a apoyarse unos en otros y la arena se pone firme.</p>
       <p>En un terremoto puede pasar lo mismo debajo de un edificio. Se llama <b>licuefacción</b>.</p></div>
     </div>
-</div></details>
-
-<details class="tema th" id="cim-elegir"><summary><div class="wrap"><h2>¿Superficial o profunda?</h2><p>Cómo se decide entre zapatas, losa y pilotes.</p></div></summary><div class="wrap">
+<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-idea"><span>Anterior</span>Repartir el peso</a><a href="#cim-elegir"><span>Siguiente</span>¿Superficial o profunda?</a></nav>
+</article>
+<article class="pag" id="p-cim-elegir" data-z="teoria" data-g="cimentaciones" data-t="¿Superficial o profunda?" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>¿Superficial o profunda?</h1><p>Cómo se decide entre zapatas, losa y pilotes.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:516"><svg data-th="cim-e1" viewBox="0 0 516 196" role="img" aria-label="Zapatas en suelo bueno, losa en suelo regular y pilotes en suelo blando"></svg><figcaption><b>Depende de dónde esté el suelo bueno.</b> Si está arriba, bastan zapatas. Si es regular, se reparte más con una losa. Si está muy abajo, se va a buscarlo con pilotes.</figcaption></figure>
     </div>
@@ -676,16 +778,19 @@
       <dt>Semiprofunda</dt><dd>Lo que queda en medio: los pozos de cimentación.</dd>
       <dt>Otros motivos para pilotar</dt><dd>Que el río pueda llevarse el suelo de arriba, que haya cuevas o que el terreno cambie mucho de un punto a otro.</dd>
     </dl>
-</div></details>
-
-<details class="tema th" id="cim-zapatas"><summary><div class="wrap"><h2>Cimentaciones superficiales: zapatas y losas</h2><p>Los cuatro tipos y un ejemplo real de la pila de un puente.</p></div></summary><div class="wrap">
+<p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-suelo"><span>Anterior</span>El suelo</a><a href="#cim-zapatas"><span>Siguiente</span>Zapatas y losas</a></nav>
+</article>
+<article class="pag" id="p-cim-zapatas" data-z="teoria" data-g="cimentaciones" data-t="Cimentaciones superficiales: zapatas y losas" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>Cimentaciones superficiales: zapatas y losas</h1><p>Los cuatro tipos y un ejemplo real de la pila de un puente.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:180"><svg data-th="cim-z1" viewBox="0 0 180 134" role="img" aria-label="Zapata aislada"></svg><figcaption><b>Aislada.</b> Una por pilar. La más común.</figcaption></figure>
       <figure style="--w:180"><svg data-th="cim-z2" viewBox="0 0 180 134" role="img" aria-label="Zapata combinada"></svg><figcaption><b>Combinada.</b> Dos o más pilares que están cerca.</figcaption></figure>
       <figure style="--w:180"><svg data-th="cim-z3" viewBox="0 0 180 134" role="img" aria-label="Zapata corrida"></svg><figcaption><b>Corrida.</b> Alargada, debajo de un muro o del estribo de un puente.</figcaption></figure>
       <figure style="--w:180"><svg data-th="cim-z4" viewBox="0 0 180 134" role="img" aria-label="Losa de cimentación"></svg><figcaption><b>Losa.</b> Una sola placa para todo. Reparte más y baja más pareja.</figcaption></figure>
     </div>
-    <h3>Ejemplo real: la pila de un puente sobre arena</h3>
+    <h3 id="cim-zapatas-1">Ejemplo real: la pila de un puente sobre arena</h3>
     <div class="figs">
       <figure style="--w:352"><svg data-th="cim-x1" viewBox="0 0 352 240" role="img" aria-label="Pila de puente con dos fustes sobre una zapata de 8,5 metros"></svg><figcaption><b>La pila vista de frente.</b> Dos fustes sobre una sola zapata, enterrada 2,5 m. Tablero y fustes, sin escala de altura.</figcaption></figure>
       <div class="ejm">
@@ -698,32 +803,35 @@
         <p class="meta">Ejemplo 3 de la guía del Ministerio (2020). <a href="#cim-fuentes">Fuentes</a></p>
       </div>
     </div>
-    <h3>Dónde se pone el acero</h3>
+    <h3 id="cim-zapatas-2">Dónde se pone el acero</h3>
     <div class="figs">
       <figure style="--w:250"><svg data-th="cim-z5" viewBox="0 0 250 200" role="img" aria-label="La zapata se dobla: la cara de abajo se estira y la de arriba se aprieta"></svg><figcaption><b>Cómo se dobla.</b> El pilar aprieta en el centro y el suelo empuja en toda la base, así que los lados se levantan. Muy exagerado.</figcaption></figure>
       <figure style="--w:250"><svg data-th="cim-z6" viewBox="0 0 250 200" role="img" aria-label="Zapata cortada con la parrilla de acero en la parte de abajo"></svg><figcaption><b>Dónde va el acero.</b> Una parrilla de barras cruzadas cerca de la cara de abajo. Las del pilar bajan hasta apoyarse en ella.</figcaption></figure>
     </div>
-    <p>Al doblarse así, la cara de abajo se alarga y la de arriba se acorta. El hormigón aguanta muy bien que lo aprieten, pero se agrieta si lo estiran: resiste unas 10 veces menos. El acero aguanta las dos cosas. Por eso se coloca <b>justo donde se estira</b>, y a la mezcla se la llama hormigón armado. Es lo mismo que le pasa a una viga con el <a href="#e-m">momento flector</a>.</p>
+    <p>Al doblarse así, la cara de abajo se alarga y la de arriba se acorta. El hormigón aguanta muy bien que lo aprieten, pero se agrieta si lo estiran: resiste unas 10 veces menos. El acero aguanta las dos cosas. Por eso se coloca <b>justo donde se estira</b>, y a la mezcla se la llama hormigón armado. Es lo mismo que le pasa a una viga con el <a href="#flector">momento flector</a>.</p>
     <dl class="facts">
       <dt>Recubrimiento</dt><dd>El acero no llega al borde: queda metido unos 5 cm en el hormigón, que lo protege del óxido.</dd>
       <dt>Hormigón de limpieza</dt><dd>Una capa de unos 10 cm debajo de la zapata, para no apoyar el acero sobre la tierra.</dd>
     </dl>
-</div></details>
-
-<details class="tema th" id="cim-pilotes"><summary><div class="wrap"><h2>Pilotes: buscar el suelo bueno más abajo</h2><p>Cómo aguantan, cómo se construyen y cuántos hacen falta.</p></div></summary><div class="wrap">
+<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-elegir"><span>Anterior</span>¿Superficial o profunda?</a><a href="#cim-pilotes"><span>Siguiente</span>Pilotes</a></nav>
+</article>
+<article class="pag" id="p-cim-pilotes" data-z="teoria" data-g="cimentaciones" data-t="Pilotes: buscar el suelo bueno más abajo" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>Pilotes: buscar el suelo bueno más abajo</h1><p>Cómo aguantan, cómo se construyen y cuántos hacen falta.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:170"><svg data-th="cim-p1" viewBox="0 0 170 170" role="img" aria-label="Pilote que trabaja por punta"></svg><figcaption><b>Por punta.</b> Atraviesa lo blando y se apoya en lo duro, como la pata de una mesa.</figcaption></figure>
       <figure style="--w:170"><svg data-th="cim-p2" viewBox="0 0 170 170" role="img" aria-label="Pilote que trabaja por fuste"></svg><figcaption><b>Por fuste.</b> No llega a nada duro. Lo sujeta el rozamiento de todo su lateral, como un palo clavado en la arena.</figcaption></figure>
       <figure style="--w:170"><svg data-th="cim-p3" viewBox="0 0 170 170" role="img" aria-label="Grupo de pilotes con encepado"></svg><figcaption><b>En grupo.</b> Casi siempre van varios, unidos por un bloque de hormigón: el encepado.</figcaption></figure>
     </div>
     <p>Lo normal es que trabajen las dos cosas a la vez: <span class="f">Q = q<sub>p</sub>·A<sub>punta</sub> + τ<sub>f</sub>·A<sub>lateral</sub></span>. q<sub>p</sub> es lo que resiste el suelo bajo la punta y τ<sub>f</sub> la resistencia por rozamiento de cada metro cuadrado de fuste.</p>
-    <h3>¿Cuántos pilotes necesita la pila del ejemplo anterior?</h3>
+    <h3 id="cim-pilotes-1">¿Cuántos pilotes necesita la pila del ejemplo anterior?</h3>
     <div class="ej"><p>Cambiamos la arena por arcilla y ponemos pilotes de 1 m de diámetro y 20 m de largo.</p>
     <p><b>El dato del suelo: s<sub>u</sub> = 100 kPa.</b> Es la <b>resistencia al corte sin drenaje</b>: la tensión con la que la arcilla se rompe deslizando sobre sí misma, cuando la carga llega tan deprisa que el agua no tiene tiempo de salir. Se mide en el laboratorio aplastando una muestra: s<sub>u</sub> es la mitad de la presión que la rompe. Aquí hemos elegido 100 kPa, una arcilla firme.</p>
     <p>De ese dato salen los otros dos, con las fórmulas de la guía de carreteras:</p>
     <ol class="pasos" style="margin:0"><li><b>Resistencia por fuste:</b> <span class="f">τ<sub>f</sub> = s<sub>u</sub> · 100 / (100 + s<sub>u</sub>)</span> = 100 · 100 / 200 = <b>50 kPa</b>. Es menos que s<sub>u</sub>, porque el pilote no se pega del todo a la arcilla.</li><li><b>Lo que resiste la punta:</b> <span class="f">q<sub>p</sub> = 9 · f<sub>D</sub> · s<sub>u</sub></span> = 9 · 2/3 · 100 = <b>600 kPa</b>. Es mucho más que s<sub>u</sub>, porque para hundirse la punta tiene que apartar toda la arcilla que la rodea. f<sub>D</sub> = 1 − D/3 es una rebaja para pilotes gruesos: con 1 m de diámetro, 2/3.</li><li><b>Fuerza del fuste:</b> 50 kPa · (π · 1 · 20) m² ≈ 3140 kN.</li><li><b>Fuerza de la punta:</b> 600 kPa · (π · 1² / 4) m² ≈ 470 kN.</li><li><b>Total:</b> unos 3610 kN hasta hundirse. Con un coeficiente de seguridad de 3, cada pilote puede soportar unos 1200 kN.</li><li style="margin:0"><b>Número:</b> 5283 / 1200 ≈ 4,4. Hacen falta 5, y por simetría se pondrían 6.</li></ol></div>
     <p class="meta" style="margin-top:10px">Cálculo propio, simplificado, con las fórmulas de la guía de 2009 para arcilla a corto plazo. No incluye el peso de los pilotes y del encepado ni el efecto de grupo. Fíjate en que el 87 % lo aguanta el fuste.</p>
-    <h3>Dos formas de construirlos</h3>
+    <h3 id="cim-pilotes-2">Dos formas de construirlos</h3>
     <div class="figs">
       <figure style="--w:220"><svg data-th="cim-h1" viewBox="0 0 220 168" role="img" aria-label="Pilote hincado a golpes"></svg><figcaption><b>Hincado: como un clavo.</b> Viene hecho de fábrica y se mete a golpes. El suelo de alrededor queda más apretado.</figcaption></figure>
       <figure style="--w:320"><svg data-th="cim-h2" viewBox="0 0 320 168" role="img" aria-label="Pilote perforado en tres pasos"></svg><figcaption><b>Perforado: como un taco.</b> Primero se hace el agujero, luego se mete la armadura y se rellena de hormigón.</figcaption></figure>
@@ -734,9 +842,12 @@
       <dt>Tamaños</dt><dd>Los hay de más de 50 m de profundidad. Los de madera también existen, y duran muchísimo si están siempre bajo el agua.</dd>
     </dl>
     <div class="dia"><b>Curiosidad: Venecia</b><p>La ciudad se apoya en millones de pilotes de madera cortos, clavados muy juntos en el barro, que aguantan por rozamiento. Sin apenas oxígeno ahí abajo, la madera se degrada tan despacio que muchos llevan siglos en su sitio.</p></div>
-</div></details>
-
-<details class="tema th" id="cim-fallos"><summary><div class="wrap"><h2>Cómo puede fallar un cimiento</h2><p>Cinco formas de fallar, con lo que se comprueba en cada una.</p></div></summary><div class="wrap">
+<p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-zapatas"><span>Anterior</span>Zapatas y losas</a><a href="#cim-fallos"><span>Siguiente</span>Cómo puede fallar</a></nav>
+</article>
+<article class="pag" id="p-cim-fallos" data-z="teoria" data-g="cimentaciones" data-t="Cómo puede fallar un cimiento" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>Cómo puede fallar un cimiento</h1><p>Cinco formas de fallar, con lo que se comprueba en cada una.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:170"><svg data-th="cim-f1" viewBox="0 0 170 168" role="img" aria-label="Hundimiento"></svg><figcaption><b>Hundimiento.</b> El suelo se rompe y sale por un lado.</figcaption></figure>
       <figure style="--w:170"><svg data-th="cim-f2" viewBox="0 0 170 168" role="img" aria-label="Deslizamiento"></svg><figcaption><b>Deslizamiento.</b> El empuje lateral gana al rozamiento.</figcaption></figure>
@@ -755,9 +866,12 @@
     <dl class="facts">
       <dt>Por qué un 3</dt><dd>En acero basta con un margen mucho menor. El suelo no se fabrica, se encuentra: solo se conoce por unos pocos sondeos, y el asiento real puede ser la mitad o el doble del calculado.</dd>
     </dl>
-</div></details>
-
-<details class="tema th" id="cim-muros"><summary><div class="wrap"><h2>Muros: sujetar la tierra</h2><p>Por qué empuja la tierra y qué forma tiene un muro de contención.</p></div></summary><div class="wrap">
+<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-pilotes"><span>Anterior</span>Pilotes</a><a href="#cim-muros"><span>Siguiente</span>Muros</a></nav>
+</article>
+<article class="pag" id="p-cim-muros" data-z="teoria" data-g="cimentaciones" data-t="Muros: sujetar la tierra" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>Muros: sujetar la tierra</h1><p>Por qué empuja la tierra y qué forma tiene un muro de contención.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:200"><svg data-th="cim-m1" viewBox="0 0 200 168" role="img" aria-label="Montón de arena con su ángulo de reposo"></svg><figcaption><b>Talud natural.</b> Cada suelo tiene una pendiente máxima. En arena seca y suelta, ese ángulo es más o menos φ.</figcaption></figure>
       <figure style="--w:260"><svg data-th="cim-m2" viewBox="0 0 260 168" role="img" aria-label="Muro ménsula con el empuje triangular de la tierra"></svg><figcaption><b>Muro en L.</b> La tierra empuja más cuanto más abajo, por eso el empuje es un triángulo. La que queda sobre el talón pesa y ayuda a que no vuelque.</figcaption></figure>
@@ -769,9 +883,12 @@
       <dt>En un puente</dt><dd>El estribo, que es el apoyo de los extremos, sujeta el tablero y a la vez hace de muro de la carretera.</dd>
       <dt>El agua</dt><dd>Si se acumula detrás, empuja mucho más que la tierra sola. Por eso los muros llevan drenaje.</dd>
     </dl>
-</div></details>
-
-<details class="tema th" id="cim-mejora"><summary><div class="wrap"><h2>Mejorar el terreno</h2><p>Cuando sale mejor arreglar el suelo que ir más abajo.</p></div></summary><div class="wrap">
+<p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-fallos"><span>Anterior</span>Cómo puede fallar</a><a href="#cim-mejora"><span>Siguiente</span>Mejorar el terreno</a></nav>
+</article>
+<article class="pag" id="p-cim-mejora" data-z="teoria" data-g="cimentaciones" data-t="Mejorar el terreno" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>Mejorar el terreno</h1><p>Cuando sale mejor arreglar el suelo que ir más abajo.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <p>Hay muchos métodos. Estos son cuatro de los más conocidos. Todos valen, pero no para lo mismo: <b>se elige según el suelo</b>, la profundidad y el tiempo que haya.</p>
     <div class="figs">
       <figure style="--w:220"><svg data-th="cim-t1" viewBox="0 0 220 168" role="img" aria-label="Precarga con mechas drenantes"></svg><figcaption><b>1. Precarga con mechas.</b> Se pone un montón de tierra encima durante meses para que el suelo baje antes de construir. Las mechas dan al agua un camino corto para salir.</figcaption></figure>
@@ -786,9 +903,25 @@
       <tr><td><b>4. Inyecciones y jet grouting</b></td><td>Suelos con huecos y roca agrietada (inyecciones), o casi cualquier suelo, hasta unos 20 m (jet)</td></tr>
     </tbody></table></div>
     <p><b>Qué maza hace falta.</b> En un ejemplo de la guía, para mejorar 10 m de arena se usa una de unas 15 toneladas que cae desde 30 m. Se dan cuatro golpes en cada punto, cada 3 m, y se repite todo tres veces.</p>
-</div></details>
-
-<details class="tema th" id="cim-ejemplo"><summary><div class="wrap"><h2>¿Y en el puente de Las Rozas?</h2><p>Lo que nuestro cálculo le pide al suelo, con órdenes de magnitud.</p></div></summary><div class="wrap">
+<p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-muros"><span>Anterior</span>Muros</a><a href="#gr-zapata"><span>Siguiente</span>La zapata de una grúa</a></nav>
+</article>
+<article class="pag" id="p-gr-zapata" data-z="teoria" data-g="cimentaciones" data-t="La zapata de una grúa" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>La zapata de una grúa</h1><p>Por qué es tan grande si la grúa pesa poco.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
+    <p>Una grúa de 33 toneladas pesa mucho menos que un puente, y el suelo casi ni lo nota. El problema es otro: el momento quiere volcarla. La zapata trabaja como la <b>base de una sombrilla</b>, que no está para aguantar peso sino para ponerlo.</p>
+    <dl class="facts">
+      <dt>Excentricidad</dt><dd><span class="f">e = M / V</span> dice a qué distancia del eje cae el peso. Con 690 kN·m y 323 kN son 2,1 m, muy fuera del mástil. La zapata añade peso y anchura hasta que cae dentro.</dd>
+      <dt>Dos situaciones</dt><dd>Trabajando (con carga y viento de hasta 72 km/h) y parada (sin carga y con temporal). Se calculan las dos y manda la peor.</dd>
+      <dt>Empotrada o con lastre</dt><dd>Si el mástil va metido en la zapata, el peso lo pone el hormigón. Si se apoya en una base con ruedas o en cruz, lo ponen bloques de lastre abajo.</dd>
+      <dt>Quién lo dice</dt><dd>El fabricante da las fuerzas sobre el cimiento y la norma española exige calcular la fundación con el caso más desfavorable.</dd>
+    </dl>
+<p class="teo"><b>Dónde se ve</b> <a href="#gruas">La grúa</a> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-mejora"><span>Anterior</span>Mejorar el terreno</a><a href="#cim-ejemplo"><span>Siguiente</span>El puente de Las Rozas</a></nav>
+</article>
+<article class="pag" id="p-cim-ejemplo" data-z="teoria" data-g="cimentaciones" data-t="¿Y en el puente de Las Rozas?" hidden>
+<header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>¿Y en el puente de Las Rozas?</h1><p>Lo que nuestro cálculo le pide al suelo, con órdenes de magnitud.</p></div></div></header>
+<div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:428"><svg data-th="cim-n1" viewBox="0 0 428 188" role="img" aria-label="Fuerzas que el puente de Las Rozas transmite al terreno"></svg><figcaption><b>Un cimiento empuja y el otro tira.</b> El pilono aprieta el suelo con unos 60 MN en vertical, sumando lo que le llega del tablero. La retenida quiere arrancar el suyo con 36 MN.</figcaption></figure>
     </div>
@@ -797,116 +930,14 @@
       <dt>La retenida</dt><dd>Tira hacia arriba, como la cuerda de una tienda de campaña. Hay que ponerle peso encima o anclarla: 36 MN son unos 1450 m³ de hormigón, un cubo de más de 11 m de lado. Para eso está el estribo contrapeso.</dd>
       <dt>Ojo</dt><dd>Son cuentas propias con las fuerzas del modelo de esta web, sin coeficientes de seguridad. No hay datos publicados de la cimentación real en las fuentes consultadas.</dd>
     </dl>
-</div></details>
-
-<div class="wrap" id="cim-fuentes" style="padding-top:26px"><h3>Fuentes</h3>
-<ol class="src">
-<li>Ministerio de Fomento, Dirección General de Carreteras (2009). <i>Guía de cimentaciones en obras de carretera</i>. Tipos, comprobaciones, coeficientes de seguridad, fórmulas de pilotes y mejora del terreno.</li>
-<li>Pasten, C., Shin, H. y Santamarina, J. C. (2014). <a href="https://egel.kaust.edu.sa/docs/default-source/publications-files/pasten-2014-long-term-foundation-respones-to-repetitive-loading.pdf" target="_blank" rel="noopener"><i>Long-term foundation response to repetitive loading</i></a>. Cómo se acumula el asiento con los ciclos.</li>
-<li>TNO (2016). <a href="https://publications.tno.nl/publication/34639490/jcp3mt/TNO-2016-R10819-public.pdf" target="_blank" rel="noopener"><i>Informe R10819</i></a>. Curva de fatiga de las barras de armadura del Eurocódigo 2.</li>
-<li>Geotech.hr. <a href="https://www.geotech.hr/en/case-of-foundation-soil-failure-transcona-grain-elevator" target="_blank" rel="noopener"><i>El silo de Transcona</i></a>. Cómo se hundió en 1913 un silo apoyado en arcilla.</li>
-<li>Ministerio de Transportes, Movilidad y Agenda Urbana (2020). <i>Guía para el proyecto de cimentaciones en obras de carretera con Eurocódigo 7: ejemplos de aplicación de cimentaciones superficiales</i>. Ejemplo de la pila sobre arena.</li>
-<li>Grupo de Ingeniería Gráfica y Simulación, ETSII, Universidad Politécnica de Madrid (2007). <i>Cimentaciones y Pilotaje</i>. Tipos de zapata, pilotes, encepados y muros.</li>
-</ol>
-<ol class="src" start="4">
-<li>Ministerio de Fomento. <a href="https://normatia.com/es/normativa/cte-db-se/c-2019/anejo-d-criterios-de-clasificacion-correlaciones-y-valores-orientativos-tabulados-de-referencia/" target="_blank" rel="noopener"><i>Código Técnico de la Edificación, DB SE-C, anejo D</i></a>. Valores orientativos de cada suelo: golpes del <a href="#spt">ensayo SPT</a>, rozamiento, peso, rigidez y presión en roca.</li>
-<li>Cañizal, J., Fernández, G. y Miranda, M. Universidad de Cantabria, OpenCourseWare. <a href="https://ocw.unican.es/pluginfile.php/2131/course/section/1942/tema_4.pdf" target="_blank" rel="noopener"><i>Tensiones en el terreno</i></a>. Tensión efectiva y notación.</li>
-<li>Universidad del País Vasco, OpenCourseWare. <a href="https://ocw.ehu.eus/file.php/84/tema-7/teoria-tema-7.pdf" target="_blank" rel="noopener"><i>Estado límite último de hundimiento</i></a>. Presión de hundimiento de una zapata.</li>
-<li>CYPE Ingenieros. <a href="https://www.generadordeprecios.info/obra_nueva/Cimentaciones/Superficiales/Zapatas/CSZ010_Zapata_de_cimentacion_de_hormigon_a.html" target="_blank" rel="noopener"><i>Generador de precios: zapata de cimentación de hormigón armado</i></a>. Consultado en diciembre de 2026.</li>
-<li>BBC News Mundo, en El Observador. <a href="https://www.elobservador.com.uy/como-un-bosque-invertido-millones-arboles-sostiene-venecia-hace-1600-anos-n5996078" target="_blank" rel="noopener"><i>Cómo un «bosque invertido» de millones de árboles sostiene Venecia</i></a>.</li>
-</ol>
-<p class="meta">Textos y dibujos propios. Los ejemplos cotidianos, la fórmula del empuje (Rankine), el asiento elástico y la torre de Pisa no salen de estos documentos. Sirve para entender, no para proyectar.</p></div>
-
-<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#fatiga"><span>Anterior</span>La fatiga</a><a href="#gruas"><span>Siguiente</span>Grúas</a></nav>
-</article>
-<article class="pag" id="p-gruas" data-z="gruas" data-t="Grúas" hidden>
-<header class="portadilla a"><div class="wrap"><div class="txt"><h1>Grúas</h1><p>Una grúa torre es una balanza gigante sobre un mástil muy fino. Casi todo su diseño consiste en no volcar.</p></div><svg data-arte="grua" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#grua-calc">Mueve la grúa</a><a href="#gr-partes">Las partes</a><a href="#gr-esfuerzos">Esfuerzos</a><a href="#gr-viento">El viento</a><a href="#gr-zapata">La zapata</a><a href="#gr-tipos">Otros tipos</a></div></nav>
-
-
-
-<section id="grua-calc"><div class="wrap">
-  <h2>Mueve la grúa</h2>
-  <p>Cambia la carga, el carro y el viento, y mira cómo responden los flectores y la zapata. Los pesos y la tabla de cargas son los de una grúa real de 50 m de pluma, la Liebherr 85 EC-B 5.</p>
-  <div id="grua-sim"></div>
-  <p><a class="btn" href="#calculadora" id="g-zap">Calcular su zapata</a></p>
-  <p class="meta">La calculadora se abre con el peso y el flector que tenga la grúa en ese momento.</p>
-</div></section>
-
-<details class="tema th" id="gr-partes"><summary><div class="wrap"><h2>Las partes y cómo se equilibran</h2><p>Para qué sirve cada pieza y por qué el lastre pesa tanto.</p></div></summary><div class="wrap">
-    <div class="figs">
-      <figure style="--w:520"><svg data-th="cim-g1" viewBox="0 0 520 212" role="img" aria-label="Partes de una grúa torre"></svg><figcaption><b>Las partes de una grúa torre.</b> La corona de giro permite que todo lo de arriba gire sobre el mástil.</figcaption></figure>
-      <figure style="--w:236"><svg data-th="cim-g2" viewBox="0 0 236 160" role="img" aria-label="La grúa como una balanza"></svg><figcaption><b>Equilibrio de momentos.</b> Mucho peso cerca equilibra poco peso lejos, como cuando un adulto se sienta más cerca del centro.</figcaption></figure>
-    </div>
-    <dl class="facts">
-      <dt>Sin carga</dt><dd>El lastre gana y la grúa tira hacia atrás: unos 380 kN·m en el modelo de arriba.</dd>
-      <dt>Con carga en la punta</dt><dd>Gana la pluma y tira hacia delante: unos 340 kN·m.</dd>
-      <dt>El equilibrio</dt><dd>El lastre se elige para que los dos valores se parezcan. Así el mástil recibe unos 420 kN·m como mucho, en vez de los casi 1700 que tendría sin lastre ni contrapluma. Todo esto, sin viento.</dd>
-      <dt>Por qué carga menos lejos</dt><dd>Lo que importa es fuerza por distancia. Esta grúa sube 5 t hasta 15,8 m del mástil, pero solo 1,3 t a 50 m.</dd>
-    </dl>
-</div></details>
-
-<details class="tema th" id="gr-esfuerzos"><summary><div class="wrap"><h2>Qué esfuerzo aguanta cada parte</h2><p>Pluma, mástil y por qué son de celosía.</p></div></summary><div class="wrap">
-    <div class="figs">
-      <figure style="--w:250"><svg data-th="cim-g3" viewBox="0 0 250 172" role="img" aria-label="Pluma con el cordón de arriba traccionado y el de abajo comprimido"></svg><figcaption><b>La pluma es un voladizo.</b> Como una estantería sujeta solo por un lado: se estira por arriba y se comprime por abajo.</figcaption></figure>
-      <figure style="--w:166"><svg data-th="cim-g4" viewBox="0 0 166 156" role="img" aria-label="Sección del mástil con la fuerza de cada cordón"></svg><figcaption><b>El mástil, cortado.</b> Compresión por el peso y flexión por el desequilibrio. Con viento de 150 km/h, unos cordones tiran y otros empujan.</figcaption></figure>
-    </div>
-    <h3>Los números del mástil</h3>
-    <div class="ej"><p>Con 690 kN·m en la base, 323 kN de peso y cuatro cordones separados 1,2 m:</p>
-    <ol class="pasos" style="margin:0"><li><b>Por el flector:</b> 690 / 1,2 = 575 kN en cada cara, 288 kN por cordón.</li><li><b>Por el peso:</b> 323 / 4 ≈ 81 kN de compresión por cordón.</li><li style="margin:0"><b>Suma:</b> 288 − 81 ≈ 207 kN de tracción en un lado y 288 + 81 ≈ 368 kN de compresión en el otro.</li></ol></div>
-    <dl class="facts">
-      <dt>Por qué celosía</dt><dd>El material se pone lejos del eje, donde más ayuda, igual que en una <a href="#e-i">doble T</a>. Y por los huecos pasa el viento.</dd>
-      <dt>Las diagonales</dt><dd>Resisten el <a href="#e-t">cortante</a>. Sin ellas, los cordones se moverían cada uno por su lado. <a href="#celosias">Por qué hay barras en diagonal</a></dd>
-      <dt>Torsión</dt><dd>Al girar o frenar la pluma, el mástil se retuerce. Es el <a href="#e-mt">momento torsor</a>.</dd>
-      <dt>Fatiga</dt><dd>Una grúa sube y baja cargas miles de veces: es un caso típico de <a href="#fatiga">fatiga</a>, sobre todo en uniones y soldaduras.</dd>
-    </dl>
-</div></details>
-
-<details class="tema th" id="gr-viento"><summary><div class="wrap"><h2>El viento: por qué se deja girar sola</h2><p>Qué es dejar la grúa en veleta y por qué salva a la grúa.</p></div></summary><div class="wrap">
-    <div class="figs">
-      <figure style="--w:256"><svg data-th="cim-g5" viewBox="0 0 256 150" role="img" aria-label="Grúa vista desde arriba girando con el viento"></svg><figcaption><b>En veleta, vista desde arriba.</b> Con el freno de giro suelto, la pluma se coloca a favor del viento, como una veleta de tejado.</figcaption></figure>
-    </div>
-    <dl class="facts">
-      <dt>Cuándo se para</dt><dd>En España, el límite para trabajar es de 72 km/h, o menos si lo dice el fabricante. La alarma avisa de forma intermitente a 50 km/h y continua a 70 km/h.</dd>
-      <dt>Por qué en veleta</dt><dd>Presenta menos superficie al viento. Además, el viento empuja hacia la pluma mientras el lastre tira hacia atrás, y parte se compensa. Pruébalo arriba: súbelo despacio de 73 a 150 km/h.</dd>
-      <dt>Crece al cuadrado</dt><dd>El doble de viento empuja cuatro veces más.</dd>
-    </dl>
-</div></details>
-
-<details class="tema th" id="gr-zapata"><summary><div class="wrap"><h2>La zapata de una grúa</h2><p>Por qué es tan grande si la grúa pesa poco.</p></div></summary><div class="wrap">
-    <p>Una grúa de 33 toneladas pesa mucho menos que un puente, y el suelo casi ni lo nota. El problema es otro: el momento quiere volcarla. La zapata trabaja como la <b>base de una sombrilla</b>, que no está para aguantar peso sino para ponerlo.</p>
-    <dl class="facts">
-      <dt>Excentricidad</dt><dd><span class="f">e = M / V</span> dice a qué distancia del eje cae el peso. Con 690 kN·m y 323 kN son 2,1 m, muy fuera del mástil. La zapata añade peso y anchura hasta que cae dentro.</dd>
-      <dt>Dos situaciones</dt><dd>Trabajando (con carga y viento de hasta 72 km/h) y parada (sin carga y con temporal). Se calculan las dos y manda la peor.</dd>
-      <dt>Empotrada o con lastre</dt><dd>Si el mástil va metido en la zapata, el peso lo pone el hormigón. Si se apoya en una base con ruedas o en cruz, lo ponen bloques de lastre abajo.</dd>
-      <dt>Quién lo dice</dt><dd>El fabricante da las fuerzas sobre el cimiento y la norma española exige calcular la fundación con el caso más desfavorable.</dd>
-    </dl>
-</div></details>
-
-<details class="tema th" id="gr-tipos"><summary><div class="wrap"><h2>Otros tipos de grúa</h2><p>Torre, móvil y pórtico: cada una evita el vuelco a su manera.</p></div></summary><div class="wrap">
-    <div class="figs">
-      <figure style="--w:170"><svg data-th="cim-g6" viewBox="0 0 170 164" role="img" aria-label="Grúa torre"></svg><figcaption><b>Torre.</b> Lastre arriba y zapata abajo. Está fija mientras dura la obra.</figcaption></figure>
-      <figure style="--w:170"><svg data-th="cim-g7" viewBox="0 0 170 164" role="img" aria-label="Grúa móvil"></svg><figcaption><b>Móvil.</b> Saca patas (estabilizadores) para ensanchar su base. Debajo se ponen placas para repartir la presión, como raquetas de nieve.</figcaption></figure>
-      <figure style="--w:170"><svg data-th="cim-g8" viewBox="0 0 170 164" role="img" aria-label="Grúa pórtico"></svg><figcaption><b>Pórtico.</b> La carga va entre las dos patas, así que casi no hay vuelco. Trabaja como una viga apoyada.</figcaption></figure>
-    </div>
-</div></details>
-
-<div class="wrap" id="gr-fuentes" style="padding-top:26px"><h3>Fuentes</h3>
-<ol class="src">
-<li>Liebherr (2022). <a href="https://assets-cdn.liebherr.com/assets/api/0970e60f-fb9e-4411-bdaa-7292fad3761d/Original" target="_blank" rel="noopener"><i>85 EC-B 5 FR.tronic, ficha técnica</i></a>. Pesos, longitudes, lastre y tabla de cargas.</li>
-<li>Oliver, I., Fuentes, B. y Rodríguez, I. Universitat Politècnica de València. <a href="https://riunet.upv.es/server/api/core/bitstreams/093673ba-9254-4198-8524-1b22984e89ac/content" target="_blank" rel="noopener"><i>Guía para el cálculo de la cimentación de una grúa torre</i></a>. Empuje del viento y comprobación del vuelco.</li>
-<li>BOE. <a href="https://boe.es/buscar/pdf/2003/BOE-A-2003-14326-consolidado.pdf" target="_blank" rel="noopener"><i>Real Decreto 836/2003, instrucción MIE-AEM-2 sobre grúas torre</i></a>. Límites de viento, veleta y cálculo de la fundación.</li>
-<li>INSST. <a href="https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/20-serie-ntp-numeros-681-a-715-ano-2005/ntp-701-gruas-torre.-recomendaciones-de-seguridad-en-su-manipulacion" target="_blank" rel="noopener"><i>NTP 701: Grúas torre</i></a>. Seguridad en el uso.</li>
-<li>SafeWork NSW. <a href="https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/tower-crane-collapse" target="_blank" rel="noopener"><i>Tower crane collapse</i></a>. Grúa de Sídney, 2019, con tornillos agrietados por fatiga.</li>
-<li>OSHA (2018). <a href="https://www.osha.gov/sites/default/files/2019-12/2018_r_03.pdf" target="_blank" rel="noopener"><i>Investigación de tres grúas torre caídas en el huracán Irma</i></a>. Orden en que fallaron la pluma y el mástil.</li>
-</ol>
-<p class="meta">El cálculo es propio y simplificado: solo en el plano de la pluma, viento sobre el mástil como si fuera macizo y sin efectos dinámicos. Las fuerzas para una obra real las da el fabricante. En los colapsos se supone que la pluma rompe a 1,5 veces su flector máximo de trabajo y que, al soltarse la carga, la grúa rebota con la mitad del cambio. El suelo bajo la zapata se toma como rígido. En la fatiga se supone que la pluma trabaja a 237 MPa con su flector máximo, soldaduras de categoría 71 y 250 días de trabajo al año, sin coeficientes de seguridad.</p></div>
-
-<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cimentaciones"><span>Anterior</span>Cimentaciones</a><a href="#inicio"><span>Siguiente</span>Portada</a></nav>
+<p class="teo"><b>Dónde se ve</b> <a href="#cimiento">El cimiento del puente</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<nav class="sigue" aria-label="Página anterior y siguiente"><a href="#gr-zapata"><span>Anterior</span>La zapata de una grúa</a><a href="#inicio"><span>Siguiente</span>Portada</a></nav>
 </article>
 
+<details class="lat" id="lat"><summary>Índice de conceptos teóricos</summary><nav aria-label="Conceptos teóricos"><details data-g="esfuerzos"><summary>Esfuerzos</summary><ul><li><a href="#esfuerzos">Qué son y cómo se leen</a></li><li><a href="#axil">Axil</a></li><li><a href="#cortante">Cortante</a></li><li><a href="#flector">Momento flector</a></li><li><a href="#torsor">Momento torsor</a></li><li><a href="#inercia">Momento de inercia</a></li></ul></details><details data-g="estructuras"><summary>Estructuras</summary><ul><li><a href="#estructuras">Visión general</a></li><li><a href="#celosias">Celosías y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#grua-teoria">La grúa torre por dentro</a></li><li><a href="#fatiga">La fatiga</a></li><li><a href="#metodo">El método de la rigidez</a></li></ul></details><details data-g="cimentaciones"><summary>Cimentaciones</summary><ul><li><a href="#cimentaciones">Visión general</a></li><li><a href="#cim-idea">Repartir el peso</a></li><li><a href="#cim-suelo">El suelo</a></li><li><a href="#cim-elegir">¿Superficial o profunda?</a></li><li><a href="#cim-zapatas">Zapatas y losas</a></li><li><a href="#cim-pilotes">Pilotes</a></li><li><a href="#cim-fallos">Cómo puede fallar</a></li><li><a href="#cim-muros">Muros</a></li><li><a href="#cim-mejora">Mejorar el terreno</a></li><li><a href="#gr-zapata">La zapata de una grúa</a></li><li><a href="#cim-ejemplo">El puente de Las Rozas</a></li></ul></details></nav></details>
 </main>
-<footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Temas"><a href="#puente">El puente</a><a href="#esfuerzos">Los 4 esfuerzos</a><a href="#celosias">Barras en diagonal</a><a href="#nave">Monta una nave</a></nav><nav aria-label="Más temas"><a href="#metodo">El método de la rigidez</a><a href="#fatiga">La fatiga</a><a href="#cimentaciones">Cimentaciones</a><a href="#gruas">Grúas</a></nav></div></footer>
+<button type="button" id="vuelve" hidden></button>
+<footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Estructuras"><a href="#puente">Puente</a><a href="#nave">Nave industrial</a><a href="#gruas">Grúa</a><a href="#calculadora">Cimentación</a></nav><nav aria-label="Teoría"><a href="#teoria">Conceptos teóricos</a><a href="#esfuerzos">Esfuerzos</a><a href="#estructuras">Estructuras</a><a href="#cimentaciones">Cimentaciones</a></nav></div></footer>
 <script src="solver.js?v=8e24c75c"></script>
 <script src="demo.js?v=0e1bfbd8"></script>
 <script src="piezas.js?v=6dbb254e"></script>
@@ -915,9 +946,10 @@
 <script src="grua.js?v=0cece37a"></script>
 <script src="celosia.js?v=1e10085b"></script>
 <script src="nave.js?v=89689c26"></script>
-<script src="visor.js?v=245660bd"></script>
+<script src="materiales.js?v=e22912dc"></script>
+<script src="visor.js?v=1282b63c"></script>
 <script src="cimientos.js?v=59c73331"></script>
 <script src="theory.js?v=f808d159"></script>
-<script src="web.js?v=db3c2d1e"></script>
+<script src="web.js?v=6801ad79"></script>
 </body>
 </html>

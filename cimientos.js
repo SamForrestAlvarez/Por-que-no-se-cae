@@ -206,7 +206,7 @@ window.CIM = (function () {
   const hinge = (d, x, y, r = 4.5) => d.el("circle", { cx: x, cy: y, r, fill: d.C.soft, stroke: d.C.ink, "stroke-width": 1.8 }, d.g());
   T.b1 = (d) => { // cuadrado y triángulo
     const { C, ln, txt, arrow } = d; const poly = (ps, c = C.ink, w = 4) => ps.forEach((p, i) => { const q = ps[(i + 1) % ps.length]; ln(...p, ...q, c, w); });
-    d.path("M44 128V58H114V128Z", C.mut, 1.1, "none", { "stroke-dasharray": "4 4" }); const a = [[44, 128], [76, 66], [146, 66], [114, 128]]; poly(a); a.forEach((p) => hinge(d, ...p)); arrow(16, 66, 64, 66, C.red, 2.6); txt(88, 22, "cuadrado", { w: 700, size: 13.5 }); txt(88, 150, "se tumba", { size: 12.5, c: C.red, w: 700 });
+    d.path("M44 128V58H114V128Z", C.mut, 1.1, "none", { "stroke-dasharray": "4 4" }); const a = [[44, 128], [76, 66], [146, 66], [114, 128]]; poly(a); a.forEach((p) => hinge(d, ...p)); arrow(16, 66, 64, 66, C.red, 2.6); txt(88, 22, "cuadrado", { w: 700, size: 13.5 }); txt(88, 150, "se deforma", { size: 12.5, c: C.red, w: 700 });
     const b = [[226, 128], [226, 58], [296, 58], [296, 128]]; ln(226, 128, 296, 58, C.red, 4); poly(b); b.forEach((p) => hinge(d, ...p)); arrow(176, 58, 215, 58, C.red, 2.6); txt(261, 22, "con diagonal", { w: 700, size: 13.5 }); txt(261, 150, "dos triángulos: firme", { size: 12.5 });
     const t = [[376, 128], [418, 58], [460, 128]]; poly(t); t.forEach((p) => hinge(d, ...p)); arrow(364, 58, 406, 58, C.red, 2.6); txt(418, 22, "triángulo", { w: 700, size: 13.5 }); txt(418, 150, "no cambia de forma", { size: 12.5 });
   };

@@ -56,7 +56,7 @@ window.Celosia = (function () {
   function update() {
     const r = draw(), { sH, out } = ui, H = st.H, big = (a, b, t) => { const d = mk("div"); d.append(mk("b", null, a), mk("p", "big", b), mk("p", "meta", t)); out.append(d); };
     sH.o.textContent = H ? Math.abs(H) + " kN" : "nada"; sH.n.textContent = H > 0 ? "Empuja hacia la derecha." : H < 0 ? "Empuja hacia la izquierda." : "Mueve el viento a un lado y al otro."; clear(out);
-    if (r.cae) { big("Se mueve", H ? "Se cae" : "En equilibrio, por suerte", "Con bisagras en las esquinas nada impide que el cuadrado se tumbe. No es cuestión de poner barras más gruesas."); big("Por qué", "Falta una barra", "Un cuadrado de bisagras es un mecanismo, como una caja de cartón sin tapa ni fondo."); return; }
+    if (r.cae) { big("Se mueve", H ? "Se cae" : "En equilibrio, por suerte", "Con bisagras en las esquinas nada impide que el cuadrado se deforme. No es cuestión de poner barras más gruesas."); big("Por qué", "Falta una barra", "Un cuadrado de bisagras es un mecanismo, como una caja de cartón sin tapa ni fondo."); return; }
     const mm = Math.abs(r.d) * 1000, base = Math.abs(calc("rigido", H || 1).d) * 1000, Nd = r.N.D1 != null ? r.N.D1 : r.N.D2, lim = (A5 / 150) * 1000;
     big("Se mueve arriba", H ? nf(mm, mm < 10 ? 1 : 0) + " mm" : "0 mm", st.op === "rigido" ? "El tope habitual es altura / 150 = " + nf(lim, 0) + " mm." + (mm > lim ? " Se pasa." : "") : H ? "Unas " + nf(base / mm, 0) + " veces menos que con esquinas rígidas y sin diagonal." : "Sin viento, nada.");
     if (st.op === "rigido") { big("Cómo aguanta", "Doblándose", "Los pilares y la viga trabajan a flexión: hasta " + nf(r.M, 0) + " kN·m. Se puede hacer, pero pide barras más gruesas."); return; }

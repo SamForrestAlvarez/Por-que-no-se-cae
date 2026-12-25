@@ -44,7 +44,7 @@ window.Nave = (function () {
   }
   const WPL = { pilar: [1283e-6, 602e-6], dintel: [1307e-6, 229e-6] }; // módulos plásticos HEB 260 e IPE 400: la sección se agota entera
   const maxU = (u) => { let m = 0; for (let n = 0; n < NOD.length; n++) m = Math.max(m, Math.hypot(u[n * 6], u[n * 6 + 1], u[n * 6 + 2])); return m; };
-  const qv = (v) => (0.613 * (v / 3.6) ** 2) / 1000; // kN/m²
+  const qv = (v) => (0.5 * 1.225 * (v / 3.6) ** 2) / 1000; // kN/m²
   function calc(o) {
     PIES = pies(o); const B = bars(o), q = qv(o.v), F = new Float64Array(ND), pf = new Float64Array(ND);
     for (const b of B) if (b.s) { const tr = b.f % (NP - 1) ? S0 : S0 / 2; if (b.t === "dintel") b.w = [0, 0, -(o.nieve + G0) * tr * Math.abs(b.c[1])]; else if (o.dir === "lado") b.w = [0, q * tr * (b.i % 7 === 0 ? 0.7 : 0.4), 0]; }

@@ -270,10 +270,26 @@
     <p>Los dos pilares están <b>articulados</b> en el suelo, no empotrados: pueden girar sobre su pie. Las uniones de arriba también giran, salvo en «Esquinas rígidas». Así, lo único que impide que el marco se pliegue es la diagonal. Quítala con viento y tendrás unos segundos para volver a ponerla.</p>
     <p>Elige también qué barra es la diagonal. Estirada, casi da igual la forma. Comprimida puede <b>pandear</b>, y entonces la forma lo decide todo: con el mismo acero, un tubo aguanta casi 100 veces más que una pletina.</p>
     <div class="sim" id="cel-sim"></div>
+    <h4>De la velocidad del viento a la fuerza</h4>
+    <p>Es la fuerza que ves arriba, empujando el marco. Las cifras cambian con lo que elijas en el simulador.</p>
+    <ol class="pasos" id="cel-cuenta">
+      <li><b>La velocidad, en metros por segundo.</b> Se divide entre 3,6.<br><span class="f">v = <span data-n="vk">100</span> / 3,6 = <span data-n="v">27,8</span> m/s</span></li>
+      <li><b>La presión del viento.</b> Depende de la densidad del aire, ρ = 1,225 kg/m³, y de la velocidad al cuadrado: con el doble de viento hay cuatro veces más presión.<br><span class="f">q = ½·ρ·v² = ½ · 1,225 · <span data-n="v">27,8</span>² = <span data-n="q">473</span> N/m² = <span data-n="qk">0,473</span> kN/m²</span></li>
+      <li><b>Las dos fachadas.</b> El viento empuja la de delante (0,7) y tira de la de detrás (0,4). Las dos fuerzas van en el mismo sentido y se suman.<br><span class="f">0,7 + 0,4 = 1,1</span></li>
+      <li><b>La superficie que le toca al marco.</b> De ancho, la distancia entre marcos. De alto, solo la mitad de la pared, 2,5 de sus 5 m, porque la otra mitad se la lleva el suelo.<br><span class="f">A = <span data-n="w">5</span> m · 2,5 m = <span data-n="A">12,5</span> m²</span></li>
+      <li><b>La fuerza.</b> Presión por coeficiente y por superficie.<br><span class="f">F = q · 1,1 · A = <span data-n="qk">0,473</span> · 1,1 · <span data-n="A">12,5</span> = <span data-n="F">6,5</span> kN</span></li>
+    </ol>
+    <h4>¿Por qué solo la mitad de la pared?</h4>
+    <div class="figs">
+      <figure style="--w:340"><svg data-th="cim-b12" viewBox="0 0 340 204" role="img" aria-label="Pared de 5 m empujada por el viento: la mitad de arriba carga en la viga del marco y la de abajo en el suelo"></svg><figcaption><b>La pared se apoya en dos sitios:</b> arriba en la viga y abajo en el suelo. El empuje se reparte entre los dos.</figcaption></figure>
+      <figure style="--w:240"><svg data-th="cim-b13" viewBox="0 0 240 166" role="img" aria-label="Tabla sobre dos apoyos con carga repartida: cada apoyo se lleva la mitad"></svg><figcaption><b>Es una viga girada.</b> Una tabla sobre dos apoyos, con la carga repartida por igual, deja la mitad en cada uno. Cada reacción es <span class="f">q·L/2</span>, y aquí L son los 5 m de pared.</figcaption></figure>
+    </div>
+    <p>El viento empuja la pared por igual en toda su altura, así que cada apoyo se lleva la mitad. La parte de abajo llega directa a la cimentación y no deforma el marco. Solo la de arriba lo empuja de lado, y es la que tiene que resistir la diagonal.</p>
+    <p class="meta">Es una simplificación. La norma tiene en cuenta también la altura, el entorno y la forma del edificio.</p>
     <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar resistiría el viento a flexión, como una ménsula. Pero con el viento máximo de aquí, 200 km/h y 26 kN en 5 m de fachada, se movería más de 10 cm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
     <details class="todo"><summary>Cómo se calcula</summary>
     <dl class="facts">
-      <dt>El viento</dt><dd>Un viento de v (en m/s) ejerce una presión <span class="f">q = 0,613·v²</span>, en N/m². En la fachada de delante se toma el 70 % como presión y en la de detrás el 40 % como succión: 1,1 en total. La mitad de la fachada carga arriba y la otra mitad va al suelo, así que <span class="f">F = 1,1·q · 2,5 m · ancho</span>. El ancho es el trozo de fachada que empuja a este marco: desde la mitad de la distancia al marco anterior hasta la mitad de la distancia al siguiente. Con 100 km/h y 5 m de ancho son unos 6,5 kN.</dd>
+      <dt>El viento</dt><dd>La cuenta completa está justo encima. El ancho de fachada va desde la mitad de la distancia al marco anterior hasta la mitad de la distancia al siguiente.</dd>
       <dt>El pandeo</dt><dd><span class="f">P<sub>cr</sub> = π²·E·I / L²</span>, con E = 210 000 N/mm², L = 7,07 m y la inercia menor de cada sección, porque pandea por su lado débil. La diagonal está articulada en las puntas y, en la cruz, no se cuenta con que las dos se unan en el centro.</dd>
       <dt>Lo que no incluye</dt><dd>Una barra real nunca es perfectamente recta y pandea un poco antes de lo que dice Euler. En un proyecto se usan las curvas de pandeo de la norma y coeficientes de seguridad. El dibujo la dobla en el plano del marco, aunque la barra lo haría hacia su lado débil.</dd>
     </dl></details>
@@ -380,7 +396,7 @@
       <dt>La nave</dt><dd>30 m de largo por 20 m de ancho, pórticos cada 6 m, pilares de 6 m y cumbrera a 8 m. Pilares de acero HEB 260 o de hormigón armado de 50 × 50 cm, dinteles IPE 400, cruces de angular L 60 × 6 y tirante de 30 mm. Son medidas razonables elegidas para el ejemplo, no una nave real.</dd>
       <dt>El pilar de hormigón</dt><dd>Lleva 8 barras de 25 mm y se agota con unos 298 kN·m, algo más con peso encima. El HEB 260 se agota con unos 353. Se cuenta con la mitad de su rigidez, porque el hormigón se fisura. Aun así es casi el triple de rígido que el de acero. El dintel sigue siendo de acero y solo se apoya encima.</dd>
       <dt>El pie</dt><dd>Se calcula perfecto: o gira libre o no gira nada. Uno real se queda en medio. En el de acero empotrado solo se sujeta el giro en el plano del pórtico, y en el de hormigón, en los dos.</dd>
-      <dt>Viento</dt><dd>Presión <span class="f">q = 0,613·v²</span>, con v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. El 70 % empuja una fachada y el resto (30 o 40 %) tira de la contraria.</dd>
+      <dt>Viento</dt><dd>Presión <span class="f">q = ½·ρ·v²</span>, con la densidad del aire ρ = 1,225 kg/m³, v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. El 70 % empuja una fachada y el resto (30 o 40 %) tira de la contraria.</dd>
       <dt>Nieve</dt><dd>Carga vertical repartida, más 35 kg/m² de peso propio del tejado. Con menos de 30° de inclinación la norma cuenta toda la nieve, porque no resbala.</dd>
       <dt>Lo que falta</dt><dd>La succión del viento sobre el tejado, que en una nave ligera puede levantarlo, la presión interior, el pandeo y los coeficientes de seguridad. Sirve para entender, no para construir.</dd>
       <dt>Las caídas</dt><dd>La nave cae cuando le falta sujeción, cuando una sección se agota entera (rótula plástica) o cuando se parte el tirante. La caída sigue la física de barras que giran por su propio peso. Los segundos de aviso y el contagio de un pórtico al siguiente están simplificados.</dd>

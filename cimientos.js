@@ -213,6 +213,20 @@ window.CIM = (function () {
   T.b2 = (d) => { // estantería
     const { C, ln, txt } = d; for (const [x, s, n] of [[24, 26, "inestable"], [136, 0, "firme"]]) { const P = (u, v) => [x + u * 66 + s * v, 136 - v * 96]; for (const u of [0, 1]) ln(...P(u, 0), ...P(u, 1), C.steel, 3.4); if (!s) { ln(...P(0, 0), ...P(1, 1), C.red, 1.8); ln(...P(1, 0), ...P(0, 1), C.red, 1.8); } for (const v of [0.04, 0.36, 0.68, 1]) ln(...P(0, v), ...P(1, v), C.ink, 4); ln(x - 10, 138, x + 84, 138, C.mut, 1.2); txt(x + 34 + s * 0.4, 158, n, { size: 12.5, w: 700 }); } txt(56, 22, "sin cruz", { size: 12.5 }); txt(169, 22, "con cruz detrás", { size: 12.5 });
   };
+  T.b12 = (d) => { // la pared, apoyada arriba en el marco y abajo en el suelo
+    const { C, ln, txt, arrow } = d, L = (y, a, b, c) => { txt(150, y, a, { a: "start", w: 700, size: 13, c }); txt(150, y + 17, b, { a: "start", size: 12.5 }); };
+    ln(20, 176, 330, 176, C.ink, 1.6); ln(124, 40, 306, 40, C.steel, 5); ln(306, 40, 306, 176, C.steel, 5);
+    d.path("M112 38H124V107H112Z", C.red, 1.6, C.redt); d.path("M112 107H124V176H112Z", C.mut, 1.6, C.soft); ln(100, 107, 140, 107, C.ink, 1.2);
+    for (let i = 0; i < 6; i++) arrow(66, 50 + i * 23, 106, 50 + i * 23, i < 3 ? C.red : C.mut, 2); txt(86, 24, "viento", { size: 12.5 });
+    arrow(130, 26, 178, 26, C.red, 3); txt(186, 30, "empuja la viga", { a: "start", size: 12.5, c: C.red, w: 700 }); arrow(74, 188, 122, 188, C.mut, 3); txt(130, 193, "va al suelo", { a: "start", size: 12.5, w: 700 });
+    for (const [a, b] of [[40, 105], [109, 174]]) { ln(46, a, 46, b, C.mut, 1.2); ln(42, a, 50, a, C.mut, 1.2); ln(42, b, 50, b, C.mut, 1.2); txt(22, (a + b) / 2 + 4, "2,5 m", { size: 12 }); }
+    L(68, "mitad de arriba", "se la lleva el marco", C.red); L(137, "mitad de abajo", "se la lleva el suelo");
+  };
+  T.b13 = (d) => { // la misma pared, tumbada: una tabla sobre dos apoyos
+    const { C, ln, txt, arrow } = d; for (let i = 0; i < 6; i++) arrow(38 + i * 32.8, 44, 38 + i * 32.8, 80, i < 3 ? C.mut : C.red, 2); txt(120, 30, "carga repartida, 100 %", { size: 12.5 });
+    d.path("M24 84H120V95H24Z", C.mut, 1.6, C.soft); d.path("M120 84H216V95H120Z", C.red, 1.6, C.redt); for (const x of [30, 210]) d.path(`M${x} 96L${x - 10} 114H${x + 10}Z`, C.ink, 1.5, C.conc);
+    txt(34, 136, "50 %", { w: 700, size: 14 }); txt(206, 136, "50 %", { w: 700, size: 14, c: C.red }); txt(34, 154, "suelo", { size: 12.5 }); txt(206, 154, "viga", { size: 12.5 });
+  };
   // puerta de tablas: sin diagonal se descuelga; con ella, comprimida (madera) o traccionada (cable)
   const puerta = (modo) => (d) => {
     const { C, ln, txt, arrow, sym } = d, x0 = 46, x1 = 136, y0 = 22, y1 = 132, cae = modo ? 0 : 13, Y = (x, y) => y + (cae * (x - x0)) / (x1 - x0), cuad = (a, b, c, e, st, w, f) => d.path(`M${a} ${Y(a, c)}L${b} ${Y(b, c)}L${b} ${Y(b, e)}L${a} ${Y(a, e)}Z`, st, w, f);

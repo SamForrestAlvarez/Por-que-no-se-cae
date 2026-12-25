@@ -16,7 +16,7 @@ window.Celosia = (function () {
   for (const q of Object.values(SEC)) { q.P = (Math.PI ** 2 * E * q.I * 1e-8) / LD ** 2; q.i = Math.sqrt(q.I / q.A); q.l = (LD * 100) / q.i; q.lr = q.l / (Math.PI * Math.sqrt(210000 / 275)); } // Euler biarticulada, radio de giro (cm), esbeltez y esbeltez reducida (S275)
   const OPS = { nada: ["Sin diagonal", "esquinas con bisagra"], rigido: ["Esquinas rígidas", "soldadas, sin diagonal"], una: ["Una diagonal", "según el viento, estirada o comprimida"], cruz: ["Cruz de San Andrés", "dos diagonales, siempre hay una estirada"] };
   // Viento: presión dinámica · (0,7 de presión + 0,4 de succión) · media altura · metros de fachada. En kN, aplicado arriba
-  const qv = (v) => (0.613 * (v / 3.6) ** 2) / 1000, viento = (v, w) => Math.sign(v) * qv(v) * 1.1 * (A5 / 2) * w;
+  const qv = (v) => (0.5 * 1.225 * (v / 3.6) ** 2) / 1000, viento = (v, w) => Math.sign(v) * qv(v) * 1.1 * (A5 / 2) * w;
   // H > 0: el viento empuja hacia la derecha. Devuelve el desplazamiento de arriba (m) y los axiles (kN).
   function calc(op, H, sec = st.sec) {
     if (op === "nada") return { cae: true, N: {} };
@@ -137,7 +137,13 @@ window.Celosia = (function () {
   }
   const capa = { esf: false }; // diagramas de esfuerzos: empiezan ocultos
   const BASE = { op: "una", sec: "cuadrado", v: 100, w: 5 }, PRU = [["Con diagonal", {}], ["Sin diagonal", { op: "nada" }], ["Diagonal en C y viento al revés", { sec: "c", v: -115 }], ["Lo mismo, con un tubo", { sec: "tubo", v: -115 }], ["Cruz de pletinas", { op: "cruz", sec: "pletina", v: -115 }], ["Solo esquinas rígidas, marcos cada 15 m", { op: "rigido", v: 125, w: 15 }]];
+  // La cuenta de debajo del simulador, con los valores elegidos
+  function cuenta() {
+    const v = Math.abs(st.v), q = qv(v) * 1000, A = st.w * (A5 / 2), t = { vk: nf(v, 0), v: nf(v / 3.6, 1), q: nf(q, 0), qk: nf(q / 1000, 3), w: nf(st.w, 0), A: nf(A, 1).replace(/,0$/, ""), F: nf(Math.abs(st.H), 1).replace(/,0$/, "") };
+    document.querySelectorAll("#cel-cuenta [data-n]").forEach((e) => { e.textContent = t[e.dataset.n]; });
+  }
   function update() {
+    cuenta();
     const H = st.H, Q = SEC[st.sec], f = fallo(st.op, H), rr = calc(st.op, H), con = st.op === "una" || st.op === "cruz", uP = st.op === "una" && H < 0 ? Math.abs(rr.N.D1) / Q.P : st.op === "rigido" ? rr.M / MPL : 0; for (const k in ui.ops) ui.ops[k].checked = st.op === k; for (const k in ui.secs) { ui.secs[k].checked = st.sec === k; ui.secs[k].disabled = !con; } ui.sv.i.value = st.v; ui.sw.i.value = st.w; ui.pr.forEach(([b, e]) => b.setAttribute("aria-pressed", Object.keys(BASE).every((k) => ({ ...BASE, ...e })[k] === st[k])));
     ui.col.revisa(f, JSON.stringify(st), rr.cae ? { justo: 1, t: "De pie, pero inestable", p: "Todas las uniones son articulaciones: cualquier empuje lateral lo pliega." } : uP > 0.66 ? { justo: 1, t: "Aguanta, pero por poco", p: (st.op === "una" ? "La diagonal comprimida va al " : "La viga, junto a las esquinas, va al ") + nf(uP * 100, 0) + " % de lo que resiste." } : { t: "Aguanta con margen", p: !H ? "Sin viento, las barras casi no trabajan." : st.op === "rigido" ? "Lo aguanta doblándose." : rr.floja ? "La diagonal estirada lleva el viento al suelo. La otra ha pandeado, pero no hace falta para el equilibrio." : "La diagonal lleva el viento al suelo." });
     const r = draw(), { sv, sw, out } = ui, big = (a, b, t) => { const d = mk("div"); d.append(mk("b", null, a), mk("p", "big", b), mk("p", "meta", t)); out.append(d); };

@@ -270,8 +270,9 @@
     <p>Los dos pilares están <b>articulados</b> en el suelo, no empotrados: pueden girar sobre su pie. Las uniones de arriba también giran, salvo en «Esquinas rígidas». Así, lo único que impide que el marco se pliegue es la diagonal. Quítala con viento y tendrás unos segundos para volver a ponerla.</p>
     <p>Elige también qué barra es la diagonal. Estirada, casi da igual la forma. Comprimida puede <b>pandear</b>, y entonces la forma lo decide todo: con el mismo acero, un tubo aguanta casi 100 veces más que una pletina.</p>
     <div class="sim" id="cel-sim"></div>
-    <h4>De la velocidad del viento a la fuerza</h4>
-    <p>Es la fuerza que ves arriba, empujando el marco. Las cifras cambian con lo que elijas en el simulador.</p>
+    <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar resistiría el viento a flexión, como una ménsula. Pero con el viento máximo de aquí, 200 km/h y 26 kN en 5 m de fachada, se desplazaría arriba más de 10 cm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
+    <details class="todo" id="cel-viento"><summary>Cálculo de la fuerza que ejerce el viento</summary>
+    <p>Es la fuerza que empuja el marco en el dibujo. Las cifras cambian con lo que elijas en el simulador.</p>
     <ol class="pasos" id="cel-cuenta">
       <li><b>La velocidad, en metros por segundo.</b> Se divide entre 3,6.<br><span class="f">v = <span data-n="vk">100</span> / 3,6 = <span data-n="v">27,8</span> m/s</span></li>
       <li><b>La presión del viento.</b> Depende de la densidad del aire, ρ = 1,225 kg/m³, y de la velocidad al cuadrado: con el doble de viento hay cuatro veces más presión.<br><span class="f">q = ½·ρ·v² = ½ · 1,225 · <span data-n="v">27,8</span>² = <span data-n="q">473</span> N/m² = <span data-n="qk">0,473</span> kN/m²</span></li>
@@ -286,10 +287,10 @@
     </div>
     <p>El viento empuja la pared por igual en toda su altura, así que cada apoyo se lleva la mitad. La parte de abajo llega directa a la cimentación y no deforma el marco. Solo la de arriba lo empuja de lado, y es la que tiene que resistir la diagonal.</p>
     <p class="meta">Es una simplificación. La norma tiene en cuenta también la altura, el entorno y la forma del edificio.</p>
-    <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar resistiría el viento a flexión, como una ménsula. Pero con el viento máximo de aquí, 200 km/h y 26 kN en 5 m de fachada, se desplazaría arriba más de 10 cm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
-    <details class="todo"><summary>Cómo se calcula</summary>
+    </details>
+    <details class="todo"><summary>Cómo se calcula el resto</summary>
     <dl class="facts">
-      <dt>El viento</dt><dd>La cuenta completa está justo encima. El ancho de fachada va desde la mitad de la distancia al marco anterior hasta la mitad de la distancia al siguiente.</dd>
+      <dt>El viento</dt><dd>La cuenta completa está en el desplegable de encima, «Cálculo de la fuerza que ejerce el viento». El ancho de fachada va desde la mitad de la distancia al marco anterior hasta la mitad de la distancia al siguiente.</dd>
       <dt>El pandeo</dt><dd><span class="f">P<sub>cr</sub> = π²·E·I / L²</span>, con E = 210 000 N/mm², L = 7,07 m y la inercia menor de cada sección, porque pandea por su lado débil. La diagonal está articulada en las puntas y, en la cruz, no se cuenta con que las dos se unan en el centro.</dd>
       <dt>Lo que no incluye</dt><dd>Una barra real nunca es perfectamente recta y pandea un poco antes de lo que dice Euler. En un proyecto se usan las curvas de pandeo de la norma y coeficientes de seguridad. El dibujo la dobla en el plano del marco, aunque la barra lo haría hacia su lado débil.</dd>
     </dl></details>

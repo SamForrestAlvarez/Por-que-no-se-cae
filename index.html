@@ -394,7 +394,15 @@
       <figure style="--w:228"><svg data-th="r3" viewBox="6 0 228 168" role="img" aria-label="Dos cables sujetan una carga de 30 kN"></svg><figcaption><b>Dos cables que bajan lo mismo.</b> Con k en kN/mm, x = 30 / (10 + 20) = 1 mm. El de k doble se lleva el doble de carga.</figcaption></figure>
     </div>
     <p><b>La parte más rígida se lleva más carga.</b> Por eso hace falta este método. En una viga sobre dos apoyos basta con las ecuaciones de equilibrio. En una estructura hiperestática hay más incógnitas que ecuaciones de equilibrio, y el reparto depende de lo rígida que sea cada parte.</p>
-    <p class="meta">A flexión pasa lo mismo, pero manda E·I. Por ejemplo, para desplazar de lado un extremo de una barra sin que gire ninguno de los dos hace falta k = 12·E·I / L³.</p>
+    <h4>A flexión pasa lo mismo, pero manda E·I</h4>
+    <div class="figs">
+      <figure style="--w:250"><svg data-th="r5" viewBox="0 0 250 190" role="img" aria-label="Mesa de tablero rígido empujada de lado, con las patas dobladas en S"></svg><figcaption><b>Una mesa empujada de lado.</b> Las patas están fijas al suelo y al tablero, y el tablero no se dobla.</figcaption></figure>
+      <div class="ejm">
+        <p style="margin-top:0">Imagina una mesa con un tablero muy rígido y las patas atornilladas al suelo y al tablero. La empujas de lado. Arriba y abajo las patas no pueden girar, así que siguen saliendo rectas y se doblan en S por el medio.</p>
+        <p>Para mover el tablero una distancia δ, cada pata necesita una fuerza <span class="f">F = k·δ</span>, con <span class="f">k = 12·E·I / L³</span>. Es otro muelle, pero de lado.</p>
+        <p>La L va al cubo: con patas el doble de largas, la mesa es 8 veces menos rígida. Y si la unión de arriba pudiera girar, el 12 bajaría a 3.</p>
+      </div>
+    </div>
   </article>
 
   <article class="esf">
@@ -418,14 +426,22 @@
       <figure style="--w:250"><svg data-th="r4" viewBox="4 14 250 150" role="img" aria-label="Dos barras en línea con una fuerza de 30 kN en el extremo"></svg><figcaption><b>Dos barras en línea.</b> La pared no se mueve, así que solo hay dos incógnitas: u<sub>1</sub> y u<sub>2</sub>.</figcaption></figure>
       <div class="ejm">
         <ol class="pasos">
-          <li><b>Montar K.</b> Al nudo 1 llegan las dos barras (20 + 10 = 30); al nudo 2, solo la b (10). El −10 es la barra b, que une los dos nudos.<br><span class="mat"><span class="mx"><i>0</i><i>30</i></span>=<span class="mx c2"><i>30</i><i>−10</i><i>−10</i><i>10</i></span>·<span class="mx"><i>u<sub>1</sub></i><i>u<sub>2</sub></i></span></span></li>
+          <li><b>Montar K.</b> Al nudo 1 llegan las dos barras (20 + 10 = 30); al nudo 2, solo la b (10). El −10 se explica debajo.<br><span class="mat"><span class="mx"><i>0</i><i>30</i></span>=<span class="mx c2"><i>30</i><i>−10</i><i>−10</i><i>10</i></span>·<span class="mx"><i>u<sub>1</sub></i><i>u<sub>2</sub></i></span></span></li>
           <li><b>Resolver F = K·u.</b> Sale u<sub>1</sub> = 1,5 mm y u<sub>2</sub> = 4,5 mm.</li>
           <li><b>Volver a los esfuerzos.</b> N<sub>a</sub> = 20 · 1,5 = 30 kN y <span style="white-space:nowrap">N<sub>b</sub> = 10 · (4,5 − 1,5) = 30 kN</span>. Es lo que pide el equilibrio: la fuerza pasa entera por las dos.</li>
         </ol>
-        <p style="margin:0 0 6px">En MATLAB son tres líneas:</p>
-        <pre class="ej" style="margin:0"><code>K = [30 -10; -10 10];   % kN/mm
-F = [0; 30];            % kN
-u = K\F                 % mm: 1.5 y 4.5</code></pre>
+      </div>
+    </div>
+    <h4>¿De dónde sale el −10?</h4>
+    <div class="figs">
+      <figure style="--w:250"><svg data-th="r6" viewBox="0 0 250 176" role="img" aria-label="El nudo 2 se mueve 1 mm mientras el nudo 1 se sujeta con 10 kN hacia la izquierda"></svg><figcaption><b>Mueve solo el nudo 2.</b> La barra b se estira y tira del nudo 1 hacia la derecha. Para que no se mueva hay que sujetarlo con 10 kN hacia la izquierda.</figcaption></figure>
+      <div class="ejm">
+        <p style="margin-top:0">La barra b une los dos nudos, así que lo que haga uno lo nota el otro. Su fuerza no depende de cuánto se mueve cada nudo, sino de la <b>diferencia</b> entre los dos: eso es lo que se estira.</p>
+        <p>La fuerza en el nudo 1 es la de la barra a más la de la barra b:</p>
+        <p class="f">F<sub>1</sub> = 20·u<sub>1</sub> + 10·(u<sub>1</sub> − u<sub>2</sub>) = 30·u<sub>1</sub> − 10·u<sub>2</sub></p>
+        <p>En el nudo 2 solo está la b:</p>
+        <p class="f">F<sub>2</sub> = 10·(u<sub>2</sub> − u<sub>1</sub>) = −10·u<sub>1</sub> + 10·u<sub>2</sub></p>
+        <p>Los números que acompañan a u<sub>1</sub> y u<sub>2</sub> son las dos filas de K. El menos indica que esa fuerza va hacia la izquierda. Si ninguna barra uniera los dos nudos, ahí habría un 0.</p>
       </div>
     </div>
   </article>

@@ -301,6 +301,25 @@
         txt(128, 156, "rigideces en kN/mm", { size: 11, c: C.mut });
         break;
       }
+      case "r5": { // mesa de tablero rígido empujada de lado: cada pata, k = 12·E·I / L³
+        const yb = 158, yt = 58, d = 30, S = (x) => { let q = `M${x} ${yb}`; for (let i = 1; i <= 24; i++) { const t = i / 24; q += `L${(x + d * (3 * t * t - 2 * t ** 3)).toFixed(1)} ${(yb - (yb - yt) * t).toFixed(1)}`; } return q; };
+        ln(20, yb + 1, 226, yb + 1, C.ink, 2); for (let x = 24; x < 226; x += 8) ln(x + 6, yb + 1, x, yb + 7, C.ink, 1);
+        for (const x of [66, 156]) ln(x, yb, x, yt, C.mut, 1.2, dash); el("rect", { x: 54, y: yt - 13, width: 114, height: 13, fill: "none", stroke: C.mut, "stroke-width": 1.2, ...dash }, g);
+        for (const x of [66, 156]) { path(S(x), C.steel, 5); el("rect", { x: x - 8, y: yb - 5, width: 16, height: 6, fill: C.ink }, g); }
+        el("rect", { x: 54 + d, y: yt - 13, width: 114, height: 13, fill: C.conc, stroke: C.ink, "stroke-width": 1.6 }, g);
+        arrow(20, yt - 6, 52, yt - 6, C.red, 2.4); m(32, yt - 14, "F", { c: C.red, w: 700, size: 16 });
+        ln(54, 40, 54, 26, C.mut, 1); ln(54 + d, 40, 54 + d, 26, C.mut, 1); arrow(54, 31, 54 + d, 31, C.blue, 1.8); m(54 + d / 2, 22, "δ", { c: C.blue, w: 700, size: 16 });
+        cotaV(218, yt, yb, "L"); txt(125, 184, "cada pata se dobla en S", { size: 12.5, w: 700 });
+        break;
+      }
+      case "r6": { // de dónde sale el −10: se mueve el nudo 2 y se sujeta el 1
+        txt(66, 24, "k_{a} = 20", { size: 12 }); txt(166, 24, "k_{b} = 10", { size: 12 });
+        wall(24, 40, 84); spring(24, 104, 62); spring(116, 210, 62); dot(110, 62); el("circle", { cx: 192, cy: 62, r: 5, fill: "none", stroke: C.mut, "stroke-width": 1.3, ...dash }, g); dot(216, 62); txt(110, 46, "1", { w: 700 }); txt(216, 46, "2", { w: 700 });
+        ln(192, 69, 192, 90, C.mut, 1, dash); ln(216, 69, 216, 90, C.mut, 1, dash); arrow(192, 86, 216, 86, C.blue, 1.8); m(205, 105, "1 mm", { c: C.blue, w: 700, size: 13 });
+        ln(110, 69, 110, 136, C.mut, 1, dash); arrow(110, 98, 146, 98, C.ink, 2); txt(118, 91, "b tira 10 kN", { size: 11.5, a: "start", halo: true }); arrow(110, 128, 72, 128, C.red, 2.6); m(64, 133, "−10 kN", { c: C.red, w: 700, size: 15, a: "end" });
+        txt(118, 132, "la fuerza que lo sujeta", { size: 11.5, a: "start", c: C.red }); txt(125, 166, "el nudo 1 no se mueve", { size: 12.5, w: 700 });
+        break;
+      }
       case "p1": case "p2": case "p3": case "p4": { // una viga colgada de un cable, calculada de verdad con solver.js
         const R = ejemplo(), k = svg.dataset.th, X = (x) => 34 + x * 14, Y = (y) => 116 - y * 14, P = { A: [0, 0], B: [6, 0], C: [12, 0], D: [0, 5] };
         const beam = (c, w, ex) => ln(X(0), Y(0), X(12), Y(0), c, w, ex), stay = (c, w, ex) => ln(X(0), Y(5), X(6), Y(0), c, w, ex);

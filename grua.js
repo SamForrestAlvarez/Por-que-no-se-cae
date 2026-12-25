@@ -175,6 +175,11 @@ window.Grua = (function () {
     c("Sin zapata volcaría", o.e > SM / 2 ? "Sí" : "No", "El peso cae a " + nf(o.e, 2) + " m del eje, y el mástil solo tiene " + nf(SM / 2, 1) + " m a cada lado.");
     c("Con zapata de " + nf(o.B, 1) + " m", o.F < 1 ? "Vuelca" : o.F > 50 ? "Muy segura" : "Seguridad " + nf(o.F, 1), "Frente al vuelco. Se pide 2 como mínimo.");
   }
+  // Lo que se lleva a la calculadora de zapatas: el peso y el flector de la grúa tal como está puesta
+  function zapata() {
+    const o = calc(st), M = Math.abs(o.M), como = o.fuera ? "en veleta, sin carga" : (o.Q ? "con " + nf(o.Q, 2) + " t a " + nf(o.r, 0) + " m" : "sin carga"), aire = st.v ? "con viento de " + nf(st.v, 0) + " km/h" : "sin viento";
+    return { carga: "grua", V: o.V, e: M / o.V, suelo: "arena_media", D: 1.5, exacto: true, origen: "Datos de tu grúa, " + como + " y " + aire + ": " + nf(o.V, 0) + " kN de peso y " + nf(M, 0) + " kN·m de flector en la base." + (st.v > 72 ? "" : " Una grúa real se comprueba también con temporal, que suele ser el caso peor.") };
+  }
   function build() {
     const root = document.getElementById("grua-sim"); if (!root) return; const fig = mk("figure"), svg = S("svg", { role: "img", "aria-label": "Grúa torre con sus diagramas de flectores" }); fig.append(svg); { const f = mk("figcaption"); f.append(mk("b", null, "Flectores en directo. "), document.createTextNode("En la pluma y la contrapluma son negativos: la parte de arriba está traccionada. El mástil recibe la diferencia entre los dos.")); fig.append(f); }
     const pan = mk("div", "gpan"), sl = (id, t, a, b, s) => { const d = mk("div", "sl"), l = mk("label"), o = mk("output"), i = mk("input"), n = mk("p", "meta"); i.type = "range"; i.id = l.htmlFor = "g-" + id; i.min = a; i.max = b; i.step = s; i.value = st[id]; l.append(mk("span", null, t), o); d.append(l, i, n); i.oninput = () => { st[id] = Number(i.value); update(); }; pan.append(d); return { i, o, n }; };
@@ -184,5 +189,5 @@ window.Grua = (function () {
     svg.style.touchAction = "pan-y"; svg.addEventListener("pointerdown", (ev) => { const b = svg.getBoundingClientRect(); if (Math.abs(ev.clientX - b.left - geo.xm - st.r * geo.k) < 34) { svg.setPointerCapture(ev.pointerId); drag(ev); } }); svg.addEventListener("pointermove", (ev) => { if (svg.hasPointerCapture(ev.pointerId)) drag(ev); });
     new ResizeObserver(() => requestAnimationFrame(() => svg.clientWidth && update())).observe(fig); new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); update();
   }
-  return { caja, calc, fallo, cansa, st, get col() { return ui.col; }, max, build, mPluma, mContra, LJ };
+  return { caja, calc, zapata, fallo, cansa, st, get col() { return ui.col; }, max, build, mPluma, mContra, LJ };
 })();

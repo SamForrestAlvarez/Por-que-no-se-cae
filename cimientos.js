@@ -211,11 +211,19 @@ window.CIM = (function () {
     const t = [[376, 128], [418, 58], [460, 128]]; poly(t); t.forEach((p) => hinge(d, ...p)); arrow(364, 58, 406, 58, C.red, 2.6); txt(418, 22, "triángulo", { w: 700, size: 13.5 }); txt(418, 150, "no cambia de forma", { size: 12.5 });
   };
   T.b2 = (d) => { // estantería
-    const { C, ln, txt } = d; for (const [x, s, n] of [[24, 26, "coja"], [136, 0, "firme"]]) { const P = (u, v) => [x + u * 66 + s * v, 136 - v * 96]; for (const u of [0, 1]) ln(...P(u, 0), ...P(u, 1), C.steel, 3.4); if (!s) { ln(...P(0, 0), ...P(1, 1), C.red, 1.8); ln(...P(1, 0), ...P(0, 1), C.red, 1.8); } for (const v of [0.04, 0.36, 0.68, 1]) ln(...P(0, v), ...P(1, v), C.ink, 4); ln(x - 10, 138, x + 84, 138, C.mut, 1.2); txt(x + 34 + s * 0.4, 158, n, { size: 12.5, w: 700 }); } txt(56, 22, "sin cruz", { size: 12.5 }); txt(169, 22, "con cruz detrás", { size: 12.5 });
+    const { C, ln, txt } = d; for (const [x, s, n] of [[24, 26, "inestable"], [136, 0, "firme"]]) { const P = (u, v) => [x + u * 66 + s * v, 136 - v * 96]; for (const u of [0, 1]) ln(...P(u, 0), ...P(u, 1), C.steel, 3.4); if (!s) { ln(...P(0, 0), ...P(1, 1), C.red, 1.8); ln(...P(1, 0), ...P(0, 1), C.red, 1.8); } for (const v of [0.04, 0.36, 0.68, 1]) ln(...P(0, v), ...P(1, v), C.ink, 4); ln(x - 10, 138, x + 84, 138, C.mut, 1.2); txt(x + 34 + s * 0.4, 158, n, { size: 12.5, w: 700 }); } txt(56, 22, "sin cruz", { size: 12.5 }); txt(169, 22, "con cruz detrás", { size: 12.5 });
   };
-  T.b3 = (d) => { // puerta de tablas
-    const { C, ln, txt, sym } = d; for (let i = 0; i < 5; i++) d.el("rect", { x: 40 + i * 17, y: 18, width: 17, height: 124, fill: C.soil, stroke: C.mut, "stroke-width": 1 }, d.g()); for (const y of [30, 118]) d.el("rect", { x: 40, y, width: 85, height: 11, fill: C.conc, stroke: C.ink, "stroke-width": 1.3 }, d.g()); d.path("M44 118L108 41H121L57 118Z", C.blue, 1.6, C.bluet); for (const y of [30, 118]) d.el("rect", { x: 30, y: y + 1, width: 14, height: 9, fill: C.ink }, d.g()); txt(18, 40, "", {}); txt(82, 160, "bisagras a la izquierda", { size: 11.5, c: C.mut }); const q = d.group("translate(82 80) rotate(-50)"); sym("N", false, 0, 0, 0.62); q(); 
+  // puerta de tablas: sin diagonal se descuelga; con ella, comprimida (madera) o traccionada (cable)
+  const puerta = (modo) => (d) => {
+    const { C, ln, txt, arrow, sym } = d, x0 = 46, x1 = 136, y0 = 22, y1 = 132, cae = modo ? 0 : 13, Y = (x, y) => y + (cae * (x - x0)) / (x1 - x0), cuad = (a, b, c, e, st, w, f) => d.path(`M${a} ${Y(a, c)}L${b} ${Y(b, c)}L${b} ${Y(b, e)}L${a} ${Y(a, e)}Z`, st, w, f);
+    ln(14, 146, 172, 146, C.ink, 1.6); d.el("rect", { x: 24, y: 10, width: 13, height: 136, fill: C.conc, stroke: C.ink, "stroke-width": 1.3 }, d.g());
+    for (let k = 0; k < 5; k++) cuad(x0 + k * 18, x0 + (k + 1) * 18, y0, y1, C.mut, 1, C.soil); for (const y of [34, 109]) cuad(x0, x1, y, y + 11, C.ink, 1.3, C.conc);
+    if (modo === "madera") d.path(`M50 109L119 45H133L64 109Z`, C.blue, 1.8, C.bluet); if (modo === "cable") { ln(50, 40, 132, 114, C.red, 3); for (const [x, y] of [[50, 40], [132, 114]]) d.el("circle", { cx: x, cy: y, r: 3.5, fill: C.red }, d.g()); }
+    for (const y of [35, 110]) d.el("rect", { x: 33, y, width: 19, height: 9, fill: C.ink }, d.g()); d.el("circle", { cx: 128, cy: Y(128, 77), r: 3, fill: C.ink }, d.g());
+    if (!modo) { d.path(`M${x0} ${y0}H${x1}V${y1}H${x0}Z`, C.mut, 1.2, "none"); arrow(91, 64, 91, 94, C.red, 2.6); txt(98, 82, "peso", { a: "start", c: C.red, w: 700, size: 13 }); arrow(152, 106, 152, 126, C.red, 2); txt(91, 163, "la esquina libre roza el suelo", { size: 11.5, c: C.red, w: 700 }); }
+    else { const m = modo === "madera", q = d.group(m ? "translate(91 77) rotate(-43)" : "translate(104 66) rotate(42)"); sym("N", !m, 0, 0, 0.62); q(); txt(91, 163, m ? "madera: comprimida" : "cable: traccionado", { size: 12, c: m ? C.blue : C.red, w: 700 }); }
   };
+  T.b3 = puerta(""); T.b10 = puerta("madera"); T.b11 = puerta("cable");
   const cel = (kind) => (d) => { // celosía calculada por la web: color y grosor según el axil
     const { C, ln, txt, arrow, sym } = d, r = window.Celosia.truss(kind), k = 43, x0 = 21, yb = 116, h = 56, X = (q) => x0 + q.x * k, Y = (q) => yb - q.y * h, vals = r.bars.filter((b) => Math.abs(b.a.y - b.b.y) > 0.5);
     for (const c of r.car) { const n = r.nud.find((q) => q.id === c.nudo); arrow(X(n), Y(n) - 30, X(n), Y(n) - 6, C.ink, 1.3); }

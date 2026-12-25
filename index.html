@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=3d545124">
+<link rel="stylesheet" href="web.css?v=146c0bad">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -203,7 +203,7 @@
 <article class="pag" id="p-calculadora" data-z="calculadora" data-t="Calculadora de cimentaciones" data-v="la calculadora" hidden>
 <header class="portadilla t"><div class="wrap"><div class="txt"><h1>Calculadora de cimentaciones</h1><p>¿Qué hay que poner debajo de una estructura para que no se hunda? Elige el peso y el suelo, y compruébalo.</p></div><svg data-arte="suelo" aria-hidden="true"></svg></div></header>
 <nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#cim-para">Para qué sirve</a><a href="#calc-zapata">Zapata</a><a href="#calc-pilotes">Pilotes</a><a href="#cimentaciones">Teoría de cimentaciones</a></div></nav>
-<section id="cim-para"><div class="wrap"><h2>Para qué sirve</h2><p class="lead">Todo lo que se construye termina apoyado en el suelo. Aquí buscas el cimiento que sujeta una estructura: ni tan pequeño que se hunda, ni tan grande que se gaste hormigón de más.</p><div class="vin" id="cim-vin"></div></div></section><section id="elige-c"><div class="wrap"><fieldset class="tipos"><legend>¿Con qué la sujetas?</legend><div class="ops"><label><input type="radio" name="c-tipo" value="zapata" checked><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 6h12v30H34ZM12 36h56v12H12Z"/><path class="a" d="M20 66V54M40 66V54M60 66V54"/></svg><span><b>Zapata</b><small>Un bloque ancho cerca de la superficie. Para suelos buenos.</small></span></span></label><label><input type="radio" name="c-tipo" value="pilotes"><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 2h12v18H34ZM10 20h60v10H10ZM16 30h10v32H16ZM35 30h10v32H35ZM54 30h10v32H54Z"/><path class="a" d="M8 58V44M72 58V44"/></svg><span><b>Pilotes</b><small>Columnas enterradas que bajan a buscar un suelo mejor. Para suelos blandos o mucho peso.</small></span></span></label></div></fieldset><p class="meta">Al cambiar de uno a otro se mantienen el peso y el suelo, para que puedas compararlos.</p><div id="calc-zapata" data-tipo="zapata"><h3>Zapata: mueve los controles y mira si aguanta</h3><p>La calculadora te da la zapata más pequeña que cumple. Hazla menor, cambia el suelo o sube el peso para ver cómo falla. La mancha roja es la zona del suelo que más trabaja.</p>
+<section id="cim-para"><div class="wrap"><h2>Para qué sirve</h2><p class="lead">Todo lo que se construye termina apoyado en el suelo. Esta calculadora busca la cimentación que necesita una estructura: ni tan pequeña que se hunda, ni tan grande que gaste hormigón de más.</p><div class="vin" id="cim-vin"></div></div></section><section id="elige-c"><div class="wrap"><fieldset class="tipos"><legend>Elige el tipo de cimentación</legend><div class="ops"><label><input type="radio" name="c-tipo" value="zapata" checked><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 6h12v30H34ZM12 36h56v12H12Z"/><path class="a" d="M20 66V54M40 66V54M60 66V54"/></svg><span><b>Zapata</b><small>Un bloque ancho cerca de la superficie. Para suelos buenos.</small></span></span></label><label><input type="radio" name="c-tipo" value="pilotes"><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 2h12v18H34ZM10 20h60v10H10ZM16 30h10v32H16ZM35 30h10v32H35ZM54 30h10v32H54Z"/><path class="a" d="M8 58V44M72 58V44"/></svg><span><b>Pilotes</b><small>Columnas enterradas que bajan a buscar un suelo mejor. Para suelos blandos o mucho peso.</small></span></span></label></div></fieldset><p class="meta">Al cambiar de uno a otro se mantienen el peso y el suelo, para que puedas compararlos.</p><div id="calc-zapata" data-tipo="zapata"><h3>Zapata: mueve los controles y mira si aguanta</h3><p>La calculadora te da la zapata más pequeña que cumple. Hazla menor, cambia el suelo o sube el peso para ver cómo falla. La mancha roja es la zona del suelo que más trabaja.</p>
   <p class="teo"><b>Teoría de esta figura</b> <a href="#cim-idea">Repartir el peso</a> <a href="#cim-suelo">El suelo</a> <a href="#cim-fallos">Hundimiento, asiento y vuelco</a> <a href="#cim-zapatas">Zapatas y losas</a> <a href="#calc-como">Cómo se calcula</a></p>
   <div class="calc" id="calc"></div>
   
@@ -964,11 +964,11 @@
 <button type="button" id="vuelve" hidden></button>
 <footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Estructuras"><a href="#puente">Puente</a><a href="#nave">Nave industrial</a><a href="#gruas">Grúa</a><a href="#calculadora">Cimentación</a></nav><nav aria-label="Teoría"><a href="#teoria">Conceptos teóricos</a><a href="#esfuerzos">Esfuerzos</a><a href="#estructuras">Estructuras</a><a href="#cimentaciones">Cimentaciones</a></nav></div></footer>
 <script src="solver.js?v=8e24c75c"></script>
-<script src="demo.js?v=0e1bfbd8"></script>
-<script src="piezas.js?v=6dbb254e"></script>
+<script src="demo.js?v=20a63cdc"></script>
+<script src="piezas.js?v=dca3fed9"></script>
 <script src="colapso.js?v=0479af62"></script>
 <script src="calc.js?v=56fcd23f"></script>
-<script src="pilotes.js?v=89848ae4"></script>
+<script src="pilotes.js?v=b77b49c8"></script>
 <script src="grua.js?v=0cece37a"></script>
 <script src="celosia.js?v=1e10085b"></script>
 <script src="nave.js?v=89689c26"></script>

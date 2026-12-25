@@ -663,7 +663,7 @@ window.DEMO={
    {
     "elemento": "tirante",
     "titulo": "Tirantes",
-    "como_trabaja": "Son nueve parejas de cables. Cada pareja sostiene un trozo de tablero de unos 9 m y tira de él hacia la cabeza del pilono. Solo pueden trabajar a tracción. Los más lejanos van más tumbados: para dar la misma fuerza hacia arriba tienen que tirar más, y por eso el último es el más cargado.",
+    "como_trabaja": "Son nueve parejas de cables. Cada pareja sostiene un trozo de tablero de unos 9 m y tira de él hacia la cabeza del pilono. Solo pueden trabajar a tracción. Los más lejanos van más inclinados: para dar la misma fuerza hacia arriba tienen que tirar más, y por eso el último es el más cargado.",
     "seccion": {
      "forma": "cordones",
      "n_piezas": 2,

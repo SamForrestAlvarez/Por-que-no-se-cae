@@ -262,7 +262,7 @@
 <header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>Por qué hay barras en diagonal</h1><p>Celosías y arriostramientos: grúas, naves industriales, andamios y estanterías.</p></div><svg data-arte="celosias" data-c="#fff" aria-hidden="true"></svg></div></header>
 <nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#celosias-1">Prueba distintos arriostramientos</a><a href="#celosias-2">Dos nombres para dos usos</a><a href="#celosias-3">Celosías: cada barra, solo a axil</a><a href="#celosias-4">En una nave industrial</a><a href="#celosias-5">La otra razón: el pandeo</a><a href="#celosias-6">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
-    <p class="lead">Porque un cuadrado articulado se deforma y un triángulo no. Cada diagonal convierte un cuadrado en dos triángulos, y a partir de ahí la estructura ya no puede cambiar de forma sin estirar o acortar alguna barra. Y el acero es muchísimo más rígido a estirarse que a doblarse.</p>
+    <p class="lead">Porque un cuadrado articulado se deforma y un triángulo no. Cada diagonal convierte un cuadrado en dos triángulos, y a partir de ahí la estructura ya no puede cambiar de forma sin estirar o acortar alguna barra. Y una barra de acero es mucho más rígida a axil que a flexión.</p>
     <div class="figs">
       <figure style="--w:492"><svg data-th="cim-b1" viewBox="0 0 492 164" role="img" aria-label="Un cuadrado de bisagras se deforma; con diagonal o en triángulo, no"></svg><figcaption><b>La idea entera.</b> Las esquinas son bisagras. El triángulo es la forma rígida más sencilla que se puede hacer con barras.</figcaption></figure>
     </div>
@@ -270,10 +270,10 @@
     <p>Los dos pilares están <b>articulados</b> en el suelo, no empotrados: pueden girar sobre su pie. Las uniones de arriba también giran, salvo en «Esquinas rígidas». Así, lo único que impide que el marco se pliegue es la diagonal. Quítala con viento y tendrás unos segundos para volver a ponerla.</p>
     <p>Elige también qué barra es la diagonal. Estirada, casi da igual la forma. Comprimida puede <b>pandear</b>, y entonces la forma lo decide todo: con el mismo acero, un tubo aguanta casi 100 veces más que una pletina.</p>
     <div class="sim" id="cel-sim"></div>
-    <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar aguantaría el viento doblándose, como una farola. Pero con el viento máximo de aquí, 200 km/h y 26 kN en 5 m de fachada, se movería más de 10 cm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
+    <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar resistiría el viento a flexión, como una ménsula. Pero con el viento máximo de aquí, 200 km/h y 26 kN en 5 m de fachada, se movería más de 10 cm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
     <details class="todo"><summary>Cómo se calcula</summary>
     <dl class="facts">
-      <dt>El viento</dt><dd>Un viento de v (en m/s) aprieta con <span class="f">q = 0,613·v²</span> N/m². Por delante se toma el 70 % y por detrás tira un 40 % más: 1,1 en total. La mitad de la fachada carga arriba y la otra mitad va al suelo, así que <span class="f">F = 1,1·q · 2,5 m · ancho</span>. Con 100 km/h y 5 m de fachada son unos 6,5 kN.</dd>
+      <dt>El viento</dt><dd>Un viento de v (en m/s) ejerce una presión <span class="f">q = 0,613·v²</span>, en N/m². En la fachada de delante se toma el 70 % como presión y en la de detrás el 40 % como succión: 1,1 en total. La mitad de la fachada carga arriba y la otra mitad va al suelo, así que <span class="f">F = 1,1·q · 2,5 m · ancho</span>. Con 100 km/h y 5 m de fachada son unos 6,5 kN.</dd>
       <dt>El pandeo</dt><dd><span class="f">P<sub>cr</sub> = π²·E·I / L²</span>, con E = 210 000 N/mm², L = 7,07 m y la inercia menor de cada sección, porque pandea por su lado débil. La diagonal está articulada en las puntas y, en la cruz, no se cuenta con que las dos se unan en el centro.</dd>
       <dt>Lo que no incluye</dt><dd>Una barra real nunca es perfectamente recta y pandea un poco antes de lo que dice Euler. En un proyecto se usan las curvas de pandeo de la norma y coeficientes de seguridad. El dibujo la dobla en el plano del marco, aunque la barra lo haría hacia su lado débil.</dd>
     </dl></details>
@@ -283,7 +283,7 @@
       <dt>Arriostramiento</dt><dd>Diagonales que se añaden a una estructura de pilares y vigas para que no se deforme de lado. Las cruces de una nave industrial o de un andamio. Si son dos en X, se llaman <b>cruz de San Andrés</b>.</dd>
     </dl>
     <div class="figs">
-      <figure style="--w:226"><svg data-th="cim-b2" viewBox="0 0 226 168" role="img" aria-label="Estantería sin cruz y con cruz"></svg><figcaption><b>La estantería metálica.</b> Sin la cruz de atrás, cojea aunque las baldas estén bien atornilladas.</figcaption></figure>
+      <figure style="--w:226"><svg data-th="cim-b2" viewBox="0 0 226 168" role="img" aria-label="Estantería sin cruz y con cruz"></svg><figcaption><b>La estantería metálica.</b> Sin la cruz de atrás, se inclina de lado aunque las baldas estén bien atornilladas.</figcaption></figure>
       <figure style="--w:164"><svg data-th="cim-b3" viewBox="0 0 164 168" role="img" aria-label="Puerta de tablas con una diagonal"></svg><figcaption><b>La puerta de tablas.</b> La diagonal sube desde la bisagra de abajo: así trabaja comprimida y la puerta no se descuelga.</figcaption></figure>
       <figure style="--w:334"><svg data-th="cim-b9" viewBox="0 0 334 168" role="img" aria-label="Arriostramiento en cruz, con una diagonal y en K"></svg><figcaption><b>Tres formas de arriostrar.</b> La K se usa mucho cuando hay que dejar paso o el hueco es muy alto.</figcaption></figure>
     </div>
@@ -298,9 +298,9 @@
     <h3 id="celosias-4">En una nave industrial</h3>
     <div class="figs">
       <figure style="--w:530"><svg data-th="cim-b7" viewBox="0 0 530 272" role="img" aria-label="Nave industrial con cruces en la cubierta y en los laterales"></svg><figcaption><b>El camino del viento.</b> Empuja la fachada, las cruces de la cubierta lo llevan a los lados y las cruces laterales lo bajan al suelo.</figcaption></figure>
-      <div class="ejm"><p><b>De lado</b>, el viento lo aguantan los pórticos, que tienen esquinas rígidas. <b>De frente</b>, los pórticos son como fichas de dominó puestas en fila: sin nada que los una, caerían uno detrás de otro.</p>
+      <div class="ejm"><p><b>De lado</b>, el viento lo aguantan los pórticos, que tienen esquinas rígidas. <b>De frente</b>, los pórticos no tienen rigidez propia: sin nada que los una, caerían en cadena, uno detrás de otro.</p>
       <p>Por eso se ponen cruces en la cubierta y en los laterales, normalmente en los vanos de los extremos. No hacen falta en todos: las correas (las barras largas del tejado) y las vigas laterales atan los demás pórticos a los que tienen cruz.</p>
-      <p>Las cruces sirven además durante el montaje, cuando todavía no hay paredes y la nave es más fácil de tumbar.</p>
+      <p>Las cruces sirven además durante el montaje, cuando todavía no hay paredes y la nave es más vulnerable al viento.</p>
       <p><a class="btn" href="#nave">Monta tu nave y prueba</a></p></div>
     </div>
     <h3 id="celosias-5">La otra razón: el pandeo</h3>
@@ -311,7 +311,7 @@
       <p>En el mástil de una grúa pasa lo mismo: las diagonales sujetan cada cordón en muchos puntos de su altura, y por eso puede ser tan delgado y tan alto.</p></div>
     </div>
     <dl class="facts">
-      <dt>¿Qué ángulo?</dt><dd>Cerca de 45°. Muy tumbada o muy de pie, la diagonal tiene que hacer mucha más fuerza para lo mismo. Se suele quedar entre 30° y 60°.</dd>
+      <dt>¿Qué ángulo?</dt><dd>Cerca de 45°. Muy horizontal o muy vertical, la diagonal tiene que hacer mucha más fuerza para lo mismo. Se suele quedar entre 30° y 60°.</dd>
       <dt>Cruz o una sola</dt><dd>El viento estira una diagonal de la cruz y comprime la otra. Como son finas, la comprimida se dobla y se afloja casi sin fuerza, así que solo se cuenta con la estirada. Con barras gruesas trabajarían las dos, pero se gastaría más acero. Una diagonal sola tiene que valer también a compresión y suele ser un tubo.</dd>
       <dt>Contar barras</dt><dd>Con b barras, r reacciones y n nudos: <span class="f">b + r = 2n</span> es justo lo necesario. El cuadrado tiene 4 + 3 = 7 y le hacen falta 8: es un mecanismo. Con una diagonal llega a 8. Con la cruz, 9: le sobra una, es hiperestática.</dd>
       <dt>Si molesta la diagonal</dt><dd>Hay otras dos soluciones: esquinas rígidas, que piden barras más gruesas, o un muro de hormigón, como el del hueco del ascensor en muchos edificios.</dd>
@@ -344,7 +344,7 @@
       <dt>Pórtico</dt><dd>Dos pilares y dos dinteles (las vigas inclinadas del tejado). Es la costilla que se repite cada pocos metros. Trabaja sobre todo a <a href="#e-m">flector</a>.</dd>
       <dt>Esquina rígida</dt><dd>Pilar y dintel soldados o atornillados para que no giren entre sí. Como la escuadra de una balda: si se afloja, la balda se cae.</dd>
       <dt>Correas</dt><dd>Las barras largas del tejado. Sostienen la chapa y, además, dan la mano de un pórtico al siguiente.</dd>
-      <dt>Cruces en la cubierta</dt><dd>Forman una <a href="#celosias">celosía</a> tumbada en el tejado, la viga contraviento. Recoge el viento de la fachada y lo lleva a los lados.</dd>
+      <dt>Cruces en la cubierta</dt><dd>Forman una <a href="#celosias">celosía</a> horizontal en el tejado, la viga contraviento. Recoge el viento de la fachada y lo lleva a los lados.</dd>
       <dt>Cruces laterales</dt><dd>Reciben ese viento en el alero y lo bajan a la <a href="#cimentaciones">cimentación</a>.</dd>
       <dt>Tirante</dt><dd>Une los dos aleros para que la nieve no los separe. Como la cadena que impide que se abra una escalera de tijera.</dd>
     </dl>
@@ -485,7 +485,7 @@
   <p class="lead">Una pieza puede romperse con una tensión muy por debajo de su resistencia si esa tensión sube y baja muchas veces. Es lo que pasa al doblar un clip una y otra vez. En los puentes metálicos es un fallo muy importante, porque ocurre con las cargas de cada día y sin apenas avisar.</p>
   <div class="figs">
       <figure style="--w:240"><svg data-th="f1" viewBox="0 0 240 168" role="img" aria-label="Tensión que oscila entre un máximo y un mínimo"></svg><figcaption><b>El vaivén.</b> Cada camión hace subir y bajar la tensión. Δσ = σ<sub>máx</sub> − σ<sub>mín</sub> es lo que más cuenta.</figcaption></figure>
-      <figure style="--w:264"><svg data-th="f2" viewBox="0 0 264 168" role="img" aria-label="Una grieta nace, crece y parte la pieza"></svg><figcaption><b>La grieta.</b> Nace muy pequeña, crece un poco en cada ciclo y, cuando queda poca sección, la pieza se parte de golpe.</figcaption></figure>
+      <figure style="--w:264"><svg data-th="f2" viewBox="0 0 264 168" role="img" aria-label="Una grieta nace, crece y parte la pieza"></svg><figcaption><b>La grieta.</b> Nace muy pequeña, crece un poco en cada ciclo y, cuando queda poca sección, la pieza se rompe de repente.</figcaption></figure>
       <figure style="--w:240"><svg data-th="f4" viewBox="0 0 240 168" role="img" aria-label="Líneas de fuerza alrededor de un agujero"></svg><figcaption><b>Dónde nace.</b> En agujeros, soldaduras, esquinas y anclajes, porque ahí se concentran las tensiones.</figcaption></figure>
       <figure style="--w:284"><svg data-th="f3" viewBox="0 0 284 168" role="img" aria-label="Curva S-N de un detalle de categoría 80"></svg><figcaption><b>Cuánto dura (curva S-N).</b> Ciclos N que aguanta un detalle soldado de categoría 80 según el vaivén Δσ. Los dos ejes son logarítmicos.</figcaption></figure>
   </div>
@@ -495,7 +495,7 @@
     <dt>Ejemplo</dt><dd>Un detalle de categoría 80, con 2000 camiones al día y un ciclo por camión. Si cada uno provoca Δσ = 80 MPa, llega a 2 millones de ciclos en menos de 3 años. Si provoca 40 MPa, aguanta unos 35 millones: casi 50 años. (Por encima de 5 millones de ciclos la curva es más suave, con exponente 5 en vez de 3.) Sin coeficientes de seguridad.</dd>
     <dt>¿Es un fallo en servicio?</dt><dd>Aparece con las cargas de servicio, las de uso normal, y por eso se calcula con ellas. Pero la pieza se rompe, así que la norma lo trata como un estado límite último, no como un problema de uso (que serían la flecha o las vibraciones).</dd>
     <dt>En un puente</dt><dd>Lo sufren sobre todo los anclajes de los tirantes, las soldaduras de los cajones de acero y las losas metálicas bajo las ruedas. Se evita con detalles suaves, buenas soldaduras, tensiones bajas e inspecciones para encontrar las grietas cuando aún son pequeñas.</dd>
-    <dt>¿El sol y la luna cansan?</dt><dd>Muy poco. El calor del día dilata el acero y el frío de la noche lo encoge. Si la barra no puede moverse, con 20 °C de diferencia la tensión cambia unos 50 MPa (<span class="f">Δσ = E · α · ΔT</span>). Pero eso es un ciclo al día: una soldadura de categoría 71 tardaría miles de años en romperse así. Lo que cansa es lo que se repite cientos de veces al día, como los camiones o los izados.</dd>
+    <dt>¿El sol y la luna producen fatiga?</dt><dd>Muy poco. El calor del día dilata el acero y el frío de la noche lo encoge. Si la barra no puede moverse, con 20 °C de diferencia la tensión cambia unos 50 MPa (<span class="f">Δσ = E · α · ΔT</span>). Pero eso es un ciclo al día: una soldadura de categoría 71 tardaría miles de años en romperse así. Lo que acumula daño es lo que se repite cientos de veces al día, como los camiones o los izados.</dd>
     <dt>Pruébalo</dt><dd>En <a href="#gruas">la grúa</a>, <a href="#nave">la nave</a> y <a href="#calculadora">la calculadora de zapatas</a> puedes dejar pasar los años y ver crecer la grieta. Se suma el daño ciclo a ciclo: cuando llega al 100 %, rompe.</dd>
     <dt>Un caso real</dt><dd>El Silver Bridge (Estados Unidos) se hundió el 15 de diciembre de 1967 y murieron 46 personas. Una sola pieza de la cadena que lo sostenía se partió por una grieta que había crecido durante 40 años, por la acción conjunta de la corrosión bajo tensión y la fatiga con corrosión.</dd>
   </dl>
@@ -563,7 +563,7 @@
     <p>Cuanto más te pasas, menos aguanta. Los segundos son del dibujo: en un suelo real pueden ser minutos, horas o días. Lo que sí se respeta es el orden: la roca avisa poco y la arcilla mucho.</p>
     <h3>¿Se rompe una zapata por fatiga?</h3>
     <p>El suelo no se rompe por repetición, pero sí se asienta un poco más con cada ciclo, y cada vez menos. El dibujo suma un 20 % de la parte que va y viene cada vez que los ciclos se multiplican por 10, un valor orientativo.</p>
-    <p>Lo que se cansa es la armadura. Se supone que está justa: trabaja a 310 MPa con toda la carga. Con la curva del Eurocódigo 2 para barras rectas, aguanta un millón de ciclos si la tensión varía 162,5 MPa. Con las cargas normales de un puente casi nunca manda. Para verla romper hay que subir mucho la parte del peso que va y viene.</p>
+    <p>La que acumula daño por fatiga es la armadura. Se supone que está justa: trabaja a 310 MPa con toda la carga. Con la curva del Eurocódigo 2 para barras rectas, aguanta un millón de ciclos si la tensión varía 162,5 MPa. Con las cargas normales de un puente casi nunca manda. Para verla romper hay que subir mucho la parte del peso que va y viene.</p>
     <h3>El grosor, los camiones y el precio</h3>
     <dl class="facts">
       <dt>Grosor (h)</dt><dd>Un cuarto de lo que la zapata es más ancha que el pilar, con 50 cm como mínimo. Así es rígida y reparte bien.</dd>
@@ -659,7 +659,7 @@
           <li><b>Primer intento: 3 × 7,5 m.</b> <span class="f">p = 5283 / (3 · 7,5) + 52 ≈ 287 kPa</span>. Con los golpes del <a href="#spt">ensayo SPT</a>, ese suelo admite 266 kPa. No vale.</li>
           <li><b>Segundo intento: 3 × 8,5 m.</b> <span class="f">p = 5283 / (3 · 8,5) + 52 ≈ 259 kPa</span>. Admite 262 kPa. Vale, justo.</li>
         </ol>
-        <p>Así se proyecta de verdad: se prueba un tamaño, se comprueba y se corrige. El canto es de 1 m para que la zapata sea rígida y no se doble como una bandeja fina.</p>
+        <p>Así se proyecta de verdad: se prueba un tamaño, se comprueba y se corrige. El canto es de 1 m para que la zapata sea rígida y casi no se doble.</p>
         <p class="meta">Ejemplo 3 de la guía del Ministerio (2020). <a href="#cim-fuentes">Fuentes</a></p>
       </div>
     </div>
@@ -681,12 +681,12 @@
       <figure style="--w:170"><svg data-th="cim-p2" viewBox="0 0 170 170" role="img" aria-label="Pilote que trabaja por fuste"></svg><figcaption><b>Por fuste.</b> No llega a nada duro. Lo sujeta el rozamiento de todo su lateral, como un palo clavado en la arena.</figcaption></figure>
       <figure style="--w:170"><svg data-th="cim-p3" viewBox="0 0 170 170" role="img" aria-label="Grupo de pilotes con encepado"></svg><figcaption><b>En grupo.</b> Casi siempre van varios, unidos por un bloque de hormigón: el encepado.</figcaption></figure>
     </div>
-    <p>Lo normal es que trabajen las dos cosas a la vez: <span class="f">Q = q<sub>p</sub>·A<sub>punta</sub> + τ<sub>f</sub>·A<sub>lateral</sub></span>. q<sub>p</sub> es lo que resiste el suelo bajo la punta y τ<sub>f</sub> lo que agarra por cada metro cuadrado de lateral.</p>
+    <p>Lo normal es que trabajen las dos cosas a la vez: <span class="f">Q = q<sub>p</sub>·A<sub>punta</sub> + τ<sub>f</sub>·A<sub>lateral</sub></span>. q<sub>p</sub> es lo que resiste el suelo bajo la punta y τ<sub>f</sub> la resistencia por rozamiento de cada metro cuadrado de fuste.</p>
     <h3>¿Cuántos pilotes necesita la pila del ejemplo anterior?</h3>
     <div class="ej"><p>Cambiamos la arena por arcilla y ponemos pilotes de 1 m de diámetro y 20 m de largo.</p>
     <p><b>El dato del suelo: s<sub>u</sub> = 100 kPa.</b> Es la <b>resistencia al corte sin drenaje</b>: la tensión con la que la arcilla se rompe deslizando sobre sí misma, cuando la carga llega tan deprisa que el agua no tiene tiempo de salir. Se mide en el laboratorio aplastando una muestra: s<sub>u</sub> es la mitad de la presión que la rompe. Aquí hemos elegido 100 kPa, una arcilla firme.</p>
     <p>De ese dato salen los otros dos, con las fórmulas de la guía de carreteras:</p>
-    <ol class="pasos" style="margin:0"><li><b>Lo que agarra el lateral:</b> <span class="f">τ<sub>f</sub> = s<sub>u</sub> · 100 / (100 + s<sub>u</sub>)</span> = 100 · 100 / 200 = <b>50 kPa</b>. Es menos que s<sub>u</sub>, porque el pilote no se pega del todo a la arcilla.</li><li><b>Lo que resiste la punta:</b> <span class="f">q<sub>p</sub> = 9 · f<sub>D</sub> · s<sub>u</sub></span> = 9 · 2/3 · 100 = <b>600 kPa</b>. Es mucho más que s<sub>u</sub>, porque para hundirse la punta tiene que apartar toda la arcilla que la rodea. f<sub>D</sub> = 1 − D/3 es una rebaja para pilotes gruesos: con 1 m de diámetro, 2/3.</li><li><b>Fuerza del fuste:</b> 50 kPa · (π · 1 · 20) m² ≈ 3140 kN.</li><li><b>Fuerza de la punta:</b> 600 kPa · (π · 1² / 4) m² ≈ 470 kN.</li><li><b>Total:</b> unos 3610 kN hasta hundirse. Con un coeficiente de seguridad de 3, cada pilote puede llevar unos 1200 kN.</li><li style="margin:0"><b>Número:</b> 5283 / 1200 ≈ 4,4. Hacen falta 5, y por simetría se pondrían 6.</li></ol></div>
+    <ol class="pasos" style="margin:0"><li><b>Resistencia por fuste:</b> <span class="f">τ<sub>f</sub> = s<sub>u</sub> · 100 / (100 + s<sub>u</sub>)</span> = 100 · 100 / 200 = <b>50 kPa</b>. Es menos que s<sub>u</sub>, porque el pilote no se pega del todo a la arcilla.</li><li><b>Lo que resiste la punta:</b> <span class="f">q<sub>p</sub> = 9 · f<sub>D</sub> · s<sub>u</sub></span> = 9 · 2/3 · 100 = <b>600 kPa</b>. Es mucho más que s<sub>u</sub>, porque para hundirse la punta tiene que apartar toda la arcilla que la rodea. f<sub>D</sub> = 1 − D/3 es una rebaja para pilotes gruesos: con 1 m de diámetro, 2/3.</li><li><b>Fuerza del fuste:</b> 50 kPa · (π · 1 · 20) m² ≈ 3140 kN.</li><li><b>Fuerza de la punta:</b> 600 kPa · (π · 1² / 4) m² ≈ 470 kN.</li><li><b>Total:</b> unos 3610 kN hasta hundirse. Con un coeficiente de seguridad de 3, cada pilote puede llevar unos 1200 kN.</li><li style="margin:0"><b>Número:</b> 5283 / 1200 ≈ 4,4. Hacen falta 5, y por simetría se pondrían 6.</li></ol></div>
     <p class="meta" style="margin-top:10px">Cálculo propio, simplificado, con las fórmulas de la guía de 2009 para arcilla a corto plazo. No incluye el peso de los pilotes y del encepado ni el efecto de grupo. Fíjate en que el 87 % lo aguanta el fuste.</p>
     <h3>Dos formas de construirlos</h3>
     <div class="figs">
@@ -797,15 +797,15 @@
   <p><a class="btn" href="#calculadora" id="g-zap">Calcular su zapata</a></p>
 </div></section>
 
-<details class="tema th" id="gr-partes"><summary><div class="wrap"><h2>Las partes y su truco: el equilibrio</h2><p>Para qué sirve cada pieza y por qué el lastre pesa tanto.</p></div></summary><div class="wrap">
+<details class="tema th" id="gr-partes"><summary><div class="wrap"><h2>Las partes y cómo se equilibran</h2><p>Para qué sirve cada pieza y por qué el lastre pesa tanto.</p></div></summary><div class="wrap">
     <div class="figs">
       <figure style="--w:520"><svg data-th="cim-g1" viewBox="0 0 520 212" role="img" aria-label="Partes de una grúa torre"></svg><figcaption><b>Las partes de una grúa torre.</b> La corona de giro permite que todo lo de arriba gire sobre el mástil.</figcaption></figure>
-      <figure style="--w:236"><svg data-th="cim-g2" viewBox="0 0 236 160" role="img" aria-label="La grúa como una balanza"></svg><figcaption><b>Un subibaja.</b> Mucho peso cerca equilibra poco peso lejos, como cuando un adulto se sienta más cerca del centro.</figcaption></figure>
+      <figure style="--w:236"><svg data-th="cim-g2" viewBox="0 0 236 160" role="img" aria-label="La grúa como una balanza"></svg><figcaption><b>Equilibrio de momentos.</b> Mucho peso cerca equilibra poco peso lejos, como cuando un adulto se sienta más cerca del centro.</figcaption></figure>
     </div>
     <dl class="facts">
       <dt>Sin carga</dt><dd>El lastre gana y la grúa tira hacia atrás: unos 380 kN·m en el modelo de arriba.</dd>
       <dt>Con carga en la punta</dt><dd>Gana la pluma y tira hacia delante: unos 340 kN·m.</dd>
-      <dt>El truco</dt><dd>El lastre se elige para que los dos valores se parezcan. Así el mástil recibe unos 420 kN·m como mucho, en vez de los casi 1700 que tendría sin lastre ni contrapluma. Todo esto, sin viento.</dd>
+      <dt>El equilibrio</dt><dd>El lastre se elige para que los dos valores se parezcan. Así el mástil recibe unos 420 kN·m como mucho, en vez de los casi 1700 que tendría sin lastre ni contrapluma. Todo esto, sin viento.</dd>
       <dt>Por qué carga menos lejos</dt><dd>Lo que importa es fuerza por distancia. Esta grúa sube 5 t hasta 15,8 m del mástil, pero solo 1,3 t a 50 m.</dd>
     </dl>
 </div></details>

@@ -10,6 +10,7 @@ window.Cimiento = (function () {
     arena_media: { n: "Arena media", s: "como la húmeda y pisada", N: 20, fi: 33, g: 18 },
     arena_densa: { n: "Arena densa", s: "cuesta clavar una pala", N: 40, fi: 36, g: 20 },
     grava: { n: "Grava densa", s: "cantos bien encajados", N: 50, fi: 40, g: 21 },
+    arcilla_blanda: { n: "Arcilla blanda", s: "se hunde el dedo", su: 35, g: 17, E: 8000 },
     arcilla_firme: { n: "Arcilla firme", s: "se marca con el pulgar", su: 75, g: 19, E: 25000 },
     arcilla_dura: { n: "Arcilla dura", s: "se raya con la uña", su: 200, g: 20, E: 80000 },
     roca: { n: "Roca", s: "hace falta un martillo", p: 1000, g: 24 },
@@ -56,7 +57,7 @@ window.Cimiento = (function () {
   // ---------- ¿Se rompe de verdad? Sin márgenes de seguridad ----------
   // El suelo se rompe con la presión de hundimiento entera (la admisible por 3). El tiempo es de este dibujo, no real, pero respeta
   // el orden: la roca avisa poco, la arcilla mucho, y cuanto más te pasas menos dura.
-  const CEDE = { arena_suelta: [7, 1.6], arena_media: [6, 1.4], arena_densa: [5, 1.2], grava: [5, 1.2], arcilla_firme: [9, 3.4], arcilla_dura: [7.5, 2.6], roca: [2.6, 0.7] }; // segundos que aguanta justo en el límite, segundos que tarda en hundirse
+  const CEDE = { arena_suelta: [7, 1.6], arena_media: [6, 1.4], arena_densa: [5, 1.2], grava: [5, 1.2], arcilla_blanda: [10, 3.8], arcilla_firme: [9, 3.4], arcilla_dura: [7.5, 2.6], roca: [2.6, 0.7] }; // segundos que aguanta justo en el límite, segundos que tarda en hundirse
   function fallo(o, r) {
     const uh = r.p / (FH * r.hund), uv = 1 / r.fv, vuelca = uv >= 1 || r.b < 0.16 * r.B; if (o.fat) return cansa(o, r); if (!(uh > 1 || uv >= 1)) {
       const g = Math.max(uh, uv > 0.62 ? uv : 0); if (g < 0.5) return null; const lim = 0.1 + 0.42 * (g - 0.5) / 0.5, vu = uv > 0.62 && uv >= uh; // aún no se rompe, pero los bordes ya han cedido
@@ -81,7 +82,7 @@ window.Cimiento = (function () {
   const fk = (v) => (v >= 10000 ? nf(v / 1000, v >= 1e5 ? 0 : 1) + " MN" : nf(v, 0) + " kN");
 
   // ---------- Escena a escala ----------
-  const TIERRA = { arena_suelta: ["--soil", "dot"], arena_media: ["--soil", "dot2"], arena_densa: ["--hard", "dot3"], grava: ["--hard", "peb"], arcilla_firme: ["--clay", "dash"], arcilla_dura: ["--clay", "dash2"], roca: ["--rock", "crack"] };
+  const TIERRA = { arena_suelta: ["--soil", "dot"], arena_media: ["--soil", "dot2"], arena_densa: ["--hard", "dot3"], grava: ["--hard", "peb"], arcilla_blanda: ["--clay", "dash"], arcilla_firme: ["--clay", "dash"], arcilla_dura: ["--clay", "dash2"], roca: ["--rock", "crack"] };
   let uid = 0;
   function pattern(defs, id, kind) {
     const ink = css("--mut"), p = S("pattern", { id, width: 46, height: 46, patternUnits: "userSpaceOnUse" }, defs), R = (i, k) => ((i * k + 0.31) % 1) * 46;
@@ -256,13 +257,13 @@ window.Cimiento = (function () {
   const compara = (B) => (B < 1.5 ? "como una mesa pequeña" : B < 2.6 ? "como una cama grande" : B < 3.8 ? "como un dormitorio pequeño" : B < 5.6 ? "como un salón" : B < 8 ? "como un garaje para tres coches" : B < 12 ? "como una pista de pádel de ancho" : B < 20 ? "como una cancha de baloncesto de ancho" : "enorme");
   const clave = () => JSON.stringify({ ...st, fat: 0 });
   function update() {
-    if (st.fat && st.fat !== clave()) st.fat = false; if (ui.de && (st.V !== ui.de.V || st.e !== ui.de.e || st.carga !== "grua")) ui.de = null; ui.og.hidden = !ui.de; const M = st.V * st.e, rec = solve({ ...st, M }); if (!rec) return; const mB = minB(st.V); if (st.B != null) st.B = Math.max(mB, st.B); const r = st.B == null ? rec : evalua({ ...st, M }, st.B), { sV, sE, sD, out, pasos, svg, sB, rb } = ui; sB.i.min = mB; sB.i.max = Math.min(20, Math.max(8, Math.ceil(rec.B * 1.5))); sB.i.value = r.B; sB.o.textContent = nf(r.B, 1) + " m"; sB.n.textContent = st.B == null ? "Es el tamaño recomendado. Muévelo para elegirlo tú y ver qué pasa si te quedas corto." : "Lo has elegido tú. Recomendado: " + (rec.ok ? nf(rec.B, 1) + " m." : "ninguno, no basta una zapata."); rb.hidden = st.B == null;
+    if (st.fat && st.fat !== clave()) st.fat = false; if (ui.de && (st.V !== ui.de.V || st.e !== ui.de.e || st.carga !== "grua")) ui.de = null; ui.og.hidden = !ui.de; const M = st.V * st.e, rec = solve({ ...st, M }); if (!rec) return; const mB = minB(st.V); if (st.B != null) st.B = Math.max(mB, st.B); const r = st.B == null ? rec : evalua({ ...st, M }, st.B), { sV, sE, sD, out, pasos, svg, sB, rb } = ui; sB.i.min = mB; sB.i.max = Math.min(20, Math.max(8, Math.ceil(rec.B * 1.5))); sB.i.value = r.B; sB.o.textContent = nf(r.B, 1) + " m"; sB.n.textContent = st.B == null && !rec.ok ? "Es la mayor que se prueba aquí, y no basta." : st.B == null ? "Es el tamaño recomendado. Muévelo para elegirlo tú y ver qué pasa si te quedas corto." : "Lo has elegido tú. Recomendado: " + (rec.ok ? nf(rec.B, 1) + " m." : "ninguno, no basta una zapata."); rb.hidden = st.B == null;
     sV.o.textContent = fk(st.V); sV.n.textContent = "Unas " + ton(st.V) + " toneladas" + (st.V >= 3000 ? ", como " + nf(st.V / 392, 0) + " camiones cargados." : st.V >= 250 ? ", como " + nf(st.V / 14.7, 0) + " coches." : ".");
     sE.o.textContent = st.e ? fk(M) + "·m" : "nada"; sE.n.textContent = st.e ? "Como si el peso estuviera " + nf(st.e, st.e < 0.95 ? 2 : 1) + " m fuera del centro." : "El peso cae justo en el centro."; sD.o.textContent = nf(st.D, 1) + " m"; sD.n.textContent = r.D > st.D + 0.01 ? "La zapata es tan gruesa que hay que bajar a " + nf(r.D, 1) + " m." : "Hasta la base de la zapata.";
     ui.cap.textContent = CARGAS[st.carga].t + " La persona y la estructura no cambian de tamaño: crece o encoge la zapata.";
     clear(out); const big = mk("p", "cbig", r.ok || st.B != null ? nf(r.B, 1) + " × " + nf(r.B, 1) + " m" : "Más de 20 m de lado"); out.append(big);
     if (r.ok || st.B != null) out.append(mk("p", "csub", "Zapata cuadrada de " + nf(r.h, 1) + " m de canto (grosor), " + compara(r.B) + ". Son " + nf(r.vol, r.vol < 10 ? 1 : 0) + " m³ de hormigón: " + (r.vol <= 8 ? "un camión hormigonera." : nf(Math.ceil(r.vol / 8), 0) + " camiones hormigonera.")), mk("p", "csub", "Precio estimado: " + (r.vol * EUR < 1000 ? "unos " + nf(Math.round((r.vol * EUR) / 10) * 10, 0) : "unos " + nf(round2(r.vol * EUR), 0)) + " €, a " + EUR + " € por m³ de hormigón armado. No incluye excavar, el encofrado ni los impuestos."));
-    if (st.B == null && r.grande) out.append(mk("div", "msg", "Una zapata tan grande rara vez compensa: aquí se estudiarían pilotes. Como primera idea, unos " + r.pil.n + " de " + nf(r.pil.d, 1) + " m de diámetro, si abajo hay suelo firme que los sujete."));
+    if (window.Pilotes && (!rec.ok || (rec.B > 7 && st.suelo !== "roca"))) out.append(Pilotes.aviso({ ...st, M }, rec));
     const s = SUELOS[st.suelo], g = mk("div", "chks"), why = { hund: "Que el suelo no se rompa", asi: "Que no baje más de 2,5 cm", vue: "Que no vuelque" };
     g.append(bar(why.hund, r.u.hund, kp(r.p) + " de " + nf(r.hund, 0) + " kPa", r.manda === "hund"));
     g.append(isFinite(r.asi) ? bar(why.asi, r.u.asi, kp(r.p) + " de " + nf(r.asi, 0) + " kPa", r.manda === "asi") : bar(why.asi, 0, "En roca casi no baja", false));
@@ -316,8 +317,8 @@ window.Cimiento = (function () {
     const mx = list.filter((a) => a.V > 0).sort((a, b) => b.V - a.V)[0], s0 = mx && solve({ suelo, V: mx.V, M: Math.abs(mx.M) > 0.02 * mx.V ? mx.M : 0, D: 2, agua: false });
     if (s0) add("Una zapata", "Si el apoyo que más aprieta (" + (mx.nombre || mx.id) + ") fuera sobre " + SUELOS[suelo].n.toLowerCase() + ", " + (s0.ok ? "necesitaría una zapata de " + nf(s0.B, 1) + " × " + nf(s0.B, 1) + " m" : "no bastaría una zapata") + (s0.grande ? ". Es tan grande que se compararía con unos " + s0.pil.n + " pilotes de " + nf(s0.pil.d, 1) + " m de diámetro" : "") + ". [Estimado]");
     add("Qué comprobar", c.que_comprobar); if (dl.firstChild) root.append(dl);
-    if (mx) { const b = mk("a", "btn", "Probarlo en la calculadora"); b.href = "#calculadora"; b.onclick = () => { const e = s0 && s0.M ? Math.abs(s0.M / mx.V) : 0; abrir({ V: mx.V, e, suelo, carga: r2.clase === "grua" ? "grua" : (r2.tipologia || "").toLowerCase().includes("atirant") ? "pilono" : (r2.tipologia || "").toLowerCase().includes("pasarela") ? "pasarela" : "pila" }); }; root.append(b); }
+    if (mx) { const b = mk("a", "btn", "Probarlo en la calculadora"); b.href = "#calc-zapata"; b.onclick = () => { const e = s0 && s0.M ? Math.abs(s0.M / mx.V) : 0; abrir({ V: mx.V, e, suelo, carga: r2.clase === "grua" ? "grua" : (r2.tipologia || "").toLowerCase().includes("atirant") ? "pilono" : (r2.tipologia || "").toLowerCase().includes("pasarela") ? "pasarela" : "pila" }); }; root.append(b); }
     root.append(mk("p", "meta", "El cimiento casi nunca se ve en la foto. Las fuerzas salen del modelo 2D; el tipo y el terreno son una suposición razonada, y solo un estudio geotécnico los confirma."));
   }
-  return { SUELOS, solve, evalua, fallo, get col() { return ui.col; }, asientoArena, scene, build, abrir, ficha };
+  return { SUELOS, solve, evalua, fallo, get col() { return ui.col; }, asientoArena, scene, build, abrir, ficha, st, util: { SUELOS, CARGAS, TIERRA, CEDE, pattern, icon, paintSw, ton, fk, round2, bar } };
 })();

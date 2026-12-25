@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=dceefdfa">
+<link rel="stylesheet" href="web.css?v=a4c17833">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -30,7 +30,7 @@
 <div class="mos"><a class="pan c" href="#puente"><h2>Puente</h2><p>Puerta de Las Rozas, analizado pieza a pieza: materiales, cargas y diagramas.</p><svg class="arte" data-arte="puente" aria-hidden="true"></svg></a>
 <a class="pan n" href="#nave"><h2>Nave industrial</h2><p>Quita y pon piezas, y mira qué hacen el viento y la nieve.</p><svg class="arte" data-arte="nave" aria-hidden="true"></svg></a>
 <a class="pan a" href="#gruas"><h2>Grúa</h2><p>Mueve la carga y el viento de una grúa real y mira cuándo está cerca del límite.</p><svg class="arte" data-arte="grua" aria-hidden="true"></svg></a>
-<a class="pan t" href="#calculadora"><h2>Cimentación</h2><p>Elige el peso y el suelo, y calcula qué zapata hace falta.</p><svg class="arte" data-arte="suelo" aria-hidden="true"></svg></a>
+<a class="pan t" href="#calculadora"><h2>Cimentación</h2><p>Elige el peso y el suelo, y busca la zapata o los pilotes que lo sujetan.</p><svg class="arte" data-arte="suelo" aria-hidden="true"></svg></a>
 <section class="pan r teoria"><div><h2><a href="#teoria">Conceptos teóricos</a></h2><p>Lo necesario para entender lo que aparece en las figuras. Desde cada una hay enlaces a su teoría.</p></div><div class="cols"><div><h3><a href="#esfuerzos">Esfuerzos</a></h3><ul class="indice"><li><a href="#axil">Axil</a></li><li><a href="#cortante">Cortante</a></li><li><a href="#flector">Momento flector</a></li><li><a href="#torsor">Momento torsor</a></li><li><a href="#inercia">Momento de inercia</a></li></ul></div><div><h3><a href="#estructuras">Estructuras</a></h3><ul class="indice"><li><a href="#celosias">Celosías y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#grua-teoria">La grúa torre por dentro</a></li><li><a href="#fatiga">La fatiga</a></li><li><a href="#metodo">El método de la rigidez</a></li></ul></div><div><h3><a href="#cimentaciones">Cimentaciones</a></h3><ul class="indice"><li><a href="#cim-idea">Repartir el peso</a></li><li><a href="#cim-suelo">El suelo</a></li><li><a href="#cim-elegir">¿Superficial o profunda?</a></li><li><a href="#cim-zapatas">Zapatas y losas</a></li><li><a href="#cim-pilotes">Pilotes</a></li><li><a href="#cim-fallos">Cómo puede fallar</a></li><li><a href="#cim-muros">Muros</a></li><li><a href="#cim-mejora">Mejorar el terreno</a></li><li><a href="#gr-zapata">La zapata de una grúa</a></li><li><a href="#cim-ejemplo">El puente de Las Rozas</a></li></ul></div></div></section></div>
 
 <section class="wrap adi"><h2 class="h2g">Adivina antes de mirar</h2><p class="lead">Tres preguntas. Elige y luego compruébalo en el dibujo interactivo.</p><div class="pregs" id="pregs"></div></section>
@@ -169,7 +169,7 @@
   <h2>Mueve la grúa</h2>
   <p>Cambia la carga, el carro y el viento, y mira cómo responden los flectores y la zapata. Los pesos y la tabla de cargas son los de una grúa real de 50 m de pluma, la Liebherr 85 EC-B 5.</p><p class="teo"><b>Teoría de esta figura</b> <a href="#flector">Momento flector</a> <a href="#gr-esfuerzos">Qué esfuerzo aguanta cada parte</a> <a href="#gr-viento">El viento y la veleta</a> <a href="#gr-zapata">La zapata de una grúa</a> <a href="#cim-fallos">El vuelco</a> <a href="#fatiga">Fatiga</a></p>
   <div id="grua-sim"></div>
-  <p><a class="btn" href="#calculadora" id="g-zap">Calcular su zapata</a></p>
+  <p><a class="btn" href="#calc-zapata" id="g-zap">Calcular su zapata</a></p>
   <p class="meta">La calculadora se abre con el peso y el flector que tenga la grúa en ese momento.</p>
 </div></section><section id="gr-partes"><div class="wrap th"><h2>Las partes y cómo se equilibran</h2><p>Para qué sirve cada pieza y por qué el lastre pesa tanto.</p>
     <div class="figs">
@@ -200,12 +200,13 @@
 <p class="meta">El cálculo es propio y simplificado: solo en el plano de la pluma, viento sobre el mástil como si fuera macizo y sin efectos dinámicos. Las fuerzas para una obra real las da el fabricante. En los colapsos se supone que la pluma rompe a 1,5 veces su flector máximo de trabajo y que, al soltarse la carga, la grúa rebota con la mitad del cambio. El suelo bajo la zapata se toma como rígido. En la fatiga se supone que la pluma trabaja a 237 MPa con su flector máximo, soldaduras de categoría 71 y 250 días de trabajo al año, sin coeficientes de seguridad.</p></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#nave"><span>Anterior</span>Nave industrial</a><a href="#calculadora"><span>Siguiente</span>Cimentación</a></nav>
 </article>
-<article class="pag" id="p-calculadora" data-z="calculadora" data-t="Cimentación" data-v="la calculadora de zapatas" hidden>
-<header class="portadilla t"><div class="wrap"><div class="txt"><h1>Cimentación</h1><p>Una cimentación transmite las cargas al terreno. Aquí se calcula la más habitual, la zapata: elige qué se apoya y sobre qué suelo.</p></div><svg data-arte="suelo" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#calc-zapata">Calculadora de zapatas</a><a href="#calc-como">Cómo se calcula</a><a href="#cimentaciones">Teoría de cimentaciones</a></div></nav>
-<section id="calc-zapata"><div class="wrap"><h2>Calculadora de zapatas</h2><p>La persona mide 1,70 m y sirve de escala. La mancha roja es la zona del suelo que más trabaja.</p>
+<article class="pag" id="p-calculadora" data-z="calculadora" data-t="Calculadora de cimentaciones" data-v="la calculadora" hidden>
+<header class="portadilla t"><div class="wrap"><div class="txt"><h1>Calculadora de cimentaciones</h1><p>¿Qué hay que poner debajo de una estructura para que no se hunda? Elige el peso y el suelo, y compruébalo.</p></div><svg data-arte="suelo" aria-hidden="true"></svg></div></header>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#cim-para">Para qué sirve</a><a href="#calc-zapata">Zapata</a><a href="#calc-pilotes">Pilotes</a><a href="#cimentaciones">Teoría de cimentaciones</a></div></nav>
+<section id="cim-para"><div class="wrap"><h2>Para qué sirve</h2><p class="lead">Todo lo que se construye termina apoyado en el suelo. Aquí buscas el cimiento que sujeta una estructura: ni tan pequeño que se hunda, ni tan grande que se gaste hormigón de más.</p><div class="vin" id="cim-vin"></div></div></section><section id="elige-c"><div class="wrap"><fieldset class="tipos"><legend>¿Con qué la sujetas?</legend><div class="ops"><label><input type="radio" name="c-tipo" value="zapata" checked><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 6h12v30H34ZM12 36h56v12H12Z"/><path class="a" d="M20 66V54M40 66V54M60 66V54"/></svg><span><b>Zapata</b><small>Un bloque ancho cerca de la superficie. Para suelos buenos.</small></span></span></label><label><input type="radio" name="c-tipo" value="pilotes"><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 2h12v18H34ZM10 20h60v10H10ZM16 30h10v32H16ZM35 30h10v32H35ZM54 30h10v32H54Z"/><path class="a" d="M8 58V44M72 58V44"/></svg><span><b>Pilotes</b><small>Columnas enterradas que bajan a buscar un suelo mejor. Para suelos blandos o mucho peso.</small></span></span></label></div></fieldset><p class="meta">Al cambiar de uno a otro se mantienen el peso y el suelo, para que puedas compararlos.</p><div id="calc-zapata" data-tipo="zapata"><h3>Zapata: mueve los controles y mira si aguanta</h3><p>La calculadora te da la zapata más pequeña que cumple. Hazla menor, cambia el suelo o sube el peso para ver cómo falla. La mancha roja es la zona del suelo que más trabaja.</p>
   <p class="teo"><b>Teoría de esta figura</b> <a href="#cim-idea">Repartir el peso</a> <a href="#cim-suelo">El suelo</a> <a href="#cim-fallos">Hundimiento, asiento y vuelco</a> <a href="#cim-zapatas">Zapatas y losas</a> <a href="#calc-como">Cómo se calcula</a></p>
   <div class="calc" id="calc"></div>
+  
   
   <p class="meta" style="margin-top:14px">Para aprender y comparar, no para construir. Usa zapata cuadrada, suelo igual en toda la profundidad y las fórmulas de las guías de carreteras. <a href="#cim-fuentes">Fuentes</a></p>
 <details class="todo th" id="calc-como"><summary>Cómo funciona la calculadora, dato a dato</summary>
@@ -267,7 +268,31 @@
     </dl>
     <h3>Lo que no tiene en cuenta</h3>
     <p>Fuerzas horizontales, terremotos, capas de suelos distintos, zapatas vecinas ni cuánto acero lleva dentro. Todo eso lo mira un proyecto de verdad.</p>
-  </details></div></section>
+  </details></div><div id="calc-pilotes" data-tipo="pilotes"><h3>Pilotes: mueve los controles y mira si aguantan</h3><p>A un pilote lo sujetan dos cosas: el rozamiento del suelo en todo su lateral y el empuje bajo la punta. Cambia cuántos hay, su diámetro y su longitud, y mira cuánto pone cada una.</p><p class="teo"><b>Teoría de esta figura</b> <a href="#cim-pilotes">Pilotes</a> <a href="#cim-elegir">¿Superficial o profunda?</a> <a href="#cim-suelo">El suelo</a> <a href="#calc-como-p">Cómo se calcula</a></p><div class="calc" id="pilo"></div><details class="todo th" id="calc-como-p"><summary>Cómo funciona la calculadora de pilotes, dato a dato</summary>
+    <p>Prueba muchos grupos de pilotes y se queda con el que gasta menos hormigón entre los que cumplen tres cosas: que no se hundan, que su hormigón resista y que ninguno se arranque.</p>
+    <h3>Lo que eliges tú</h3>
+    <dl class="facts">
+      <dt>Número</dt><dd>De 2 a 36, en filas iguales. Entre ejes hay 3 diámetros, para que se estorben poco. Los une un bloque de hormigón, el encepado.</dd>
+      <dt>Diámetro (D)</dt><dd>De 40 cm a 2 m. Se suponen perforados y rellenos de hormigón en la obra.</dd>
+      <dt>Longitud (L)</dt><dd>De la superficie a la punta. El rozamiento se cuenta por debajo del encepado.</dd>
+      <dt>Profundidad de la roca</dt><dd>El suelo que eliges ocupa todo lo que hay encima de ella. En un terreno real hay varias capas.</dd>
+    </dl>
+    <h3>Lo que sujeta a un pilote</h3>
+    <p><span class="f">Q = τ<sub>f</sub> · (π · D · L) + q<sub>p</sub> · (π · D² / 4)</span></p>
+    <dl class="facts">
+      <dt>τ<sub>f</sub>, el rozamiento</dt><dd>En arcilla, <span class="f">s<sub>u</sub> · 100 / (100 + s<sub>u</sub>)</span>, con 70 kPa como máximo. En arena y grava, <span class="f">2 · N</span>, con 90 kPa como máximo.</dd>
+      <dt>q<sub>p</sub>, la punta</dt><dd>En arcilla, <span class="f">9 · f<sub>D</sub> · s<sub>u</sub></span>. En arena y grava, <span class="f">0,15 · N · f<sub>D</sub></span>, en MPa. El 0,15 es un valor medio entre el de la arena fina (0,1) y el de la gruesa (0,2). <span class="f">f<sub>D</sub> = 1 − D/3</span> es una rebaja para pilotes gruesos y nunca baja de 2/3.</dd>
+      <dt>En la roca</dt><dd>Se toma q<sub>p</sub> = 20 MPa, el máximo que admite la guía y que solo vale para roca muy sana, y no se cuenta el rozamiento de encima. La guía lo explica: apoyado en roca, el pilote baja tan poco que el suelo no llega a frenarlo.</dd>
+    </dl>
+    <h3>Las tres comprobaciones</h3>
+    <dl class="facts">
+      <dt>Que no se hundan</dt><dd>La carga del pilote más solicitado no pasa de Q / 3. En arcilla se comprueba también el grupo entero, como si fuera un solo pilote enorme.</dd>
+      <dt>Que el hormigón resista</dt><dd>La guía limita la tensión de servicio a 4 MPa en suelo y 5 MPa en roca. Es lo que llama tope estructural. En el dibujo se rompe con 19 MPa: el 85 % de un hormigón de 25 y un 10 % menos por fabricarse bajo tierra.</dd>
+      <dt>Que no se arranquen</dt><dd>Con un par muy grande, los pilotes de un lado tiran hacia arriba. Solo los sujeta el rozamiento, que al tirar rinde un 70 %, y se divide entre 3.</dd>
+    </dl>
+    <h3>Lo que no tiene en cuenta</h3>
+    <p>Cuánto bajan, las fuerzas horizontales, el peso de los propios pilotes, las capas de suelos distintos ni el rozamiento negativo. Con grava gruesa, la fórmula de los golpes es menos fiable.</p>
+  </details><p class="meta" style="margin-top:14px">Para aprender y comparar, no para construir. <a href="#cim-fuentes">Fuentes</a></p></div></div></section>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#gruas"><span>Anterior</span>Grúa</a><a href="#teoria"><span>Siguiente</span>Conceptos teóricos</a></nav>
 </article>
 <article class="pag" id="p-teoria" data-z="teoria" data-t="Conceptos teóricos" hidden>
@@ -592,11 +617,11 @@
     <dt>¿Es un fallo en servicio?</dt><dd>Aparece con las cargas de servicio, las de uso normal, y por eso se calcula con ellas. Pero la pieza se rompe, así que la norma lo trata como un estado límite último, no como un problema de uso (que serían la flecha o las vibraciones).</dd>
     <dt>En un puente</dt><dd>Lo sufren sobre todo los anclajes de los tirantes, las soldaduras de los cajones de acero y las losas metálicas bajo las ruedas. Se evita con detalles suaves, buenas soldaduras, tensiones bajas e inspecciones para encontrar las grietas cuando aún son pequeñas.</dd>
     <dt>¿El sol y la luna producen fatiga?</dt><dd>Muy poco. El calor del día dilata el acero y el frío de la noche lo encoge. Si la barra no puede moverse, con 20 °C de diferencia la tensión cambia unos 50 MPa (<span class="f">Δσ = E · α · ΔT</span>). Pero eso es un ciclo al día: una soldadura de categoría 71 tardaría miles de años en romperse así. Lo que acumula daño es lo que se repite cientos de veces al día, como los camiones o los izados.</dd>
-    <dt>Pruébalo</dt><dd>En <a href="#gruas">la grúa</a>, <a href="#nave">la nave</a> y <a href="#calculadora">la calculadora de zapatas</a> puedes dejar pasar los años y ver crecer la grieta. Se suma el daño ciclo a ciclo: cuando llega al 100 %, rompe.</dd>
+    <dt>Pruébalo</dt><dd>En <a href="#gruas">la grúa</a>, <a href="#nave">la nave</a> y <a href="#calculadora">la calculadora de cimentaciones</a> puedes dejar pasar los años y ver crecer la grieta. Se suma el daño ciclo a ciclo: cuando llega al 100 %, rompe.</dd>
     <dt>Un caso real</dt><dd>El Silver Bridge (Estados Unidos) se hundió el 15 de diciembre de 1967 y murieron 46 personas. Una sola pieza de la cadena que lo sostenía se partió por una grieta que había crecido durante 40 años, por la acción conjunta de la corrosión bajo tensión y la fatiga con corrosión.</dd>
   </dl>
   <p class="meta">Fuentes: <a href="https://infoscience.epfl.ch/record/116049/files/Nussbaumer%20-%20European%20standard%20for%20fatigue%20design%20of%20steel%20stru.pdf" target="_blank" rel="noopener">Nussbaumer, norma europea de fatiga en acero (EN 1993-1-9)</a>, <a href="https://www.ideastatica.com/support-center/support-center-knowledge-base/fatigue-analysis-according-to-en-1993-1-9" target="_blank" rel="noopener">IDEA StatiCa, curvas S-N</a> y <a href="https://www.ntsb.gov/investigations/pages/80267.aspx" target="_blank" rel="noopener">NTSB, Silver Bridge</a>. Dibujos propios.</p>
-<p class="teo"><b>Dónde se ve</b> <a href="#gruas">La grúa</a> <a href="#nave">La nave</a> <a href="#calculadora">La calculadora de zapatas</a> <a href="#parte">Los tirantes del puente</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#gruas">La grúa</a> <a href="#nave">La nave</a> <a href="#calculadora">La calculadora de cimentaciones</a> <a href="#parte">Los tirantes del puente</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#grua-teoria"><span>Anterior</span>La grúa torre por dentro</a><a href="#metodo"><span>Siguiente</span>El método de la rigidez</a></nav>
 </article>
 <article class="pag" id="p-metodo" data-z="teoria" data-g="estructuras" data-t="Cómo se calcula: el método de la rigidez" hidden>
@@ -702,7 +727,7 @@
 <li>CYPE Ingenieros. <a href="https://www.generadordeprecios.info/obra_nueva/Cimentaciones/Superficiales/Zapatas/CSZ010_Zapata_de_cimentacion_de_hormigon_a.html" target="_blank" rel="noopener"><i>Generador de precios: zapata de cimentación de hormigón armado</i></a>. Consultado en diciembre de 2026.</li>
 <li>BBC News Mundo, en El Observador. <a href="https://www.elobservador.com.uy/como-un-bosque-invertido-millones-arboles-sostiene-venecia-hace-1600-anos-n5996078" target="_blank" rel="noopener"><i>Cómo un «bosque invertido» de millones de árboles sostiene Venecia</i></a>.</li>
 </ol>
-<p class="meta">Textos y dibujos propios. Los ejemplos cotidianos, la fórmula del empuje (Rankine), el asiento elástico y la torre de Pisa no salen de estos documentos. Sirve para entender, no para proyectar.</p></div><p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a> <a href="#cimiento">El cimiento del puente</a></p></div></div>
+<p class="meta">Textos y dibujos propios. Los ejemplos cotidianos, la fórmula del empuje (Rankine), el asiento elástico y la torre de Pisa no salen de estos documentos. Sirve para entender, no para proyectar.</p></div><p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de cimentaciones</a> <a href="#cimiento">El cimiento del puente</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#metodo"><span>Anterior</span>El método de la rigidez</a><a href="#cim-idea"><span>Siguiente</span>Repartir el peso</a></nav>
 </article>
 <article class="pag" id="p-cim-idea" data-z="teoria" data-g="cimentaciones" data-t="La idea: repartir el peso" hidden>
@@ -718,7 +743,7 @@
       <dt>kPa y MPa</dt><dd>1 MPa = 1000 kPa. Una presión de 100 kPa equivale a unas 10 toneladas en cada metro cuadrado.</dd>
       <dt>Dos preguntas</dt><dd>Al cimentar siempre se comprueban dos cosas: que el suelo no se rompa (hundimiento) y que no baje demasiado (asiento).</dd>
     </dl>
-<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de cimentaciones</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cimentaciones"><span>Anterior</span>Cimentaciones</a><a href="#cim-suelo"><span>Siguiente</span>El suelo</a></nav>
 </article>
 <article class="pag" id="p-cim-suelo" data-z="teoria" data-g="cimentaciones" data-t="El suelo: sobre qué construimos" hidden>
@@ -762,7 +787,7 @@
       <p><b>En la playa.</b> Estás de pie en la arena mojada de la orilla y no te hundes, porque los granos se tocan y te sostienen. Si mueves los pies deprisa, los granos intentan juntarse, pero el agua que hay entre ellos no tiene tiempo de salir. Durante un momento tu peso lo soporta el agua: u sube, σ′ baja, los granos casi dejan de tocarse y te hundes. Cuando paras, el agua escapa, los granos vuelven a apoyarse unos en otros y la arena se pone firme.</p>
       <p>En un terremoto puede pasar lo mismo debajo de un edificio. Se llama <b>licuefacción</b>.</p></div>
     </div>
-<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de cimentaciones</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-idea"><span>Anterior</span>Repartir el peso</a><a href="#cim-elegir"><span>Siguiente</span>¿Superficial o profunda?</a></nav>
 </article>
 <article class="pag" id="p-cim-elegir" data-z="teoria" data-g="cimentaciones" data-t="¿Superficial o profunda?" hidden>
@@ -778,7 +803,7 @@
       <dt>Semiprofunda</dt><dd>Lo que queda en medio: los pozos de cimentación.</dd>
       <dt>Otros motivos para pilotar</dt><dd>Que el río pueda llevarse el suelo de arriba, que haya cuevas o que el terreno cambie mucho de un punto a otro.</dd>
     </dl>
-<p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#elige-c">La calculadora: zapata o pilotes</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-suelo"><span>Anterior</span>El suelo</a><a href="#cim-zapatas"><span>Siguiente</span>Zapatas y losas</a></nav>
 </article>
 <article class="pag" id="p-cim-zapatas" data-z="teoria" data-g="cimentaciones" data-t="Cimentaciones superficiales: zapatas y losas" hidden>
@@ -813,7 +838,7 @@
       <dt>Recubrimiento</dt><dd>El acero no llega al borde: queda metido unos 5 cm en el hormigón, que lo protege del óxido.</dd>
       <dt>Hormigón de limpieza</dt><dd>Una capa de unos 10 cm debajo de la zapata, para no apoyar el acero sobre la tierra.</dd>
     </dl>
-<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#calc-zapata">La calculadora, con zapata</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-elegir"><span>Anterior</span>¿Superficial o profunda?</a><a href="#cim-pilotes"><span>Siguiente</span>Pilotes</a></nav>
 </article>
 <article class="pag" id="p-cim-pilotes" data-z="teoria" data-g="cimentaciones" data-t="Pilotes: buscar el suelo bueno más abajo" hidden>
@@ -842,7 +867,7 @@
       <dt>Tamaños</dt><dd>Los hay de más de 50 m de profundidad. Los de madera también existen, y duran muchísimo si están siempre bajo el agua.</dd>
     </dl>
     <div class="dia"><b>Curiosidad: Venecia</b><p>La ciudad se apoya en millones de pilotes de madera cortos, clavados muy juntos en el barro, que aguantan por rozamiento. Sin apenas oxígeno ahí abajo, la madera se degrada tan despacio que muchos llevan siglos en su sitio.</p></div>
-<p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#calc-pilotes">La calculadora, con pilotes</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-zapatas"><span>Anterior</span>Zapatas y losas</a><a href="#cim-fallos"><span>Siguiente</span>Cómo puede fallar</a></nav>
 </article>
 <article class="pag" id="p-cim-fallos" data-z="teoria" data-g="cimentaciones" data-t="Cómo puede fallar un cimiento" hidden>
@@ -866,7 +891,7 @@
     <dl class="facts">
       <dt>Por qué un 3</dt><dd>En acero basta con un margen mucho menor. El suelo no se fabrica, se encuentra: solo se conoce por unos pocos sondeos, y el asiento real puede ser la mitad o el doble del calculado.</dd>
     </dl>
-<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#calculadora">La calculadora de cimentaciones</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-pilotes"><span>Anterior</span>Pilotes</a><a href="#cim-muros"><span>Siguiente</span>Muros</a></nav>
 </article>
 <article class="pag" id="p-cim-muros" data-z="teoria" data-g="cimentaciones" data-t="Muros: sujetar la tierra" hidden>
@@ -916,7 +941,7 @@
       <dt>Empotrada o con lastre</dt><dd>Si el mástil va metido en la zapata, el peso lo pone el hormigón. Si se apoya en una base con ruedas o en cruz, lo ponen bloques de lastre abajo.</dd>
       <dt>Quién lo dice</dt><dd>El fabricante da las fuerzas sobre el cimiento y la norma española exige calcular la fundación con el caso más desfavorable.</dd>
     </dl>
-<p class="teo"><b>Dónde se ve</b> <a href="#gruas">La grúa</a> <a href="#calculadora">La calculadora de zapatas</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#gruas">La grúa</a> <a href="#calculadora">La calculadora de cimentaciones</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#cim-mejora"><span>Anterior</span>Mejorar el terreno</a><a href="#cim-ejemplo"><span>Siguiente</span>El puente de Las Rozas</a></nav>
 </article>
 <article class="pag" id="p-cim-ejemplo" data-z="teoria" data-g="cimentaciones" data-t="¿Y en el puente de Las Rozas?" hidden>
@@ -942,7 +967,8 @@
 <script src="demo.js?v=0e1bfbd8"></script>
 <script src="piezas.js?v=6dbb254e"></script>
 <script src="colapso.js?v=0479af62"></script>
-<script src="calc.js?v=d4c465f3"></script>
+<script src="calc.js?v=56fcd23f"></script>
+<script src="pilotes.js?v=2a101ced"></script>
 <script src="grua.js?v=0cece37a"></script>
 <script src="celosia.js?v=1e10085b"></script>
 <script src="nave.js?v=89689c26"></script>
@@ -950,6 +976,6 @@
 <script src="visor.js?v=1282b63c"></script>
 <script src="cimientos.js?v=59c73331"></script>
 <script src="theory.js?v=f808d159"></script>
-<script src="web.js?v=6801ad79"></script>
+<script src="web.js?v=f7a44ab2"></script>
 </body>
 </html>

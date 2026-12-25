@@ -106,14 +106,14 @@
 
   // ---------- Teoría: términos de las figuras que enlazan con su concepto ----------
   // Los dibujos se repintan al mover un control, así que se vuelve a mirar cada vez que cambia su texto.
-  const TERM = [[/^(Flector|Momento en la base|Tensión en los pórticos)/, "flector"], [/^(Axil|La diagonal$)/, "axil"], [/^Cortantes/, "cortante"], [/^(Pandea|Esbeltez)/, "pandeo"], [/^(Cruz|Cruces) /, "celosias"], [/^(Lo que llega a la zapata|¿Cómo se unen al suelo)/, "pies"], [/^(La f|F)atiga/, "fatiga"], [/^Sin zapata volcaría/, "gr-zapata"], [/^(Con zapata de|Que el suelo no|Que no )/, "cim-fallos"], [/^¿Sobre qué terreno/, "cim-suelo"], [/^Sección, cortada/, "inercia"], [/^Diagramas/, "esfuerzos"]];
+  const TERM = [[/^(Flector|Momento en la base|Tensión en los pórticos)/, "flector"], [/^(Axil|La diagonal$)/, "axil"], [/^Cortantes/, "cortante"], [/^(Pandea|Esbeltez)/, "pandeo"], [/^(Cruz|Cruces) /, "celosias"], [/^(Lo que llega a la zapata|¿Cómo se unen al suelo)/, "pies"], [/^(La f|F)atiga/, "fatiga"], [/^Sin zapata volcaría/, "gr-zapata"], [/^(Con zapata de|Que el suelo no|Que no baje|Que no vuelque)/, "cim-fallos"], [/^(Que no se |Que el hormigón)/, "cim-pilotes"], [/^¿Sobre qué terreno/, "cim-suelo"], [/^Sección, cortada/, "inercia"], [/^Diagramas/, "esfuerzos"]];
   function enlaza(raiz) {
     raiz.querySelectorAll(".gout b,figcaption b,.pz b,legend,.chkb .h").forEach((e) => {
       const n = e.firstChild; if (!n || (n.nodeType !== 3 && !(e.matches(".h") && n.tagName !== "A"))) return; const t = n.textContent.trim(), r = TERM.find((x) => x[0].test(t)); if (!r || e.closest("a")) return;
       const a = document.createElement("a"); a.href = "#" + r[1]; a.className = "tt"; a.title = "Ver la teoría"; n.replaceWith(a); a.append(n);
     });
   }
-  for (const id of ["cel-sim", "nave-sim", "grua-sim", "calc", "schemes"]) { const r = by(id); if (r) { new MutationObserver(() => enlaza(r)).observe(r, { childList: true, subtree: true }); enlaza(r); } }
+  for (const id of ["cel-sim", "nave-sim", "grua-sim", "calc", "pilo", "schemes"]) { const r = by(id); if (r) { new MutationObserver(() => enlaza(r)).observe(r, { childList: true, subtree: true }); enlaza(r); } }
 
   // ---------- Navegación ----------
   const pags = [...document.querySelectorAll(".pag")], nav = by("nav"), menu = by("menu"), bteo = by("bteo"), mteo = by("mteo"), lat = by("lat"), vuelve = by("vuelve"), BASE = document.title;
@@ -141,6 +141,7 @@
     vuelve.hidden = !origen; document.body.classList.toggle("vuelta", !!origen); if (origen) vuelve.textContent = "Volver a " + (origen.p.dataset.v || origen.p.dataset.t);
     porEnlace = null; actual = location.hash.slice(1); pags.forEach((q) => { q.hidden = q !== p; }); if (p.id === "p-puente") puentePag(); if (teo && cambia) indice(p); cierra();
     nav.querySelectorAll("[data-z]").forEach((a) => (a.dataset.z === p.dataset.z ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"))); document.title = p.dataset.t ? p.dataset.t + ". " + BASE.split(".")[0] : BASE;
+    { const c = el.closest("[data-tipo]"); if (c) Pilotes.elige(c.dataset.tipo, true); }
     for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
     if (y != null) requestAnimationFrame(() => requestAnimationFrame(() => scrollTo({ top: y, behavior: "instant" })));
     else if (el === p) { if (!ini) scrollTo({ top: 0, behavior: "instant" }); if (cambia && !ini) { const h = p.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); } } else requestAnimationFrame(() => el.scrollIntoView({ behavior: suave && !cambia && !quieto ? "smooth" : "instant" })); ini = false; marca();
@@ -150,8 +151,8 @@
   // sin enlace pulsado es atrás o adelante del navegador: se vuelve a la altura en la que se estaba
   addEventListener("hashchange", () => { const h = location.hash.slice(1); ve(h, true, porEnlace ? null : alto[h]); });
   // índice de cada página: marca la sección que se está leyendo
-  function marca() { const t = document.querySelector(".pag:not([hidden]) :is(.toc,.sub)"); if (!t) return; let on = null; for (const a of t.querySelectorAll("a")) { const e = by(a.hash.slice(1)); if (e && e.getBoundingClientRect().top < 190) on = a; } t.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a === on)); if (on && on !== t._on && t.matches(".toc")) { const w = on.parentElement; w.scrollTo({ left: on.offsetLeft - w.clientWidth / 2 + on.clientWidth / 2, behavior: quieto ? "auto" : "smooth" }); } t._on = on; } addEventListener("scroll", marca, { passive: true });
-  Materiales.crea(by("mats")); Cimiento.build(); Grua.build(); Celosia.build(); Nave.build(); Nave.pernos(); by("g-zap").onclick = () => Cimiento.abrir(Grua.zapata());
+  function marca() { const t = document.querySelector(".pag:not([hidden]) :is(.toc,.sub)"); if (!t) return; let on = null; for (const a of t.querySelectorAll("a")) { const e = by(a.hash.slice(1)); if (e && e.offsetParent && e.getBoundingClientRect().top < 190) on = a; } t.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a === on)); if (on && on !== t._on && t.matches(".toc")) { const w = on.parentElement; w.scrollTo({ left: on.offsetLeft - w.clientWidth / 2 + on.clientWidth / 2, behavior: quieto ? "auto" : "smooth" }); } t._on = on; } addEventListener("scroll", marca, { passive: true });
+  Materiales.crea(by("mats")); Cimiento.build(); Pilotes.crea(); Cimiento.abrir({ carga: "pila", V: 5300, e: 0 }); Grua.build(); Celosia.build(); Nave.build(); Nave.pernos(); by("g-zap").onclick = () => { Pilotes.elige("zapata"); Cimiento.abrir(Grua.zapata()); }; addEventListener("click", (e) => { if (e.target.closest("#r-cim .btn")) Pilotes.elige("zapata"); const t = e.target.closest(".toc a"), c = t && by(t.hash.slice(1)), z = c && c.closest("[data-tipo]"); if (z) { Pilotes.elige(z.dataset.tipo, true); if (location.hash === t.hash) z.scrollIntoView(); } }, true);
   matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => { document.documentElement.setAttribute("data-theme", ""); document.documentElement.removeAttribute("data-theme"); });
   window.Web = { ve, camion, hero }; ve(location.hash.slice(1));
 })();

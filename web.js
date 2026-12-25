@@ -138,7 +138,7 @@
     // desde qué figura o página se ha venido a la teoría, para poder volver al mismo punto
     if (porEnlace && cambia && (aZapata || (teo && (antes.dataset.z !== "teoria" || porEnlace.matches(".teo a,.tt,[data-vuelve]"))))) origen = { h: actual, y: alto[actual] || 0, p: antes, a: porEnlace };
     if ((!teo && !aZapata) || (origen && origen.p === p)) origen = null;
-    vuelve.hidden = !origen; document.body.classList.toggle("vuelta", !!origen); if (origen) vuelve.textContent = "Volver a " + (origen.p.dataset.v || origen.p.dataset.t);
+    vuelve.hidden = !origen; document.body.classList.toggle("vuelta", !!origen); if (origen) vuelve.textContent = "Volver a " + (origen.p.dataset.v || origen.p.dataset.t.split(":")[0]);
     porEnlace = null; actual = location.hash.slice(1); pags.forEach((q) => { q.hidden = q !== p; }); if (p.id === "p-puente") puentePag(); if (teo && cambia) indice(p); cierra();
     nav.querySelectorAll("[data-z]").forEach((a) => (a.dataset.z === p.dataset.z ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"))); document.title = p.dataset.t ? p.dataset.t + ". " + BASE.split(".")[0] : BASE;
     { const c = el.closest("[data-tipo]"); if (c) Pilotes.elige(c.dataset.tipo, true); }

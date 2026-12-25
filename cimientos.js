@@ -176,7 +176,7 @@ window.CIM = (function () {
   // --- Tensión efectiva ---
   T.s6 = (d) => { // granos apretados, y con agua que ayuda a sostener
     const { C, arrow, txt, el } = d;
-    [["seco", 0], ["con agua", 1]].forEach(([n, w], i) => { const x = 8 + i * 126; txt(x + 56, 16, n, { w: 700, size: 13 }); if (w) el("rect", { x, y: 48, width: 112, height: 86, fill: C.water }, d.g()); for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) el("circle", { cx: x + 16 + c * 27, cy: 62 + r * 28, r: 13.4, fill: C.conc, stroke: C.ink, "stroke-width": 1 }, d.g()); el("rect", { x, y: 48, width: 112, height: 86, fill: "none", stroke: C.ink, "stroke-width": 1.5 }, d.g()); arrow(x + 56, 24, x + 56, 45, C.red, 2.4); if (w) for (const q of [28, 84]) arrow(x + q, 122, x + q, 92, C.blue, 2.2); txt(x + 56, 152, w ? "el agua sostiene parte" : "todo lo llevan los granos", { size: 10.5, c: w ? C.blue : C.mut, w: w ? 700 : 400 }); });
+    [["seco", 0], ["con agua", 1]].forEach(([n, w], i) => { const x = 8 + i * 126; txt(x + 56, 16, n, { w: 700, size: 13 }); if (w) el("rect", { x, y: 48, width: 112, height: 86, fill: C.water }, d.g()); for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) el("circle", { cx: x + 16 + c * 27, cy: 62 + r * 28, r: 13.4, fill: C.conc, stroke: C.ink, "stroke-width": 1 }, d.g()); el("rect", { x, y: 48, width: 112, height: 86, fill: "none", stroke: C.ink, "stroke-width": 1.5 }, d.g()); arrow(x + 56, 24, x + 56, 45, C.red, 2.4); if (w) for (const q of [28, 84]) arrow(x + q, 122, x + q, 92, C.blue, 2.2); txt(x + 56, 152, w ? "el agua sostiene parte" : "todo lo soportan los granos", { size: 10.5, c: w ? C.blue : C.mut, w: w ? 700 : 400 }); });
   };
   // --- Grúas ---
   const lat = (d, x1, y1, x2, y2, w, n) => { // celosía entre dos puntos
@@ -214,13 +214,24 @@ window.CIM = (function () {
     const { C, ln, txt } = d; for (const [x, s, n] of [[24, 26, "inestable"], [136, 0, "firme"]]) { const P = (u, v) => [x + u * 66 + s * v, 136 - v * 96]; for (const u of [0, 1]) ln(...P(u, 0), ...P(u, 1), C.steel, 3.4); if (!s) { ln(...P(0, 0), ...P(1, 1), C.red, 1.8); ln(...P(1, 0), ...P(0, 1), C.red, 1.8); } for (const v of [0.04, 0.36, 0.68, 1]) ln(...P(0, v), ...P(1, v), C.ink, 4); ln(x - 10, 138, x + 84, 138, C.mut, 1.2); txt(x + 34 + s * 0.4, 158, n, { size: 12.5, w: 700 }); } txt(56, 22, "sin cruz", { size: 12.5 }); txt(169, 22, "con cruz detrás", { size: 12.5 });
   };
   T.b12 = (d) => { // la pared, apoyada arriba en el marco y abajo en el suelo
-    const { C, ln, txt, arrow } = d, L = (y, a, b, c) => { txt(150, y, a, { a: "start", w: 700, size: 13, c }); txt(150, y + 17, b, { a: "start", size: 12.5 }); };
+    const { C, ln, txt, arrow } = d, L = (y, a, b, c) => { txt(150, y, a, { a: "start", w: 700, size: 13, c }); ["se transmite", b].forEach((t, i) => txt(150, y + 17 * (i + 1), t, { a: "start", size: 12.5 })); };
     ln(20, 176, 330, 176, C.ink, 1.6); ln(124, 40, 306, 40, C.steel, 5); ln(306, 40, 306, 176, C.steel, 5);
     d.path("M112 38H124V107H112Z", C.red, 1.6, C.redt); d.path("M112 107H124V176H112Z", C.mut, 1.6, C.soft); ln(100, 107, 140, 107, C.ink, 1.2);
     for (let i = 0; i < 6; i++) arrow(66, 50 + i * 23, 106, 50 + i * 23, i < 3 ? C.red : C.mut, 2); txt(86, 24, "viento", { size: 12.5 });
-    arrow(130, 26, 178, 26, C.red, 3); txt(186, 30, "empuja la viga", { a: "start", size: 12.5, c: C.red, w: 700 }); arrow(74, 188, 122, 188, C.mut, 3); txt(130, 193, "va al suelo", { a: "start", size: 12.5, w: 700 });
+    arrow(130, 26, 178, 26, C.red, 3); txt(186, 30, "empuja la viga", { a: "start", size: 12.5, c: C.red, w: 700 }); arrow(74, 188, 122, 188, C.mut, 3); txt(130, 193, "empuje en la cimentación", { a: "start", size: 12.5, w: 700 });
     for (const [a, b] of [[40, 105], [109, 174]]) { ln(46, a, 46, b, C.mut, 1.2); ln(42, a, 50, a, C.mut, 1.2); ln(42, b, 50, b, C.mut, 1.2); txt(22, (a + b) / 2 + 4, "2,5 m", { size: 12 }); }
-    L(68, "mitad de arriba", "se la lleva el marco", C.red); L(137, "mitad de abajo", "se la lleva el suelo");
+    L(61, "mitad de arriba", "al marco", C.red); L(129, "mitad de abajo", "a la cimentación");
+  };
+  T.b14 = (d) => { // la misma fuerza y la misma altura (10 kN y 5 m) con tres ángulos
+    const { C, ln, txt, arrow } = d, e = 10.5, y0 = 88, h = 5 * e; let x = 44;
+    for (const g of [20, 45, 70]) {
+      const a = (g * Math.PI) / 180, b = h / Math.tan(a), N = 10 / Math.cos(a), l = 5 / Math.sin(a), bien = g === 45, m = x + b / 2, r = Math.min(24, b * 0.7);
+      arrow(x - 38, y0 - h, x - 7, y0 - h, C.red, 2.6); txt(x - 24, y0 - h - 10, "10 kN", { size: 12, c: C.red, w: 700 });
+      ln(x, y0, x + b, y0 - h, C.red, 1.5 + N / 9); for (const [p, q] of [[[x, y0], [x, y0 - h]], [[x + b, y0], [x + b, y0 - h]], [[x, y0 - h], [x + b, y0 - h]]]) ln(...p, ...q, C.steel, 4.5);
+      ln(x - 12, y0 + 3, x + b + 12, y0 + 3, C.ink, 1.4); d.path(`M${x + r} ${y0}A${r} ${r} 0 0 0 ${x + r * Math.cos(a)} ${y0 - r * Math.sin(a)}`, C.ink, 1.3, "none");
+      txt(m, y0 + 24, g + "°", { w: 700, size: 16 }); txt(m, y0 + 43, N.toFixed(1).replace(".", ",") + " kN", { size: 13, w: 700, c: g === 70 ? C.red : C.ink }); txt(m, y0 + 60, l.toFixed(1).replace(".", ",") + " m", { size: 13, w: 700, c: g === 20 ? C.red : C.ink }); txt(m, y0 + 78, bien ? "equilibrio" : g < 45 ? "muy larga" : "mucha fuerza", { size: 12.5 });
+      x += b + 62;
+    }
   };
   T.b13 = (d) => { // la misma pared, tumbada: una tabla sobre dos apoyos
     const { C, ln, txt, arrow } = d; for (let i = 0; i < 6; i++) arrow(38 + i * 32.8, 44, 38 + i * 32.8, 80, i < 3 ? C.mut : C.red, 2); txt(120, 30, "carga repartida, 100 %", { size: 12.5 });

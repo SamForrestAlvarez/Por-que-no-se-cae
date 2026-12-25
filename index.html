@@ -260,7 +260,7 @@
 </article>
 <article class="pag" id="p-celosias" data-z="estructuras" data-t="Por qué hay barras en diagonal" hidden>
 <header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>Por qué hay barras en diagonal</h1><p>Celosías y arriostramientos: grúas, naves industriales, andamios y estanterías.</p></div><svg data-arte="celosias" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#celosias-1">Prueba distintos arriostramientos</a><a href="#celosias-2">Dos nombres para dos usos</a><a href="#celosias-3">Celosías: cada barra, solo a axil</a><a href="#celosias-4">En una nave industrial</a><a href="#celosias-5">La otra razón: el pandeo</a><a href="#celosias-6">Fuentes</a></div></nav>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#celosias-1">Prueba distintos arriostramientos</a><a href="#celosias-2">Dos nombres para dos usos</a><a href="#celosias-3">Celosías: cada barra, solo a axil</a><a href="#celosias-4">En una nave industrial</a><a href="#celosias-5">La otra razón: el pandeo</a><a href="#celosias-6">¿Qué ángulo conviene?</a><a href="#celosias-7">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
     <p class="lead">Porque un cuadrado articulado se deforma y un triángulo no. Cada diagonal convierte un cuadrado en dos triángulos, y a partir de ahí la estructura ya no puede cambiar de forma sin estirar o acortar alguna barra. Y una barra de acero es mucho más rígida a axil que a flexión.</p>
     <div class="figs">
@@ -277,15 +277,15 @@
       <li><b>La velocidad, en metros por segundo.</b> Se divide entre 3,6.<br><span class="f">v = <span data-n="vk">100</span> / 3,6 = <span data-n="v">27,8</span> m/s</span></li>
       <li><b>La presión del viento.</b> Depende de la densidad del aire, ρ = 1,225 kg/m³, y de la velocidad al cuadrado: con el doble de viento hay cuatro veces más presión.<br><span class="f">q = ½·ρ·v² = ½ · 1,225 · <span data-n="v">27,8</span>² = <span data-n="q">473</span> N/m² = <span data-n="qk">0,473</span> kN/m²</span></li>
       <li><b>Las dos fachadas.</b> El viento empuja la de delante (0,7) y tira de la de detrás (0,4). Las dos fuerzas van en el mismo sentido y se suman.<br><span class="f">0,7 + 0,4 = 1,1</span></li>
-      <li><b>La superficie que le toca al marco.</b> De ancho, la distancia entre marcos. De alto, solo la mitad de la pared, 2,5 de sus 5 m, porque la otra mitad se la lleva el suelo.<br><span class="f">A = <span data-n="w">5</span> m · 2,5 m = <span data-n="A">12,5</span> m²</span></li>
+      <li><b>La superficie que le toca al marco.</b> De ancho, la distancia entre marcos. De alto, solo la mitad de la pared, 2,5 de sus 5 m, porque el empuje de la otra mitad se transmite a la cimentación.<br><span class="f">A = <span data-n="w">5</span> m · 2,5 m = <span data-n="A">12,5</span> m²</span></li>
       <li><b>La fuerza.</b> Presión por coeficiente y por superficie.<br><span class="f">F = q · 1,1 · A = <span data-n="qk">0,473</span> · 1,1 · <span data-n="A">12,5</span> = <span data-n="F">6,5</span> kN</span></li>
     </ol>
     <h4>¿Por qué solo la mitad de la pared?</h4>
     <div class="figs">
-      <figure style="--w:340"><svg data-th="cim-b12" viewBox="0 0 340 204" role="img" aria-label="Pared de 5 m empujada por el viento: la mitad de arriba carga en la viga del marco y la de abajo en el suelo"></svg><figcaption><b>La pared se apoya en dos sitios:</b> arriba en la viga y abajo en el suelo. El empuje se reparte entre los dos.</figcaption></figure>
-      <figure style="--w:240"><svg data-th="cim-b13" viewBox="0 0 240 166" role="img" aria-label="Tabla sobre dos apoyos con carga repartida: cada apoyo se lleva la mitad"></svg><figcaption><b>Es una viga girada.</b> Una tabla sobre dos apoyos, con la carga repartida por igual, deja la mitad en cada uno. Cada reacción es <span class="f">q·L/2</span>, y aquí L son los 5 m de pared.</figcaption></figure>
+      <figure style="--w:340"><svg data-th="cim-b12" viewBox="0 0 340 204" role="img" aria-label="Pared de 5 m empujada por el viento: la mitad de arriba carga en la viga del marco y la de abajo en el suelo"></svg><figcaption><b>La pared se apoya en dos sitios:</b> arriba en la viga y abajo en la cimentación. El empuje se reparte entre los dos.</figcaption></figure>
+      <figure style="--w:240"><svg data-th="cim-b13" viewBox="0 0 240 166" role="img" aria-label="Tabla sobre dos apoyos con carga repartida: cada apoyo recibe la mitad"></svg><figcaption><b>Es una viga girada.</b> Una tabla sobre dos apoyos, con la carga repartida por igual, deja la mitad en cada uno. Cada reacción es <span class="f">q·L/2</span>, y aquí L son los 5 m de pared.</figcaption></figure>
     </div>
-    <p>El viento empuja la pared por igual en toda su altura, así que cada apoyo se lleva la mitad. La parte de abajo llega directa a la cimentación y no deforma el marco. Solo la de arriba lo empuja de lado, y es la que tiene que resistir la diagonal.</p>
+    <p>El viento empuja la pared por igual en toda su altura, así que cada apoyo recibe la mitad. El de la parte de abajo se transmite directamente a la cimentación y no deforma el marco. Solo el de arriba lo empuja de lado, y es el que tiene que resistir la diagonal.</p>
     <p class="meta">Es una simplificación. La norma tiene en cuenta también la altura, el entorno y la forma del edificio.</p>
     </details>
     <details class="todo"><summary>Cómo se calcula el resto</summary>
@@ -307,7 +307,7 @@
     <p>Una puerta solo está sujeta por un lado, el de las bisagras. Es el mismo problema del marco, pero aquí no empuja el viento, sino <b>su propio peso</b>.</p>
     <div class="figs">
       <figure style="--w:180"><svg data-th="cim-b3" viewBox="0 0 180 170" role="img" aria-label="Puerta sin diagonal: el lado libre baja y roza el suelo"></svg><figcaption><b>1. Sin diagonal.</b> El peso hace bajar el lado libre. El rectángulo se convierte en un romboide y la puerta se descuelga.</figcaption></figure>
-      <figure style="--w:180"><svg data-th="cim-b10" viewBox="0 0 180 170" role="img" aria-label="Puerta con una diagonal de madera desde la bisagra de abajo, comprimida"></svg><figcaption><b>2. Diagonal de madera.</b> Sube desde la bisagra de abajo. Para que el lado libre baje, tendría que acortarse: trabaja a compresión y lleva el peso a esa bisagra.</figcaption></figure>
+      <figure style="--w:180"><svg data-th="cim-b10" viewBox="0 0 180 170" role="img" aria-label="Puerta con una diagonal de madera desde la bisagra de abajo, comprimida"></svg><figcaption><b>2. Diagonal de madera.</b> Sube desde la bisagra de abajo. Para que el lado libre baje, tendría que acortarse: trabaja a compresión y transmite el peso a esa bisagra.</figcaption></figure>
       <figure style="--w:180"><svg data-th="cim-b11" viewBox="0 0 180 170" role="img" aria-label="Puerta con un cable desde la bisagra de arriba, traccionado"></svg><figcaption><b>3. Cable de acero.</b> Va al revés, desde la bisagra de arriba. Para que el lado libre baje, tendría que alargarse: trabaja a tracción.</figcaption></figure>
     </div>
     <p class="meta">¿Por qué no se cambian? Un cable comprimido se afloja y no sujeta nada. La madera sí puede trabajar a tracción, pero entonces todo el esfuerzo pasa por los clavos o tornillos de las puntas, que se van aflojando. Comprimida, se apoya directamente en los travesaños.</p>
@@ -321,7 +321,7 @@
     <p class="meta">Calculadas por la web con la misma carga en cada nudo de arriba. Rojo, tracción; azul, compresión; más gruesa, más fuerza; a puntos, casi no trabaja.</p>
     <h3 id="celosias-4">En una nave industrial</h3>
     <div class="figs">
-      <figure style="--w:530"><svg data-th="cim-b7" viewBox="0 0 530 272" role="img" aria-label="Nave industrial con cruces en la cubierta y en los laterales"></svg><figcaption><b>El camino del viento.</b> Empuja la fachada, las cruces de la cubierta lo llevan a los lados y las cruces laterales lo bajan al suelo.</figcaption></figure>
+      <figure style="--w:530"><svg data-th="cim-b7" viewBox="0 0 530 272" role="img" aria-label="Nave industrial con cruces en la cubierta y en los laterales"></svg><figcaption><b>El camino del viento.</b> Empuja la fachada, las cruces de la cubierta lo transmiten a los lados y las cruces laterales lo bajan a la cimentación.</figcaption></figure>
       <div class="ejm"><p><b>De lado</b>, el viento lo aguantan los pórticos, que tienen esquinas rígidas. <b>De frente</b>, los pórticos no tienen rigidez propia: sin nada que los una, caerían en cadena, uno detrás de otro.</p>
       <p>Por eso se ponen cruces en la cubierta y en los laterales, normalmente en los vanos de los extremos. No hacen falta en todos: las correas (las barras largas del tejado) y las vigas laterales atan los demás pórticos a los que tienen cruz.</p>
       <p>Las cruces sirven además durante el montaje, cuando todavía no hay paredes y la nave es más vulnerable al viento.</p>
@@ -330,18 +330,25 @@
     <h3 id="celosias-5">La otra razón: el pandeo</h3>
     <div class="figs">
       <figure style="--w:250"><svg data-th="cim-b8" viewBox="0 0 250 160" role="img" aria-label="Un pilar sujeto a media altura aguanta cuatro veces más"></svg><figcaption><b>Sujetar a media altura.</b> Si no puede moverse en el centro, el pilar aguanta 4 veces más antes de pandear.</figcaption></figure>
-      <div class="ejm"><p>Aprieta una regla de plástico por las puntas: se dobla de golpe hacia un lado. Eso es el pandeo. Ahora sujétala por el centro con un dedo: cuesta mucho más.</p>
+      <div class="ejm"><p>Aprieta una regla de plástico por las puntas: se dobla de repente hacia un lado. Eso es el pandeo. Ahora sujétala por el centro con un dedo: cuesta mucho más.</p>
       <p>La carga crítica de Euler es <span class="f">P<sub>cr</sub> = π²·E·I / L²</span>. La longitud va al cuadrado: con la mitad de longitud libre, cuatro veces más carga. Y el dedo casi no hace fuerza: las barras que arriostran pueden ser finas.</p>
       <p>En el mástil de una grúa pasa lo mismo: las diagonales sujetan cada cordón en muchos puntos de su altura, y por eso puede ser tan delgado y tan alto.</p></div>
     </div>
+    <h3 id="celosias-6">¿Qué ángulo conviene?</h3>
+    <p>Cerca de 45°, y normalmente entre 30° y 60°. En los tres marcos el viento empuja con 10 kN y la altura es de 5 m. Solo cambia el ángulo θ de la diagonal con la horizontal.</p>
+    <div class="figs">
+      <figure style="--w:416"><svg data-th="cim-b14" viewBox="0 0 416 174" role="img" aria-label="La misma fuerza con la diagonal a 20, 45 y 70 grados: 10,6 kN y 14,6 m; 14,1 kN y 7,1 m; 29,2 kN y 5,3 m"></svg><figcaption><b>Misma fuerza, tres ángulos.</b> Debajo de cada ángulo, el axil de la diagonal y su longitud.</figcaption></figure>
+      <div class="ejm"><p><b>Muy vertical:</b> mucha fuerza. El viento es horizontal, y solo lo resiste la parte horizontal del axil. Cuanto más vertical está la barra, menor es esa parte y mayor tiene que ser el axil: <span class="f">N = H / cos θ</span>.</p>
+      <p><b>Muy horizontal:</b> muy larga. El axil es algo menor, pero para subir la misma altura la barra mide <span class="f">L = h / sen θ</span>. Gasta más acero y, si trabaja a compresión, pandea con mucha menos carga.</p>
+      <p>En una viga en celosía la carga es vertical y ocurre lo contrario, <span class="f">N = V / sen θ</span>: ahí la diagonal muy horizontal es la que recibe mucho más axil.</p></div>
+    </div>
     <dl class="facts">
-      <dt>¿Qué ángulo?</dt><dd>Cerca de 45°. Muy horizontal o muy vertical, la diagonal tiene que hacer mucha más fuerza para lo mismo. Se suele quedar entre 30° y 60°.</dd>
       <dt>Cruz o una sola</dt><dd>El viento estira una diagonal de la cruz y comprime la otra. Como son finas, la comprimida se dobla y se afloja casi sin fuerza, así que solo se cuenta con la estirada. Con barras gruesas trabajarían las dos, pero se gastaría más acero. Una diagonal sola tiene que valer también a compresión y suele ser un tubo.</dd>
       <dt>Contar barras</dt><dd>Con b barras, r reacciones y n nudos: <span class="f">b + r = 2n</span> es justo lo necesario. El cuadrado tiene 4 + 3 = 7 y le hacen falta 8: es un mecanismo. Con una diagonal llega a 8. Con la cruz, 9: le sobra una, es hiperestática.</dd>
       <dt>Si molesta la diagonal</dt><dd>Hay otras dos soluciones: esquinas rígidas, que piden barras más gruesas, o un muro de hormigón, como el del hueco del ascensor en muchos edificios.</dd>
       <dt>Lo que se descuida</dt><dd>Quitar una cruz para abrir una puerta es peligroso. Parece que no hace nada, hasta el día de viento.</dd>
     </dl>
-    <h3 id="celosias-6">Fuentes</h3>
+    <h3 id="celosias-7">Fuentes</h3>
     <ol class="src">
       <li>Celigüeta, J. T. Tecnun, Universidad de Navarra. <a href="https://dadun.unav.edu/bitstream/10171/57937/5/Dise%c3%b1o%20de%20estructuras%20-%20Tipos%20de%20estructuras%20industriales.pdf" target="_blank" rel="noopener"><i>Diseño de estructuras: tipos de estructuras industriales</i></a>. Naves, cruces, camino del viento, ángulos y límite de movimiento.</li>
       <li>Tomás, A. Universidad Politécnica de Cartagena, OpenCourseWare. <a href="https://ocw.bib.upct.es/pluginfile.php/15205/mod_resource/content/4/Tema%2014.Estructuras%20trianguladas.pdf" target="_blank" rel="noopener"><i>Estructuras trianguladas</i></a>. Tipos Pratt, Howe y Warren.</li>
@@ -369,7 +376,7 @@
       <dt>Pórtico</dt><dd>Dos pilares y dos dinteles (las vigas inclinadas del tejado). Es la costilla que se repite cada pocos metros. Trabaja sobre todo a <a href="#e-m">flector</a>.</dd>
       <dt>Esquina rígida</dt><dd>Pilar y dintel soldados o atornillados para que no giren entre sí. Como la escuadra de una balda: si se afloja, la balda se cae.</dd>
       <dt>Correas</dt><dd>Las barras largas del tejado. Sostienen la chapa y, además, dan la mano de un pórtico al siguiente.</dd>
-      <dt>Cruces en la cubierta</dt><dd>Forman una <a href="#celosias">celosía</a> horizontal en el tejado, la viga contraviento. Recoge el viento de la fachada y lo lleva a los lados.</dd>
+      <dt>Cruces en la cubierta</dt><dd>Forman una <a href="#celosias">celosía</a> horizontal en el tejado, la viga contraviento. Recoge el viento de la fachada y lo transmite a los lados.</dd>
       <dt>Cruces laterales</dt><dd>Reciben ese viento en el alero y lo bajan a la <a href="#cimentaciones">cimentación</a>.</dd>
       <dt>Tirante</dt><dd>Une los dos aleros para que la nieve no los separe. Como la cadena que impide que se abra una escalera de tijera.</dd>
     </dl>
@@ -428,9 +435,9 @@
     <div class="figs">
       <figure style="--w:228"><svg data-th="r1" viewBox="0 0 228 168" role="img" aria-label="Muelle estirado por una fuerza"></svg><figcaption><b>Un muelle.</b> <span class="f">F = k·x</span>. La rigidez k es la fuerza que hace falta para estirarlo una unidad.</figcaption></figure>
       <figure style="--w:220"><svg data-th="r2" viewBox="0 0 220 168" role="img" aria-label="Barra traccionada equivalente a un muelle"></svg><figcaption><b>Una barra a axil.</b> Es un muelle con <span class="f">k = E·A / L</span>: gruesa y corta, más rígida; larga y fina, menos.</figcaption></figure>
-      <figure style="--w:228"><svg data-th="r3" viewBox="6 0 228 168" role="img" aria-label="Dos cables sujetan una carga de 30 kN"></svg><figcaption><b>Dos cables que bajan lo mismo.</b> Con k en kN/mm, x = 30 / (10 + 20) = 1 mm. El de k doble se lleva el doble de carga.</figcaption></figure>
+      <figure style="--w:228"><svg data-th="r3" viewBox="6 0 228 168" role="img" aria-label="Dos cables sujetan una carga de 30 kN"></svg><figcaption><b>Dos cables que bajan lo mismo.</b> Con k en kN/mm, x = 30 / (10 + 20) = 1 mm. El de k doble recibe el doble de carga.</figcaption></figure>
     </div>
-    <p><b>La parte más rígida se lleva más carga.</b> Por eso hace falta este método. En una viga sobre dos apoyos basta con las ecuaciones de equilibrio. En una estructura hiperestática hay más incógnitas que ecuaciones de equilibrio, y el reparto depende de lo rígida que sea cada parte.</p>
+    <p><b>La parte más rígida recibe más carga.</b> Por eso hace falta este método. En una viga sobre dos apoyos basta con las ecuaciones de equilibrio. En una estructura hiperestática hay más incógnitas que ecuaciones de equilibrio, y el reparto depende de lo rígida que sea cada parte.</p>
     <h4>A flexión pasa lo mismo, pero manda E·I</h4>
     <div class="figs">
       <figure style="--w:250"><svg data-th="r5" viewBox="0 0 250 190" role="img" aria-label="Mesa de tablero rígido empujada de lado, con las patas dobladas en S"></svg><figcaption><b>Una mesa empujada de lado.</b> Las patas están fijas al suelo y al tablero, y el tablero no se dobla.</figcaption></figure>
@@ -650,7 +657,7 @@
       <figure style="--w:254"><svg data-th="cim-s6" viewBox="0 0 254 166" role="img" aria-label="Granos en seco y con agua"></svg><figcaption><b>El mismo peso, repartido de otra forma.</b> El agua de los huecos empuja hacia arriba y descarga a los granos.</figcaption></figure>
       <div class="ejm"><p>Es la idea más importante de la mecánica del suelo: <span class="f">σ′ = σ − u</span>. La tensión total σ (todo el peso) menos la presión del agua u es la tensión efectiva σ′, la que aprieta unos granos con otros. Y si se aprietan menos, resisten menos.</p>
       <p><b>Ejemplo.</b> A 5 m de profundidad, con un suelo de 20 kN/m³ lleno de agua: σ = 100 kPa, u = 50 kPa y σ′ = 50 kPa. El agua se queda con la mitad.</p>
-      <p><b>En la playa.</b> Estás de pie en la arena mojada de la orilla y no te hundes, porque los granos se tocan y te sostienen. Si mueves los pies deprisa, los granos intentan juntarse, pero el agua que hay entre ellos no tiene tiempo de salir. Durante un momento tu peso lo lleva el agua: u sube, σ′ baja, los granos casi dejan de tocarse y te hundes. Cuando paras, el agua escapa, los granos vuelven a apoyarse unos en otros y la arena se pone firme.</p>
+      <p><b>En la playa.</b> Estás de pie en la arena mojada de la orilla y no te hundes, porque los granos se tocan y te sostienen. Si mueves los pies deprisa, los granos intentan juntarse, pero el agua que hay entre ellos no tiene tiempo de salir. Durante un momento tu peso lo soporta el agua: u sube, σ′ baja, los granos casi dejan de tocarse y te hundes. Cuando paras, el agua escapa, los granos vuelven a apoyarse unos en otros y la arena se pone firme.</p>
       <p>En un terremoto puede pasar lo mismo debajo de un edificio. Se llama <b>licuefacción</b>.</p></div>
     </div>
 </div></details>
@@ -711,7 +718,7 @@
     <div class="ej"><p>Cambiamos la arena por arcilla y ponemos pilotes de 1 m de diámetro y 20 m de largo.</p>
     <p><b>El dato del suelo: s<sub>u</sub> = 100 kPa.</b> Es la <b>resistencia al corte sin drenaje</b>: la tensión con la que la arcilla se rompe deslizando sobre sí misma, cuando la carga llega tan deprisa que el agua no tiene tiempo de salir. Se mide en el laboratorio aplastando una muestra: s<sub>u</sub> es la mitad de la presión que la rompe. Aquí hemos elegido 100 kPa, una arcilla firme.</p>
     <p>De ese dato salen los otros dos, con las fórmulas de la guía de carreteras:</p>
-    <ol class="pasos" style="margin:0"><li><b>Resistencia por fuste:</b> <span class="f">τ<sub>f</sub> = s<sub>u</sub> · 100 / (100 + s<sub>u</sub>)</span> = 100 · 100 / 200 = <b>50 kPa</b>. Es menos que s<sub>u</sub>, porque el pilote no se pega del todo a la arcilla.</li><li><b>Lo que resiste la punta:</b> <span class="f">q<sub>p</sub> = 9 · f<sub>D</sub> · s<sub>u</sub></span> = 9 · 2/3 · 100 = <b>600 kPa</b>. Es mucho más que s<sub>u</sub>, porque para hundirse la punta tiene que apartar toda la arcilla que la rodea. f<sub>D</sub> = 1 − D/3 es una rebaja para pilotes gruesos: con 1 m de diámetro, 2/3.</li><li><b>Fuerza del fuste:</b> 50 kPa · (π · 1 · 20) m² ≈ 3140 kN.</li><li><b>Fuerza de la punta:</b> 600 kPa · (π · 1² / 4) m² ≈ 470 kN.</li><li><b>Total:</b> unos 3610 kN hasta hundirse. Con un coeficiente de seguridad de 3, cada pilote puede llevar unos 1200 kN.</li><li style="margin:0"><b>Número:</b> 5283 / 1200 ≈ 4,4. Hacen falta 5, y por simetría se pondrían 6.</li></ol></div>
+    <ol class="pasos" style="margin:0"><li><b>Resistencia por fuste:</b> <span class="f">τ<sub>f</sub> = s<sub>u</sub> · 100 / (100 + s<sub>u</sub>)</span> = 100 · 100 / 200 = <b>50 kPa</b>. Es menos que s<sub>u</sub>, porque el pilote no se pega del todo a la arcilla.</li><li><b>Lo que resiste la punta:</b> <span class="f">q<sub>p</sub> = 9 · f<sub>D</sub> · s<sub>u</sub></span> = 9 · 2/3 · 100 = <b>600 kPa</b>. Es mucho más que s<sub>u</sub>, porque para hundirse la punta tiene que apartar toda la arcilla que la rodea. f<sub>D</sub> = 1 − D/3 es una rebaja para pilotes gruesos: con 1 m de diámetro, 2/3.</li><li><b>Fuerza del fuste:</b> 50 kPa · (π · 1 · 20) m² ≈ 3140 kN.</li><li><b>Fuerza de la punta:</b> 600 kPa · (π · 1² / 4) m² ≈ 470 kN.</li><li><b>Total:</b> unos 3610 kN hasta hundirse. Con un coeficiente de seguridad de 3, cada pilote puede soportar unos 1200 kN.</li><li style="margin:0"><b>Número:</b> 5283 / 1200 ≈ 4,4. Hacen falta 5, y por simetría se pondrían 6.</li></ol></div>
     <p class="meta" style="margin-top:10px">Cálculo propio, simplificado, con las fórmulas de la guía de 2009 para arcilla a corto plazo. No incluye el peso de los pilotes y del encepado ni el efecto de grupo. Fíjate en que el 87 % lo aguanta el fuste.</p>
     <h3>Dos formas de construirlos</h3>
     <div class="figs">
@@ -846,7 +853,7 @@
     <ol class="pasos" style="margin:0"><li><b>Por el flector:</b> 690 / 1,2 = 575 kN en cada cara, 288 kN por cordón.</li><li><b>Por el peso:</b> 323 / 4 ≈ 81 kN de compresión por cordón.</li><li style="margin:0"><b>Suma:</b> 288 − 81 ≈ 207 kN de tracción en un lado y 288 + 81 ≈ 368 kN de compresión en el otro.</li></ol></div>
     <dl class="facts">
       <dt>Por qué celosía</dt><dd>El material se pone lejos del eje, donde más ayuda, igual que en una <a href="#e-i">doble T</a>. Y por los huecos pasa el viento.</dd>
-      <dt>Las diagonales</dt><dd>Llevan el <a href="#e-t">cortante</a>. Sin ellas, los cordones se moverían cada uno por su lado. <a href="#celosias">Por qué hay barras en diagonal</a></dd>
+      <dt>Las diagonales</dt><dd>Resisten el <a href="#e-t">cortante</a>. Sin ellas, los cordones se moverían cada uno por su lado. <a href="#celosias">Por qué hay barras en diagonal</a></dd>
       <dt>Torsión</dt><dd>Al girar o frenar la pluma, el mástil se retuerce. Es el <a href="#e-mt">momento torsor</a>.</dd>
       <dt>Fatiga</dt><dd>Una grúa sube y baja cargas miles de veces: es un caso típico de <a href="#fatiga">fatiga</a>, sobre todo en uniones y soldaduras.</dd>
     </dl>

@@ -136,7 +136,7 @@
     id = decodeURIComponent(id || "inicio"); id = ANTES[id] || id; const el = by(id === "inicio" ? "p-inicio" : pags.some((p) => p.id === "p-" + id) ? "p-" + id : id), p = el && el.closest(".pag"); if (!p) { if (id !== "inicio") ve("inicio"); return; }
     const antes = pags.find((q) => !q.hidden), cambia = p.hidden, teo = p.dataset.z === "teoria", aZapata = porEnlace && porEnlace.matches("#g-zap,#r-cim .btn");
     // desde qué figura o página se ha venido a la teoría, para poder volver al mismo punto
-    if (porEnlace && cambia && (aZapata || (teo && (antes.dataset.z !== "teoria" || porEnlace.matches(".teo a,.tt"))))) origen = { h: actual, y: alto[actual] || 0, p: antes, a: porEnlace };
+    if (porEnlace && cambia && (aZapata || (teo && (antes.dataset.z !== "teoria" || porEnlace.matches(".teo a,.tt,[data-vuelve]"))))) origen = { h: actual, y: alto[actual] || 0, p: antes, a: porEnlace };
     if ((!teo && !aZapata) || (origen && origen.p === p)) origen = null;
     vuelve.hidden = !origen; document.body.classList.toggle("vuelta", !!origen); if (origen) vuelve.textContent = "Volver a " + (origen.p.dataset.v || origen.p.dataset.t);
     porEnlace = null; actual = location.hash.slice(1); pags.forEach((q) => { q.hidden = q !== p; }); if (p.id === "p-puente") puentePag(); if (teo && cambia) indice(p); cierra();

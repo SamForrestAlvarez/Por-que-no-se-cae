@@ -260,16 +260,23 @@
 </article>
 <article class="pag" id="p-celosias" data-z="estructuras" data-t="Por qué hay barras en diagonal" hidden>
 <header class="portadilla r"><div class="wrap"><div class="txt"><p class="migas"><a href="#estructuras">Estructuras</a></p><h1>Por qué hay barras en diagonal</h1><p>Celosías y arriostramientos: grúas, naves industriales, andamios y estanterías.</p></div><svg data-arte="celosias" data-c="#fff" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#celosias-1">El efecto de la diagonal</a><a href="#celosias-2">Dos nombres para dos usos</a><a href="#celosias-3">Celosías: cada barra, solo a axil</a><a href="#celosias-4">En una nave industrial</a><a href="#celosias-5">La otra razón: el pandeo</a><a href="#celosias-6">Fuentes</a></div></nav>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#celosias-1">Prueba distintos arriostramientos</a><a href="#celosias-2">Dos nombres para dos usos</a><a href="#celosias-3">Celosías: cada barra, solo a axil</a><a href="#celosias-4">En una nave industrial</a><a href="#celosias-5">La otra razón: el pandeo</a><a href="#celosias-6">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
     <p class="lead">Porque un cuadrado articulado se deforma y un triángulo no. Cada diagonal convierte un cuadrado en dos triángulos, y a partir de ahí la estructura ya no puede cambiar de forma sin estirar o acortar alguna barra. Y el acero es muchísimo más rígido a estirarse que a doblarse.</p>
     <div class="figs">
       <figure style="--w:492"><svg data-th="cim-b1" viewBox="0 0 492 164" role="img" aria-label="Un cuadrado de bisagras se deforma; con diagonal o en triángulo, no"></svg><figcaption><b>La idea entera.</b> Las esquinas son bisagras. El triángulo es la forma rígida más sencilla que se puede hacer con barras.</figcaption></figure>
     </div>
-    <h3 id="celosias-1">El efecto de la diagonal</h3>
+    <h3 id="celosias-1">Prueba distintos arriostramientos</h3>
     <p>Los dos pilares están <b>articulados</b> en el suelo, no empotrados: pueden girar sobre su pie. Las uniones de arriba también giran, salvo en «Esquinas rígidas». Así, lo único que impide que el marco se pliegue es la diagonal. Quítala con viento y tendrás unos segundos para volver a ponerla.</p>
+    <p>Elige también qué barra es la diagonal. Estirada, casi da igual la forma. Comprimida puede <b>pandear</b>, y entonces la forma lo decide todo: con el mismo acero, un tubo aguanta casi 100 veces más que una pletina.</p>
     <div class="sim" id="cel-sim"></div>
-    <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar aguantaría el viento doblándose, como una farola. Pero con 20 kN se movería unos 80 mm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
+    <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar aguantaría el viento doblándose, como una farola. Pero con el viento máximo de aquí, 200 km/h y 26 kN en 5 m de fachada, se movería más de 10 cm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
+    <details class="todo"><summary>Cómo se calcula</summary>
+    <dl class="facts">
+      <dt>El viento</dt><dd>Un viento de v (en m/s) aprieta con <span class="f">q = 0,613·v²</span> N/m². Por delante se toma el 70 % y por detrás tira un 40 % más: 1,1 en total. La mitad de la fachada carga arriba y la otra mitad va al suelo, así que <span class="f">F = 1,1·q · 2,5 m · ancho</span>. Con 100 km/h y 5 m de fachada son unos 6,5 kN.</dd>
+      <dt>El pandeo</dt><dd><span class="f">P<sub>cr</sub> = π²·E·I / L²</span>, con E = 210 000 N/mm², L = 7,07 m y la inercia menor de cada sección, porque pandea por su lado débil. La diagonal está articulada en las puntas y, en la cruz, no se cuenta con que las dos se unan en el centro.</dd>
+      <dt>Lo que no incluye</dt><dd>Una barra real nunca es perfectamente recta y pandea un poco antes de lo que dice Euler. En un proyecto se usan las curvas de pandeo de la norma y coeficientes de seguridad. El dibujo la dobla en el plano del marco, aunque la barra lo haría hacia su lado débil.</dd>
+    </dl></details>
     <h3 id="celosias-2">Dos nombres para dos usos</h3>
     <dl class="facts">
       <dt>Celosía</dt><dd>Una pieza entera hecha de triángulos, que sustituye a una viga o a un pilar macizos. La pluma y el mástil de una <a href="#gruas">grúa</a>, una torre eléctrica, un puente de ferrocarril antiguo o la cercha de un tejado.</dd>
@@ -317,7 +324,10 @@
       <li>Pardo, C. Universidad de Cantabria, OpenCourseWare. <a href="https://ocw.unican.es/pluginfile.php/2240/course/section/2137/03-sistemas-articulados.pdf" target="_blank" rel="noopener"><i>Sistemas articulados</i></a>. El triángulo y la cuenta de barras.</li>
       <li>SteelConstruction.info. <a href="https://www.steelconstruction.info/Braced_frames" target="_blank" rel="noopener"><i>Braced frames</i></a>. Diagonales a tracción, ángulo de 45° y núcleos.</li>
       <li>Infosteel. <a href="https://www.infosteel.be/images/Steel-Buildings-in-Europe/SSB04/54" target="_blank" rel="noopener"><i>Steel Buildings in Europe, naves de una planta</i></a>. Función de las cruces laterales y montaje.</li>
-      <li>Apuntes de Resistencia de Materiales (UPM), módulo V: pandeo. Fórmula de Euler.</li>
+      <li>Apuntes de Resistencia de Materiales (UPM), módulo V: pandeo. Fórmula de Euler, inercia menor y esbeltez.</li>
+      <li>Universidad de Valladolid. <a href="https://www.eii.uva.es/reic/RMgrado/docs_varios/tablas_perfiles.pdf" target="_blank" rel="noopener"><i>Tablas de perfiles de la NBE EA-95</i></a>. Área e inercia de cada sección.</li>
+      <li>Código Técnico de la Edificación. <a href="https://www.rockwool.com/syssiteassets/rw-es/herramientas/biblioteca-de-documentos/normativa-de-la-edificacion-nacional/cte-db-se-a.pdf" target="_blank" rel="noopener"><i>DB SE-A, Acero</i></a>. Límite de esbeltez y curvas de pandeo.</li>
+      <li>Código Técnico de la Edificación, DB SE-AE. <a href="https://normatia.com/es/normativa/cte-db-se/ae-2009/3-acciones-variables/" target="_blank" rel="noopener"><i>Acciones variables</i></a>. Presión y succión del viento, tabla 3.5.</li>
     </ol>
     <p class="meta">Textos, dibujos y cálculos propios. Los ejemplos cotidianos tampoco salen de estas fuentes.</p>
 </div>

@@ -184,5 +184,5 @@ window.Grua = (function () {
     svg.style.touchAction = "pan-y"; svg.addEventListener("pointerdown", (ev) => { const b = svg.getBoundingClientRect(); if (Math.abs(ev.clientX - b.left - geo.xm - st.r * geo.k) < 34) { svg.setPointerCapture(ev.pointerId); drag(ev); } }); svg.addEventListener("pointermove", (ev) => { if (svg.hasPointerCapture(ev.pointerId)) drag(ev); });
     new ResizeObserver(() => requestAnimationFrame(() => svg.clientWidth && update())).observe(fig); new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); update();
   }
-  return { calc, fallo, cansa, st, get col() { return ui.col; }, max, build, mPluma, mContra, LJ };
+  return { caja, calc, fallo, cansa, st, get col() { return ui.col; }, max, build, mPluma, mContra, LJ };
 })();

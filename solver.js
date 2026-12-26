@@ -66,11 +66,11 @@
     const K = Array.from({ length: nd }, () => new Float64Array(nd));
     const F = new Float64Array(nd);
 
-    const qOf = new Map();
-    for (const c of cargas) {
-      const q = Number(c.q_kN_m);
+    const qOf = new Map(), qhOf = new Map(); // repartida vertical y horizontal de cada barra
+    for (const c of cargas) for (const [v, m] of [[c.q_kN_m, qOf], [c.qx_kN_m, qhOf]]) {
+      const q = Number(v);
       if (!isFinite(q)) continue;
-      for (const b of c.barras || []) qOf.set(String(b), (qOf.get(String(b)) || 0) + q);
+      for (const b of c.barras || []) m.set(String(b), (m.get(String(b)) || 0) + q);
     }
 
     for (const c of cargas) {
@@ -94,13 +94,20 @@
       const EI = truss ? 0 : Math.max(Number(b.EI_kNm2) || 1e6, 1e-3);
       const k = localK(EA, EI, L);
       const T = transf(c, s);
-      const q = qOf.get(String(b.id)) || 0;
-      const qx = q * s, qy = q * c; // componentes locales de una carga vertical global
+      const q = qOf.get(String(b.id)) || 0, qh = qhOf.get(String(b.id)) || 0;
+      const qx = q * s + qh * c, qy = q * c - qh * s; // componentes locales de la carga global
       const feq = truss
         ? [qx * L / 2, qy * L / 2, 0, qx * L / 2, qy * L / 2, 0]
         : [qx * L / 2, qy * L / 2, qy * L * L / 12, qx * L / 2, qy * L / 2, -qy * L * L / 12];
       const P0 = truss && pre ? pre.get(String(b.id)) || 0 : 0; // tesado: tira de los dos nudos
       feq[0] += P0; feq[3] -= P0;
+      // Extremos articulados (b.art = [de, a]): el flector ahí es nulo, así que se elimina el giro de ese
+      // extremo de la matriz de la barra (condensación estática)
+      if (!truss && b.art) [2, 5].forEach((g, n) => {
+        if (!b.art[n] || !(k[g][g] > 1e-9 * EI / L)) return;
+        const fila = [...k[g]], kgg = fila[g], fgg = feq[g];
+        for (let a = 0; a < 6; a++) { const v = fila[a] / kgg; feq[a] -= v * fgg; for (let bb = 0; bb < 6; bb++) k[a][bb] -= v * fila[bb]; }
+      });
       const dofs = [3 * i, 3 * i + 1, 3 * i + 2, 3 * j, 3 * j + 1, 3 * j + 2];
       const kg = mul(transpose(T), mul(k, T));
       const fg = mulv(transpose(T), feq);
@@ -116,6 +123,8 @@
     let kmax = 0;
     for (let a = 0; a < nd; a++) kmax = Math.max(kmax, Math.abs(K[a][a]));
     for (let n = 0; n < nodes.length; n++) K[3 * n + 2][3 * n + 2] += kmax * 1e-9 + 1e-6;
+    const muelle = kmax * (Number(model.muelles) || 0); // muelles de prueba en los desplazamientos: sirven para buscar mecanismos
+    if (muelle) for (let n = 0; n < nodes.length; n++) { K[3 * n][3 * n] += muelle; K[3 * n + 1][3 * n + 1] += muelle; }
 
     const fixed = new Uint8Array(nd);
     let nSup = 0;
@@ -170,7 +179,7 @@
       const d = Math.hypot(u[3 * n], u[3 * n + 1]);
       if (d > dmax) { dmax = d; dnode = n; }
     }
-    return { nodes, idx, u, els: res, R, dmax, dnode };
+    return { nodes, idx, u, els: res, R, dmax, dnode, F, muelle, muelleGiro: kmax * 1e-9 + 1e-6 };
   }
 
   // Desplazamientos a lo largo de una barra (coordenadas globales, sin amplificar)

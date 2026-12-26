@@ -103,21 +103,30 @@
     // Fila 1: dónde está + diagramas
     const r1 = mk("div", "pz1"), loc = mk("figure"), dia = mk("figure");
     const sL = S("svg", { role: "img", "aria-label": "Dónde está esta pieza en la estructura" }), sD = S("svg", { role: "img", "aria-label": "Diagramas de esfuerzos de la pieza" });
-    const many = truss && els.length > 2;
-    loc.append(sL); { const f = mk("figcaption"); f.append(mk("b", null, "Dónde está. "), document.createTextNode(els.length > 1 ? (truss ? "En rojo, todas; en grueso, la " + cp.e.id + ", la más cargada." : "En rojo, la pieza entera; el punto marca la sección más cargada.") : "En rojo.")); loc.append(f); }
+    const many = truss && els.length > 2, dentro = dentroDe(cp, lw);
+    loc.append(sL); { const f = mk("figcaption"); f.append(mk("b", null, "Dónde está. "), document.createTextNode(els.length > 1 ? (truss ? "En rojo, todas; en grueso, la " + cp.e.id + ", la más cargada." : "En rojo, la pieza entera; " + (c.showM ? "A es la sección más solicitada." : "el punto marca la sección más cargada.")) : "En rojo.")); loc.append(f); }
     const rel = [c.showN && "axil", c.showM && "cortante", c.showM && "flector"].filter(Boolean);
     dia.append(sD); { const f = mk("figcaption"); f.append(mk("b", null, "Diagramas" + (truss && els.length > 1 ? " de la barra " + cp.e.id : "") + ". ")); let t = "La pieza se dibuja en horizontal" + (lw.list.length > 1 ? ", con sus " + lw.list.length + " tramos seguidos" : "") + ". ";
       if (!c.showM) t += truss ? (mat === "cable" ? "Un cable solo resiste tracción: no tiene cortante ni flector." : "En el modelo está articulada en los extremos y sin carga en medio: solo tiene axil.") : "Solo se dibuja el axil: el flector añade apenas " + (c.sM != null ? mpa(c.sM) : fmtM(Math.max(...lw.pts.map((q) => Math.abs(q.M))))) + ".";
-      else t += (cp.s > 1e-6 * lw.L && cp.s < lw.L * (1 - 1e-6) ? "La línea de puntos del medio marca la sección más cargada." : "La sección más cargada está en el extremo " + (cp.s < lw.L / 2 ? "izquierdo." : "derecho."));
+      else t += "La línea A marca la sección más solicitada" + (dentro ? "." : ", en el extremo " + (cp.s < lw.L / 2 ? "izquierdo." : "derecho."));
       f.append(document.createTextNode(t)); dia.append(f); }
     r1.append(loc, dia); art.append(r1);
     state.cards.push([sL, () => locator(sL, c)], [sD, () => stacked(sD, c)]);
     if (many && inf.explica_reparto) reparto(art, c); else if (many) { const f = mk("figure", "cmp"), s = S("svg", { role: "img", "aria-label": "Axil de cada barra" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Todas a tracción, con axiles distintos. "), document.createTextNode("Axil de cada una.")); f.append(fc); art.append(f); state.cards.push([s, () => compare(s, c)]); }
 
-    // Fila 2: sección, tensiones y números
-    const r2 = mk("div", "pz2");
-    if (geo) { const f = mk("figure", inf.seccion.forma === "cajon_losa" ? "wide" : null), s = S("svg", { role: "img", "aria-label": "Sección acotada" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Sección, cortada y vista de frente. ")); richInline(fc, (inf.nota_seccion || "") + " "); if (inf.etiqueta && !/\[(Fuente|Estimado|Visible)/i.test(inf.nota_seccion || "")) fc.append(tagEl(String(inf.etiqueta))); f.append(fc); r2.append(f); state.cards.push([s, () => section(s, c)]); }
-    if (geo && c.showM && pr.I) { const f = mk("figure", inf.seccion.forma === "cajon_losa" ? "mid" : null), s = S("svg", { role: "img", "aria-label": "Tensiones del axil, del flector y su suma" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Tensiones en la sección más cargada. "), document.createTextNode("Las del axil y las del flector se suman (superposición). Cada cajita dice qué esfuerzo crea esas tensiones; en la suma están los dos." + (mat === "mixto" ? " Dibujadas como si todo fuera acero; en la losa de hormigón son unas " + N_HORM + " veces menores." : ""))); f.append(fc); r2.append(f); state.cards.push([s, () => stress(s, c)]); }
+    // Fila 2: sección, tensiones y números. Con axil y flector a la vez, la sección A tiene su propio bloque
+    const r2 = mk("div", "pz2"), junto = geo && c.showM && pr.I && inf.seccion.forma === "cajon_losa";
+    if (junto) {
+      const signo = (v) => (v < 0 ? "comprime" : "tracciona"), lugar = dentro ? "" : ", en el extremo " + (cp.s < lw.L / 2 ? "izquierdo" : "derecho") + " de los diagramas", peor = Math.abs(sg.sup) > Math.abs(sg.inf) ? ["superior", sg.sup] : ["inferior", sg.inf];
+      const b = mk("div", "secA"), f = mk("figure"), s = S("svg", { role: "img", "aria-label": "Sección A del tablero y, a la misma altura, las tensiones del axil, del flector y su suma" }), fc = mk("figcaption");
+      art.append(b); b.append(mk("h4", null, "Tensiones en la sección A, la más solicitada"), mk("p", null, "Es el punto donde el axil y el flector, juntos, dan la mayor tensión" + lugar + ". Se corta el tablero por ahí para calcular la tensión que produce cada esfuerzo a cada altura y sumarlas."), f);
+      f.append(s, fc); fc.append(mk("b", null, "Sección A, vista de frente, y sus tensiones. "), document.createTextNode("Las líneas discontinuas unen cada altura de la sección con su tensión: fibra superior, eje neutro del flector y fibra inferior. La altura está ampliada respecto al ancho para que se lea mejor. ")); richInline(fc, (inf.nota_seccion || "") + " "); state.cards.push([s, () => corteA(s, c)]);
+      const tx = mk("div", "lee"), li = (t, x) => { const p = mk("p"); p.append(mk("b", null, t), document.createTextNode(x)); tx.append(p); };
+      li("Axil. ", (cp.N < 0 ? "Comprime" : "Tracciona") + " toda la sección por igual: σ = N/A = " + mpa(sg.n) + "."); li("Flector. ", "Es " + (cp.M < 0 ? "negativo" : "positivo") + ": " + signo(sg.ms) + " la parte de arriba (" + mpa(sg.ms) + ") y " + signo(sg.mi) + " la de abajo (" + mpa(sg.mi) + "). En el eje neutro vale cero.");
+      li("Suma. ", (sg.sup * sg.inf > 0 ? "Toda la sección queda " + (sg.sup < 0 ? "comprimida" : "traccionada") + ". " : "") + "La fibra más solicitada es la " + peor[0] + ", con " + mpa(peor[1]) + "."); if (mat === "mixto") tx.append(mk("p", "meta", "Se calcula como si toda la sección fuera de acero. En la losa de hormigón, las tensiones reales son unas " + N_HORM + " veces menores, y así figuran en la tabla.")); r2.append(tx);
+    }
+    if (geo && !junto) { const f = mk("figure", inf.seccion.forma === "cajon_losa" ? "wide" : null), s = S("svg", { role: "img", "aria-label": "Sección acotada" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Sección, cortada y vista de frente. ")); richInline(fc, (inf.nota_seccion || "") + " "); if (inf.etiqueta && !/\[(Fuente|Estimado|Visible)/i.test(inf.nota_seccion || "")) fc.append(tagEl(String(inf.etiqueta))); f.append(fc); r2.append(f); state.cards.push([s, () => section(s, c)]); }
+    if (geo && c.showM && pr.I && !junto) { const f = mk("figure", null), s = S("svg", { role: "img", "aria-label": "Tensiones del axil, del flector y su suma" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Tensiones en la sección más cargada. "), document.createTextNode("Las del axil y las del flector se suman (superposición). Cada cajita dice qué esfuerzo crea esas tensiones; en la suma están los dos." + (mat === "mixto" ? " Dibujadas como si todo fuera acero; en la losa de hormigón son unas " + N_HORM + " veces menores." : ""))); f.append(fc); r2.append(f); state.cards.push([s, () => stress(s, c)]); }
     const box = mk("div", "num"), t = mk("table"), tb = mk("tbody"); t.append(tb);
     if (c.showN) row(tb, "Axil N", fmtF(cp.N) + (cp.N >= 0 ? " (tracción)" : " (compresión)"));
     if (c.showM) { row(tb, "Flector M", fmtM(cp.M)); row(tb, "Cortante máximo", fmtF(Math.max(...lw.pts.map((q) => Math.abs(q.T))))); }
@@ -166,12 +175,16 @@
     return { svg, W, C, ln, path, head, arrow, text, dimH, dimV };
   }
 
+  const dentroDe = (cp, lw) => cp.s > 1e-6 * lw.L && cp.s < lw.L * (1 - 1e-6);
+  // Sección A: el mismo distintivo en el localizador, en los diagramas y en el corte
+  function marcaA({ C, svg }, x, y) { S("circle", { cx: x, cy: y, r: 9.5, fill: C.ink, stroke: C.fig, "stroke-width": 2 }, svg); const t = S("text", { x, y: y + 4.6, fill: C.fig, "font-size": 13, "font-weight": 700, "text-anchor": "middle", "font-family": "Overpass,system-ui,sans-serif" }, svg); t.textContent = "A"; }
+
   function locator(svg, c) {
     const H = 170, { W, C, ln } = pen(svg, H), ns = state.res.nodes, xs = ns.map((n) => n.x), ys = ns.map((n) => n.y);
     const x0 = Math.min(...xs), y0 = Math.min(...ys), sx = Math.max(...xs) - x0 || 1, sy = Math.max(...ys) - y0 || 1, k = Math.min((W - 32) / sx, (H - 40) / sy);
     const P = (n) => [(W - sx * k) / 2 + (n.x - x0) * k, H / 2 + (sy * k) / 2 - (n.y - y0) * k];
     for (const on of [false, true]) for (const e of state.res.els) { const mine = c.els.includes(e); if (mine !== on) continue; const a = P(ns[e.i]), b = P(ns[e.j]), hot = mine && c.truss && e === c.cp.e; ln(...a, ...b, mine ? C.red : C.mut, hot ? 4 : mine ? (c.truss ? 1.2 : 4) : 0.9, mine ? {} : { opacity: 0.55 }); }
-    if (!c.truss) { const e = c.cp.e, a = ns[e.i], b = ns[e.j], p = e.pts.reduce((m, q) => (Math.abs(q.N - c.cp.N) + Math.abs(q.T - c.cp.T) < Math.abs(m.N - c.cp.N) + Math.abs(m.T - c.cp.T) ? q : m)).x / e.L, q = P({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p }); S("circle", { cx: q[0], cy: q[1], r: 6, fill: C.fig, stroke: C.ink, "stroke-width": 2 }, svg); }
+    if (!c.truss) { const e = c.cp.e, a = ns[e.i], b = ns[e.j], p = e.pts.reduce((m, q) => (Math.abs(q.N - c.cp.N) + Math.abs(q.T - c.cp.T) < Math.abs(m.N - c.cp.N) + Math.abs(m.T - c.cp.T) ? q : m)).x / e.L, q = P({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p }); if (c.showM) marcaA({ C, svg }, q[0], q[1]); else S("circle", { cx: q[0], cy: q[1], r: 6, fill: C.fig, stroke: C.ink, "stroke-width": 2 }, svg); }
   }
 
   function endName(n, c) {
@@ -233,13 +246,13 @@
       q.place = [1, -1].map((s, i) => { if (!q.sg[i]) return null; const own = zs.filter((z) => z.sg === s); let best = null; for (const z of own) { const f = fit(z.P, 0, q.k); if (f && (!best || f.z > best.z + 1e-6 || (f.z > best.z - 1e-6 && f.m > best.m + 0.5))) best = f; } if (best) return best; const t = own.flatMap((z) => z.P).reduce((m, a) => (Math.abs(a[1]) > Math.abs(m[1]) ? a : m)); const z = own.find((v) => v.P.includes(t)); return { x: (z.P[0][0] + 2 * t[0] + z.P.at(-1)[0]) / 4, h: Math.abs(t[1]) }; });
       yt += (nar ? 40 : 22) + (q.place[0] && !q.place[0].z ? 12 : 0); q.y0 = yt + Math.max(0, q.mx) * q.sc; yt += h + 24 + (q.place[1] && !q.place[1].z ? 10 : 0);
     }
-    const H = yt, g = pen(svg, H), { W, C, ln, path, arrow, text } = g;
+    const H = yt + (c.showM ? 26 : 0), g = pen(svg, H), { W, C, ln, path, arrow, text } = g;
     const val = (x, yy, s, o = {}) => text(x, yy, s, { serif: true, w: 700, size: 13.5, ...o });
     const e0 = lw.list[0], steep = lw.list.length === 1 && Math.abs(e0.s) > 0.7 && !c.truss, up = (n) => state.res.nodes[n].y;
     const nm = (n) => (steep ? (up(n) >= Math.max(up(lw.first), up(lw.last)) ? "cabeza" : "base") : endName(n, c));
     text(xa, 16, nm(lw.first), { a: only ? "middle" : "start", c: C.mut }); text(xb, 16, nm(lw.last), { a: only ? "middle" : "end", c: C.mut });
     // guías: la barra y sus diagramas miden lo mismo
-    for (const x of [xa, xb]) ln(x, y + 12, x, H - 8, C.mut, 0.8, { "stroke-dasharray": "2 4" });
+    for (const x of [xa, xb]) ln(x, y + 12, x, yt - 8, C.mut, 0.8, { "stroke-dasharray": "2 4" });
     // fuerza axil en un extremo: la flecha queda por fuera de la barra
     const end = (N, right) => { const d = right ? 1 : -1, x = right ? xb : xa, col = N >= 0 ? C.tr : C.co, o = only ? 2 : 9; N >= 0 ? arrow(x + d * o, y, x + d * (o + 38), y, col, 2.4, 9) : arrow(x + d * (o + 38), y, x + d * o, y, col, 2.4, 9); val(x + d * (o + 21), y - 12, fmtF(Math.abs(N)), { c: col }); };
     if (only) {
@@ -279,7 +292,11 @@
         const yy = y0 - (i2 ? mn : mx) * sc + d * 12, xx = Math.min(q.x + (k === "M" ? 90 : 74), xb - 20); ln(q.x, y0 + d * q.h * 0.4, xx - 21, yy - d * 6, C.mut, 1); symbol(g, k, !i2, xx, yy, 0.8); // no cabe: al lado, con una línea
       });
     }
-    if (c.showM && cp.s > 1e-6 * lw.L && cp.s < lw.L * (1 - 1e-6)) ln(X(cp.s), y + 80, X(cp.s), H - 6, C.ink, 1.3, { "stroke-dasharray": "2 4" });
+    if (c.showM) { // sección A: línea, su valor en cada diagrama y distintivo
+      const x = X(cp.s), fin = cp.s > lw.L * 0.6; const tr = (a, b) => ln(x, a, x, b, C.ink, 1.6, { "stroke-dasharray": "6 4" }); if (nar) { for (const q of rows) tr(q.y0 - Math.max(0, q.mx) * q.sc, q.y0 - Math.min(0, q.mn) * q.sc); tr(yt - 10, H - 24); } else tr(y + (dentroDe(cp, lw) ? 80 : 62), H - 24); // en pantallas estrechas no cruza los rótulos
+      for (const q of rows) S("circle", { cx: x, cy: q.y0 - cp[q.k] * q.sc, r: 4.2, fill: C.ink, stroke: C.fig, "stroke-width": 1.4 }, svg);
+      marcaA(g, x, H - 13); text(x + (fin ? -16 : 16), H - 8.5, "sección más solicitada", { a: fin ? "end" : "start", w: 700 });
+    }
   }
 
   // Fatiga: tensión que sube y baja con el tráfico, muy por debajo de la rotura.
@@ -365,14 +382,31 @@
   }
 
   function stress(svg, c) {
-    const H = 226, g = pen(svg, H), { W, C, ln, path, text } = g, { sg, pr, cp } = c, y0 = 42, h = 132, yn = y0 + (h * pr.ys) / (pr.ys + pr.yi), col = W / 3, mx = Math.max(Math.abs(sg.n), Math.abs(sg.ms), Math.abs(sg.mi), Math.abs(sg.sup), Math.abs(sg.inf)) || 1, k = (col * 0.42) / mx;
-    ln(8, yn, W - 8, yn, C.mut, 1, { "stroke-dasharray": "3 4" }); // fibra neutra, por detrás de las cajitas
+    const g = pen(svg, 226); tensiones(g, c, 0, g.W, 42, 132, ["N/A", "−M·y/I", "suma"]);
+  }
+
+  // Sección A a la izquierda y sus tensiones a la derecha, con la misma escala vertical; en pantallas estrechas, una encima de la otra
+  function corteA(svg, c) {
+    const W0 = svg.clientWidth || 600, nar = W0 < 720, s = c.inf.seccion, h = nar ? 112 : 150, y0 = 84, y2 = nar ? y0 + h + 122 : y0, g = pen(svg, y2 + h + 58), { W, C, ln, path, text, dimH, dimV } = g, cm = (v) => (v < 1 ? es(v * 100, 0) + " cm" : es(v) + " m");
+    const xa = nar ? 10 : 112, xb = nar ? W - 66 : W * 0.5 - 40, kx = (xb - xa) / s.b_m, ky = h / s.h_m, xm = (xa + xb) / 2, bc = s.b_cajon_m * kx, tl = s.t_losa_m * ky, yn = y0 + c.pr.ys * ky, xd = nar ? 0 : W * 0.5 + 24, R = (x, y, w, q, f, st, sw) => S("rect", { x, y, width: w, height: q, fill: f, stroke: st, "stroke-width": sw }, svg);
+    for (const d of [-1, 1]) path(`M${xm + (d * bc) / 2} ${y0 + h - 2}L${xm + d * (xb - xa) * 0.47} ${y0 + tl}`, C.steel, 2.4); R(xm - bc / 2, y0 + tl, bc, h - tl - 1.5, C.fig, C.steel, 3.4); R(xa, y0, xb - xa, tl, C.conc, C.ink, 1.2);
+    const niveles = (a, b, y) => { for (const [v, w] of [[y, 1], [y + c.pr.ys * ky, 1.5], [y + h, 1]]) ln(a, v, b, v, w > 1 ? C.ink : C.mut, w, { "stroke-dasharray": w > 1 ? "6 4" : "3 4" }); }; niveles(nar ? 4 : 100, nar ? W - 4 : W - 6, y0); if (nar) niveles(4, W - 4, y2);
+    dimH(xa, xb, y0 - 42, "ancho total " + cm(s.b_m)); dimH(xm - bc / 2, xm + bc / 2, y0 + h + 16, "ancho del cajón " + cm(s.b_cajon_m)); dimV(xb + 13, y0, y0 + h, cm(s.h_m)); text(xa, y0 - 8, "losa de hormigón, " + cm(s.t_losa_m), { a: "start", size: 12, c: C.mut }); text(xm, y0 + h * 0.72, "cajón de acero", { size: 12.5 }); if (!nar) text(xm - bc / 2 - 14, y0 + h - 5, "costilla", { a: "end", size: 12, c: C.mut });
+    if (nar) text(xm, yn + 15, "eje neutro", { size: 12 }); else for (const [y, t] of [[y0, ["fibra", "superior"]], [yn, ["eje neutro", "del flector"]], [y0 + h, ["fibra", "inferior"]]]) t.forEach((v, i) => text(94, y - 3 + i * 14, v, { a: "end", size: 12.5, w: 600 }));
+    marcaA(g, nar ? W - 24 : 20, 18); if (!nar) text(36, 22.5, "sección", { a: "start", w: 700 });
+    tensiones(g, c, xd, W - xd, y2, h, nar ? ["Axil", "Flector", "Suma"] : ["Axil: N/A", "Flector: −M·y/I", "Suma"]);
+  }
+
+  // Diagramas de tensiones del axil, del flector y su suma entre x0 y x0 + ancho; y0 es la fibra superior y h el canto
+  function tensiones(g, c, xi, ancho, y0, h, nombres) {
+    const { W, C, ln, path, text, svg } = g, { sg, pr, cp } = c, yn = y0 + (h * pr.ys) / (pr.ys + pr.yi), col = ancho / 3, mx = Math.max(Math.abs(sg.n), Math.abs(sg.ms), Math.abs(sg.mi), Math.abs(sg.sup), Math.abs(sg.inf)) || 1, k = (col * 0.42) / mx;
+    if (!xi && ancho === W) ln(8, yn, W - 8, yn, C.mut, 1, { "stroke-dasharray": "3 4" }); // fibra neutra, por detrás de las cajitas
     const bN = ["N", cp.N >= 0], bM = ["M", cp.M >= 0];
-    [["N/A", sg.n, sg.n, [bN]], ["−M·y/I", sg.ms, sg.mi, [bM]], ["suma", sg.sup, sg.inf, [bN, bM]]].forEach(([n, a, b, boxes], i) => {
-      const x = col * (i + 0.5), part = (y1, v1, y2, v2) => path(`M${x} ${y1}L${x + v1 * k} ${y1}L${x + v2 * k} ${y2}L${x} ${y2}Z`, v1 + v2 > 0 ? C.tr : C.co, 1.3, v1 + v2 > 0 ? C.trt : C.cot);
+    [[nombres[0], sg.n, sg.n, [bN]], [nombres[1], sg.ms, sg.mi, [bM]], [nombres[2], sg.sup, sg.inf, [bN, bM]]].forEach(([n, a, b, boxes], i) => {
+      const x = xi + col * (i + 0.5), part = (y1, v1, y2, v2) => path(`M${x} ${y1}L${x + v1 * k} ${y1}L${x + v2 * k} ${y2}L${x} ${y2}Z`, v1 + v2 > 0 ? C.tr : C.co, 1.3, v1 + v2 > 0 ? C.trt : C.cot);
       if (a * b < 0) { const ym = y0 + (h * a) / (a - b); part(y0, a, ym, 0); part(ym, 0, y0 + h, b); } else part(y0, a, y0 + h, b);
-      ln(x, y0 - 5, x, y0 + h + 5, C.ink, 1.8); text(x, 14, n, { w: 700 }); text(x + (a > 0 ? 1 : -1) * 4, y0 - 9, mpa(a), { size: 11.5, a: a > 0 ? "start" : "end", c: a > 0 ? C.tr : C.co }); text(x + (b > 0 ? 1 : -1) * 4, y0 + h + 18, mpa(b), { size: 11.5, a: b > 0 ? "start" : "end", c: b > 0 ? C.tr : C.co });
-      if (i < 2) text(col * (i + 1), y0 + h / 2 + 5, i ? "=" : "+", { size: 18, w: 700 });
+      ln(x, y0 - 5, x, y0 + h + 5, C.ink, 1.8); text(x, y0 - 28, n, { w: 700 }); text(x + (a > 0 ? 1 : -1) * 4, y0 - 9, mpa(a), { size: 11.5, a: a > 0 ? "start" : "end", c: a > 0 ? C.tr : C.co }); text(x + (b > 0 ? 1 : -1) * 4, y0 + h + 18, mpa(b), { size: 11.5, a: b > 0 ? "start" : "end", c: b > 0 ? C.tr : C.co });
+      if (i < 2) text(xi + col * (i + 1), y0 + h / 2 + 5, i ? "=" : "+", { size: 18, w: 700 });
       // cajitas de los esfuerzos: dentro de la zona de color si caben; si no, justo al lado del eje
       const v = (y) => (a + ((b - a) * (y - y0)) / h) * k, side = Math.abs(a) > Math.abs(b) ? Math.sign(a) : Math.sign(b);
       const room = (y, hw, hh) => { const p1 = v(y - hh), p2 = v(y + hh); return y - hh < y0 + 2 || y + hh > y0 + h - 2 || p1 * p2 <= 0 || Math.min(Math.abs(p1), Math.abs(p2)) < 2 * hw + 6 ? 0 : Math.sign(p1) * Math.min(Math.abs(p1), Math.abs(p2)); };
@@ -385,7 +419,7 @@
       }
       boxes.forEach(([s, pos], m) => { if (put) { const [y, w] = put.at[m]; symbol(g, s, pos, x + w / 2, y, put.z); } else { const z = col < 200 ? 0.62 : 0.8; symbol(g, s, pos, x - side * (HALF.N[0] * z + 9), boxes.length > 1 ? y0 + h * (m ? 0.72 : 0.42) : y0 + h * 0.7, z); } });
     });
-    text(W / 2, H - 6, "rojo, tracción · azul, compresión · a puntos, fibra neutra", { size: 11, c: C.mut });
+    text(xi + ancho / 2, y0 + h + 46, "rojo, compresión · azul, tracción · a trazos, eje neutro", { size: 11, c: C.mut });
   }
 
   const drawAll = () => { if (state) state.cards.forEach(([, f]) => f()); };

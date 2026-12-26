@@ -29,7 +29,7 @@ window.CIM = (function () {
   T.c2 = (d) => { // el pilar aprieta mucho, la zapata reparte
     const { C, arrow, txt, cotaH } = d; soil(d, 6, 66, 228, 96); d.el("rect", { x: 40, y: 64, width: 160, height: 56, fill: C.soft }, d.g()); d.ln(40, 66, 40, 120, C.ink, 1.2, { "stroke-dasharray": "4 3" }); d.ln(200, 66, 200, 120, C.ink, 1.2, { "stroke-dasharray": "4 3" });
     conc(d, 108, 30, 24, 60); conc(d, 50, 90, 140, 30); load(d, 120, 28, 24); txt(142, 20, "carga", { c: C.red, w: 700, a: "start" });
-    for (let x = 58; x <= 182; x += 15.5) arrow(x, 144, x, 122, C.blue, 1.5); txt(120, 158, "el suelo empuja hacia arriba, repartido", { size: 11, c: C.blue, w: 700 });
+    for (let x = 58; x <= 182; x += 15.5) arrow(x, 144, x, 122, C.blue, 1.5); txt(120, 158, "reacción del suelo, repartida", { size: 11, c: C.blue, w: 700 });
     txt(146, 52, "pilar", { a: "start", size: 12 }); txt(120, 109, "zapata", { size: 12, w: 700 });
   };
   // --- El suelo ---
@@ -50,7 +50,7 @@ window.CIM = (function () {
   // --- Elegir ---
   T.e1 = (d) => {
     const { C, txt, ln } = d, g = d.g(), W = 160;
-    [["Zapatas", "suelo bueno arriba"], ["Losa", "suelo regular"], ["Pilotes", "suelo bueno, muy abajo"]].forEach(([n, s], i) => {
+    [["Zapatas", "suelo resistente arriba"], ["Losa", "suelo de resistencia media"], ["Pilotes", "suelo resistente, profundo"]].forEach(([n, s], i) => {
       const x = 6 + i * (W + 10), c = x + W / 2; txt(c, 14, n, { w: 700, size: 14 }); soil(d, x, 70, W, 100, i === 0 ? C.hard : C.soil); if (i === 1) d.el("rect", { x, y: 148, width: W, height: 22, fill: C.hard }, g); if (i === 2) d.el("rect", { x, y: 142, width: W, height: 28, fill: C.hard }, g);
       const cols = [c - 46, c + 46]; for (const q of cols) { conc(d, q - 5, 34, 10, i === 0 ? 48 : i === 1 ? 40 : 38); } conc(d, x + 18, 26, W - 36, 8);
       if (i === 0) for (const q of cols) conc(d, q - 20, 82, 40, 12); if (i === 1) conc(d, x + 12, 74, W - 24, 13);
@@ -117,7 +117,7 @@ window.CIM = (function () {
   T.p3 = (d) => { const { C, txt } = d; pileBase(d, 138); conc(d, 74, 24, 22, 32); for (const x of [40, 79, 118]) conc(d, x, 72, 12, 76); conc(d, 28, 54, 114, 20); load(d, 85, 22, 18); txt(85, 68, "encepado", { size: 12, w: 700 }); };
   T.h1 = (d) => { // hincado
     const { C, ln, arrow, txt } = d; soil(d, 6, 74, 208, 90); ln(136, 10, 136, 74, C.ink, 2.4); ln(136, 12, 110, 12, C.ink, 1.6); ln(136, 74, 156, 74, C.ink, 4); conc(d, 101, 46, 18, 88); d.path("M101 134L119 134L110 148Z", C.ink, 1.5, C.conc);
-    d.el("rect", { x: 98, y: 18, width: 24, height: 17, fill: C.steel, stroke: C.ink }, d.g()); for (const s of [-1, 1]) arrow(110 + s * 14, 104, 110 + s * 42, 104, C.mut, 1.4); arrow(90, 20, 90, 42, C.red, 2.2); txt(84, 34, "golpe", { a: "end", c: C.red, w: 700 }); txt(110, 162, "aparta y aprieta el suelo", { size: 11, c: C.mut });
+    d.el("rect", { x: 98, y: 18, width: 24, height: 17, fill: C.steel, stroke: C.ink }, d.g()); for (const s of [-1, 1]) arrow(110 + s * 14, 104, 110 + s * 42, 104, C.mut, 1.4); arrow(90, 20, 90, 42, C.red, 2.2); txt(84, 34, "golpe", { a: "end", c: C.red, w: 700 }); txt(110, 162, "desplaza y compacta el suelo", { size: 11, c: C.mut });
   };
   T.h2 = (d) => { // perforado: tres pasos
     const { C, ln, txt, arrow } = d, g = d.g(); soil(d, 6, 40, 308, 104);
@@ -136,7 +136,7 @@ window.CIM = (function () {
   T.f5 = (d) => { const { C, path, arrow } = d, g = d.g(); d.el("rect", { x: 4, y: 46, width: 162, height: 50, fill: C.water }, g); path("M4 46Q24 42 44 46T84 46T124 46T166 46", C.blue, 1.6); path("M4 92L46 92Q58 126 92 122Q118 116 128 92L166 92V162H4Z", C.ink, 1.4, C.soil); conc(d, 77, 16, 16, 86); conc(d, 56, 100, 58, 13); arrow(14, 66, 58, 66, C.blue, 2.4); d.arcArrow(50, 98, 12, -Math.PI * 0.6, Math.PI * 0.75, C.red, false); };
   // --- Muros ---
   T.m1 = (d) => { // talud natural
-    const { C, ln, txt } = d; soil(d, 6, 130, 188, 30); d.path("M18 130L92 82L166 130Z", C.ink, 1.5, C.soil); dots(60, 60, 96, 64, 32, (x, y) => d.el("circle", { cx: x, cy: y, r: 1.3, fill: C.mut }, d.g())); d.path("M44 130A26 26 0 0 0 39.8 116", C.red, 2); txt(56, 125, "φ", { c: C.red, w: 700, size: 15 }); txt(100, 34, "un montón de arena seca", { size: 12 }); txt(100, 50, "nunca se queda vertical", { size: 12 }); };
+    const { C, ln, txt } = d; soil(d, 6, 130, 188, 30); d.path("M18 130L92 82L166 130Z", C.ink, 1.5, C.soil); dots(60, 60, 96, 64, 32, (x, y) => d.el("circle", { cx: x, cy: y, r: 1.3, fill: C.mut }, d.g())); d.path("M44 130A26 26 0 0 0 39.8 116", C.red, 2); txt(56, 125, "φ", { c: C.red, w: 700, size: 15 }); txt(100, 34, "arena seca en reposo", { size: 12 }); txt(100, 50, "nunca se queda vertical", { size: 12 }); };
   T.m2 = (d) => { // muro ménsula y empujes
     const { C, ln, arrow, txt, cotaV, m } = d; d.el("rect", { x: 98, y: 22, width: 156, height: 126, fill: C.soil }, d.g()); ln(98, 22, 254, 22, C.ink, 1.4); soil(d, 6, 126, 74, 36); d.el("rect", { x: 6, y: 148, width: 248, height: 14, fill: C.soil }, d.g());
     conc(d, 84, 20, 14, 116); conc(d, 52, 134, 116, 14); d.path("M100 22L156 134L100 134Z", C.red, 1.4, C.redt); for (const y of [56, 82, 108, 130]) arrow(100 + (y - 22) / 2, y, 101, y, C.red, 1.5);
@@ -207,7 +207,7 @@ window.CIM = (function () {
   T.b1 = (d) => { // cuadrado y triángulo
     const { C, ln, txt, arrow } = d; const poly = (ps, c = C.ink, w = 4) => ps.forEach((p, i) => { const q = ps[(i + 1) % ps.length]; ln(...p, ...q, c, w); });
     d.path("M44 128V58H114V128Z", C.mut, 1.1, "none", { "stroke-dasharray": "4 4" }); const a = [[44, 128], [76, 66], [146, 66], [114, 128]]; poly(a); a.forEach((p) => hinge(d, ...p)); arrow(16, 66, 64, 66, C.red, 2.6); txt(88, 22, "cuadrado", { w: 700, size: 13.5 }); txt(88, 150, "se deforma", { size: 12.5, c: C.red, w: 700 });
-    const b = [[226, 128], [226, 58], [296, 58], [296, 128]]; ln(226, 128, 296, 58, C.red, 4); poly(b); b.forEach((p) => hinge(d, ...p)); arrow(176, 58, 215, 58, C.red, 2.6); txt(261, 22, "con diagonal", { w: 700, size: 13.5 }); txt(261, 150, "dos triángulos: firme", { size: 12.5 });
+    const b = [[226, 128], [226, 58], [296, 58], [296, 128]]; ln(226, 128, 296, 58, C.red, 4); poly(b); b.forEach((p) => hinge(d, ...p)); arrow(176, 58, 215, 58, C.red, 2.6); txt(261, 22, "con diagonal", { w: 700, size: 13.5 }); txt(261, 150, "dos triángulos: estable", { size: 12.5 });
     const t = [[376, 128], [418, 58], [460, 128]]; poly(t); t.forEach((p) => hinge(d, ...p)); arrow(364, 58, 406, 58, C.red, 2.6); txt(418, 22, "triángulo", { w: 700, size: 13.5 }); txt(418, 150, "no cambia de forma", { size: 12.5 });
   };
   T.b2 = (d) => { // estantería
@@ -218,7 +218,7 @@ window.CIM = (function () {
     ln(20, 176, 330, 176, C.ink, 1.6); ln(124, 40, 306, 40, C.steel, 5); ln(306, 40, 306, 176, C.steel, 5);
     d.path("M112 38H124V107H112Z", C.red, 1.6, C.redt); d.path("M112 107H124V176H112Z", C.mut, 1.6, C.soft); ln(100, 107, 140, 107, C.ink, 1.2);
     for (let i = 0; i < 6; i++) arrow(66, 50 + i * 23, 106, 50 + i * 23, i < 3 ? C.red : C.mut, 2); txt(86, 24, "viento", { size: 12.5 });
-    arrow(130, 26, 178, 26, C.red, 3); txt(186, 30, "empuja la viga", { a: "start", size: 12.5, c: C.red, w: 700 }); arrow(74, 188, 122, 188, C.mut, 3); txt(130, 193, "empuje en la cimentación", { a: "start", size: 12.5, w: 700 });
+    arrow(130, 26, 178, 26, C.red, 3); txt(186, 30, "carga sobre la viga", { a: "start", size: 12.5, c: C.red, w: 700 }); arrow(74, 188, 122, 188, C.mut, 3); txt(130, 193, "empuje en la cimentación", { a: "start", size: 12.5, w: 700 });
     for (const [a, b] of [[40, 105], [109, 174]]) { ln(46, a, 46, b, C.mut, 1.2); ln(42, a, 50, a, C.mut, 1.2); ln(42, b, 50, b, C.mut, 1.2); txt(22, (a + b) / 2 + 4, "2,5 m", { size: 12 }); }
     L(61, "mitad de arriba", "al marco", C.red); L(129, "mitad de abajo", "a la cimentación");
   };
@@ -229,7 +229,7 @@ window.CIM = (function () {
       arrow(x - 38, y0 - h, x - 7, y0 - h, C.red, 2.6); txt(x - 24, y0 - h - 10, "10 kN", { size: 12, c: C.red, w: 700 });
       ln(x, y0, x + b, y0 - h, C.red, 1.5 + N / 9); for (const [p, q] of [[[x, y0], [x, y0 - h]], [[x + b, y0], [x + b, y0 - h]], [[x, y0 - h], [x + b, y0 - h]]]) ln(...p, ...q, C.steel, 4.5);
       ln(x - 12, y0 + 3, x + b + 12, y0 + 3, C.ink, 1.4); d.path(`M${x + r} ${y0}A${r} ${r} 0 0 0 ${x + r * Math.cos(a)} ${y0 - r * Math.sin(a)}`, C.ink, 1.3, "none");
-      txt(m, y0 + 24, g + "°", { w: 700, size: 16 }); txt(m, y0 + 43, N.toFixed(1).replace(".", ",") + " kN", { size: 13, w: 700, c: g === 70 ? C.red : C.ink }); txt(m, y0 + 60, l.toFixed(1).replace(".", ",") + " m", { size: 13, w: 700, c: g === 20 ? C.red : C.ink }); txt(m, y0 + 78, bien ? "equilibrio" : g < 45 ? "muy larga" : "mucha fuerza", { size: 12.5 });
+      txt(m, y0 + 24, g + "°", { w: 700, size: 16 }); txt(m, y0 + 43, N.toFixed(1).replace(".", ",") + " kN", { size: 13, w: 700, c: g === 70 ? C.red : C.ink }); txt(m, y0 + 60, l.toFixed(1).replace(".", ",") + " m", { size: 13, w: 700, c: g === 20 ? C.red : C.ink }); txt(m, y0 + 78, bien ? "equilibrio" : g < 45 ? "más longitud" : "más axil", { size: 12.5 });
       x += b + 62;
     }
   };
@@ -282,7 +282,7 @@ window.CIM = (function () {
     for (let i = n; i >= 0; i--) { L([i, 0, 0], [i, 0, 1], C.steel, 4); L(roof(i, 0), roof(i, 0.5), C.steel, 3.4); L(roof(i, 0.5), roof(i, 1), C.steel, 3.4); }
     for (const x of [0, n - 1]) { L([x, 0, 0], [x + 1, 0, 1], C.red, 2.6); L([x + 1, 0, 0], [x, 0, 1], C.red, 2.6); }
     for (const [y, z] of [[0.2, 0.55], [0.5, 0.75], [0.8, 0.55]]) { const q = P(0, y, z); arrow(q[0] - 50, q[1] + 5, q[0] - 6, q[1] + 1, C.blue, 2.6); }
-    txt(40, 100, "viento", { c: C.blue, w: 700, size: 14 }); txt(250, 40, "cruces en la cubierta", { c: C.red, w: 700, size: 13.5 }); txt(108, 262, "cruz lateral", { c: C.red, w: 700, size: 13.5 }); txt(272, 250, "pórticos: aguantan el viento de lado", { size: 12.5 }); 
+    txt(40, 100, "viento", { c: C.blue, w: 700, size: 14 }); txt(250, 40, "cruces en la cubierta", { c: C.red, w: 700, size: 13.5 }); txt(108, 262, "cruz lateral", { c: C.red, w: 700, size: 13.5 }); txt(272, 250, "pórticos: resisten el viento de lado", { size: 12.5 }); 
   };
   T.b8 = (d) => { // pandeo: sujetar a media altura
     const { C, ln, txt, arrow, cotaV } = d; for (const [x, m] of [[52, 0], [176, 1]]) { ln(x - 16, 146, x + 16, 146, C.ink, 2.4); ln(x, 40, x, 146, C.mut, 1.1, { "stroke-dasharray": "4 4" }); if (m) { d.path(`M${x} 40Q${x + 24} 66 ${x} 93Q${x - 24} 120 ${x} 146`, C.ink, 4); ln(x, 93, x + 52, 93, C.red, 3); ln(x + 52, 84, x + 52, 102, C.ink, 2); cotaV(x - 38, 93, 146, "L/2"); } else { d.path(`M${x} 40Q${x + 50} 93 ${x} 146`, C.ink, 4); cotaV(x - 30, 40, 146, "L"); } arrow(x, 14, x, 36, C.blue, 2.8); txt(x + 14, 24, m ? "4 P" : "P", { a: "start", c: C.blue, w: 700, size: 14 }); }

@@ -147,7 +147,7 @@ function drawSchemes(model, r2) {
     t3.append(d);
   });
   // Si cada parte tiene sección y límite, es más útil decir cuál va más justa
-  const us = Piezas.uses(); txt($("t-top3"), us.length > 1 ? "Qué partes van más justas" : "Barras más solicitadas según el cálculo");
+  const us = Piezas.uses(); txt($("t-top3"), us.length > 1 ? "Partes más solicitadas" : "Barras más solicitadas según el cálculo");
   if (us.length > 1) { clear(t3); us.slice(0, 3).forEach((q, k) => { const d = mk("div"); d.append(mk("b", null, (k + 1) + ". " + q.n), mk("p", "big", nf(q.used * 100, 0) + " % de su límite"), mk("p", "meta", q.d)); t3.append(d); }); }
   // Contraste IA frente a cálculo
   const out = [];

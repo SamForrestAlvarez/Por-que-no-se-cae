@@ -366,7 +366,7 @@
         break;
       }
       case "f2": { // la grieta crece: tres cortes de la misma pieza
-        [["1", 6, "nace"], ["2", 26, "crece"], ["3", 60, "se parte"]].forEach(([n, a, s], i) => {
+        [["1", 6, "nace"], ["2", 26, "crece"], ["3", 60, "se rompe"]].forEach(([n, a, s], i) => {
           const x = 22 + i * 82, w = 56; txt(x + w / 2, 16, n, { w: 700, size: 13 });
           if (i < 2) { el("rect", { x, y: 34, width: w, height: 74, fill: C.bluet, stroke: C.ink, "stroke-width": 1.6 }, g); path(`M${x + w} 67L${x + w - a} 71L${x + w} 75Z`, C.red, 1.6, C.soft); }
           else { path(`M${x} 30H${x + w}V64L${x + 40} 60L${x + 22} 66L${x} 61Z`, C.ink, 1.6, C.bluet); path(`M${x} 74L${x + 22} 79L${x + 40} 73L${x + w} 77V112H${x}Z`, C.ink, 1.6, C.bluet); }
@@ -389,7 +389,7 @@
         for (const s of [-1, 1]) for (const [a, b] of [[8, 19], [18, 25], [28, 32], [38, 39]]) path(`M24 ${78 + s * a}C70 ${78 + s * a} 88 ${78 + s * b} 120 ${78 + s * b}S170 ${78 + s * a} 216 ${78 + s * a}`, C.blue, 1.2);
         for (const s of [-1, 1]) el("circle", { cx: 120, cy: 78 + s * 21, r: 7, fill: C.redt, stroke: C.red, "stroke-width": 1.8 }, g);
         arrow(20, 78, 4, 78, C.red, 2); arrow(220, 78, 236, 78, C.red, 2); txt(120, 24, "aquí nace la grieta", { size: 12, w: 700, c: C.red }); ln(120, 28, 120, 49, C.red, 1);
-        txt(120, 144, "las líneas de fuerza se aprietan", { size: 11, c: C.mut }); txt(120, 158, "junto al agujero", { size: 11, c: C.mut });
+        txt(120, 144, "las líneas de fuerza se concentran", { size: 11, c: C.mut }); txt(120, 158, "junto al agujero", { size: 11, c: C.mut });
         break;
       }
       case "q4": { // sección circular de frente: tau perpendicular al radio y proporcional a r

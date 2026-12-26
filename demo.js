@@ -109,9 +109,9 @@ window.DEMO={
     {"nudo": "K", "nombre": "Retenida", "tipo": "Estribo contrapeso"},
     {"nudo": "D10", "nombre": "Estribo del otro lado", "tipo": "Zapata corrida bajo el estribo"}
    ],
-   "que_comprobar": "El asiento del pilono, porque si baja se aflojan los tirantes y cambia la forma del tablero, y que el contrapeso pese de sobra frente al tirón de la retenida [Estimado]."
+   "que_comprobar": "El asiento del pilono, porque si baja se aflojan los tirantes y cambia la forma del tablero, y que el peso del contrapeso supere con margen la tracción de la retenida [Estimado]."
   },
-  "parte_a": "Es la puerta de entrada a Las Rozas: un puente que cruza la A-6 de un solo salto de unos 100 metros, sin pilares en medio de la autovía. La carretera del puente cuelga de nueve parejas de cables rojos que suben hasta una gran torre blanca inclinada hacia atrás. La torre tira de los cables como una caña de pescar, y para que no se vuelque hacia la autovía está atada por detrás a un enorme bloque de hormigón enterrado. La punta roja de la torre es la pieza que recoge todos los cables. Se inauguró en 2007 y se montó sin cortar el tráfico de la autovía. [Fuente 1]",
+  "parte_a": "Es la puerta de entrada a Las Rozas: un puente que cruza la A-6 con un solo vano de unos 100 metros, sin pilares en medio de la autovía. La carretera del puente cuelga de nueve parejas de cables rojos que suben hasta una gran torre blanca inclinada hacia atrás. La torre tira de los cables como una caña de pescar, y para que no se vuelque hacia la autovía está atada por detrás a un enorme bloque de hormigón enterrado. La punta roja de la torre es la pieza que recoge todos los cables. Se inauguró en 2007 y se montó sin cortar el tráfico de la autovía. [Fuente 1]",
   "nombre_corto": "Puente atirantado sobre la A-6",
   "tipologia": "Puente atirantado asimétrico de un solo pilono y un plano central de tirantes",
   "elementos": [
@@ -600,7 +600,7 @@ window.DEMO={
     "carga": "Cargas muertas",
     "valor": "≈ 40 kN/m",
     "cuenta": "Asfalto de 8 cm en unos 15 m de calzada: 0,08 × 15 × 23 ≈ 28 kN/m; aceras, mediana, barandillas e impostas ≈ 12 kN/m",
-    "que_provoca": "Permanentes, como el peso propio. No resisten nada, solo pesan.",
+    "que_provoca": "Permanentes, como el peso propio. No aportan resistencia.",
     "en_modelo": true,
     "etiqueta": "Estimado"
    },
@@ -608,7 +608,7 @@ window.DEMO={
     "carga": "Tráfico en hora punta",
     "valor": "≈ 30 kN/m",
     "cuenta": "4 carriles en cola. Por carril, un turismo de 15 kN cada 7 m ≈ 2 kN/m, y un camión de 250 kN cada 50 m ≈ 5 kN/m: unos 7 kN/m por carril × 4 ≈ 28 kN/m. Peatones en la mediana: 5,8 m × 0,3 kN/m² ≈ 2 kN/m",
-    "que_provoca": "Variable: más flexión del tablero, más tracción en los tirantes y más flecha. Es solo un 12 % de la carga total: en un puente de este tamaño manda el peso propio.",
+    "que_provoca": "Variable: más flexión del tablero, más tracción en los tirantes y más flecha. Es solo un 12 % de la carga total: en un puente de este tamaño la carga dominante es el peso propio.",
     "en_modelo": true,
     "etiqueta": "Estimado"
    },
@@ -654,7 +654,7 @@ window.DEMO={
    {
     "parte": "Estribo contrapeso y cimentación",
     "material": "Hormigón armado, semienterrado",
-    "por_que": "Aquí interesa la masa: su peso es lo que ancla las retenidas del pilono [Fuente 1].",
+    "por_que": "Su función es aportar peso: su peso es lo que ancla las retenidas del pilono [Fuente 1].",
     "limites": "Hormigón: ≈ 30 MPa a compresión; las tracciones las toman las armaduras.",
     "etiqueta": "Fuente 1"
    }
@@ -693,7 +693,7 @@ window.DEMO={
     "material": "Acero estructural tipo S355: límite elástico de unos 355 MPa [Estimado]. No es un cable, sino una pieza rígida [Fuente 1].",
     "limite_MPa": 215,
     "limite_texto": "60 % del límite elástico",
-    "por_que_seccion": "Con acero normal, que aguanta unas cuatro veces menos que el de los cables, hace falta mucha más área. A cambio es más rígida y la cabeza del pilono se mueve menos.",
+    "por_que_seccion": "Con acero normal, que resiste unas cuatro veces menos que el de los cables, hace falta mucha más área. A cambio es más rígida y la cabeza del pilono se mueve menos.",
     "etiqueta": "Estimado"
    },
    {
@@ -711,14 +711,14 @@ window.DEMO={
     "material": "Acero estructural en chapa soldada [Fuente 2], tipo S355: límite elástico de unos 355 MPa [Estimado].",
     "limite_MPa": 215,
     "limite_texto": "60 % del límite elástico",
-    "por_que_seccion": "Comprimido y con 41 m de largo, el peligro es el pandeo. Un cajón hueco aleja el material del eje: mucha inercia con poco peso.",
-    "no_incluye": "El pandeo lateral, fuera del plano del dibujo, y el viento de lado. Suelen ser los que mandan en un pilono y necesitan un modelo 3D.",
+    "por_que_seccion": "Comprimido y con 41 m de largo, el riesgo es el pandeo. Un cajón hueco aleja el material del eje: mucha inercia con poco peso.",
+    "no_incluye": "El pandeo lateral, fuera del plano del dibujo, y el viento de lado. Suelen ser determinantes en un pilono y necesitan un modelo 3D.",
     "etiqueta": "Estimado"
    },
    {
     "elemento": "tablero",
     "titulo": "Tablero",
-    "como_trabaja": "Hace dos cosas a la vez. Es una viga apoyada en los tirantes cada 9 m, así que tiene flector y cortante. Y además está comprimido: cada tirante, al ir inclinado, lo empuja hacia el pilono, y esos empujones se van sumando. Por eso el axil crece a escalones y es máximo junto al pilono.",
+    "como_trabaja": "Trabaja de dos formas a la vez. Es una viga apoyada en los tirantes cada 9 m, así que tiene flector y cortante. Y además está comprimido: cada tirante, al ir inclinado, lo empuja hacia el pilono, y esas compresiones se van sumando. Por eso el axil crece a escalones y es máximo junto al pilono.",
     "seccion": {
      "forma": "cajon_losa",
      "b_m": 22,

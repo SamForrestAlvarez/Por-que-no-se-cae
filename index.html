@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=28c11d15">
+<link rel="stylesheet" href="web.css?v=4d22c83c">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -38,7 +38,7 @@
 <div class="como"><div class="wrap"><h2 class="h2g">Todas las figuras están calculadas</h2><p class="lead">Cada vez que mueves algo, la web vuelve a calcular la estructura con el método de la rigidez, el mismo principio que usan los programas de ingeniería.</p><div class="tres"><div><b>42 nudos</b><p>tiene la nave industrial, resuelta en tres dimensiones cada vez que quitas una pieza.</p></div><div><b>Con fuentes</b><p>Los datos y las fórmulas salen de universidades, normas y guías oficiales, citadas en cada tema.</p></div><div><b>Comprobado</b><p>Los resultados se han contrastado con ejemplos de guías publicadas y con cálculos hechos por otra vía.</p></div></div><p style="margin:30px 0 0"><a class="btn" href="#metodo">Cómo funciona el cálculo</a></p></div></div>
 </article>
 <article class="pag" id="p-puente" data-z="puente" data-t="Puente Puerta de Las Rozas" data-v="el puente" hidden>
-<header class="portadilla c"><div class="wrap"><div class="txt"><h1>Puerta de Las Rozas</h1><p>Un puente que cruza la A-6 con un vano de 102 metros, sin pilares en medio. Primero, el camino que hace el peso de un camión hasta el suelo. Después, el análisis completo.</p></div><svg data-arte="puente" aria-hidden="true"></svg></div></header>
+<header class="portadilla c"><div class="wrap"><div class="txt"><h1>Puerta de Las Rozas</h1><p>Un puente que cruza la A-6 con un vano de 102 metros, sin pilares en medio.</p><p>Este puente es el origen de esta web. Todo empezó por pura curiosidad: entender cómo trabaja una estructura tan estética.</p></div><svg data-arte="puente" aria-hidden="true"></svg></div></header>
 <nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#camino">El camino de la carga</a><a href="#resumen">Resumen</a><a href="#materiales">Materiales</a><a href="#cargas">Cargas</a><a href="#esquemas">Esquemas</a><a href="#parte">Esfuerzos en cada elemento</a><a href="#cimiento">Cimiento</a><a href="#tecnico">Análisis técnico</a><a href="#historia">Historia</a><a href="#fuentes">Dudas y fuentes</a></div></nav>
 <section class="camino" style="padding:0" id="camino"><div class="wrap"><ol class="pasosc" style="padding-left:0"><li><h3>El tablero recibe la carga del camión</h3><p>Un camión de 40 toneladas pesa unos 400 kN. El tablero se dobla un poco entre un cable y el siguiente, como una balda con libros.</p></li><li><h3>Los tirantes trabajan a tracción</h3><p>Hay nueve parejas de tirantes, una cada 9 metros. Cada una sube su parte del peso hasta la cabeza de la torre, siempre a tracción. La de la mitad lleva <b data-n="Ti5"></b> con el puente en servicio.</p></li><li><h3>El pilono trabaja a compresión</h3><p>Todos los cables tiran de la cabeza de la torre. La torre responde comprimida, con unos <b data-n="Py"></b>. Por eso es tan robusta.</p></li><li><h3>La retenida equilibra el pilono</h3><p>Como los cables tiran solo de un lado, la torre caería hacia la autovía. La retenida la equilibra con una tracción de unos <b data-n="Re"></b>, dos tercios de lo que baja por ella.</p></li><li><h3>La cimentación transmite la carga al terreno</h3><p>Bajo la torre, el cimiento comprime el terreno. Detrás ocurre lo contrario: la retenida intenta arrancar el suyo, y un bloque de hormigón enterrado lo impide con su peso.</p></li></ol><div class="fijo"><svg class="puente" id="cam-p" role="img" aria-label="El puente, con la parte que trabaja en cada paso resaltada"></svg></div></div></section>
 
@@ -112,6 +112,7 @@
 
   <section id="historia"><div class="wrap">
     <h2>Historia del proyecto</h2>
+    <figure class="fhist"><img src="puente-real.jpg" width="1200" height="443" loading="lazy" alt="Foto del puente: un pilono blanco inclinado del que salen nueve tirantes rojos hasta el tablero, sobre la A-6"><figcaption>El puente Puerta de Las Rozas, sobre la A-6.</figcaption></figure>
     <div id="r-hist"></div>
   </div></section>
 

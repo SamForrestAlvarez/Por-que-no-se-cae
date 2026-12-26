@@ -114,7 +114,7 @@
     });
   }
   document.querySelectorAll(".piezas > div").forEach((b) => { // señalar una pieza en la lista o en el dibujo la resalta
-    const svg = b.querySelector("svg"), ve = (p) => { p ? svg.setAttribute("data-on", p) : svg.removeAttribute("data-on"); svg.querySelectorAll("g[data-p]").forEach((g) => { g.style.opacity = p && g.dataset.p === p ? 1 : ""; }); b.querySelectorAll("dt").forEach((t) => t.toggleAttribute("data-on", t.dataset.p === p)); }, de = (e) => { const t = e.target.closest("[data-p]"); return t && t.dataset.p !== "suelo" ? t.dataset.p : ""; };
+    const svg = b.querySelector("svg"), ve = (p) => { p ? svg.setAttribute("data-on", p) : svg.removeAttribute("data-on"); svg.querySelectorAll("g[data-p]").forEach((g) => { g.style.opacity = p && (g.dataset.p === p || (p === "portico" && ["pilar", "dintel", "esquina"].includes(g.dataset.p))) ? 1 : ""; }); b.querySelectorAll("dt").forEach((t) => t.toggleAttribute("data-on", t.dataset.p === p)); }, de = (e) => { const t = e.target.closest("[data-p]"); return t && t.dataset.p !== "suelo" ? t.dataset.p : ""; };
     b.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") ve(de(e)); }); b.addEventListener("pointerleave", () => ve("")); b.addEventListener("click", (e) => { if (!e.target.closest("a")) ve(de(e)); });
   });
   for (const id of ["cel-sim", "nave-sim", "grua-sim", "calc", "pilo", "schemes"]) { const r = by(id); if (r) { new MutationObserver(() => enlaza(r)).observe(r, { childList: true, subtree: true }); enlaza(r); } }

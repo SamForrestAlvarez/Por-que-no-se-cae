@@ -170,8 +170,44 @@
         { apoyos: [{ nudo: "a0", tipo: "articulado" }, { nudo: "a6", tipo: "deslizante" }], cargas: [1, 2, 3, 4, 5].map((i) => ({ id: "q" + i, nudo: "a" + i, kN: 320, ang: 270 })), medida: { a: [90, 251], b: [931, 296], m: 48 } }) },
   };
 
+  // ---------- Explicación paso a paso de los ejemplos ----------
+  // Cada paso: título, pestaña del editor a la que corresponde, qué se dibuja, qué se hace en la web y por qué en ese caso.
+  // v(id, "N"|"M"|"sig") da el valor calculado; los textos son propios, no llegan de fuera, y por eso admiten enlaces.
+  const VE = ["nudos", "barras", "apoyos", "medida", "cargas"]; // orden en el que van apareciendo
+  const GUIA = {
+    puente: [
+      { t: "La foto", hasta: 0, web: "Se sube una foto hecha lo más de frente posible. Si está muy de lado, unas barras parecen más cortas que otras y el cálculo pierde precisión.", por: "El puente tiene dos celosías iguales, una a cada lado de la vía. Se analiza solo la más cercana, que está en un plano. La foto está tomada un poco de lado, así que las longitudes tienen un pequeño error." },
+      { t: "Los nudos", tab: "barras", hasta: 1, web: "En la pestaña <b>Barras</b>, cada toque sobre la foto pone un nudo. Si no queda en su sitio, se arrastra.", por: "Hay un nudo en cada punto donde se juntan varias barras: siete abajo y cinco arriba. Se marca el cruce de los ejes de las barras, no el borde de las chapas." },
+      { t: "Las barras", tab: "barras", hasta: 2, web: "Cada barra se traza tocando sus dos nudos. Después se eligen el material, la sección y el tipo de unión. Con «Usar en todas las barras» y «Articular todas las uniones» se hace de una vez.", por: "Son 21 barras de acero, y la sección está estimada. Las uniones son <b>articuladas</b>, dibujadas con un círculo blanco: las cargas llegan por los nudos y las barras son esbeltas, así que casi no hay flector en los extremos. La celosía mantiene su forma porque está hecha de triángulos. <a href=\"#celosias\">Celosías</a>" },
+      { t: "Los apoyos", tab: "apoyos", hasta: 3, web: "En <b>Apoyos</b> se elige el tipo y se toca el nudo que descansa en el pilar.", por: "A la izquierda, un apoyo <b>articulado</b>: sujeta en horizontal y en vertical. A la derecha, uno <b>deslizante</b>: solo sujeta en vertical. Así el puente puede alargarse con el calor sin empujar los pilares. En la foto no se ve cuál es cada uno, de modo que es una suposición." },
+      { t: "La medida", tab: "medida", hasta: 4, web: "En <b>Medida</b> se tocan dos puntos y se escribe la distancia real entre ellos. Con una basta: la web deduce todas las demás.", por: "La luz se ha supuesto de <b>48 m</b>, porque no se conoce la real. Con ella, la celosía mide unos 11 m de alto, una altura razonable para que un tren pase por dentro." },
+      { t: "Las cargas", tab: "cargas", hasta: 5, web: "En <b>Cargas</b> se elige una carga y se toca el nudo o la barra donde actúa. El peso propio se añade solo.", por: "Se suponen 40 kN por cada metro de vía, entre el tren y el tablero. Los nudos están separados unos 8 m, así que a cada uno le llegan 40 × 8 = <b>320 kN</b>. La carga se pone en los nudos porque ahí se apoyan las vigas que cruzan bajo la vía." },
+      { t: "Los esfuerzos", tab: "esfuerzos", hasta: 5, dia: true, web: "En <b>Esfuerzos</b>, la web calcula la estructura y la dibuja. Cuanto más gruesa es la línea, mayor es el axil.", por: () => "En <b class=\"t-r\">azul</b>, las barras a tracción, que se alargan. En <b class=\"t-b\">rojo</b>, las comprimidas, que se acortan. Solo se muestra el <a href=\"#axil\">axil</a>, porque en una celosía el flector es muy pequeño: aquí se debe solo al peso de cada barra." },
+      { t: "Cómo se lee: arriba y abajo", tab: "esfuerzos", hasta: 5, dia: true, sel: { barra: "b4" }, por: (v) => "El puente entero trabaja como una viga apoyada en sus extremos. Las cargas la curvan hacia abajo: lo de arriba se comprime y lo de abajo se tracciona. <a href=\"#flector\">Momento flector</a>", mas: (v) => "Abajo, el axil crece hacia el centro, donde el flector del conjunto es mayor. Ahí está la barra más traccionada, resaltada en amarillo: <b class=\"t-r\">" + v("b4", "N") + "</b>." },
+      { t: "Cómo se lee: diagonales y montantes", tab: "esfuerzos", hasta: 5, dia: true, sel: { barra: "b14" }, por: (v) => "Las diagonales llevan la carga hacia los apoyos. Las de los extremos son las que más trabajan: la de la derecha llega a <b class=\"t-b\">" + v("b12", "N") + "</b>, porque por ella pasa casi todo lo que recibe ese apoyo.", mas: (v) => "Dos barras verticales casi no tienen axil, como la resaltada (" + v("b14", "N") + "). No sobran: sujetan a media distancia las barras comprimidas de arriba y dificultan que <a href=\"#pandeo\">pandeen</a>." },
+      { t: "Ahora, prueba", tab: "esfuerzos", hasta: 5, dia: true, fin: "Pulsa un cambio y mira qué pasa en la foto.", pr: [
+        ["Quitar una diagonal", (M) => { M.barras = M.barras.filter((b) => b.id !== "b20"); }, "Queda un cuadrilátero de barras articuladas, que no es rígido. La celosía se movería como indican los trazos rojos."],
+        ["Dejar solo la carga del centro", (M) => { M.cargas = M.cargas.filter((c) => c.id === "q3"); }, "Todos los axiles bajan, pero el reparto es parecido: las barras de arriba siguen comprimidas y las de abajo, traccionadas."],
+        ["Fijar también el apoyo derecho", (M) => { M.apoyos[1].tipo = "articulado"; }, "Ahora los dos apoyos empujan en horizontal, como en un arco. Las barras de abajo dejan de estar tan traccionadas, a cambio de cargar los pilares."]] },
+    ],
+    columpio: [
+      { t: "La foto", hasta: 0, web: "Se sube una foto hecha lo más de frente posible.", por: "El columpio cumple bien esa condición: los dos postes y la viga están en un mismo plano, y la foto está tomada casi de frente." },
+      { t: "Los nudos", tab: "barras", hasta: 1, web: "En la pestaña <b>Barras</b>, cada toque sobre la foto pone un nudo. Si no queda en su sitio, se arrastra.", por: "Hacen falta seis: el pie de cada poste, las dos esquinas y los dos puntos de la viga de los que cuelgan las cadenas. Se marcan en el centro de la madera, no en el borde." },
+      { t: "Las barras", tab: "barras", hasta: 2, web: "Cada barra se traza tocando sus dos nudos. Después se eligen el material, la sección y el tipo de unión.", por: "Son de madera, de unos 15 × 15 cm. Las esquinas son <b>rígidas</b>, porque las placas de acero impiden que el poste y la viga giren entre sí. El banco y las cadenas no se marcan: el banco se balancea, y la web solo calcula estructuras que no se mueven. En su lugar se pondrá la fuerza que hacen." },
+      { t: "Los apoyos", tab: "apoyos", hasta: 3, web: "En <b>Apoyos</b> se elige el tipo y se toca el pie de cada poste.", por: "Los postes están clavados en el suelo, así que se suponen <b>empotrados</b>: el pie no se desplaza ni gira. Si solo estuvieran apoyados sobre una placa, sería más correcto un apoyo articulado. <a href=\"#pies\">Pies de pilar</a>" },
+      { t: "La medida", tab: "medida", hasta: 4, web: "En <b>Medida</b> se tocan dos puntos y se escribe la distancia real entre ellos. Con una basta: la web deduce todas las demás.", por: "Se supone que los postes miden <b>2,1 m</b>, lo habitual para que una persona pase por debajo de la viga. Con esa medida, la viga tiene unos 2,4 m." },
+      { t: "Las cargas", tab: "cargas", hasta: 5, web: "En <b>Cargas</b> se elige una carga y se toca el nudo o la barra donde actúa. El peso propio se añade solo.", por: "Tres personas de 80 kg y un banco de unos 35 kg pesan 275 kg, es decir, unos 2,7 kN. Hay dos cadenas, así que cada una tira de la viga con la mitad: <b>1,35 kN</b>. No se cuenta el balanceo, que aumentaría la fuerza." },
+      { t: "Los esfuerzos: axil", tab: "esfuerzos", hasta: 5, dia: "N", web: "En <b>Esfuerzos</b>, la web calcula la estructura y la dibuja. Los botones muestran u ocultan cada esfuerzo.", por: (v) => "Los postes están <b class=\"t-b\">comprimidos</b>: bajan al suelo la carga y su propio peso. Cada uno llega a <b class=\"t-b\">" + v("b1", "N") + "</b>, la mitad del total. La viga apenas tiene <a href=\"#axil\">axil</a>, porque la carga le llega perpendicular." },
+      { t: "Los esfuerzos: flector", tab: "esfuerzos", hasta: 5, dia: "M", sel: { barra: "b3" }, por: (v) => "La viga trabaja sobre todo a <a href=\"#flector\">flector</a>. En el centro vale <b class=\"t-r\">" + v("b3", "M") + "</b>: las cadenas la curvan hacia abajo y se tracciona la cara inferior.", mas: (v) => "En las esquinas cambia de signo, hasta <b class=\"t-b\">" + v("b2", "M") + "</b>, y la cara traccionada es la superior. Es el punto con más flector. Como la unión es rígida, ese momento pasa al poste, que también se curva: por eso las esquinas llevan placas de acero." },
+      { t: "Ahora, prueba", tab: "esfuerzos", hasta: 5, dia: "NM", fin: "Pulsa un cambio y mira qué pasa en la foto.", pr: [
+        ["Articular los pies", (M) => { M.apoyos.forEach((a) => { a.tipo = "articulado"; }); }, "El flector en el pie pasa a ser cero. El columpio sigue siendo estable, porque las esquinas son rígidas."],
+        ["Articular también las esquinas", (M) => { M.apoyos.forEach((a) => { a.tipo = "articulado"; }); for (const [i, e] of [["b1", 1], ["b2", 0], ["b4", 1], ["b5", 0]]) M.barras.find((b) => b.id === i).art[e] = 1; }, "Con cuatro articulaciones, el pórtico es un mecanismo: caería hacia un lado, como indican los trazos rojos."],
+        ["Que las tres personas se sienten a la izquierda", (M) => { M.cargas[0].kN = 2.1; M.cargas[1].kN = 0.6; }, "La cadena izquierda tira más, y el poste de ese lado recibe más compresión. El diagrama de flector deja de ser simétrico."]] },
+    ],
+  };
+
   // ---------- Editor ----------
-  const TABS = [["barras", "Barras"], ["apoyos", "Apoyos"], ["cargas", "Cargas"], ["medida", "Medida"], ["esfuerzos", "Esfuerzos"]];
+  const TABS = [["barras", "Barras"], ["apoyos", "Apoyos"], ["medida", "Medida"], ["cargas", "Cargas"], ["esfuerzos", "Esfuerzos"]];
   const DICE = {
     barras: "Toca los dos extremos de cada barra: un pilar, una viga, una diagonal, un cable. Los extremos cercanos se unen solos. Después puedes arrastrar los nudos, o tocar una barra para cambiarla.",
     apoyos: "Elige el tipo de apoyo y toca el nudo donde la estructura se sujeta al suelo o a una pared. Tócalo otra vez para quitarlo.",
@@ -207,10 +243,10 @@
     const luego = () => { if (!tarea) tarea = requestAnimationFrame(() => { tarea = 0; recalcula(); }); };
     const opac = () => (velo != null ? velo : tab === "esfuerzos" ? 0.5 : 0.12);
     function vista() { const W = li.clientWidth || 600, k0 = Math.min(W / D.foto.w, (innerWidth <= 980 ? Math.max(230, innerHeight * 0.46) : Math.max(300, innerHeight * 0.74)) / D.foto.h), H = Math.round(D.foto.h * k0), k = k0 * zoom; if (!cen) cen = [D.foto.w / 2, D.foto.h / 2]; const lim = (c, t, V) => (t * k <= V ? t / 2 : Math.min(Math.max(c, V / 2 / k), t - V / 2 / k)); cen = [lim(cen[0], D.foto.w, W), lim(cen[1], D.foto.h, H)]; v = { W, H, k, ox: W / 2 - cen[0] * k, oy: H / 2 - cen[1] * k }; svg.style.touchAction = zoom > 1 ? "none" : "pan-y"; zm.disabled = zoom <= 1; }
-    let ext = {};
-    function dibuja() { if (!D || cont.hidden) return; vista(); const P = (p) => [v.ox + p[0] * v.k, v.oy + p[1] * v.k]; rv.value = Math.round(opac() * 100); pinta(svg, D, v, { modo: tab, sel, ver, velo: opac(), inicio: ini && P(ini.p), goma: ext.goma && ini && [P(ini.p), P(ext.goma)], lupa: ext.lupa }); }
+    let ext = {}, guia = null; // guia: {k: ejemplo, i: paso, r: resultado de la prueba}
+    function dibuja() { if (!D || cont.hidden) return; vista(); if (guia) { const q = GUIA[guia.k][guia.i]; if (!q.pr) { const M = clona(D.M); VE.forEach((n, i) => { if (i >= q.hasta) M[n] = n === "medida" ? null : []; }); rv.value = 0; pinta(svg, { M, foto: D.foto, R: q.dia ? D.R : null }, v, { modo: q.tab || "foto", sel: q.sel || {}, ver, velo: q.dia ? 0.5 : q.hasta ? 0.2 : 0 }); return; } } const P = (p) => [v.ox + p[0] * v.k, v.oy + p[1] * v.k]; rv.value = Math.round(opac() * 100); pinta(svg, D, v, { modo: tab, sel, ver, velo: opac(), inicio: ini && P(ini.p), goma: ext.goma && ini && [P(ini.p), P(ext.goma)], lupa: ext.lupa }); }
     function acerca(f, p) { zoom = Math.min(6, Math.max(1, zoom * f)); if (p) cen = p; dibuja(); }
-    function ve(t) { tab = t; ini = null; ext = {}; velo = null; if (t !== "esfuerzos" && t !== "barras") sel = {}; for (const k in bt) k === t ? bt[k].setAttribute("aria-current", "step") : bt[k].removeAttribute("aria-current"); dice.textContent = DICE[t]; vb.hidden = t !== "esfuerzos"; salida(); panel(); dibuja(); }
+    function ve(t) { if (guia) return sale(t); tab = t; ini = null; ext = {}; velo = null; if (t !== "esfuerzos" && t !== "barras") sel = {}; for (const k in bt) k === t ? bt[k].setAttribute("aria-current", "step") : bt[k].removeAttribute("aria-current"); dice.textContent = DICE[t]; vb.hidden = t !== "esfuerzos"; salida(); panel(); dibuja(); }
 
     // ----- nudos y barras -----
     const enNudo = (p, r) => { let m = null, d = r / v.k; for (const n of D.M.nudos) { const q = dist(p, [n.x, n.y]); if (q <= d) { d = q; m = n; } } return m; };
@@ -235,7 +271,7 @@
     const toques = new Map(); let gs = null;
     const loc = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, aFoto = (s) => [Math.min(Math.max((s[0] - v.ox) / v.k, 0), D.foto.w), Math.min(Math.max((s[1] - v.oy) / v.k, 0), D.foto.h)];
     svg.addEventListener("pointerdown", (e) => {
-      if (!D || (e.pointerType === "mouse" && e.button === 2)) return; const s = loc(e); toques.set(e.pointerId, s);
+      if (!D || (guia && !GUIA[guia.k][guia.i].pr) || (e.pointerType === "mouse" && e.button === 2)) return; const s = loc(e); toques.set(e.pointerId, s);
       if (toques.size === 2) { const [a, b] = [...toques.values()]; if (gs && gs.t === "nudo" && gs.mov) atras.length && (D.M = JSON.parse(atras.pop())); gs = { t: "dos", d: dist(a, b), z: zoom, c: aFoto([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) }; ext = {}; return; }
       const dedo = e.pointerType !== "mouse", r = dedo ? 24 : 14, p = aFoto(s), n = enNudo(p, r); gs = { t: n ? "nudo" : "fondo", n, s, p, r, dedo, mano: e.button === 1 || e.shiftKey, cen: [...cen], off: n && [n.x - p[0], n.y - p[1]] };
       if (n || !dedo || zoom > 1) { try { svg.setPointerCapture(e.pointerId); } catch (_) { /* el puntero ya no existe */ } }
@@ -296,7 +332,7 @@
       if (b.per === "otra" && b.tipo !== "cable") { campo("Ancho", numero(b.b, "cm", (x) => { b.b = x; })); campo("Canto", numero(b.h, "cm", (x) => { b.h = x; }), "El lado que queda en el plano de la foto."); }
     }
     function panel() {
-      con.replaceChildren(); if (!D) return; const M = D.M, b = sel.barra && M.barras.find((x) => x.id === sel.barra), n = sel.nudo && nudo(M, sel.nudo), c = sel.carga && M.cargas.find((x) => x.id === sel.carga);
+      if (guia) return; con.replaceChildren(); if (!D) return; const M = D.M, b = sel.barra && M.barras.find((x) => x.id === sel.barra), n = sel.nudo && nudo(M, sel.nudo), c = sel.carga && M.cargas.find((x) => x.id === sel.carga);
       const quita = (t) => con.append(bot(t, borra, "alt fo-q"));
       if (b && (tab === "barras" || tab === "esfuerzos")) {
         tit(b.tipo === "cable" ? "Este cable" : "Esta barra"); deBarra(b, (f) => cambia(() => { f(b); Object.assign(pred, { tipo: b.tipo, mat: b.mat, per: b.per, b: b.b, h: b.h }); }));
@@ -334,7 +370,7 @@
     // ----- panel: avisos y resultados -----
     const irA = (t, k) => bot(t, () => ve(k), "alt");
     function salida() {
-      av.replaceChildren(); sal.replaceChildren(); if (!D) return; const { M, R } = D, di = (t, x, b, c) => { const d = mk("div", "fo-a " + (c || "")), p = mk("p"); if (t) p.append(mk("b", null, t + " ")); p.append(document.createTextNode(x)); d.append(p); if (b) d.append(b); av.append(d); }; for (const k in bt) bt[k].classList.toggle("ok", { barras: M.barras.length, apoyos: M.apoyos.length, cargas: M.cargas.length, medida: conMedida(M), esfuerzos: 0 }[k] > 0);
+      if (guia) return; av.replaceChildren(); sal.replaceChildren(); if (!D) return; const { M, R } = D, di = (t, x, b, c) => { const d = mk("div", "fo-a " + (c || "")), p = mk("p"); if (t) p.append(mk("b", null, t + " ")); p.append(document.createTextNode(x)); d.append(p); if (b) d.append(b); av.append(d); }; for (const k in bt) bt[k].classList.toggle("ok", { barras: M.barras.length, apoyos: M.apoyos.length, cargas: M.cargas.length, medida: conMedida(M), esfuerzos: 0 }[k] > 0);
       if (R.estado === "barras") { if (tab !== "barras") di("No hay barras.", "Lo primero es marcarlas sobre la foto.", irA("Marcar las barras", "barras")); return; }
       if (R.estado === "apoyos") { if (tab !== "apoyos") di("Faltan los apoyos.", "Sin ellos, nada impide que la estructura se mueva.", irA("Poner los apoyos", "apoyos")); }
       else if (R.estado === "mueve") di("No está en equilibrio estable.", (R.cable ? "Algún cable queda comprimido, y un cable no resiste compresión. Sin él, la estructura se movería" : "La estructura se movería") + (R.mec.u ? ", como indican las líneas de trazos. " : ". ") + "Prueba a añadir un apoyo o una diagonal, a empotrar un apoyo o a hacer rígida una unión.", null, "mal");
@@ -353,14 +389,34 @@
       sal.append(mk("p", "meta", "Es un cálculo aproximado, para aprender. No sirve para decidir si una estructura es segura."));
     }
 
+    // ----- recorrido explicado de un ejemplo -----
+    const gc = mk("div", "fo-guia"), gn = mk("div", "fo-gn"), ga = bot("Anterior", () => paso(guia.i - 1)), gs2 = bot("Siguiente", () => paso(guia.i + 1), ""), gk = mk("span"), gt = mk("div", "fo-gt"), gx = bot("Saltar la explicación", () => sale("esfuerzos"), "fo-gx"); gn.append(ga, gk, gs2); gc.append(gn, gt, gx); gt.setAttribute("aria-live", "polite");
+    const reabre = bot("Ver la explicación", () => { const k = D.foto.ej; ejemplo(k); });
+    acc.append(reabre);
+    function sale(t) { const k = guia.k; guia = null; cont.classList.remove("guia"); con.replaceChildren(); sel = {}; const q = GUIA[k].at(-1); pon(typeof q.dia === "string" ? q.dia : "N"); ve(t); }
+    function paso(i) {
+      const l = GUIA[guia.k], q = l[i], b = (r, h) => { if (!h) return; const p = mk("p"); if (r) p.append(mk("b", null, r + " ")); p.insertAdjacentHTML("beforeend", typeof h === "function" ? h(v2) : h); gt.append(p); }; if (l[guia.i].pr && i !== guia.i) D.M = clona(EJ[guia.k].M); guia.i = i; guia.r = null; D.R = calcula(D.M);
+      const v2 = (id, k) => { const e = D.R.res.els.find((x) => x.id === id); return k === "N" ? sg(e.Nmax, fF) : sg(e.Mmax, fM); };
+      tab = q.tab || "barras"; sel = {}; ini = null; ext = {}; velo = null; zoom = 1; cen = null; for (const k in bt) k === q.tab ? bt[k].setAttribute("aria-current", "step") : bt[k].removeAttribute("aria-current"); for (const k in bt) bt[k].classList.toggle("ok", ["barras", "apoyos", "medida", "cargas"].includes(k) && q.hasta >= { barras: 2, apoyos: 3, medida: 4, cargas: 5 }[k]);
+      if (q.dia) pon(typeof q.dia === "string" ? q.dia : "N"); vb.hidden = !q.dia; ga.disabled = !i; gs2.hidden = i === l.length - 1; gk.textContent = "Paso " + (i + 1) + " de " + l.length; gx.hidden = !!q.pr; gt.replaceChildren(mk("h3", null, q.t));
+      b("Qué se hace.", q.web); b(q.web ? "En este caso." : "", q.por); b("", q.mas); b("", q.fin);
+      if (q.pr) {
+        const w = mk("div", "fo-gp"), o = mk("p", "fo-go"), bs = q.pr.map(([t, f, r]) => bot(t, (e) => { const M = clona(EJ[guia.k].M); f(M); guardaPaso(); D.M = M; sel = {}; recalcula(); o.textContent = r; e.currentTarget.after(o); bs.forEach((x) => x.setAttribute("aria-pressed", String(x === e.currentTarget))); vu.hidden = false; })), vu = bot("Volver al ejemplo original", () => { guardaPaso(); D.M = clona(EJ[guia.k].M); recalcula(); o.textContent = ""; bs.forEach((x) => x.setAttribute("aria-pressed", "false")); vu.hidden = true; }, "fo-gx"); vu.hidden = true; w.append(...bs); gt.append(w, o, vu);
+        const c = mk("div", "fo-bs"); c.append(bot("Subir una foto mía", () => inp.click(), ""), bot("Seguir cambiando este ejemplo", () => sale("esfuerzos"))); gt.append(mk("p", null, "También puedes cambiar cualquier otra cosa, o empezar con tu propia foto."), c);
+      }
+      dibuja();
+    }
+    function empieza(k) { guia = { k, i: 0, r: null }; cont.classList.add("guia"); av.replaceChildren(); sal.replaceChildren(); con.replaceChildren(gc); paso(0); }
+
     // ----- fotos y archivos -----
     const mal = (t) => { err.textContent = t; if (t) err.scrollIntoView({ block: "nearest" }); };
     function abreFoto(foto, M, t, cred, nota) {
+      guia = null; cont.classList.remove("guia"); reabre.hidden = !foto.ej;
       D = { foto, M: M || vacio(), R: null }; atras = []; alante = []; sel = {}; ini = null; zoom = 1; cen = null; velo = null; mal(""); cont.hidden = false; sec.classList.add("on"); cre.replaceChildren(); if (nota) cre.append(document.createTextNode(nota + " ")); if (cred) { const a = mk("a", null, cred[0]); a.href = cred[1]; const li2 = mk("a", null, "CC BY 2.0"); li2.href = "https://creativecommons.org/licenses/by/2.0/deed.es"; for (const x of [a, li2]) { x.target = "_blank"; x.rel = "noopener"; } cre.append("Foto: ", a, ", ", li2, "."); }
       D.R = calcula(D.M); bA.disabled = bB.disabled = true; ve(t); cont.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth" });
     }
     const pon = (l) => { [...vb.children].forEach((b, i) => { const k = "NTM"[i]; ver[k] = l.includes(k); b.setAttribute("aria-pressed", String(ver[k])); }); };
-    const ejemplo = (k) => { const e = EJ[k]; pon(e.ver); abreFoto({ src: e.src, w: e.w, h: e.h, ej: k }, clona(e.M), "esfuerzos", e.de, e.nota); };
+    const ejemplo = (k) => { const e = EJ[k]; pon(e.ver); abreFoto({ src: e.src, w: e.w, h: e.h, ej: k }, clona(e.M), "esfuerzos", e.de, e.nota); empieza(k); };
     function deArchivo(f) {
       if (!f) return; if (/\.json$/i.test(f.name) || f.type === "application/json") return deJson(f); mal(""); const u = URL.createObjectURL(f), i = new Image();
       i.onload = () => { const s = Math.min(1, 1800 / Math.max(i.naturalWidth, i.naturalHeight)), w = Math.round(i.naturalWidth * s), h = Math.round(i.naturalHeight * s); URL.revokeObjectURL(u); if (!w || !h) return mal("Esta imagen no se puede leer."); const c = mk("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(i, 0, 0, w, h); abreFoto({ src: c.toDataURL("image/jpeg", 0.86), w, h }, null, "barras"); };

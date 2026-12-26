@@ -162,9 +162,9 @@ function drawSchemes(model, r2) {
   txt($("mism"), out.length ? "Revisar: " + out.join("; ") + "." : "");
 }
 
-function drawAll() { if (!last) return; ["s-mod", "s-ax", "s-v", "s-m", "s-def"].forEach((id) => drawOne($(id), id)); }
+function drawAll() { if (!last) return; ["s-mod", "s-def"].forEach((id) => drawOne($(id), id)); }
 const ro = new ResizeObserver(() => drawAll());
-["s-mod", "s-ax", "s-v", "s-m", "s-def"].forEach((id) => ro.observe($(id)));
+["s-mod", "s-def"].forEach((id) => ro.observe($(id)));
 
 function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888"; }
 function S(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; }

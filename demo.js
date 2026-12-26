@@ -717,6 +717,7 @@ window.DEMO={
    },
    {
     "elemento": "tablero",
+    "nota_critica": "El flector lo producen las cargas del tablero, no los cables, que lo sujetan. Aquí es mayor porque los 18 m hasta el primer tirante no tienen apoyo intermedio.",
     "titulo": "Tablero",
     "como_trabaja": "Trabaja de dos formas a la vez. Es una viga apoyada en los tirantes cada 9 m, así que tiene flector y cortante. Y además está comprimido: cada tirante, al ir inclinado, lo empuja hacia el pilono, y esas compresiones se van sumando. Por eso el axil crece a escalones y es máximo junto al pilono.",
     "seccion": {

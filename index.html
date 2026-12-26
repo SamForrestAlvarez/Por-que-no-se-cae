@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=2a9420c3">
+<link rel="stylesheet" href="web.css?v=cd097b15">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -137,18 +137,23 @@
     <div class="sim" id="nave-sim"></div>
     <h3 id="nave-piezas">Qué hace cada pieza</h3>
     <div class="piezas">
-    <figure><svg data-th="cim-b15" viewBox="0 0 410 304" role="img" aria-label="Nave básica con flechas que señalan el pórtico, el pilar, el dintel, el alero, la esquina rígida, las correas, las cruces en la cubierta, las cruces laterales y el tirante"></svg></figure>
-    <dl class="facts">
-      <dt>Pórtico</dt><dd>El conjunto de dos pilares y dos dinteles. Es la estructura principal, que se repite cada pocos metros. Trabaja sobre todo a <a href="#flector">flector</a>.</dd>
-      <dt>Pilar</dt><dd>La barra vertical. Transmite la carga del tejado a la <a href="#cimentaciones">cimentación</a>.</dd>
-      <dt>Dintel</dt><dd>La viga inclinada del tejado. Va del pilar a la cumbrera, el punto más alto.</dd>
-      <dt>Alero</dt><dd>El borde inferior del tejado, donde el dintel se une al pilar.</dd>
-      <dt>Esquina rígida</dt><dd>Pilar y dintel soldados o atornillados para que no giren entre sí. Como la escuadra de una balda: si la unión pierde rigidez, la balda gira.</dd>
-      <dt>Correas</dt><dd>Las barras largas del tejado. Sostienen la chapa y, además, unen cada pórtico con el siguiente.</dd>
-      <dt>Cruces en la cubierta</dt><dd>Forman una <a href="#celosias">celosía</a> horizontal en el tejado, la viga contraviento. Recoge el viento de la fachada y lo transmite a los lados.</dd>
-      <dt>Cruces laterales</dt><dd>Reciben ese viento en el alero y lo bajan a la <a href="#cimentaciones">cimentación</a>.</dd>
-      <dt>Tirante</dt><dd>Une los dos aleros para que la nieve no los separe. Como la cadena que impide que se abra una escalera de tijera.</dd>
-    </dl>
+      <div><p class="pzt">Un pórtico, visto de frente</p>
+      <figure><svg data-th="cim-b15" viewBox="0 0 450 270" role="img" aria-label="Un pórtico visto de frente, con el nombre del pilar, el dintel, la esquina rígida, el alero y el tirante"></svg></figure>
+      <dl class="facts">
+        <dt data-p="pilar">Pilar</dt><dd data-p="pilar">La barra vertical. Transmite la carga del tejado a la <a href="#cimentaciones">cimentación</a>.</dd>
+        <dt data-p="dintel">Dintel</dt><dd data-p="dintel">La viga inclinada del tejado. Va del pilar a la cumbrera, el punto más alto.</dd>
+        <dt data-p="esquina">Esquina rígida</dt><dd data-p="esquina">Pilar y dintel soldados o atornillados para que no giren entre sí. Como la escuadra de una balda: si la unión pierde rigidez, la balda gira.</dd>
+        <dt data-p="alero">Alero</dt><dd data-p="alero">El borde inferior del tejado, donde el dintel se une al pilar.</dd>
+        <dt data-p="tirante">Tirante</dt><dd data-p="tirante">Une los dos aleros para que la nieve no los separe. Como la cadena que impide que se abra una escalera de tijera.</dd>
+      </dl></div>
+      <div><p class="pzt">Lo que une los pórticos</p>
+      <figure><svg data-th="cim-b17" viewBox="0 0 450 306" role="img" aria-label="La nave en perspectiva, con el nombre del pórtico, las correas, las cruces en la cubierta y las cruces laterales"></svg></figure>
+      <dl class="facts">
+        <dt data-p="portico">Pórtico</dt><dd data-p="portico">El conjunto de dos pilares y dos dinteles. Es la estructura principal, que se repite cada pocos metros. Trabaja sobre todo a <a href="#flector">flector</a>.</dd>
+        <dt data-p="correas">Correas</dt><dd data-p="correas">Las barras largas del tejado. Sostienen la chapa y, además, unen cada pórtico con el siguiente.</dd>
+        <dt data-p="cubierta">Cruces en la cubierta</dt><dd data-p="cubierta">Forman una <a href="#celosias">celosía</a> horizontal en el tejado, la viga contraviento. Recoge el viento de la fachada y lo transmite a los lados.</dd>
+        <dt data-p="lateral">Cruces laterales</dt><dd data-p="lateral">Reciben ese viento en el alero y lo bajan a la <a href="#cimentaciones">cimentación</a>.</dd>
+      </dl></div>
     </div>
     <h3 id="nave-datos">Con qué datos se ha calculado</h3>
     <dl class="facts">
@@ -185,7 +190,7 @@
       <dt>El equilibrio</dt><dd>El lastre se elige para que los dos valores se parezcan. Así el mástil recibe unos 420 kN·m como mucho, en vez de los casi 1700 que tendría sin lastre ni contrapluma. Todo esto, sin viento.</dd>
       <dt>Por qué la carga admisible baja con la distancia</dt><dd>El momento es fuerza por distancia. Esta grúa sube 5 t hasta 15,8 m del mástil, pero solo 1,3 t a 50 m.</dd>
     </dl>
-</div></section><section id="gr-tipos"><div class="wrap th"><h2>Otros tipos de grúa</h2><p>Torre, móvil y pórtico, y cómo se asegura la estabilidad en cada una.</p>
+</div></section><section id="gr-tipos"><div class="wrap th"><h2>Tipos de grúa</h2><p>Torre, móvil y pórtico, y cómo se asegura la estabilidad en cada una.</p>
     <div class="figs">
       <figure style="--w:170"><svg data-th="cim-g6" viewBox="0 0 170 164" role="img" aria-label="Grúa torre"></svg><figcaption><b>Torre.</b> Lastre arriba y zapata abajo. Está fija mientras dura la obra.</figcaption></figure>
       <figure style="--w:170"><svg data-th="cim-g7" viewBox="0 0 170 164" role="img" aria-label="Grúa móvil"></svg><figcaption><b>Móvil.</b> Extiende los estabilizadores para aumentar su base de apoyo. Debajo se colocan placas que reparten la presión.</figcaption></figure>
@@ -977,8 +982,8 @@
 <script src="nave.js?v=f0c83bad"></script>
 <script src="materiales.js?v=1e68fb5e"></script>
 <script src="visor.js?v=c4d6c1f2"></script>
-<script src="cimientos.js?v=7e0ee98d"></script>
+<script src="cimientos.js?v=bb2c3b7b"></script>
 <script src="theory.js?v=4760a62d"></script>
-<script src="web.js?v=a10637bd"></script>
+<script src="web.js?v=7f150764"></script>
 </body>
 </html>

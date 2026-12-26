@@ -249,3 +249,7 @@ h1[tabindex]{outline:0}@media(min-width:1100px){.tw .sim{grid-template-columns:m
 @media(min-width:620px){.zfila.dos{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
 .zp{animation:zap .35s ease-out}@keyframes zap{from{opacity:0}}@media(prefers-reduced-motion:reduce){.zp{animation:none}}
 .zt{padding:6px 0 12px}.zt .zt1{font-weight:700;margin:0 0 6px}.zt table{width:100%;border-collapse:collapse;font-size:15px}.zt th,.zt td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}.zt th:first-child{text-align:left}.zt tbody th{font-weight:400}.zt .suma>*{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}@media(max-width:480px){.zt table{font-size:13.5px}.zt th,.zt td{padding:6px 4px}}
+
+/* Piezas de la nave: dos dibujos con su lista; al señalar un nombre se resalta la pieza */
+.piezas.piezas{gap:28px 40px}.piezas.piezas figure{max-width:520px;margin:0 0 12px;order:0}.piezas .pzt{font-weight:700;margin:0 0 10px}@media(min-width:900px){.piezas.piezas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.piezas svg g[data-p]{transition:opacity .15s}.piezas svg[data-on] g[data-p]{opacity:.16}.piezas [data-p]{cursor:default}.piezas dt[data-on]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}

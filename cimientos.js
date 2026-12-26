@@ -257,20 +257,25 @@ window.CIM = (function () {
     d.path(`M${x0} ${yb + 3}l-7 11h14Z`, C.ink, 1.4); d.path(`M${x0 + 6 * k} ${yb + 3}l-7 11h14Z`, C.ink, 1.4); ln(x0 + 6 * k - 9, yb + 18, x0 + 6 * k + 9, yb + 18, C.ink, 1.2);
   };
   T.b4 = cel("pratt"); T.b5 = cel("howe"); T.b6 = cel("warren");
-  T.b15 = (d) => { // nave básica con cada pieza señalada
-    const { C, ln, txt, arrow, path } = d, n = 3, P = (x, y, z) => [170 + x * 70 - y * 100, 270 - x * 18 - y * 22 - z * 84], L = (a, b, c, w, e) => ln(...P(...a), ...P(...b), c, w, e), roof = (x, y) => [x, y, 1 + 0.5 * (1 - Math.abs(y * 2 - 1))], X = (a, b, c, e, w) => { L(a, b, C.red, w); L(c, e, C.red, w); };
-    path("M" + [P(-0.25, -0.12, 0), P(n + 0.25, -0.12, 0), P(n + 0.25, 1.12, 0), P(-0.25, 1.12, 0)].map((q) => q.join(" ")).join("L") + "Z", "none", 0, C.soil);
-    X([0, 1, 0], [1, 1, 1], [1, 1, 0], [0, 1, 1], 1.1); X(roof(0, 1), roof(1, 0.5), roof(1, 1), roof(0, 0.5), 1.3); // lado del fondo
-    for (let i = n; i >= 0; i--) { const w = i ? 3 : 5; L([i, 1, 0], [i, 1, 1], C.steel, i ? 2 : w); L(roof(i, 1), roof(i, 0.5), C.steel, w); }
-    for (const y of [1, 0.75, 0.5, 0.25, 0]) L(roof(0, y), roof(n, y), C.mut, 1.5);
-    X(roof(0, 0), roof(1, 0.5), roof(1, 0), roof(0, 0.5), 2.2);
-    for (let i = n; i >= 0; i--) { const w = i ? 3.4 : 5; L(roof(i, 0.5), roof(i, 0), C.steel, w); L([i, 0, 0], [i, 0, 1], C.steel, w); }
-    X([0, 0, 0], [1, 0, 1], [1, 0, 0], [0, 0, 1], 2.4); L([0, 0, 1], [0, 1, 1], C.red, 3);
-    for (const [y, u] of [[0, 0.13], [1, 0.87]]) path("M" + [P(0, y, 0.76), P(0, y, 1), P(...roof(0, u))].map((q) => q.join(" ")).join("L") + "Z", C.ink, 1, C.steel); // cartelas de las esquinas
-    const rot = (x, y, t, q, ls = [t]) => { ls.forEach((l, i) => txt(x, y + i * 16, l, { w: 700, size: 13.5 })); arrow(...q, C.ink, 1.7); };
-    rot(122, 28, "Cruces en la cubierta", [142, 36, 178, 145]); rot(246, 28, "Correas", [247, 36, 250, 131]); rot(340, 42, "Pórtico", [338, 49, 332, 73]);
-    rot(62, 78, "Dintel", [67, 85, 92, 143]); rot(31, 124, "", [36, 146, 63, 161], ["Esquina", "rígida"]); rot(28, 222, "Pilar", [46, 217, 66, 217]);
-    rot(104, 292, "Tirante", [106, 278, 119, 181]); rot(270, 292, "Cruces laterales", [250, 279, 211, 225]); rot(352, 262, "Alero", [351, 248, 345, 143]);
+  // Piezas de la nave: cada una en su grupo (data-p), para resaltarla desde la lista
+  const PZ = { correas: "light-dark(#8f6a00,#e8c24e)", cubierta: "light-dark(#0b776c,#54d2c2)", lateral: "light-dark(#84399b,#dca3f2)" };
+  const pieza = (d, p) => { const g = d.el("g", { "data-p": p }, d.g()), l = (a, b, c, w, e) => d.el("path", { d: `M${a.join(" ")}L${b.join(" ")}`, stroke: c, "stroke-width": w, "stroke-linecap": "round", fill: "none", ...e }, g), t = (x, y, s, c, a) => { const e = d.el("text", { x, y, "font-size": 14.5, "font-weight": 700, "text-anchor": a || "middle", "font-family": "Overpass,system-ui,sans-serif", fill: c, stroke: d.C.fig || "var(--fig)", "stroke-width": 4, "paint-order": "stroke" }, g); e.textContent = s; return e; }; return { g, l, t, forma: (D, e) => d.el("path", { d: D, ...e }, g) }; };
+  T.b15 = (d) => { // un pórtico visto de frente
+    const { C } = d, xi = 116, xd = 334, xc = 225, ys = 236, ya = 122, yc = 66, su = pieza(d, "suelo"); su.forma(`M20 ${ys}H430V${ys + 22}H20Z`, { fill: C.soil }); su.l([20, ys], [430, ys], C.ink, 1.4);
+    const ti = pieza(d, "tirante"); ti.l([xi, ya], [xd, ya], C.mut, 3.4); ti.t(xc, ya + 21, "Tirante", C.ink);
+    const pi = pieza(d, "pilar"); for (const x of [xi, xd]) pi.l([x, ya], [x, ys - 5], C.steel, 10, { "stroke-linecap": "butt" }); for (const x of [xi, xd]) pi.forma(`M${x - 13} ${ys - 6}h26v6h-26Z`, { fill: C.ink }); pi.t(xi + 14, 190, "Pilar", C.ink, "start");
+    const di = pieza(d, "dintel"); di.forma(`M${xi} ${ya}L${xc} ${yc}L${xd} ${ya}`, { stroke: C.steel, "stroke-width": 10, fill: "none", "stroke-linejoin": "round" }); di.t(156, 76, "Dintel", C.ink, "end");
+    const es = pieza(d, "esquina"); for (const [x, m] of [[xi, 1], [xd, -1]]) es.forma(`M${x} ${ya + 40}V${ya}L${x + m * 46} ${ya - 23.6}Z`, { fill: C.ink, stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }); es.t(xi - 16, ya + 30, "Esquina", C.ink, "end"); es.t(xi - 16, ya + 47, "rígida", C.ink, "end");
+    const al = pieza(d, "alero"); al.forma(`M${xi - 24} ${ya + 2}L${xc} ${yc - 10}L${xd + 24} ${ya + 2}`, { stroke: C.mut, "stroke-width": 2.6, fill: "none", "stroke-linejoin": "round" }); for (const x of [xi - 24, xd + 24]) al.forma(`M${x - 5} ${ya + 2}a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z`, { fill: "#e0a100", stroke: C.ink, "stroke-width": 1.4 }); al.t(xd + 35, ya + 7, "Alero", C.ink, "start");
+    const cu = pieza(d, "suelo"); cu.t(xc, yc - 22, "cumbrera", C.mut);
+  };
+  T.b17 = (d) => { // la nave: lo que une unos pórticos con otros
+    const { C } = d, n = 3, P = (x, y, z) => [150 + x * 78 - y * 92, 268 - x * 20 - y * 24 - z * 88], roof = (x, y) => P(x, y, 1 + 0.5 * (1 - Math.abs(y * 2 - 1))), su = pieza(d, "suelo"); su.forma("M" + [P(-0.2, -0.12, 0), P(n + 0.2, -0.12, 0), P(n + 0.2, 1.12, 0), P(-0.2, 1.12, 0)].map((q) => q.join(" ")).join("L") + "Z", { fill: C.soil });
+    const po = pieza(d, "portico"), marco = (g, i, c, w) => { for (const y of [1, 0]) g.l(P(i, y, 0), P(i, y, 1), c, w); g.forma("M" + [roof(i, 1), roof(i, 0.5), roof(i, 0)].map((q) => q.join(" ")).join("L"), { stroke: c, "stroke-width": w, fill: "none", "stroke-linejoin": "round" }); };
+    for (let i = n; i >= 1; i--) marco(po, i, C.steel, 3.4); const co = pieza(d, "correas"); for (const y of [1, 0.75, 0.5, 0.25, 0]) co.l(roof(0, y), roof(n, y), PZ.correas, 2.2);
+    const cb = pieza(d, "cubierta"); cb.l(roof(0, 0), roof(1, 0.5), PZ.cubierta, 3); cb.l(roof(1, 0), roof(0, 0.5), PZ.cubierta, 3); const la = pieza(d, "lateral"); la.l(P(0, 0, 0), P(1, 0, 1), PZ.lateral, 3); la.l(P(1, 0, 0), P(0, 0, 1), PZ.lateral, 3); const p2 = pieza(d, "portico"); marco(p2, 0, C.steel, 6.5);
+    const ce = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], guia = (g, a, b, c) => { g.l(a, b, c, 1.6); g.forma(`M${b[0] - 3.4} ${b[1]}a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z`, { fill: c }); }, x1 = ce(roof(0, 0), roof(1, 0.5)), x2 = ce(P(0, 0, 0), P(1, 0, 1)), x3 = roof(2.5, 0.25);
+    guia(cb, [x1[0] - 14, 46], x1, PZ.cubierta); cb.t(x1[0] - 14, 38, "Cruces en la cubierta", PZ.cubierta); guia(co, [x3[0] + 6, 36], x3, PZ.correas); co.t(x3[0] + 6, 28, "Correas", PZ.correas); guia(la, [x2[0] + 34, 280], x2, PZ.lateral); la.t(x2[0] + 48, 297, "Cruces laterales", PZ.lateral); p2.t(P(0, 0.5, 0)[0] - 2, P(0, 0.5, 0)[1] - 38, "Pórtico", C.ink);
   };
   T.b7 = (d) => { // nave en perspectiva
     const { C, ln, txt, arrow, path } = d, n = 5, P = (x, y, z) => [70 + x * 66 + y * 92, 236 - x * 9 - y * 30 - z * 78], L = (a, b, c, w, e) => ln(...P(...a), ...P(...b), c, w, e);

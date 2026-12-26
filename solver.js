@@ -153,7 +153,7 @@
       const kl = mulv(e.k, ul);
       const f = kl.map((v, n) => v - e.feq[n]);
       // o = +1 si la barra ya va de izquierda a derecha (o de abajo arriba); -1 si va al revés.
-      const o = e.c < -1e-9 || (Math.abs(e.c) <= 1e-9 && e.s < 0) ? -1 : 1;
+      const cv = Number(model.vertical) || 1e-9, o = e.c < -cv || (Math.abs(e.c) <= cv && e.s < 0) ? -1 : 1; // model.vertical: por debajo de ese coseno, una barra casi vertical cuenta como vertical
       const pts = [];
       for (let p = 0; p <= 20; p++) {
         const xx = (e.L * p) / 20;

@@ -63,7 +63,7 @@
   const hero = Puente(hs, { x: 20, alto: (W, k) => (W < 820 ? k * 64 : Math.max(k * 66, Math.min(innerHeight - 190, k * 72))), info: (d) => { by("h-t").textContent = n0(d.baja, 1) + " mm"; by("h-n").textContent = n0(d.max.N) + " kN"; by("h-c").textContent = "de más en la pareja de cables n.º " + d.max.i; by("h-r").textContent = d.ret > 0 ? n0(d.ret) + " kN" : "0 kN"; if (document.activeElement !== rng) rng.value = d.x; rng.setAttribute("aria-valuetext", "Camión a " + n0(d.x) + " metros de la torre"); } });
   const toca = () => { tocado = true; }; rng.oninput = () => { toca(); hero.pone(Number(rng.value)); };
   let arr = false; hs.addEventListener("pointerdown", (e) => { arr = true; toca(); hs.setPointerCapture(e.pointerId); hero.pone(hero.xDe(e.clientX - hs.getBoundingClientRect().left)); }); hs.addEventListener("pointermove", (e) => { if (arr) hero.pone(hero.xDe(e.clientX - hs.getBoundingClientRect().left)); }); for (const t of ["pointerup", "pointercancel"]) hs.addEventListener(t, () => { arr = false; });
-  if (quieto) hero.pone(58); else { const t0 = performance.now(), va = (t) => { if (tocado) return; const p = Math.min(1, (t - t0 - 400) / 3800); if (p > 0) hero.pone(8 + 52 * (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2)); if (p < 1) requestAnimationFrame(va); }; requestAnimationFrame(va); setTimeout(() => { if (!tocado) hero.pone(60); }, 4600); }
+  if (quieto) hero.pone(58); else { let t0 = 0; const va = (t) => { if (tocado) return; const p = Math.min(1, (t - t0 - 400) / 3800); if (p > 0) hero.pone(8 + 52 * (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2)); if (p < 1) requestAnimationFrame(va); }; const io = new IntersectionObserver((l) => { if (!l.some((x) => x.isIntersecting)) return; io.disconnect(); t0 = performance.now(); requestAnimationFrame(va); setTimeout(() => { if (!tocado) hero.pone(60); }, 4600); }, { threshold: 0.3 }); io.observe(hs); }
 
   // barra de espuma: tracción y compresión
   const es = by("espuma"), er = by("e-x"); function espuma() {
@@ -129,7 +129,7 @@
   menu.onclick = () => { const a = nav.classList.toggle("on"); menu.setAttribute("aria-expanded", a); if (!a) abreTeo(false); };
   bteo.onclick = () => abreTeo(mteo.hidden);
   addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!mteo.hidden) { abreTeo(false); bteo.focus(); } else if (nav.classList.contains("on")) { cierra(); menu.focus(); } });
-  addEventListener("pointerdown", (e) => { if (!mteo.hidden && !nav.contains(e.target) && innerWidth > 820) abreTeo(false); });
+  addEventListener("pointerdown", (e) => { if (!mteo.hidden && !nav.contains(e.target) && innerWidth > 1060) abreTeo(false); });
   // índice lateral de la teoría: es uno solo y se mueve a la página que se abre
   const ancho = matchMedia("(min-width:1100px)"), ajusta = () => { lat.open = ancho.matches; }; ancho.addEventListener("change", ajusta); ajusta();
   function indice(p) {
@@ -156,7 +156,7 @@
   addEventListener("hashchange", () => { const h = location.hash.slice(1); ve(h, true, porEnlace ? null : alto[h]); });
   // índice de cada página: marca la sección que se está leyendo
   function marca() { const t = document.querySelector(".pag:not([hidden]) :is(.toc,.sub)"); if (!t) return; let on = null; for (const a of t.querySelectorAll("a")) { const e = by(a.hash.slice(1)); if (e && e.offsetParent && e.getBoundingClientRect().top < 190) on = a; } t.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a === on)); if (on && on !== t._on && t.matches(".toc")) { const w = on.parentElement; w.scrollTo({ left: on.offsetLeft - w.clientWidth / 2 + on.clientWidth / 2, behavior: quieto ? "auto" : "smooth" }); } t._on = on; } addEventListener("scroll", marca, { passive: true });
-  Materiales.crea(by("mats")); Cimiento.build(); Pilotes.crea(); Cimiento.abrir({ carga: "pila", V: 5300, e: 0 }); Grua.build(); Celosia.build(); Nave.build(); Nave.pernos(); by("g-zap").onclick = () => { Pilotes.elige("zapata"); Cimiento.abrir(Grua.zapata()); }; addEventListener("click", (e) => { if (e.target.closest("#r-cim .btn")) Pilotes.elige("zapata"); const t = e.target.closest(".toc a"), c = t && by(t.hash.slice(1)), z = c && c.closest("[data-tipo]"); if (z) { Pilotes.elige(z.dataset.tipo, true); if (location.hash === t.hash) z.scrollIntoView(); } }, true);
+  Foto.crea(); Materiales.crea(by("mats")); Cimiento.build(); Pilotes.crea(); Cimiento.abrir({ carga: "pila", V: 5300, e: 0 }); Grua.build(); Celosia.build(); Nave.build(); Nave.pernos(); by("g-zap").onclick = () => { Pilotes.elige("zapata"); Cimiento.abrir(Grua.zapata()); }; addEventListener("click", (e) => { if (e.target.closest("#r-cim .btn")) Pilotes.elige("zapata"); const t = e.target.closest(".toc a"), c = t && by(t.hash.slice(1)), z = c && c.closest("[data-tipo]"); if (z) { Pilotes.elige(z.dataset.tipo, true); if (location.hash === t.hash) z.scrollIntoView(); } }, true);
   matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => { document.documentElement.setAttribute("data-theme", ""); document.documentElement.removeAttribute("data-theme"); });
   window.Web = { ve, camion, hero }; ve(location.hash.slice(1));
 })();

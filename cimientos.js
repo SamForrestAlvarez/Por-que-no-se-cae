@@ -233,7 +233,7 @@ window.CIM = (function () {
       x += b + 62;
     }
   };
-  T.b13 = (d) => { // la misma pared, tumbada: una tabla sobre dos apoyos
+  T.b13 = (d) => { // la misma pared, de plano: una tabla sobre dos apoyos
     const { C, ln, txt, arrow } = d; for (let i = 0; i < 6; i++) arrow(38 + i * 32.8, 44, 38 + i * 32.8, 80, i < 3 ? C.mut : C.red, 2); txt(120, 30, "carga repartida, 100 %", { size: 12.5 });
     d.path("M24 84H120V95H24Z", C.mut, 1.6, C.soft); d.path("M120 84H216V95H120Z", C.red, 1.6, C.redt); for (const x of [30, 210]) d.path(`M${x} 96L${x - 10} 114H${x + 10}Z`, C.ink, 1.5, C.conc);
     txt(34, 136, "50 %", { w: 700, size: 14 }); txt(206, 136, "50 %", { w: 700, size: 14, c: C.red }); txt(34, 154, "suelo", { size: 12.5 }); txt(206, 154, "viga", { size: 12.5 });
@@ -268,8 +268,9 @@ window.CIM = (function () {
     X([0, 0, 0], [1, 0, 1], [1, 0, 0], [0, 0, 1], 2.4); L([0, 0, 1], [0, 1, 1], C.red, 3);
     for (const [y, u] of [[0, 0.13], [1, 0.87]]) path("M" + [P(0, y, 0.76), P(0, y, 1), P(...roof(0, u))].map((q) => q.join(" ")).join("L") + "Z", C.ink, 1, C.steel); // cartelas de las esquinas
     const rot = (x, y, t, q, ls = [t]) => { ls.forEach((l, i) => txt(x, y + i * 16, l, { w: 700, size: 13.5 })); arrow(...q, C.ink, 1.7); };
-    rot(130, 28, "Cruces en la cubierta", [150, 36, 178, 145]); rot(330, 28, "Correas", [330, 36, 321, 108]);
-    rot(31, 124, "", [36, 146, 63, 161], ["Esquina", "rígida"]); rot(28, 222, "Pórtico", [54, 217, 66, 217]); rot(107, 226, "Tirante", [107, 211, 107, 179]); rot(300, 292, "Cruces laterales", [262, 279, 211, 225]);
+    rot(122, 28, "Cruces en la cubierta", [142, 36, 178, 145]); rot(246, 28, "Correas", [247, 36, 250, 131]); rot(340, 42, "Pórtico", [338, 49, 332, 73]);
+    rot(62, 78, "Dintel", [67, 85, 92, 143]); rot(31, 124, "", [36, 146, 63, 161], ["Esquina", "rígida"]); rot(28, 222, "Pilar", [46, 217, 66, 217]);
+    rot(104, 292, "Tirante", [106, 278, 119, 181]); rot(270, 292, "Cruces laterales", [250, 279, 211, 225]); rot(352, 262, "Alero", [351, 248, 345, 143]);
   };
   T.b7 = (d) => { // nave en perspectiva
     const { C, ln, txt, arrow, path } = d, n = 5, P = (x, y, z) => [70 + x * 66 + y * 92, 236 - x * 9 - y * 30 - z * 78], L = (a, b, c, w, e) => ln(...P(...a), ...P(...b), c, w, e);

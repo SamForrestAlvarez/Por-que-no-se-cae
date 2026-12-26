@@ -66,6 +66,9 @@
       const otra = [...fuera].find((id) => { if (vuelto.has(id)) return false; const b = M.barras.find((x) => x.id === id), i = res.idx.get(b.de), j = res.idx.get(b.a); if (i == null || j == null) return false; const p = res.nodes[i], q = res.nodes[j]; return (q.x - p.x) * (res.u[3 * j] - res.u[3 * i]) + (q.y - p.y) * (res.u[3 * j + 1] - res.u[3 * i + 1]) > 1e-9; });
       if (otra) { fuera.delete(otra); vuelto.add(otra); continue; }
       for (const e of res.els) { const b = M.barras.find((x) => x.id === e.id), s = seccion(b); e.b = b; e.sig = e.pts.reduce((m, p) => { const w = b.tipo === "cable" ? 0 : (Math.abs(p.M) * s.c) / s.I, v = p.N / s.A, t = v >= 0 ? v + w : v - w; return Math.abs(t) > Math.abs(m) ? t : m; }, 0) / 1000; }
+      // el signo del flector en una barra casi vertical depende del lado desde el que se mire: siempre desde el interior de la estructura, y así coincide en las dos esquinas de un pórtico
+      const cx = res.nodes.reduce((a, n) => a + n.x, 0) / res.nodes.length, an = Math.max(...res.nodes.map((n) => Math.abs(n.x - cx)));
+      for (const e of res.els) { const x = (nudo(M, e.b.de).x + nudo(M, e.b.a).x) / 2 / escala(M); e.om = e.o; if (Math.abs(e.c) <= 0.3 && x - cx > 0.05 * an) { e.om = -e.o; for (const p of e.pts) p.M = -p.M; e.Mmax = -e.Mmax; } }
       let Fx = 0, Fy = 0; for (const c of mod.cargas) { if (c.nudo) { Fx += c.Fx_kN; Fy += c.Fy_kN; } else { const e = res.els.find((x) => x.id === c.barras[0]); Fx += (c.qx_kN_m || 0) * e.L; Fy += (c.q_kN_m || 0) * e.L; } }
       return { estado: "ok", res, fuera, Fx, Fy, reac: M.apoyos.filter((a) => res.idx.has(a.nudo)).map((a) => { const i = 3 * res.idx.get(a.nudo); return { ...a, Rx: res.R[i], Ry: res.R[i + 1], Mz: res.R[i + 2] }; }) };
     }
@@ -86,15 +89,26 @@
     if (foco.barra) for (const { b, p, q } of Bs) if (b.id === foco.barra) ln(...p, ...q, "var(--amar)", 17, { opacity: 0.9 });
     if (foco.nudo && pos.has(foco.nudo)) { const [x, y] = pos.get(foco.nudo); E("circle", { cx: x, cy: y, r: 16, fill: "var(--amar)", opacity: 0.9 }, svg); }
 
-    // diagramas de flector y cortante, junto a cada barra y con el mismo criterio que en el resto de la web
-    if (dia) for (const q of ["M", "T"]) if (ver[q]) {
-      const m = Math.max(...res.els.map((e) => Math.abs(e[q + "max"]))); if (m < 1e-6) continue; const amp = (q === "M" ? 1 : 0.74) * Math.min(66, 0.13 * Math.min(W, H));
-      for (const e of res.els) {
-        if (e.truss || Math.abs(e[q + "max"]) < 0.02 * m) continue;
-        const [x0, y0] = pos.get(e.b.de), [x1, y1] = pos.get(e.b.a), b = (p) => [x0 + ((x1 - x0) * p.x) / e.L, y0 + ((y1 - y0) * p.x) / e.L], n = [-e.s * e.o, -e.c * e.o], pt = (p) => { const [x, y] = b(p), a = (p[q] * amp) / m; return [x + n[0] * a, y + n[1] * a]; }, giro = (-Math.atan2(e.s, e.c) * 180) / Math.PI;
-        let tr = [], hi = e.pts[0], lo = hi; const f1 = (z) => z.map((t) => t.toFixed(1)).join(" "), cierra = () => { if (tr.length > 1) { const s = tr.reduce((a, p) => a + p[q], 0) > 0, d = tr.map((p) => f1(pt(p))).join("L"); path(`M${f1(b(tr[0]))}L${d}L${f1(b(tr.at(-1)))}Z`, "none", 0, Piezas.trama(g, q, s, giro)); path("M" + d, s ? C.tr : C.co, 1.9); } tr = []; };
-        e.pts.forEach((p, i) => { const a = e.pts[i - 1]; if (a && a[q] * p[q] < 0) { const c = { x: a.x + ((p.x - a.x) * a[q]) / (a[q] - p[q]), [q]: 0 }; tr.push(c); cierra(); tr.push(c); } tr.push(p); if (p[q] > hi[q]) hi = p; if (p[q] < lo[q]) lo = p; }); cierra();
-        for (const u of [hi, lo]) if (Math.abs(u[q]) > 0.12 * m && (u === hi) === u[q] > 0) { const w = pt(u), s = Math.sign(u[q]); rot.push({ k: q, pos: s > 0, t: sg(u[q], FU[q]), x: w[0], y: w[1], n: [n[0] * s, n[1] * s], pr: Math.abs(u[q]) / m }); }
+    // diagramas: la barra es el eje y las ordenadas son perpendiculares a ella, como en la teoría. Con un solo esfuerzo,
+    // relleno liso; con varios a la vez, el axil y el cortante llevan rayas para distinguirlos
+    const simb = []; if (dia) {
+      const act = ["M", "T", "N"].filter((q) => ver[q]), lon = Bs.map(({ p, q }) => dist(p, q)).sort((a, b) => a - b), med = lon[lon.length >> 1] || 100, xs = [...pos.values()], cx = xs.reduce((a, p) => a + p[0], 0) / xs.length, cy = xs.reduce((a, p) => a + p[1], 0) / xs.length, tam = Math.max(...xs.map((p) => dist(p, [cx, cy])));
+      const amp = { M: Math.min(66, 0.13 * Math.min(W, H)), T: Math.min(50, 0.1 * Math.min(W, H)), N: Math.min(Math.max(0.2 * med, 11), 40) };
+      for (const q of act) {
+        const m = Math.max(...res.els.map((e) => Math.abs(e[q + "max"]))); if (m < 1e-6) continue;
+        for (const e of res.els) {
+          if ((e.truss && q !== "N") || Math.abs(e[q + "max"]) < (q === "N" ? 0.004 : 0.02) * m) continue;
+          const [x0, y0] = pos.get(e.b.de), [x1, y1] = pos.get(e.b.a), L = dist([x0, y0], [x1, y1]), b = (p) => [x0 + ((x1 - x0) * p.x) / e.L, y0 + ((y1 - y0) * p.x) / e.L], giro = (-Math.atan2(e.s, e.c) * 180) / Math.PI; const o1 = q === "M" ? e.om : e.o; let n = [-e.s * o1, -e.c * o1];
+          // el lado del axil no tiene significado: en las barras del contorno se dibuja hacia fuera, para que no se tapen
+          if (q === "N") { const d = ((x0 + x1) / 2 - cx) * n[0] + ((y0 + y1) / 2 - cy) * n[1], s = Math.sign(e.Nmax) || 1; if (Math.abs(d) > 0.13 * tam && d * s < 0) n = [-n[0], -n[1]]; }
+          const pt = (p) => { const [x, y] = b(p), a = (p[q] * amp[q]) / m; return [x + n[0] * a, y + n[1] * a]; }, f1 = (z) => z.map((t) => t.toFixed(1)).join(" ");
+          let tr = [], hi = e.pts[0], lo = hi; const cierra = () => { if (tr.length > 1) { const s = tr.reduce((a, p) => a + p[q], 0) > 0, d = tr.map((p) => f1(pt(p))).join("L"), D = `M${f1(b(tr[0]))}L${d}L${f1(b(tr.at(-1)))}Z`; if (act.length > 1 && q !== "M") path(D, "none", 0, "rgb(255 255 255/.45)"); path(D, s ? C.tr : C.co, 1.7, act.length > 1 ? Piezas.trama(g, q, s, giro) : s ? C.trt : C.cot); } tr = []; };
+          e.pts.forEach((p, i) => { const a = e.pts[i - 1]; if (a && a[q] * p[q] < 0) { const c = { x: a.x + ((p.x - a.x) * a[q]) / (a[q] - p[q]), [q]: 0 }; tr.push(c); cierra(); tr.push(c); } tr.push(p); if (p[q] > hi[q]) hi = p; if (p[q] < lo[q]) lo = p; }); cierra();
+          if (q === "N") {
+            const v = e.Nmax, s = Math.sign(v), a = (Math.abs(v) * amp.N) / m, t = 0.5, c = [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t], u = [n[0] * s, n[1] * s]; if (Math.abs(v) > 0.03 * m || foco.barra === e.id) rot.push({ k: "N", solo: true, pos: v > 0, t: sg(v, fF), x: c[0] + u[0] * a, y: c[1] + u[1] * a, n: u, pr: (0.9 * Math.abs(v)) / m });
+            if (L > (nar ? 74 : 92) && Math.abs(v) > 0.06 * m) { const z = Math.min(0.62, Math.max(0.42, (a - 3) / 24)), k2 = a > 13 ? a / 2 : a + 8, w = L > 150 ? 0.27 : 0.5; simb.push({ x: x0 + (x1 - x0) * w + u[0] * k2, y: y0 + (y1 - y0) * w + u[1] * k2, z, giro, pos: v > 0 }); }
+          } else for (const u of [hi, lo]) if (Math.abs(u[q]) > 0.12 * m && (u === hi) === u[q] > 0) { const w = pt(u), s = Math.sign(u[q]); rot.push({ k: q, pos: s > 0, t: sg(u[q], FU[q]), x: w[0], y: w[1], n: [n[0] * s, n[1] * s], pr: Math.abs(u[q]) / m }); }
+        }
       }
     }
     // la estructura que se mueve, en trazos
@@ -103,14 +117,10 @@
       for (const { b } of Bs) if (id.has(b.de) && id.has(b.a)) { ln(...d(b.de), ...d(b.a), "#fff", 6); ln(...d(b.de), ...d(b.a), C.co, 3, { "stroke-dasharray": "9 7" }); }
     }
     // barras
-    const N = new Map(res ? res.els.map((e) => [e.id, e.Nmax]) : []), Nm = Math.max(1e-9, ...[...N.values()].map(Math.abs));
-    for (const { p, q } of Bs) ln(...p, ...q, "#fff", dia && ver.N ? 6 : 7, { opacity: 0.85 });
-    for (const { b, p, q } of [...Bs].sort((a, c) => Math.abs(N.get(a.b.id) || 0) - Math.abs(N.get(c.b.id) || 0))) {
-      const n = N.get(b.id) || 0, r = Math.abs(n) / Nm, cab = b.tipo === "cable";
-      if (R && R.fuera && R.fuera.has(b.id)) ln(...p, ...q, C.mut, 2, { "stroke-dasharray": "3 7" });
-      else if (dia && ver.N && r > 0.01) { ln(...p, ...q, n > 0 ? C.tr : C.co, (nar ? 1.8 : 2.4) + (nar ? 5 : 8) * r); if (r > 0.03) { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, s = Math.abs(dy) > Math.abs(dx) ? (dy > 0 ? 1 : -1) : dx > 0 ? -1 : 1; rot.push({ k: "N", pos: n > 0, t: sg(n, fF), x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2, n: [(-dy / L) * -s, (dx / L) * -s], pr: 0.9 * r }); } }
-      else ln(...p, ...q, C.ink, cab ? 1.8 : 4);
-    }
+    for (const { p, q } of Bs) ln(...p, ...q, "#fff", dia ? 5 : 7, { opacity: 0.85 });
+    for (const { b, p, q } of Bs) if (R && R.fuera && R.fuera.has(b.id)) ln(...p, ...q, C.mut, 2, { "stroke-dasharray": "3 7" }); else ln(...p, ...q, C.ink, b.tipo === "cable" ? 1.8 : dia ? 2.8 : 4);
+    // símbolo del axil, la rebanada con sus dos fuerzas, orientado como la barra
+    for (const q of simb) { const G = E("g", {}, svg); let a = q.giro; if (a > 90) a -= 180; if (a < -90) a += 180; Piezas.symbol(Piezas.lapiz(G, W, C), "N", q.pos, 0, 0, q.z); G.setAttribute("transform", `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${a.toFixed(1)})`); }
     // cargas
     const rad = (a) => (a * Math.PI) / 180, fila = new Map(), op = { opacity: dia ? 0.75 : 1 };
     for (const c of M.cargas) {
@@ -141,7 +151,7 @@
     const sit = [], z = 0.5, sim = !nar && rot.filter((q) => q.k).length <= 9;
     for (const q of rot.sort((a, b) => b.pr - a.pr)) {
       if (q.k === "M" && rot.some((o) => o._p && o.k === "M" && o.t.slice(1) === q.t.slice(1) && dist([o.x, o.y], [q.x, q.y]) < 80)) continue; // en una esquina rígida el valor es el mismo en las dos barras
-      const hw = sim && q.k ? Piezas.HALF[q.k][0] * z : 0, an = q.t.length * (nar ? 6.7 : 7.5) + (hw ? 2 * hw + 6 : 0), al = 20;
+      const hw = sim && q.k && !q.solo ? Piezas.HALF[q.k][0] * z : 0, an = q.t.length * (nar ? 6.7 : 7.5) + (hw ? 2 * hw + 6 : 0), al = 20;
       for (const f of [1, 1.9, -1, 2.8, -1.9]) {
         const e = 6 + Math.abs(q.n[0]) * (an / 2) + Math.abs(q.n[1]) * 10, m = f > 0 ? e * f : -e * -f, x = Math.min(Math.max(q.x + q.n[0] * m, an / 2 + 5), W - an / 2 - 5), y = Math.min(Math.max(q.y + q.n[1] * m, 12), H - 12), c = [x - an / 2 - 2, y - al / 2, x + an / 2 + 2, y + al / 2];
         if (sit.some((s) => c[0] < s[2] && c[2] > s[0] && c[1] < s[3] && c[3] > s[1])) continue; sit.push(c); q._p = true;
@@ -178,11 +188,11 @@
     puente: [
       { t: "La foto", hasta: 0, web: "Se sube una foto hecha lo más de frente posible. Si está muy de lado, unas barras parecen más cortas que otras y el cálculo pierde precisión.", por: "El puente tiene dos celosías iguales, una a cada lado de la vía. Se analiza solo la más cercana, que está en un plano. La foto está tomada un poco de lado, así que las longitudes tienen un pequeño error." },
       { t: "Los nudos", tab: "barras", hasta: 1, web: "En la pestaña <b>Barras</b>, cada toque sobre la foto pone un nudo. Si no queda en su sitio, se arrastra.", por: "Hay un nudo en cada punto donde se juntan varias barras: siete abajo y cinco arriba. Se marca el cruce de los ejes de las barras, no el borde de las chapas." },
-      { t: "Las barras", tab: "barras", hasta: 2, web: "Cada barra se traza tocando sus dos nudos. Después se eligen el material, la sección y el tipo de unión. Con «Usar en todas las barras» y «Articular todas las uniones» se hace de una vez.", por: "Son 21 barras de acero, y la sección está estimada. Las uniones son <b>articuladas</b>, dibujadas con un círculo blanco: las cargas llegan por los nudos y las barras son esbeltas, así que casi no hay flector en los extremos. La celosía mantiene su forma porque está hecha de triángulos. <a href=\"#celosias\">Celosías</a>" },
+      { t: "Las barras", tab: "barras", hasta: 2, web: "Cada barra se traza tocando sus dos nudos. Después se eligen el material, la sección y el tipo de unión. Con «Dar este material y esta sección a todas» y «Articular todas las uniones» se hace de una vez.", por: "Son 21 barras de acero, y la sección está estimada. Las uniones son <b>articuladas</b>, dibujadas con un círculo blanco: las cargas llegan por los nudos y las barras son esbeltas, así que casi no hay flector en los extremos. La celosía mantiene su forma porque está hecha de triángulos. <a href=\"#celosias\">Celosías</a>" },
       { t: "Los apoyos", tab: "apoyos", hasta: 3, web: "En <b>Apoyos</b> se elige el tipo y se toca el nudo que descansa en el pilar.", por: "A la izquierda, un apoyo <b>articulado</b>: sujeta en horizontal y en vertical. A la derecha, uno <b>deslizante</b>: solo sujeta en vertical. Así el puente puede alargarse con el calor sin empujar los pilares. En la foto no se ve cuál es cada uno, de modo que es una suposición." },
       { t: "La medida", tab: "medida", hasta: 4, web: "En <b>Medida</b> se tocan dos puntos y se escribe la distancia real entre ellos. Con una basta: la web deduce todas las demás.", por: "La luz se ha supuesto de <b>48 m</b>, porque no se conoce la real. Con ella, la celosía mide unos 11 m de alto, una altura razonable para que un tren pase por dentro." },
       { t: "Las cargas", tab: "cargas", hasta: 5, web: "En <b>Cargas</b> se elige una carga y se toca el nudo o la barra donde actúa. El peso propio se añade solo.", por: "Se suponen 40 kN por cada metro de vía, entre el tren y el tablero. Los nudos están separados unos 8 m, así que a cada uno le llegan 40 × 8 = <b>320 kN</b>. La carga se pone en los nudos porque ahí se apoyan las vigas que cruzan bajo la vía." },
-      { t: "Los esfuerzos", tab: "esfuerzos", hasta: 5, dia: true, web: "En <b>Esfuerzos</b>, la web calcula la estructura y la dibuja. Cuanto más gruesa es la línea, mayor es el axil.", por: () => "En <b class=\"t-r\">azul</b>, las barras a tracción, que se alargan. En <b class=\"t-b\">rojo</b>, las comprimidas, que se acortan. Solo se muestra el <a href=\"#axil\">axil</a>, porque en una celosía el flector es muy pequeño: aquí se debe solo al peso de cada barra." },
+      { t: "Los esfuerzos", tab: "esfuerzos", hasta: 5, dia: true, web: "En <b>Esfuerzos</b>, la web calcula la estructura y la dibuja. El diagrama se dibuja sobre cada barra: cuanto más se separa de ella, mayor es el axil.", por: () => "En <b class=\"t-r\">azul</b>, las barras a tracción, que se alargan. En <b class=\"t-b\">rojo</b>, las comprimidas, que se acortan. El símbolo de cada barra indica lo mismo con dos flechas. Solo se muestra el <a href=\"#axil\">axil</a>, porque en una celosía el flector es muy pequeño: aquí se debe solo al peso de cada barra." },
       { t: "Cómo se lee: arriba y abajo", tab: "esfuerzos", hasta: 5, dia: true, sel: { barra: "b4" }, por: (v) => "El puente entero trabaja como una viga apoyada en sus extremos. Las cargas la curvan hacia abajo: lo de arriba se comprime y lo de abajo se tracciona. <a href=\"#flector\">Momento flector</a>", mas: (v) => "Abajo, el axil crece hacia el centro, donde el flector del conjunto es mayor. Ahí está la barra más traccionada, resaltada en amarillo: <b class=\"t-r\">" + v("b4", "N") + "</b>." },
       { t: "Cómo se lee: diagonales y montantes", tab: "esfuerzos", hasta: 5, dia: true, sel: { barra: "b14" }, por: (v) => "Las diagonales llevan la carga hacia los apoyos. Las de los extremos son las que más trabajan: la de la derecha llega a <b class=\"t-b\">" + v("b12", "N") + "</b>, porque por ella pasa casi todo lo que recibe ese apoyo.", mas: (v) => "Dos barras verticales casi no tienen axil, como la resaltada (" + v("b14", "N") + "). No sobran: sujetan a media distancia las barras comprimidas de arriba y dificultan que <a href=\"#pandeo\">pandeen</a>." },
       { t: "Ahora, prueba", tab: "esfuerzos", hasta: 5, dia: true, fin: "Pulsa un cambio y mira qué pasa en la foto.", pr: [
@@ -226,27 +236,29 @@
     const bot = (t, f, c = "alt") => { const b = mk("button", c, t); b.type = "button"; b.onclick = f; return b; };
     const tabs = mk("div", "fo-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "Pasos"); const bt = {}; TABS.forEach(([k, n], i) => { const b = bot("", () => ve(k)); b.append(mk("i", null, i + 1), document.createTextNode(n)); bt[k] = b; tabs.append(b); });
     const dice = mk("p", "fo-dice"), vb = Piezas.botones([["N", "Axil"], ["T", "Cortante"], ["M", "Flector"]], ver, () => dibuja()), svg = E("svg", { role: "application", tabindex: "0", "aria-label": "Foto con el esquema de la estructura" }), li = mk("div", "fo-lienzo"), zo = mk("div", "fo-zoom");
-    const zb = (t, n, f) => { const b = bot(t, f); b.setAttribute("aria-label", n); b.title = n; zo.append(b); return b; }; zb("+", "Acercar", () => acerca(1.5)); const zm = zb("−", "Alejar", () => acerca(1 / 1.5)); li.append(svg);
+    const zb = (t, n, f) => { const b = bot(t, f); b.setAttribute("aria-label", n); b.title = n; zo.append(b); return b; }; zb("+", "Acercar", () => acerca(1.5)); const zm = zb("−", "Alejar", () => acerca(1 / 1.5)), hec = mk("p", "fo-hec"); hec.setAttribute("role", "status"); li.append(svg, hec);
     const acc = mk("div", "fo-acc"), bA = bot("Deshacer", () => mueve(atras, alante)), bB = bot("Rehacer", () => mueve(alante, atras)), sv = mk("label", "fo-velo"), rv = mk("input"); rv.type = "range"; rv.min = 0; rv.max = 90; rv.oninput = () => { velo = rv.value / 100; dibuja(); }; sv.append(mk("span", null, "Atenuar la foto"), rv);
     const abre = mk("label", "btn fo-abre", "Abrir esquema"), ia = mk("input"); ia.type = "file"; ia.accept = ".json,application/json"; ia.onchange = () => { if (ia.files[0]) deJson(ia.files[0]); ia.value = ""; }; abre.append(ia);
-    acc.append(zo, bA, bB, bot("Borrar todo", () => cambia(() => { const m = vacio(); m.peso = D.M.peso; D.M = m; sel = {}; ini = null; })), sv, bot("Guardar esquema", guarda), abre);
+    acc.append(zo, bA, bB, bot("Borrar todo", () => cambia(() => { const m = vacio(); m.peso = D.M.peso; D.M = m; sel = {}; ini = null; }, false, "Esquema borrado. Con «Deshacer» se recupera.")), sv, bot("Guardar esquema", guarda), abre);
     const cre = mk("p", "meta fo-cre"), izq = mk("div", "fo-izq"), pan = mk("div", "fo-pan"), av = mk("div", "fo-av"), con = mk("div", "fo-con"), sal = mk("div", "fo-sal"), err = mk("p", "fo-err"); av.setAttribute("aria-live", "polite"); err.setAttribute("role", "alert"); izq.append(dice, vb, li, acc, cre); pan.append(av, con, sal); cont.append(tabs, izq, pan);
     by("foto-err").append(err);
 
     // ----- estado -----
     const nid = (p) => { let i; do { i = p + num++; } while ([...D.M.nudos, ...D.M.barras, ...D.M.cargas].some((x) => x.id === i)); return i; };
     function guardaPaso() { atras.push(JSON.stringify(D.M)); if (atras.length > 80) atras.shift(); alante = []; }
-    function cambia(f, sinPanel) { guardaPaso(); f(); poda(); recalcula(); if (!sinPanel) panel(); }
+    // un cambio es un paso de deshacer, salvo que lo deje todo igual. Lo que no se nota en el dibujo se confirma con `si`; si ya estaba así, con `no`
+    function cambia(f, sinPanel, si, no) { const a = JSON.stringify(D.M); f(); poda(); const otro = JSON.stringify(D.M) !== a; if (otro) { atras.push(a); if (atras.length > 80) atras.shift(); alante = []; } recalcula(); if (!sinPanel) panel(); avisa(otro ? si : no); }
+    let quitaAviso = 0; function avisa(t) { clearTimeout(quitaAviso); hec.textContent = t || ""; if (t) quitaAviso = setTimeout(() => { hec.textContent = ""; }, 5000); }
     function mueve(de, a) { if (!de.length) return; a.push(JSON.stringify(D.M)); D.M = JSON.parse(de.pop()); sel = {}; ini = null; recalcula(); panel(); }
     function poda() { const M = D.M, usa = new Set(M.barras.flatMap((b) => [b.de, b.a])); M.nudos = M.nudos.filter((n) => usa.has(n.id)); M.apoyos = M.apoyos.filter((a) => usa.has(a.nudo)); const bs = new Set(M.barras.map((b) => b.id)); M.cargas = M.cargas.filter((c) => (c.nudo ? usa.has(c.nudo) : bs.has(c.barra))); if ((sel.barra && !bs.has(sel.barra)) || (sel.nudo && !usa.has(sel.nudo)) || (sel.carga && !M.cargas.some((c) => c.id === sel.carga))) sel = {}; }
-    function recalcula() { D.R = calcula(D.M); bA.disabled = !atras.length; bB.disabled = !alante.length; salida(); dibuja(); }
+    function recalcula() { D.R = calcula(D.M); bA.disabled = !atras.length; bB.disabled = !alante.length; for (const b of vb.children) b.disabled = D.R.estado !== "ok"; salida(); dibuja(); }
     const luego = () => { if (!tarea) tarea = requestAnimationFrame(() => { tarea = 0; recalcula(); }); };
-    const opac = () => (velo != null ? velo : tab === "esfuerzos" ? 0.5 : 0.12);
+    const opac = () => (velo != null ? velo : tab === "esfuerzos" ? 0.62 : 0.12);
     function vista() { const W = li.clientWidth || 600, k0 = Math.min(W / D.foto.w, (innerWidth <= 980 ? Math.max(230, innerHeight * 0.46) : Math.max(300, innerHeight * 0.74)) / D.foto.h), H = Math.round(D.foto.h * k0), k = k0 * zoom; if (!cen) cen = [D.foto.w / 2, D.foto.h / 2]; const lim = (c, t, V) => (t * k <= V ? t / 2 : Math.min(Math.max(c, V / 2 / k), t - V / 2 / k)); cen = [lim(cen[0], D.foto.w, W), lim(cen[1], D.foto.h, H)]; v = { W, H, k, ox: W / 2 - cen[0] * k, oy: H / 2 - cen[1] * k }; svg.style.touchAction = zoom > 1 ? "none" : "pan-y"; zm.disabled = zoom <= 1; }
     let ext = {}, guia = null; // guia: {k: ejemplo, i: paso, r: resultado de la prueba}
-    function dibuja() { if (!D || cont.hidden) return; vista(); if (guia) { const q = GUIA[guia.k][guia.i]; if (!q.pr) { const M = clona(D.M); VE.forEach((n, i) => { if (i >= q.hasta) M[n] = n === "medida" ? null : []; }); rv.value = 0; pinta(svg, { M, foto: D.foto, R: q.dia ? D.R : null }, v, { modo: q.tab || "foto", sel: q.sel || {}, ver, velo: q.dia ? 0.5 : q.hasta ? 0.2 : 0 }); return; } } const P = (p) => [v.ox + p[0] * v.k, v.oy + p[1] * v.k]; rv.value = Math.round(opac() * 100); pinta(svg, D, v, { modo: tab, sel, ver, velo: opac(), inicio: ini && P(ini.p), goma: ext.goma && ini && [P(ini.p), P(ext.goma)], lupa: ext.lupa }); }
+    function dibuja() { if (!D || cont.hidden) return; vista(); if (guia) { const q = GUIA[guia.k][guia.i]; if (!q.pr) { const M = clona(D.M); VE.forEach((n, i) => { if (i >= q.hasta) M[n] = n === "medida" ? null : []; }); rv.value = 0; pinta(svg, { M, foto: D.foto, R: q.dia ? D.R : null }, v, { modo: q.tab || "foto", sel: q.sel || {}, ver, velo: q.dia ? 0.62 : q.hasta ? 0.2 : 0 }); return; } } const P = (p) => [v.ox + p[0] * v.k, v.oy + p[1] * v.k]; rv.value = Math.round(opac() * 100); pinta(svg, D, v, { modo: tab, sel, ver, velo: opac(), inicio: ini && P(ini.p), goma: ext.goma && ini && [P(ini.p), P(ext.goma)], lupa: ext.lupa }); }
     function acerca(f, p) { zoom = Math.min(6, Math.max(1, zoom * f)); if (p) cen = p; dibuja(); }
-    function ve(t) { if (guia) return sale(t); tab = t; ini = null; ext = {}; velo = null; if (t !== "esfuerzos" && t !== "barras") sel = {}; for (const k in bt) k === t ? bt[k].setAttribute("aria-current", "step") : bt[k].removeAttribute("aria-current"); dice.textContent = DICE[t]; vb.hidden = t !== "esfuerzos"; salida(); panel(); dibuja(); }
+    function ve(t) { if (guia) return sale(t); tab = t; ini = null; ext = {}; velo = null; avisa(); if (t !== "esfuerzos" && t !== "barras") sel = {}; for (const k in bt) k === t ? bt[k].setAttribute("aria-current", "step") : bt[k].removeAttribute("aria-current"); dice.textContent = DICE[t]; vb.hidden = t !== "esfuerzos"; salida(); panel(); dibuja(); }
 
     // ----- nudos y barras -----
     const enNudo = (p, r) => { let m = null, d = r / v.k; for (const n of D.M.nudos) { const q = dist(p, [n.x, n.y]); if (q <= d) { d = q; m = n; } } return m; };
@@ -271,7 +283,7 @@
     const toques = new Map(); let gs = null;
     const loc = (e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, aFoto = (s) => [Math.min(Math.max((s[0] - v.ox) / v.k, 0), D.foto.w), Math.min(Math.max((s[1] - v.oy) / v.k, 0), D.foto.h)];
     svg.addEventListener("pointerdown", (e) => {
-      if (!D || (guia && !GUIA[guia.k][guia.i].pr) || (e.pointerType === "mouse" && e.button === 2)) return; const s = loc(e); toques.set(e.pointerId, s);
+      if (!D || guia || (e.pointerType === "mouse" && e.button === 2)) return; const s = loc(e); toques.set(e.pointerId, s);
       if (toques.size === 2) { const [a, b] = [...toques.values()]; if (gs && gs.t === "nudo" && gs.mov) atras.length && (D.M = JSON.parse(atras.pop())); gs = { t: "dos", d: dist(a, b), z: zoom, c: aFoto([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) }; ext = {}; return; }
       const dedo = e.pointerType !== "mouse", r = dedo ? 24 : 14, p = aFoto(s), n = enNudo(p, r); gs = { t: n ? "nudo" : "fondo", n, s, p, r, dedo, mano: e.button === 1 || e.shiftKey, cen: [...cen], off: n && [n.x - p[0], n.y - p[1]] };
       if (n || !dedo || zoom > 1) { try { svg.setPointerCapture(e.pointerId); } catch (_) { /* el puntero ya no existe */ } }
@@ -294,21 +306,24 @@
       if (g0.mov) { if (g0.t === "nudo") recalcula(); else dibuja(); return; } toca(g0.p, g0.s, g0.r, g0.n);
     };
     svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin); svg.addEventListener("pointerleave", () => { if (!gs && ext.goma) { ext.goma = null; dibuja(); } });
-    svg.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); acerca(e.deltaY < 0 ? 1.2 : 1 / 1.2, aFoto(loc(e))); }, { passive: false });
+    svg.addEventListener("wheel", (e) => { if (!D || guia) return; if (!e.ctrlKey && !e.metaKey) { if (zoom > 1) { e.preventDefault(); cen = [cen[0] + e.deltaX / v.k, cen[1] + e.deltaY / v.k]; dibuja(); } return; } e.preventDefault(); acerca(e.deltaY < 0 ? 1.2 : 1 / 1.2, aFoto(loc(e))); }, { passive: false });
+    svg.addEventListener("click", () => { if (guia) avisa(GUIA[guia.k][guia.i].pr ? "Para cambiar algo en la foto, pulsa «Cambiar este ejemplo»." : "Durante la explicación, la foto no se modifica."); });
     svg.addEventListener("keydown", (e) => {
+      if (guia) return;
       if (e.key === "Escape") { ini = null; ext = {}; sel = {}; panel(); dibuja(); } else if ((e.key === "Delete" || e.key === "Backspace") && (sel.barra || sel.nudo || sel.carga)) { e.preventDefault(); borra(); }
       else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? mueve(alante, atras) : mueve(atras, alante); }
       else if (sel.nudo && e.key.startsWith("Arrow")) { e.preventDefault(); const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; cambia(() => { const n = nudo(D.M, sel.nudo); n.x += d[0]; n.y += d[1]; }, true); }
     });
     function acaba(a, b) { if (tab === "medida") { if (dist(a.p, b.p) * v.k < 12) return; const m = +(dist(a.p, b.p) / escala(D.M)).toFixed(2); cambia(() => { D.M.medida = { a: a.p, b: b.p, m }; }); const i = con.querySelector("input"); if (i) { i.focus({ preventScroll: true }); i.select(); } } else une(a, b); }
     function toca(p, s, r, n) {
+      if (tab === "barras" && ini && ini.n && !n) { const b = enBarra(p, r * 0.8); if (b && (b.b.de === ini.n || b.b.a === ini.n)) ini = null; } // una barra que ya sale de ese nudo: se elige
       if (tab === "medida" || (tab === "barras" && ini)) { const u = punto(p, r, ini && ini.p); if (!ini) ini = u; else { const a = ini; ini = null; ext = {}; acaba(a, u); } }
       else if (tab === "barras") { if (n) { ini = { p: [n.x, n.y], n: n.id }; sel = { nudo: n.id }; } else { const b = enBarra(p, r * 0.8); if (b) sel = { barra: b.b.id }; else { ini = { p }; sel = {}; } } panel(); }
-      else if (tab === "apoyos") { const u = punto(p, r * 1.3); if (u.n || u.b) cambia(() => { const id = hace(u), M = D.M, a = M.apoyos.find((x) => x.nudo === id); if (a && a.tipo === tipoAp) M.apoyos = M.apoyos.filter((x) => x !== a); else if (a) a.tipo = tipoAp; else M.apoyos.push({ nudo: id, tipo: tipoAp }); }); }
+      else if (tab === "apoyos") { const u = punto(p, r * 1.3); if (u.n || u.b) cambia(() => { const id = hace(u), M = D.M, a = M.apoyos.find((x) => x.nudo === id); if (a && a.tipo === tipoAp) M.apoyos = M.apoyos.filter((x) => x !== a); else if (a) a.tipo = tipoAp; else M.apoyos.push({ nudo: id, tipo: tipoAp }); }); else avisa("Toca un nudo o una barra."); }
       else if (tab === "cargas") {
-        const w = enBarra(p, r), c = n ? null : enCarga(s, w ? Math.min(r, w.d * v.k) : r); if (c) { sel = { carga: c.id }; panel(); dibuja(); return; } const u = punto(p, r * 1.2); if (!u.n && !u.b) { sel = {}; panel(); dibuja(); return; }
+        const w = enBarra(p, r), c = n ? null : enCarga(s, w ? Math.min(r, w.d * v.k) : r); if (c) { sel = { carga: c.id }; panel(); dibuja(); return; } const u = punto(p, r * 1.2); if (!u.n && !u.b) { sel = {}; panel(); dibuja(); avisa("Toca un nudo o una barra para poner la carga."); return; }
         if (carga.clase === "pun") cambia(() => { const x = { id: nid("c"), nudo: hace(u), kN: carga.kN, ang: 270 }; D.M.cargas.push(x); sel = { carga: x.id }; });
-        else { const b = enBarra(p, r * 1.2); if (b) cambia(() => { const x = { id: nid("c"), barra: b.b.id, kNm: qRep(), ang: REP[carga.ri] ? REP[carga.ri][2] : 270 }; D.M.cargas.push(x); sel = { carga: x.id }; }); }
+        else { const b = enBarra(p, r * 1.2); if (!b) avisa("Una carga repartida se pone en una barra, no en un nudo."); else cambia(() => { const x = { id: nid("c"), barra: b.b.id, kNm: qRep(), ang: REP[carga.ri] ? REP[carga.ri][2] : 270 }; D.M.cargas.push(x); sel = { carga: x.id }; }); }
       } else { if (n) sel = { nudo: n.id }; else { const b = enBarra(p, r); sel = b ? { barra: b.b.id } : {}; } panel(); salida(); }
       dibuja();
     }
@@ -319,49 +334,52 @@
     const campo = (t, el, nota) => { const l = mk("label", "fo-c"); l.append(mk("span", null, t), el); if (nota) l.append(mk("small", null, nota)); con.append(l); return el; };
     const lista = (ops, val, f) => { const s = mk("select"); for (const [k, n] of ops) { const o = mk("option", null, n); o.value = k; s.append(o); } s.value = val; s.onchange = () => f(s.value); return s; };
     // un número: cada edición es un solo paso de deshacer
-    const numero = (val, un, f, min = 0) => { const w = mk("span", "fo-num"), i = mk("input"); i.type = "number"; i.inputMode = "decimal"; i.step = "any"; i.min = min; i.value = val; let ya = false; i.oninput = () => { const x = Number(i.value); if (!(x > min) || !isFinite(x)) return; if (!ya) { guardaPaso(); ya = true; } f(x); recalcula(); }; i.onchange = () => { ya = false; }; w.append(i, mk("span", null, un)); return w; };
+    const numero = (val, un, f, min = 0) => { const w = mk("span", "fo-num"), i = mk("input"); i.type = "number"; i.inputMode = "decimal"; i.step = "any"; i.min = min; i.value = val; let ya = false; i.oninput = () => { const x = Number(i.value); if (!(x > min) || !isFinite(x)) return; if (f.suelto) return f(x); if (!ya) { guardaPaso(); ya = true; } f(x); recalcula(); }; i.onchange = () => { ya = false; }; w.append(i, mk("span", null, un)); return w; };
     const grupo = (n, ops, val, f, c) => { const w = mk("div", "fo-g " + (c || "")); w.setAttribute("role", "group"); w.setAttribute("aria-label", n); for (const [k, t, s, ic] of ops) { const b = bot("", () => f(k)); if (ic) b.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 40 36" aria-hidden="true">${ic}</svg>`); const q = mk("span"); q.append(mk("b", null, t)); if (s) q.append(mk("small", null, s)); b.append(q); b.setAttribute("aria-pressed", String(k === val)); w.append(b); } con.append(w); return w; };
     const tit = (t) => con.append(mk("h3", null, t));
     function dirige(c) { // dirección de una carga: cuatro botones y, en las puntuales, el ángulo
       grupo("Dirección", [[270, "↓"], [90, "↑"], [0, "→"], [180, "←"]], c.ang, (k) => cambia(() => { c.ang = k; }), "fo-dir"); if (!c.nudo) return; const r = mk("input"); r.type = "range"; r.min = 0; r.max = 355; r.step = 5; r.value = c.ang; let ya = false; r.oninput = () => { if (!ya) { guardaPaso(); ya = true; } c.ang = Number(r.value); luego(); }; r.onchange = () => { ya = false; panel(); }; campo("Girar la flecha", r);
     }
     function deBarra(b, f) { // controles de una barra existente o de la próxima
-      grupo("Cómo trabaja", [["barra", "Barra", "Resiste tracción, compresión y flexión"], ["cable", "Cable", "Solo resiste tracción"]], b.tipo, (k) => f((x) => { x.tipo = k; x.per = k === "cable" ? CAB.d : MAT[x.mat].d; }), "fo-2");
+      grupo("Cómo trabaja", [["barra", "Barra", "Resiste tracción, compresión y flexión"], ["cable", "Cable", "Solo resiste tracción"]], b.tipo, (k) => k !== b.tipo && f((x) => { x.tipo = k; x.per = k === "cable" ? CAB.d : MAT[x.mat].d; }), "fo-2");
       if (b.tipo !== "cable") campo("Material", lista(Object.entries(MAT).map(([k, m]) => [k, m.n]), b.mat, (k) => f((x) => { x.mat = k; if (x.per !== "otra") x.per = MAT[k].d; })));
-      const m = matDe(b); campo(b.tipo === "cable" ? "Diámetro" : "Sección", lista([...Object.keys(m.p).map((k) => [k, k]), ...(b.tipo === "cable" ? [] : [["otra", "Otra, rectangular maciza"]])], b.per, (k) => f((x) => { x.per = k; })));
-      if (b.per === "otra" && b.tipo !== "cable") { campo("Ancho", numero(b.b, "cm", (x) => { b.b = x; })); campo("Canto", numero(b.h, "cm", (x) => { b.h = x; }), "El lado que queda en el plano de la foto."); }
+      const cota = (k) => Object.assign((x) => { b[k] = x; }, { suelto: b === pred }), m = matDe(b); campo(b.tipo === "cable" ? "Diámetro" : "Sección", lista([...Object.keys(m.p).map((k) => [k, k]), ...(b.tipo === "cable" ? [] : [["otra", "Otra, rectangular maciza"]])], b.per, (k) => f((x) => { x.per = k; })));
+      if (b.per === "otra" && b.tipo !== "cable") { campo("Ancho", numero(b.b, "cm", cota("b"))); campo("Canto", numero(b.h, "cm", cota("h")), "El lado que queda en el plano de la foto."); }
     }
+    const iguales = (b) => D.M.barras.filter((x) => (x.tipo === "cable") === (b.tipo === "cable"));
+    const aTodas = (b) => { const l = iguales(b), ca = b.tipo === "cable", q = ca ? l.length + " cables" : l.length + " barras", d = ca ? "de " + b.per : (MAT[b.mat].n + ", " + (b.per === "otra" ? nf(b.b) + " × " + nf(b.h) + " cm" : b.per)); return bot(ca ? "Dar este diámetro a todos los cables" : "Dar este material y esta sección a todas", () => cambia(() => { for (const x of l) Object.assign(x, { mat: b.mat, per: b.per, b: b.b, h: b.h }); }, false, "Cambiado en " + q + ": " + d + ".", "Ya estaba así en " + q + ": " + d + ".")); };
     function panel() {
       if (guia) return; con.replaceChildren(); if (!D) return; const M = D.M, b = sel.barra && M.barras.find((x) => x.id === sel.barra), n = sel.nudo && nudo(M, sel.nudo), c = sel.carga && M.cargas.find((x) => x.id === sel.carga);
       const quita = (t) => con.append(bot(t, borra, "alt fo-q"));
       if (b && (tab === "barras" || tab === "esfuerzos")) {
-        tit(b.tipo === "cable" ? "Este cable" : "Esta barra"); deBarra(b, (f) => cambia(() => { f(b); Object.assign(pred, { tipo: b.tipo, mat: b.mat, per: b.per, b: b.b, h: b.h }); }));
-        if (b.tipo !== "cable") { const op = [["0", "Rígida"], ["1", "Articulada"]], [p, q] = [xy(b.de), xy(b.a)], hor = Math.abs(p[0] - q[0]) > Math.abs(p[1] - q[1]), pr = hor ? p[0] < q[0] : p[1] < q[1], nom = hor ? ["Unión izquierda", "Unión derecha"] : ["Unión de arriba", "Unión de abajo"]; for (const i of pr ? [0, 1] : [1, 0]) campo(nom[(i === 0) === pr ? 0 : 1], lista(op, String(b.art[i] ? 1 : 0), (k) => cambia(() => { b.art[i] = Number(k); }))); }
-        const w = mk("div", "fo-bs"); if (M.barras.length > 1) w.append(bot("Usar en todas las barras", () => cambia(() => { for (const x of M.barras) if ((x.tipo === "cable") === (b.tipo === "cable")) Object.assign(x, { mat: b.mat, per: b.per, b: b.b, h: b.h }); }))); w.append(bot("Añadir un nudo en medio", () => cambia(() => { const p = xy(b.de), q = xy(b.a); sel = { nudo: parte(b, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]).id }; }))); con.append(w); quita("Borrar"); return;
+        tit(b.tipo === "cable" ? "Este cable" : "Esta barra"); deBarra(b, (f) => cambia(() => { f(b); Object.assign(pred, { tipo: b.tipo, mat: b.mat, per: b.per, b: b.b, h: b.h }); }, false, "Cambiado en esta barra."));
+        if (b.tipo !== "cable") { const op = [["0", "Rígida"], ["1", "Articulada"]], [p, q] = [xy(b.de), xy(b.a)], hor = Math.abs(p[0] - q[0]) > Math.abs(p[1] - q[1]), pr = hor ? p[0] < q[0] : p[1] < q[1], nom = hor ? ["Unión izquierda", "Unión derecha"] : ["Unión de arriba", "Unión de abajo"]; for (const i of pr ? [0, 1] : [1, 0]) campo(nom[(i === 0) === pr ? 0 : 1], lista(op, String(b.art[i] ? 1 : 0), (k) => cambia(() => { b.art[i] = Number(k); }, false, k === "1" ? "Unión articulada." : "Unión rígida."))); }
+        const w = mk("div", "fo-bs"); if (iguales(b).length > 1) w.append(aTodas(b)); w.append(bot("Añadir un nudo en medio", () => cambia(() => { const p = xy(b.de), q = xy(b.a); sel = { nudo: parte(b, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]).id }; }))); con.append(w); quita("Borrar"); return;
       }
       if (n && (tab === "barras" || tab === "esfuerzos")) {
         tit("Este nudo"); const ex = M.barras.filter((x) => x.tipo !== "cable" && (x.de === n.id || x.a === n.id)).map((x) => [x, x.de === n.id ? 0 : 1]), art = ex.length && ex.every(([x, i]) => x.art[i]);
-        if (ex.length > 1) grupo("Unión del nudo", [[false, "Rígido", "Las barras no giran entre sí"], [true, "Articulado", "Cada barra puede girar"]], !!art, (k) => cambia(() => { for (const [x, i] of ex) x.art[i] = k ? 1 : 0; }), "fo-2");
-        if (ini && tab === "barras") con.append(mk("p", "meta", "Toca otro punto para trazar una barra desde aquí.")); quita("Borrar el nudo y sus barras"); return;
+        if (ex.length > 1) grupo("Unión del nudo", [[false, "Rígido", "Las barras no giran entre sí"], [true, "Articulado", "Cada barra puede girar"]], !!art, (k) => cambia(() => { ini = null; for (const [x, i] of ex) x.art[i] = k ? 1 : 0; }, false, k ? "Nudo articulado." : "Nudo rígido.", k ? "Ya era articulado." : "Ya era rígido."), "fo-2");
+        if (ini && tab === "barras") con.append(mk("p", "meta", "Toca otro punto para trazar una barra desde aquí."), bot("No trazar ninguna", () => { ini = null; ext = {}; panel(); dibuja(); }, "alt fo-q")); quita("Borrar el nudo y sus barras"); return;
       }
       if (tab === "barras") {
-        tit("Próxima barra"); deBarra(pred, (f) => { f(pred); panel(); });
-        if (M.barras.length > 1) { const w = mk("div", "fo-bs"), pon = (k) => () => cambia(() => { pred.art = [k, k]; for (const x of M.barras) x.art = [k, k]; }); w.append(bot("Articular todas las uniones", pon(1)), bot("Hacer rígidas todas", pon(0))); con.append(mk("p", "meta", "En una celosía, las barras se suelen considerar articuladas. En un pórtico soldado o de hormigón, rígidas."), w); }
-      } else if (tab === "apoyos") { grupo("Tipo de apoyo", APO, tipoAp, (k) => { tipoAp = k; panel(); }, "fo-ap"); }
+        tit(M.barras.length ? "Barra nueva" : "Primera barra"); con.append(mk("p", "meta", M.barras.length ? "Esto se aplica a la próxima barra que traces. Para cambiar una ya dibujada, tócala en la foto." : "Elige cómo es y toca sus dos extremos en la foto. Se puede cambiar después.")); deBarra(pred, (f) => { f(pred); panel(); }); if (iguales(pred).length > 1) { const w = mk("div", "fo-bs"); w.append(aTodas(pred)); con.append(w); }
+        if (M.barras.length > 1) { const w = mk("div", "fo-bs"), pon = (k) => () => cambia(() => { pred.art = [k, k]; for (const x of M.barras) x.art = [k, k]; }, false, k ? "Todas las uniones son articuladas." : "Todas las uniones son rígidas.", k ? "Ya eran todas articuladas." : "Ya eran todas rígidas."); w.append(bot("Articular todas las uniones", pon(1)), bot("Hacer rígidas todas", pon(0))); con.append(mk("p", "meta", "En una celosía, las barras se suelen considerar articuladas. En un pórtico soldado o de hormigón, rígidas."), w); }
+      } else if (tab === "apoyos") { grupo("Tipo de apoyo", APO, tipoAp, (k) => { tipoAp = k; panel(); avisa(M.barras.length ? "Ahora toca el nudo donde va el apoyo." : ""); }, "fo-ap");
+        if (M.apoyos.length) { tit("Apoyos puestos"); M.apoyos.forEach((a, i) => campo("Apoyo " + (i + 1), lista([...APO.map(([k, t]) => [k, t]), ["", "Quitar"]], a.tipo, (k) => cambia(() => { if (k) a.tipo = k; else M.apoyos = M.apoyos.filter((x) => x !== a); })))); } }
       else if (tab === "cargas") {
         if (c) {
           tit(c.nudo ? "Esta carga puntual" : "Esta carga repartida"); if (c.nudo) campo("Valor", numero(c.kN, "kN", (x) => { c.kN = x; }), "100 kg pesan aproximadamente 1 kN."); else campo("Valor", numero(+c.kNm.toFixed(3), "kN/m", (x) => { c.kNm = x; }), "En cada metro de barra."); dirige(c);
-          if (!c.nudo && M.barras.length > 1) { const w = mk("div", "fo-bs"); w.append(bot("Ponerla en toda la línea", () => cambia(() => { const l = linea(c.barra); for (const id of l) if (!M.cargas.some((x) => x.barra === id && x.ang === c.ang)) M.cargas.push({ id: nid("c"), barra: id, kNm: c.kNm, ang: c.ang }); }))); if (linea(c.barra).length > 1) con.append(w); }
+          if (!c.nudo && M.barras.length > 1) { const w = mk("div", "fo-bs"); w.append(bot("Ponerla en toda la línea", () => cambia(() => { const l = linea(c.barra); for (const id of l) if (!M.cargas.some((x) => x.barra === id && x.ang === c.ang)) M.cargas.push({ id: nid("c"), barra: id, kNm: c.kNm, ang: c.ang }); }, false, "La carga ocupa toda la línea.", "Ya ocupaba toda la línea."))); if (linea(c.barra).length > 1) con.append(w); }
           quita("Borrar la carga"); con.append(bot("Añadir otra", () => { sel = {}; panel(); dibuja(); }, "alt fo-q")); return;
         }
         grupo("Clase de carga", [["pun", "Puntual", "En un punto"], ["rep", "Repartida", "A lo largo de una barra"]], carga.clase, (k) => { carga.clase = k; panel(); }, "fo-2");
-        if (carga.clase === "pun") { campo("Qué es", lista([...PUN.map(([t], i) => [i, t]), [-1, "Otro valor"]], carga.pi, (k) => { carga.pi = Number(k); if (PUN[k]) carga.kN = PUN[k][1]; panel(); })); const i = mk("input"); i.type = "number"; i.step = "any"; i.min = 0; i.value = carga.kN; i.inputMode = "decimal"; i.oninput = () => { if (Number(i.value) > 0) { carga.kN = Number(i.value); } }; const w = mk("span", "fo-num"); w.append(i, mk("span", null, "kN")); campo("Valor", w, "100 kg pesan aproximadamente 1 kN."); }
+        con.append(mk("p", "meta", M.cargas.length ? "Elige la carga nueva y toca dónde actúa. Para cambiar o borrar una ya puesta, toca su flecha." : "Elige la carga y toca dónde actúa.")); if (carga.clase === "pun") { campo("Qué es", lista([...PUN.map(([t], i) => [i, t]), [-1, "Otro valor"]], carga.pi, (k) => { carga.pi = Number(k); if (PUN[k]) carga.kN = PUN[k][1]; panel(); })); const i = mk("input"); i.type = "number"; i.step = "any"; i.min = 0; i.value = carga.kN; i.inputMode = "decimal"; i.oninput = () => { if (Number(i.value) > 0) { carga.kN = Number(i.value); const k = PUN.findIndex((q) => q[1] === carga.kN); carga.pi = k; con.querySelector("select").value = k; } }; const w = mk("span", "fo-num"); w.append(i, mk("span", null, "kN")); campo("Valor", w, "100 kg pesan aproximadamente 1 kN."); }
         else {
           campo("Qué es", lista([...REP.map(([t, q], i) => [i, t + " (" + nf(q) + " kN/m²)"]), [-1, "Otro valor"]], carga.ri, (k) => { carga.ri = Number(k); panel(); })); const i = mk("input"), w = mk("span", "fo-num"); i.type = "number"; i.step = "any"; i.min = 0; i.inputMode = "decimal"; const out = mk("p", "fo-q1");
           if (REP[carga.ri]) { const di = () => { out.textContent = nf(REP[carga.ri][1]) + " kN/m² × " + nf(carga.ancho) + " m = " + nf(qRep()) + " kN en cada metro de barra"; }; i.value = carga.ancho; i.oninput = () => { if (Number(i.value) > 0) { carga.ancho = Number(i.value); di(); } }; w.append(i, mk("span", null, "m")); campo("Ancho que recoge la barra", w, "La separación hasta la barra paralela siguiente."); di(); con.append(out); }
           else { i.value = carga.q || 1; i.oninput = () => { if (Number(i.value) > 0) carga.q = Number(i.value); }; w.append(i, mk("span", null, "kN/m")); campo("Valor", w); }
         }
-        const p = mk("label", "fo-chk"), k = mk("input"); k.type = "checkbox"; k.checked = M.peso; k.onchange = () => cambia(() => { M.peso = k.checked; }, true); p.append(k, document.createTextNode("Contar también el peso propio de las barras")); con.append(p);
+        const p = mk("label", "fo-chk"), k = mk("input"); k.type = "checkbox"; k.checked = M.peso; k.onchange = () => cambia(() => { M.peso = k.checked; }, true, k.checked ? "El peso propio se suma a las cargas." : "El peso propio no se cuenta."); p.append(k, document.createTextNode("Contar también el peso propio de las barras")); con.append(p);
       } else if (tab === "medida") { if (M.medida) campo("Distancia real", numero(M.medida.m, "m", (x) => { M.medida.m = x; })); }
     }
     // barras seguidas y alineadas con una dada (una viga partida por nudos)
@@ -382,7 +400,7 @@
       const T = (t, l) => { const w = mk("table", "fo-t"), h = mk("caption", null, t), tb = mk("tbody"); for (const [a, x] of l) { const r = mk("tr"), th = mk("th"); if (a.href) { const k = mk("a", null, a.t); k.href = a.href; th.append(k); } else th.textContent = a; th.scope = "row"; const td = mk("td"); td.append(x); r.append(th, td); tb.append(r); } w.append(h, tb); return w; };
       const e = sel.barra && R.res.els.find((x) => x.id === sel.barra), si = (v, f) => (Math.abs(v) < 0.005 ? "0" : sg(v, f));
       if (e) sal.append(T("Valores máximos en " + (e.truss ? "este cable" : "esta barra"), [["Longitud", nf(e.L) + " m"], [{ t: "Axil", href: "#axil" }, si(e.Nmax, fF) + (Math.abs(e.Nmax) < 0.005 ? "" : e.Nmax > 0 ? ", tracción" : ", compresión")], ...(e.truss ? [] : [[{ t: "Cortante", href: "#cortante" }, si(e.Tmax, fF)], [{ t: "Flector", href: "#flector" }, si(e.Mmax, fM)]]), ["Tensión máxima", si(e.sig, (v) => cifra(v) + " MPa")]]));
-      const mx = (f) => R.res.els.reduce((a, x) => (f(x) > f(a) ? x : a)), ir = (x, t) => bot(t, () => { sel = { barra: x.id }; panel(); salida(); dibuja(); }, "fo-ir"), l = [], tr = mx((x) => x.Nmax), co = mx((x) => -x.Nmax), fl = mx((x) => Math.abs(x.Mmax)), te = mx((x) => Math.abs(x.sig));
+      const mx = (f) => R.res.els.reduce((a, x) => (f(x) > f(a) ? x : a)), ir = (x, t) => bot(t, () => { sel = { barra: x.id }; panel(); salida(); dibuja(); avisa("Es la barra resaltada en amarillo."); }, "fo-ir"), l = [], tr = mx((x) => x.Nmax), co = mx((x) => -x.Nmax), fl = mx((x) => Math.abs(x.Mmax)), te = mx((x) => Math.abs(x.sig));
       if (tr.Nmax > 0.005) l.push(["Mayor tracción", ir(tr, sg(tr.Nmax, fF))]); if (co.Nmax < -0.005) l.push(["Mayor compresión", ir(co, sg(co.Nmax, fF))]); if (Math.abs(fl.Mmax) > 0.005) l.push(["Mayor flector", ir(fl, sg(fl.Mmax, fM))]); if (Math.abs(te.sig) > 0.005) l.push(["Mayor tensión", ir(te, sg(te.sig, (v) => cifra(v) + " MPa"))]); if (l.length) sal.append(T("En toda la estructura (toca un valor para ver dónde)", l));
       const fx = (v) => (Math.abs(v) < 0.005 ? "0" : fF(Math.abs(v)) + (v > 0 ? " →" : " ←")), fy = (v) => (Math.abs(v) < 0.005 ? "0" : fF(Math.abs(v)) + (v > 0 ? " ↑" : " ↓")), hh = R.reac.some((r) => Math.abs(r.Rx) > 0.005) || Math.abs(R.Fx) > 0.005, w = mk("table", "fo-t fo-r"), th = mk("thead"), h = mk("tr"), tb = mk("tbody"), emp = R.reac.some((r) => r.tipo === "empotrado"); w.append(mk("caption", null, "Equilibrio: los apoyos compensan las cargas")); for (const x of ["", "Vertical", ...(hh ? ["Horizontal"] : [])]) h.append(mk("th", null, x)); th.append(h); const fila = (a, y, x, c) => { const r = mk("tr", c), t = mk("th", null, a); t.scope = "row"; r.append(t, mk("td", null, fy(y))); if (hh) r.append(mk("td", null, fx(x))); tb.append(r); };
       R.reac.forEach((r, i) => fila("Apoyo " + (i + 1), r.Ry, r.Rx)); fila("Todas las cargas", R.Fy, R.Fx, "suma"); w.append(th, tb); sal.append(w); if (emp) sal.append(mk("p", "meta", "En los empotramientos hay además un momento: " + R.reac.map((r, i) => (r.tipo === "empotrado" ? "apoyo " + (i + 1) + ", " + fM(Math.abs(r.Mz)) : "")).filter(Boolean).join("; ") + "."));
@@ -391,28 +409,30 @@
 
     // ----- recorrido explicado de un ejemplo -----
     const gc = mk("div", "fo-guia"), gn = mk("div", "fo-gn"), ga = bot("Anterior", () => paso(guia.i - 1)), gs2 = bot("Siguiente", () => paso(guia.i + 1), ""), gk = mk("span"), gt = mk("div", "fo-gt"), gx = bot("Saltar la explicación", () => sale("esfuerzos"), "fo-gx"); gn.append(ga, gk, gs2); gc.append(gn, gt, gx); gt.setAttribute("aria-live", "polite");
-    const reabre = bot("Ver la explicación", () => { const k = D.foto.ej; ejemplo(k); });
+    let ult = null; const reabre = bot("Volver a la explicación", () => { const k = D.foto.ej; if (cambiado(k)) guardaPaso(); D.M = clona(EJ[k].M); empieza(k, ult && ult.k === k ? ult.i : 0); avisa(atras.length ? "Ejemplo original. Tus cambios se recuperan al salir, con «Deshacer»." : ""); });
+    const limpio = (M) => JSON.stringify({ ...M, cargas: M.cargas.map(({ _z, ...c }) => c) }), cambiado = (k) => limpio(D.M) !== limpio(EJ[k].M);
     acc.append(reabre);
-    function sale(t) { const k = guia.k; guia = null; cont.classList.remove("guia"); con.replaceChildren(); sel = {}; const q = GUIA[k].at(-1); pon(typeof q.dia === "string" ? q.dia : "N"); ve(t); }
+    function sale(t) { const k = guia.k; ult = { k, i: guia.i }; guia = null; if (cambiado(k)) { atras.push(JSON.stringify(EJ[k].M)); alante = []; } cont.classList.remove("guia"); con.replaceChildren(); sel = {}; const q = GUIA[k].at(-1); pon(typeof q.dia === "string" ? q.dia : "N"); recalcula(); ve(t); }
     function paso(i) {
-      const l = GUIA[guia.k], q = l[i], b = (r, h) => { if (!h) return; const p = mk("p"); if (r) p.append(mk("b", null, r + " ")); p.insertAdjacentHTML("beforeend", typeof h === "function" ? h(v2) : h); gt.append(p); }; if (l[guia.i].pr && i !== guia.i) D.M = clona(EJ[guia.k].M); guia.i = i; guia.r = null; D.R = calcula(D.M);
+      const l = GUIA[guia.k], q = l[i], b = (r, h) => { if (!h) return; const p = mk("p"); if (r) p.append(mk("b", null, r + " ")); p.insertAdjacentHTML("beforeend", typeof h === "function" ? h(v2) : h); gt.append(p); }; if (l[guia.i].pr && i !== guia.i) D.M = clona(EJ[guia.k].M); guia.i = i; guia.r = null; recalcula(); avisa();
       const v2 = (id, k) => { const e = D.R.res.els.find((x) => x.id === id); return k === "N" ? sg(e.Nmax, fF) : sg(e.Mmax, fM); };
       tab = q.tab || "barras"; sel = {}; ini = null; ext = {}; velo = null; zoom = 1; cen = null; for (const k in bt) k === q.tab ? bt[k].setAttribute("aria-current", "step") : bt[k].removeAttribute("aria-current"); for (const k in bt) bt[k].classList.toggle("ok", ["barras", "apoyos", "medida", "cargas"].includes(k) && q.hasta >= { barras: 2, apoyos: 3, medida: 4, cargas: 5 }[k]);
       if (q.dia) pon(typeof q.dia === "string" ? q.dia : "N"); vb.hidden = !q.dia; ga.disabled = !i; gs2.hidden = i === l.length - 1; gk.textContent = "Paso " + (i + 1) + " de " + l.length; gx.hidden = !!q.pr; gt.replaceChildren(mk("h3", null, q.t));
       b("Qué se hace.", q.web); b(q.web ? "En este caso." : "", q.por); b("", q.mas); b("", q.fin);
       if (q.pr) {
-        const w = mk("div", "fo-gp"), o = mk("p", "fo-go"), bs = q.pr.map(([t, f, r]) => bot(t, (e) => { const M = clona(EJ[guia.k].M); f(M); guardaPaso(); D.M = M; sel = {}; recalcula(); o.textContent = r; e.currentTarget.after(o); bs.forEach((x) => x.setAttribute("aria-pressed", String(x === e.currentTarget))); vu.hidden = false; })), vu = bot("Volver al ejemplo original", () => { guardaPaso(); D.M = clona(EJ[guia.k].M); recalcula(); o.textContent = ""; bs.forEach((x) => x.setAttribute("aria-pressed", "false")); vu.hidden = true; }, "fo-gx"); vu.hidden = true; w.append(...bs); gt.append(w, o, vu);
-        const c = mk("div", "fo-bs"); c.append(bot("Subir una foto mía", () => inp.click(), ""), bot("Seguir cambiando este ejemplo", () => sale("esfuerzos"))); gt.append(mk("p", null, "También puedes cambiar cualquier otra cosa, o empezar con tu propia foto."), c);
+        const w = mk("div", "fo-gp"), o = mk("p", "fo-go"), bs = q.pr.map(([t, f, r]) => bot(t, (e) => { const M = clona(EJ[guia.k].M); f(M); D.M = M; sel = {}; recalcula(); o.textContent = r; e.currentTarget.after(o); bs.forEach((x) => x.setAttribute("aria-pressed", String(x === e.currentTarget))); vu.hidden = false; })), vu = bot("Volver al ejemplo original", () => { D.M = clona(EJ[guia.k].M); recalcula(); o.textContent = ""; bs.forEach((x) => x.setAttribute("aria-pressed", "false")); vu.hidden = true; }, "fo-gx"); vu.hidden = true; w.append(...bs); gt.append(w, o, vu);
+        const c = mk("div", "fo-bs"); c.append(bot("Subir una foto mía", () => inp.click(), ""), bot("Cambiar este ejemplo", () => sale("barras"))); gt.append(mk("p", null, "También puedes cambiar las barras, los apoyos o las cargas, o empezar con tu propia foto."), c);
       }
       dibuja();
     }
-    function empieza(k) { guia = { k, i: 0, r: null }; cont.classList.add("guia"); av.replaceChildren(); sal.replaceChildren(); con.replaceChildren(gc); paso(0); }
+    function empieza(k, i = 0) { guia = { k, i, r: null }; cont.classList.add("guia"); av.replaceChildren(); sal.replaceChildren(); con.replaceChildren(gc); paso(i); }
 
     // ----- fotos y archivos -----
     const mal = (t) => { err.textContent = t; if (t) err.scrollIntoView({ block: "nearest" }); };
     function abreFoto(foto, M, t, cred, nota) {
       guia = null; cont.classList.remove("guia"); reabre.hidden = !foto.ej;
-      D = { foto, M: M || vacio(), R: null }; atras = []; alante = []; sel = {}; ini = null; zoom = 1; cen = null; velo = null; mal(""); cont.hidden = false; sec.classList.add("on"); cre.replaceChildren(); if (nota) cre.append(document.createTextNode(nota + " ")); if (cred) { const a = mk("a", null, cred[0]); a.href = cred[1]; const li2 = mk("a", null, "CC BY 2.0"); li2.href = "https://creativecommons.org/licenses/by/2.0/deed.es"; for (const x of [a, li2]) { x.target = "_blank"; x.rel = "noopener"; } cre.append("Foto: ", a, ", ", li2, "."); }
+      D = { foto, M: M || vacio(), R: null }; { const b = D.M.barras.find((x) => x.tipo !== "cable"); Object.assign(pred, b ? { tipo: "barra", mat: b.mat, per: b.per, b: b.b, h: b.h, art: [...b.art] } : { tipo: "barra", mat: "acero", per: "IPE 200", b: 10, h: 20, art: [0, 0] }); } // la barra nueva empieza siendo como las que ya hay
+      atras = []; alante = []; sel = {}; ini = null; zoom = 1; cen = null; velo = null; mal(""); cont.hidden = false; sec.classList.add("on"); cre.replaceChildren(); if (nota) cre.append(document.createTextNode(nota + " ")); if (cred) { const a = mk("a", null, cred[0]); a.href = cred[1]; const li2 = mk("a", null, "CC BY 2.0"); li2.href = "https://creativecommons.org/licenses/by/2.0/deed.es"; for (const x of [a, li2]) { x.target = "_blank"; x.rel = "noopener"; } cre.append("Foto: ", a, ", ", li2, "."); }
       D.R = calcula(D.M); bA.disabled = bB.disabled = true; ve(t); cont.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth" });
     }
     const pon = (l) => { [...vb.children].forEach((b, i) => { const k = "NTM"[i]; ver[k] = l.includes(k); b.setAttribute("aria-pressed", String(ver[k])); }); };
@@ -433,7 +453,7 @@
     addEventListener("paste", (e) => { if (!sec.offsetParent) return; const f = [...(e.clipboardData ? e.clipboardData.files : [])].find((x) => x.type.startsWith("image/")); if (f) deArchivo(f); });
     new ResizeObserver(() => requestAnimationFrame(dibuja)).observe(li);
     // muestra de la entrada: el ejemplo del puente, ya calculado
-    const pv = by("foto-pv"); if (pv) { const e = EJ.puente, M = clona(e.M), d = { foto: e, M, R: calcula(M) }; M.cargas = []; const p = () => { const W = pv.clientWidth; if (!W) return; const y0 = 20, y1 = 420, k = W / e.w; pinta(pv, d, { W, H: Math.round((y1 - y0) * k), k, ox: 0, oy: -y0 * k }, { modo: "esfuerzos", ver: { N: true }, velo: 0.42, fijo: true }); }; new ResizeObserver(() => requestAnimationFrame(p)).observe(pv); p(); }
+    const pv = by("foto-pv"); if (pv) { const e = EJ.puente, M = clona(e.M), d = { foto: e, M, R: calcula(M) }; M.cargas = []; const p = () => { const W = pv.clientWidth; if (!W) return; const y0 = 20, y1 = 420, k = W / e.w; pinta(pv, d, { W, H: Math.round((y1 - y0) * k), k, ox: 0, oy: -y0 * k }, { modo: "esfuerzos", ver: { N: true }, velo: 0.55, fijo: true }); }; new ResizeObserver(() => requestAnimationFrame(p)).observe(pv); p(); }
     window.Foto.estado = () => D; window.Foto.abre = abreFoto;
   }
   // Lee un esquema de fuera quedándose solo con lo que se conoce y con números válidos

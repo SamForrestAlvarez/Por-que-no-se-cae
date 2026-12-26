@@ -354,12 +354,18 @@
 <tr class="suma"><th scope="row">Suma</th><td>0,0</td><td>0,0</td></tr></tbody></table></div>
 <p class="meta">Positivo: hacia la derecha y hacia arriba. En total, el dintel aporta −30,6 + 7,8 = −22,8 kN en horizontal y −6,1 − 38,8 = −44,9 kN en vertical.</p>
 <dl class="facts"><dt>Momentos en O</dt><dd>Pilar: <span class="f">92,1 + 22,8·1,97 = 137,0</span>. Dintel: <span class="f">−38,8 − 39,6·2,16 = −124,3</span>. Nieve y cubierta, con su resultante a 1,06 m: <span class="f">−12,1·1,06 = −12,8</span>. Suman cero, salvo el redondeo.</dd></dl>
-<h3 id="solido-libre-5">Por qué el flector no es igual en los dos cortes</h3>
-<p>Es una duda habitual: en este tramo de pilar el flector vale 77,5 kN·m arriba y 29,8 kN·m abajo, y aun así está en equilibrio. La diferencia la compensa el cortante.</p>
-<div class="figs"><figure style="--w:300"><svg data-th="cim-q6" viewBox="0 0 300 330" role="img" aria-label="Tramo de pilar de 2,09 metros con los esfuerzos en sus dos cortes"></svg><figcaption><b>Un tramo de pilar.</b> Los dos cortantes son iguales y opuestos, pero no están en la misma línea.</figcaption></figure></div>
-<p>Los dos cortantes de 22,8 kN, separados 2,09 m, forman un par de <span class="f">22,8·2,09 = 47,7 kN·m</span>. Respecto a O: <span class="f">29,8 + 47,7 − 77,5 = 0</span>. Donde hay cortante, el flector cambia a lo largo de la barra: <span class="f">T = dM/dx</span>.</p>
+<h3 id="solido-libre-5">Ejemplo 3: el pie de un pilar, articulado o empotrado</h3>
+<p>Los dos tramos son la parte de abajo del mismo pilar, cortado a 2 m del suelo, con las mismas cargas en la nave que en el ejemplo 2. Solo cambia la <a href="#pies">unión con la zapata</a>. En la base actúan las reacciones: V, vertical; H, horizontal; y, si el pie está empotrado, un momento.</p>
+<div class="figs"><figure style="--w:300"><svg data-th="cim-q6" viewBox="0 0 300 340" role="img" aria-label="Tramo inferior de un pilar con el pie articulado: en la base hay reacción vertical y horizontal, sin momento"></svg><figcaption><b>Pie articulado.</b> La unión puede girar, así que en la base no hay momento.</figcaption></figure><figure style="--w:300"><svg data-th="cim-q8" viewBox="0 0 300 340" role="img" aria-label="Tramo inferior de un pilar con el pie empotrado: en la base hay reacción vertical, horizontal y un momento"></svg><figcaption><b>Pie empotrado.</b> La unión no puede girar y en la base aparece un momento de empotramiento.</figcaption></figure></div>
+<div class="zt"><table><thead><tr><th scope="col">Momento en O (kN·m)</th><th scope="col">Articulado</th><th scope="col">Empotrado</th></tr></thead><tbody>
+<tr><th scope="row">Momento en la base</th><td>0,0</td><td>−95,2</td></tr>
+<tr><th scope="row">Cortante por distancia, T·d</th><td>+45,7<small>22,8·2</small></td><td>+76,4<small>38,2·2</small></td></tr>
+<tr><th scope="row">Flector en el corte, M</th><td>−45,7</td><td>+18,8</td></tr>
+<tr class="suma"><th scope="row">Suma</th><td>0,0</td><td>0,0</td></tr></tbody></table></div>
+<p class="meta">Positivo: sentido antihorario. V y N pasan por O y no dan momento. Las cuentas se hacen con todos los decimales.</p>
+<p>El cortante hace variar el flector a lo largo del pilar: <span class="f">T = dM/dx</span>. En el articulado, el flector vale cero en el pie y crece hacia arriba. En el empotrado vale 95,2 kN·m en el pie, disminuye hacia arriba y cambia de signo a unos 2,5 m del suelo.</p>
 <p><a class="btn" href="#nave-zona">Rodea una zona y compruébalo</a></p>
-<p class="meta">Contenido según los apuntes de Resistencia de Materiales (UPM), «Esfuerzos y sus diagramas». Dibujos y segundo ejemplo propios.</p><p class="teo"><b>Dónde se ve</b> <a href="#nave-zona">Rodear una zona del pórtico, en la nave</a></p></div></div>
+<p class="meta">Contenido según los apuntes de Resistencia de Materiales (UPM), «Esfuerzos y sus diagramas». Dibujos y ejemplos 2 y 3 propios.</p><p class="teo"><b>Dónde se ve</b> <a href="#nave-zona">Rodear una zona del pórtico, en la nave</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#esfuerzos"><span>Anterior</span>Esfuerzos</a><a href="#axil"><span>Siguiente</span>Axil</a></nav>
 </article>
 <article class="pag" id="p-axil" data-z="teoria" data-g="esfuerzos" data-t="Axil (N)" hidden>
@@ -1012,10 +1018,10 @@
 <script src="pilotes.js?v=3ca094f1"></script>
 <script src="grua.js?v=c3414557"></script>
 <script src="celosia.js?v=2cf93df7"></script>
-<script src="nave.js?v=adb155e8"></script>
+<script src="nave.js?v=485ba33e"></script>
 <script src="materiales.js?v=c0ead756"></script>
 <script src="visor.js?v=b90ffc53"></script>
-<script src="cimientos.js?v=2d56d9c4"></script>
+<script src="cimientos.js?v=75dfdeb8"></script>
 <script src="theory.js?v=35664b4a"></script>
 <script src="web.js?v=b0911304"></script>
 </body>

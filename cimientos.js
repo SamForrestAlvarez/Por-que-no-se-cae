@@ -297,10 +297,14 @@ window.CIM = (function () {
     const comp = (p, r, c) => { q.fl(p, r, c, 1.8); }; comp(a, e, C.co); comp(e, b, C.co); comp(f, h, C.ink); comp(h, g, C.ink); q.fl(a, b, C.co, 3.4); q.fl(f, g, C.ink, 3.4); arco(b, 74, 0, -al); arco(f, 74, Math.PI / 2, Math.PI / 2 - al);
     q.t(90, 62, "N 31,2 kN", C.co); q.t(100, 113, "N·cos α = 30,6", C.co); q.t(186, 82, "N·sen α = 6,1", C.co, { a: "start" }); q.t(b[0] + 92, 88.5, "α"); q.t(338, 104, "T 39,6 kN", null, { a: "start" }); q.t(299, 144, "T·cos α = 38,8", null, { a: "end" }); q.t(322, 202, "T·sen α = 7,8"); q.t(f[0] + 9, 126, "α", null, { size: 12 });
   };
-  T.q6 = (d) => { // un tramo de pilar: el flector cambia de un corte a otro
-    const { C } = d, q = libre(d), a = [150, 236], b = [150, 116]; q.barra([a, b]); q.M(a, [0, 1], true); q.T(a, [0, 1], -1); q.N(a, [0, 1], false); q.M(b, [0, -1], false); q.T(b, [0, -1], -1); q.N(b, [0, -1], false);
-    q.t(150, 44, "N 57,0 kN", C.co); q.t(96, 92, "T 22,8 kN"); q.t(212, 92, "M 77,5 kN·m", q.MA); q.t(86, 278, "M 29,8 kN·m", q.MA); q.t(204, 278, "T 22,8 kN"); q.t(150, 316, "N 57,0 kN", C.co); q.cota([112, 116], [112, 236]); q.t(82, 180, "2,09 m", C.mut); q.O(a, 172, 226);
+  // Tramo inferior de un pilar, de 2 m, con el pie articulado (q6) o empotrado (q8): misma escala y mismas cargas en la nave
+  const pie = (emp) => (d) => {
+    const { C } = d, q = libre(d), a = [168, 246], b = [168, 126], n = emp ? { H: "38,2", M: "18,8" } : { H: "22,8", M: "45,7" };
+    q.trazo("M34 24V58", "#8b9099", 7); if (emp) q.trazo("M20 58H48V68H20Z", C.ink, 1.4, { fill: C.conc }); else q.trazo("M34 58L25 72H43Z", C.ink, 1.6, { fill: C.soft }); q.trazo(emp ? "M12 68H56" : "M12 72H56", C.ink, 1.6);
+    q.barra([a, b]); if (emp) q.M(a, [0, 1], false); q.T(a, [0, 1], -1); q.N(a, [0, 1], false); q.M(b, [0, -1], emp); q.T(b, [0, -1], -1); q.N(b, [0, -1], false);
+    q.t(168, 54, "N 57,0 kN", C.co); q.t(112, 102, "T " + n.H + " kN"); q.t(230, 102, "M " + n.M + " kN·m", q.MA); q.t(222, 288, "H " + n.H + " kN"); if (emp) q.t(98, 288, "M 95,2 kN·m", q.MA); q.t(168, 326, "V 57,0 kN", C.co); q.cota([128, 126], [128, 246]); q.t(94, 190, "d = 2 m", C.mut); q.O(a, 190, 236);
   };
+  T.q6 = pie(false); T.q8 = pie(true);
   // Piezas de la nave: cada una en su grupo (data-p) y con su color, el mismo en el nombre, la flecha y la lista (web.css, --z-…)
   T.b15 = (d) => {
     const { C } = d, n = 3, Z = (p) => `var(--z-${p})`, P = (x, y, z) => [204 + x * 88 - y * 130, 350 - x * 24 - y * 30 - z * 120], R = (x, y) => P(x, y, 1 + 0.5 * (1 - Math.abs(y * 2 - 1))), D = (...q) => "M" + q.map((a) => a.map((v) => v.toFixed(1)).join(" ")).join("L");

@@ -373,7 +373,7 @@
       <figure style="--w:240"><svg data-th="m6" viewBox="0 0 240 168" role="img" aria-label="Elástica y flecha de una viga biapoyada"></svg><figcaption><b>Elástica y flecha.</b> y(x) es lo que se mueve cada punto; f, el máximo, en el centro.</figcaption></figure>
     </div>
     <ol class="pasos">
-      <li><b>Curvatura: cuánto se dobla en cada punto.</b> <span class="f">1/ρ = M / (E·I)</span><br>ρ es el radio del arco que forma la barra. Si se dobla mucho, el radio es pequeño y 1/ρ es grande. Más momento M, más curvatura; más E·I, menos. A E·I se le llama rigidez a flexión: junta el material (E) y la forma de la sección (I).</li>
+      <li><b>Curvatura: cuánto se dobla en cada punto.</b> <span class="f">1/ρ = M / (E·I)</span><br>ρ es el radio del arco que forma la barra. Si se dobla mucho, el radio es pequeño y 1/ρ es grande. Más momento M, más curvatura; más E·I, menos. A E·I se le llama rigidez a flexión: junta la rigidez del material (E) y la inercia de la sección (I).</li>
       <li><b>Elástica: la forma de toda la viga doblada.</b> <span class="f">E·I<sub>z</sub>·y″ = M<sub>z</sub></span><br>y(x) es el desplazamiento vertical de cada punto x de la viga. y″ es su segunda derivada, que con desplazamientos pequeños es prácticamente la curvatura; así que es la misma fórmula de antes. Se conoce M en cada punto y se integra dos veces: la primera da el giro y′ y la segunda, el desplazamiento y. Las dos constantes que aparecen salen de los apoyos, donde la viga no puede bajar (y = 0).</li>
       <li><b>Flecha: lo máximo que baja.</b> <span class="f">f = 5·q·L⁴ / (384·E·I)</span><br>Es el resultado de esa integración en el centro de una viga con dos apoyos y carga repartida q; con otros apoyos o cargas cambia la fórmula. Lo importante es que L va elevada a 4: con el doble de longitud, la viga baja 16 veces más.</li>
     </ol>
@@ -539,10 +539,10 @@
       <p>En el mástil de una grúa pasa lo mismo: las diagonales sujetan cada cordón en muchos puntos de su altura, y por eso puede ser tan delgado y tan alto.</p></div>
     </div>
     <h3 id="pandeo-1">De qué depende</h3>
-<dl class="facts"><dt>La longitud (L)</dt><dd>Va al cuadrado: con el doble de longitud libre, la barra aguanta 4 veces menos.</dd>
-<dt>La sección (I)</dt><dd>Cuenta el <a href="#inercia">momento de inercia</a> menor, porque la barra se dobla por su lado débil. Por eso un tubo aguanta mucho más que una pletina con el mismo acero.</dd>
-<dt>El material (E)</dt><dd>Cuenta su rigidez, no su resistencia. Un acero más resistente no retrasa el pandeo de una barra esbelta, porque todos los aceros tienen casi la misma E.</dd>
-<dt>Los extremos</dt><dd>La L de la fórmula es la longitud de pandeo, L<sub>p</sub>. Con las dos puntas articuladas es la longitud de la barra. Con las dos empotradas, la mitad. En una ménsula, el doble.</dd>
+<dl class="facts"><dt>Longitud (L)</dt><dd>Va al cuadrado: con el doble de longitud libre, la barra aguanta 4 veces menos.</dd>
+<dt>Inercia de la sección (I)</dt><dd>Cuenta el <a href="#inercia">momento de inercia</a> menor, porque la barra se dobla por su lado débil. Por eso un tubo aguanta mucho más que una pletina con el mismo acero.</dd>
+<dt>Rigidez del material (E)</dt><dd>Es lo que cuenta, no su resistencia. Un acero más resistente no retrasa el pandeo de una barra esbelta, porque todos los aceros tienen casi la misma E.</dd>
+<dt>Sujeción de los extremos</dt><dd>La L de la fórmula es la longitud de pandeo, L<sub>p</sub>. Con las dos puntas articuladas es la longitud de la barra. Con las dos empotradas, la mitad. En una ménsula, el doble.</dd>
 <dt>Barras reales</dt><dd>Ninguna es perfectamente recta, así que pandean un poco antes de lo que dice Euler. En un proyecto se usan las curvas de pandeo de la norma y coeficientes de seguridad.</dd></dl>
 <p><a class="btn" href="#celosias-1">Cambia el tubo por una pletina y pruébalo</a></p>
 <p class="meta">Fuentes: apuntes de Resistencia de Materiales (UPM), módulo V, y Código Técnico de la Edificación, DB SE-A. Dibujos propios.</p><p class="teo"><b>Dónde se ve</b> <a href="#celosias-1">La diagonal del marco</a></p></div></div>

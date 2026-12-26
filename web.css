@@ -1,5 +1,5 @@
 body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mut:light-dark(#5a6070,#9aa1b0);--rule:light-dark(#e3e5ea,#262b35);--soft:light-dark(#f5f6f8,#171b22);--fig:light-dark(#ffffff,#0f1217);--soil:light-dark(#efe3cc,#3b3224);--hard:light-dark(#cdb891,#5d4e33);--water:light-dark(#d3e7f6,#17344b);--snow:light-dark(#e6eef5,#2a3542);--clay:light-dark(#e2c4ae,#4a3329);--rock:light-dark(#d4d3cf,#3d4046);--red:light-dark(#c1121f,#f0505c);--blue:light-dark(#0b4f8a,#5aa6ec);--redt:light-dark(#c1121f1f,#f0505c2e);--bluet:light-dark(#0b4f8a1a,#5aa6ec2e);--steel:light-dark(#3b4a66,#a9b9d6);--conc:light-dark(#b7ae9c,#8a8375)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mut:light-dark(#5a6070,#9aa1b0);--rule:light-dark(#e3e5ea,#262b35);--soft:light-dark(#f5f6f8,#171b22);--fig:light-dark(#ffffff,#0f1217);--soil:light-dark(#efe3cc,#3b3224);--hard:light-dark(#cdb891,#5d4e33);--water:light-dark(#d3e7f6,#17344b);--snow:light-dark(#e6eef5,#2a3542);--clay:light-dark(#e2c4ae,#4a3329);--rock:light-dark(#d4d3cf,#3d4046);--trac:light-dark(#0b4f8a,#5aa6ec);--comp:light-dark(#c1121f,#f0505c);--tract:light-dark(#0b4f8a1a,#5aa6ec2e);--compt:light-dark(#c1121f1f,#f0505c2e);--red:light-dark(#c1121f,#f0505c);--blue:light-dark(#0b4f8a,#5aa6ec);--redt:light-dark(#c1121f1f,#f0505c2e);--bluet:light-dark(#0b4f8a1a,#5aa6ec2e);--steel:light-dark(#3b4a66,#a9b9d6);--conc:light-dark(#b7ae9c,#8a8375)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
@@ -63,7 +63,7 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 figcaption b{color:var(--ink)}
 .key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin:0 0 14px}
 .key span::before{content:"";display:inline-block;width:22px;height:4px;margin-right:6px;vertical-align:middle;background:currentColor}
-.key .t{color:var(--red)}.key .c{color:var(--blue)}
+.key .t{color:var(--trac)}.key .c{color:var(--comp)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 .pz{border-top:2px solid var(--ink);padding:4px 0 14px;margin-top:26px}.pz h3{font-size:23px;margin:14px 0 6px}
 .pz1{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:18px;align-items:start;margin:12px 0 18px}
@@ -131,8 +131,8 @@ section{border:0;padding:44px 0}
 @media(max-width:820px){.mando .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}.mando .wrap>div:first-child{grid-column:1/-1}.mando b{font-size:23px}.mando span{font-size:14px}}
 .h2g{font-size:clamp(32px,4.4vw,60px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:0 0 16px}
 .color{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 60px;align-items:center;padding-block:clamp(48px,7vw,104px)}@media(max-width:820px){.color{grid-template-columns:minmax(0,1fr)}}
-.color svg{width:100%;display:block}.color .pie{display:flex;justify-content:space-between;font-weight:700;gap:12px;font-size:16px}.color .pie span:first-child{color:var(--blue)}.color .pie span:last-child{color:var(--red);text-align:right}.dice{font-size:20px;min-height:62px;margin:14px 0 0}
-.t-r{color:var(--red)}.t-b{color:var(--blue)}
+.color svg{width:100%;display:block}.color .pie{display:flex;justify-content:space-between;font-weight:700;gap:12px;font-size:16px}.color .pie span:first-child{color:var(--comp)}.color .pie span:last-child{color:var(--trac);text-align:right}.dice{font-size:20px;min-height:62px;margin:14px 0 0}
+.t-r{color:var(--trac)}.t-b{color:var(--comp)}
 
 /* mosaico de temas */
 .mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -253,3 +253,5 @@ h1[tabindex]{outline:0}@media(min-width:1100px){.tw .sim{grid-template-columns:m
 /* Piezas de la nave: dos dibujos con su lista; al señalar un nombre se resalta la pieza */
 .piezas.piezas{gap:28px 40px}.piezas.piezas figure{max-width:520px;margin:0 0 12px;order:0}.piezas .pzt{font-weight:700;margin:0 0 10px}@media(min-width:900px){.piezas.piezas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .piezas svg g[data-p]{transition:opacity .15s}.piezas svg[data-on] g[data-p]{opacity:.16}.piezas [data-p]{cursor:default}.piezas dt[data-on]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+/* Quitar la zona: en la esquina del dibujo, con otro aspecto que las zonas preparadas */
+.zdia{position:relative;min-width:0}.zq{position:absolute;top:10px;right:10px;min-height:38px;padding:4px 14px;font:inherit;font-size:14.5px;font-weight:700;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}.zq[hidden]{display:none}

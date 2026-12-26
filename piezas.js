@@ -155,7 +155,7 @@
   function pen(svg, H) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     const W = svg.clientWidth || 600; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-    const C = Object.fromEntries(["ink", "mut", "red", "blue", "redt", "bluet", "fig", "steel", "conc"].map((k) => [k, css("--" + k)]));
+    const C = Object.fromEntries([...["ink", "mut", "red", "blue", "redt", "bluet", "fig", "steel", "conc"].map((k) => [k, css("--" + k)]), ["tr", css("--trac")], ["co", css("--comp")], ["trt", css("--tract")], ["cot", css("--compt")]]);
     const ln = (x1, y1, x2, y2, c = C.ink, w = 1.4, o = {}) => S("line", { x1, y1, x2, y2, stroke: c, "stroke-width": w, "stroke-linecap": "round", ...o }, svg);
     const path = (d, c = C.ink, w = 1.4, fill = "none", o = {}) => S("path", { d, stroke: c, "stroke-width": w, fill, "stroke-linejoin": "round", ...o }, svg);
     const head = (x, y, a, c, s = 7) => path(`M${x} ${y}L${x + s * Math.cos(a + 2.7)} ${y + s * Math.sin(a + 2.7)}L${x + s * Math.cos(a - 2.7)} ${y + s * Math.sin(a - 2.7)}Z`, c, 1, c);
@@ -185,7 +185,7 @@
   // escala z. Va dentro de la zona de color del diagrama.
   const HALF = { N: [39, 12], T: [22, 16], M: [24, 17] };
   function symbol(g, k, pos, x, y, z) {
-    const { C, svg } = g, n0 = svg.childNodes.length, col = pos ? C.red : C.blue, q = Math.PI / 4, d = pos ? 1 : -1;
+    const { C, svg } = g, n0 = svg.childNodes.length, col = pos ? C.tr : C.co, q = Math.PI / 4, d = pos ? 1 : -1;
     const arc = (a0, a1, ccw) => { const r = 20, at = (a) => [r * Math.cos(a), r * Math.sin(a)], b = at(a1); g.path(`M${at(a0).join(" ")}A${r} ${r} 0 0 ${ccw ? 0 : 1} ${b.join(" ")}`, C.ink, 1.8); g.head(...b, ccw ? a1 - Math.PI / 2 : a1 + Math.PI / 2, C.ink); };
     const c = k === "N" ? col : C.ink;
     S("rect", { x: -11, y: -11, width: 22, height: 22, fill: C.fig, stroke: c, "stroke-width": 1.8 }, svg); g.text(0, 5, pos ? "+" : "−", { w: 700, size: 15, c }).setAttribute("stroke", "none");
@@ -241,7 +241,7 @@
     // guías: la barra y sus diagramas miden lo mismo
     for (const x of [xa, xb]) ln(x, y + 12, x, H - 8, C.mut, 0.8, { "stroke-dasharray": "2 4" });
     // fuerza axil en un extremo: la flecha queda por fuera de la barra
-    const end = (N, right) => { const d = right ? 1 : -1, x = right ? xb : xa, col = N >= 0 ? C.red : C.blue, o = only ? 2 : 9; N >= 0 ? arrow(x + d * o, y, x + d * (o + 38), y, col, 2.4, 9) : arrow(x + d * (o + 38), y, x + d * o, y, col, 2.4, 9); val(x + d * (o + 21), y - 12, fmtF(Math.abs(N)), { c: col }); };
+    const end = (N, right) => { const d = right ? 1 : -1, x = right ? xb : xa, col = N >= 0 ? C.tr : C.co, o = only ? 2 : 9; N >= 0 ? arrow(x + d * o, y, x + d * (o + 38), y, col, 2.4, 9) : arrow(x + d * (o + 38), y, x + d * o, y, col, 2.4, 9); val(x + d * (o + 21), y - 12, fmtF(Math.abs(N)), { c: col }); };
     if (only) {
       path(`M${xa} ${y - 7}H${xb}V${y + 7}H${xa}Z`, C.ink, 1.4, C.fig); end(lw.pts[0].N, false); end(lw.pts.at(-1).N, true);
     } else {
@@ -265,11 +265,11 @@
     }
     const NOTE = { N: ["tracción", "compresión"], T: ["", ""], M: ["tracción abajo", "tracción arriba"] };
     for (const { k, name, fmt, mx, mn, ref, sg, y0, sc, place } of rows) {
-      const notes = NOTE[k].map((t, i2) => [t, i2]).filter(([t, i2]) => t && sg[i2]), col2 = (i2) => (i2 ? C.blue : C.red);
+      const notes = NOTE[k].map((t, i2) => [t, i2]).filter(([t, i2]) => t && sg[i2]), col2 = (i2) => (i2 ? C.co : C.tr);
       if (nar) { const yh = y0 - mx * sc - (place[0] && !place[0].z ? 38 : 26); text(8, yh, name, { a: "start", w: 700 }); notes.forEach(([t, i2], m) => text(notes.length > 1 ? 74 + m * 112 : 48, yh, (i2 ? "− " : "+ ") + t, { a: "start", size: 11.5, c: col2(i2) })); }
       else { const ym = y0 - ((mx + mn) / 2) * sc - notes.length * 7; text(8, ym + 4, name, { a: "start", w: 700 }); notes.forEach(([t, i2], m) => text(8, ym + 20 + m * 15, (i2 ? "− " : "+ ") + t, { a: "start", size: 11.5, c: col2(i2) })); }
       const zones = zonesOf(k, y0, sc);
-      for (const { P, sg: s } of zones) path(`M${P[0][0].toFixed(1)} ${y0}` + P.map((q) => `L${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join("") + `L${P.at(-1)[0].toFixed(1)} ${y0}Z`, s > 0 ? C.red : C.blue, 1.2, s > 0 ? C.redt : C.bluet);
+      for (const { P, sg: s } of zones) path(`M${P[0][0].toFixed(1)} ${y0}` + P.map((q) => `L${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join("") + `L${P.at(-1)[0].toFixed(1)} ${y0}Z`, s > 0 ? C.tr : C.co, 1.2, s > 0 ? C.trt : C.cot);
       ln(xa, y0, xb, y0, C.ink, 1.2); val(xa - 14, y0 + 5, k, { size: 15 });
       const lab = (v, on, above) => { if (!on) return; const ps = lw.pts.filter((p) => Math.abs(p[k] - v) < 1e-6 * ref), p = ps[Math.floor((ps.length - 1) / 2)], s = (v > 0 ? "+" : "") + fmt(v), half = s.length * 3.8; val(Math.min(Math.max(X(p.s), xa + half + 3), xb - half), above ? y0 - v * sc - 6 : y0 - v * sc + 15, s); };
       lab(mx, sg[0], true); lab(mn, sg[1], false);
@@ -310,15 +310,15 @@
     function puente() {
       const W0 = s1.clientWidth || 600, m = W0 < 520, h1 = m ? 46 : 74, h2 = m ? 84 : 112, xm = -33, e = (W0 - 16) / (tab.at(-1).L + NU.get(tab.at(-1).i).x - xm + 2), yd = 40 * e + 22, r1 = yd + (m ? 46 : 34) + h1 + 16, r2 = r1 + (m ? 46 : 40) + h2 + 14, { W, C, ln, path, text } = lapiz(s1, r2 + 26), X = (x) => 8 + (x - xm) * e, Y = (y) => yd - y * e, t = T[k], top = T[0].h, mN = Math.max(...T.map((u) => u.N)), w = Math.min(34, 5.2 * e), fs = m ? 12 : 15;
       S("rect", { x: X(t.x - t.a / 2), y: yd, width: ((t.a + t.b) / 2) * e, height: r2 - yd, fill: css("--soft") }, s1);
-      path(`M${X(-2.2)} ${yd}L${X(top.x) - 0.9 * e} ${Y(top.y + 1.5)}h${2 * e}L${X(2)} ${yd}Z`, { fill: css("--fig"), stroke: C.ink, "stroke-width": 1.4 }); ln(X(-30), yd, X(top.x), Y(top.y), { stroke: C.red, "stroke-width": m ? 2 : 3.2, opacity: 0.4 });
-      T.forEach((u, i) => { ln(X(u.x), yd, X(top.x), Y(top.y), { stroke: C.red, "stroke-width": (i === k ? 1.4 : 1) * (m ? 1.4 : 2.2), opacity: i === k ? 1 : 0.4 }); const g = S("rect", { x: X(u.x) - 4.5 * e, y: yd, width: 9 * e, height: r2 - yd, fill: "transparent" }, s1); g.style.cursor = "pointer"; g.addEventListener("click", () => { k = i; pinta(); }); });
+      path(`M${X(-2.2)} ${yd}L${X(top.x) - 0.9 * e} ${Y(top.y + 1.5)}h${2 * e}L${X(2)} ${yd}Z`, { fill: css("--fig"), stroke: C.ink, "stroke-width": 1.4 }); ln(X(-30), yd, X(top.x), Y(top.y), { stroke: C.tr, "stroke-width": m ? 2 : 3.2, opacity: 0.4 });
+      T.forEach((u, i) => { ln(X(u.x), yd, X(top.x), Y(top.y), { stroke: C.tr, "stroke-width": (i === k ? 1.4 : 1) * (m ? 1.4 : 2.2), opacity: i === k ? 1 : 0.4 }); const g = S("rect", { x: X(u.x) - 4.5 * e, y: yd, width: 9 * e, height: r2 - yd, fill: "transparent" }, s1); g.style.cursor = "pointer"; g.addEventListener("click", () => { k = i; pinta(); }); });
       S("rect", { x: X(-30), y: yd - 1, width: 132 * e, height: Math.max(4, 1.2 * e), fill: C.conc, stroke: C.ink, "stroke-width": 1.2 }, s1); S("rect", { x: X(t.x - t.a / 2), y: yd - 1, width: ((t.a + t.b) / 2) * e, height: Math.max(4, 1.2 * e), fill: C.ink }, s1);
       if (!m) { // la fuerza del cable, partida en lo que sostiene y lo que empuja
         const z = Math.min((46 * e) / mN, (19 * e) / Math.max(...T.map((u) => u.V))), bx = X(99), by = Y(20), ax = bx - t.H * z, ay = by - t.V * z, pu = (x1, y1, x2, y2, c1, g) => { const a = Math.atan2(y2 - y1, x2 - x1), l = 12; ln(x1, y1, x2 - Math.cos(a) * 8, y2 - Math.sin(a) * 8, { stroke: c1, "stroke-width": g }); path(`M${x2} ${y2}L${x2 - l * Math.cos(a - 0.42)} ${y2 - l * Math.sin(a - 0.42)}L${x2 - l * Math.cos(a + 0.42)} ${y2 - l * Math.sin(a + 0.42)}Z`, { fill: c1, stroke: "none" }); };
-        pu(bx, by, bx, ay, C.ink, 3); ln(bx, ay, ax, ay, { stroke: C.mut, "stroke-width": 1.6, "stroke-dasharray": "5 4" }); pu(bx, by, ax, ay, C.red, 4); text(bx + 8, (by + ay) / 2 + 5, un(t.V), { a: "start", w: 700, s: 15 }); text((ax + bx) / 2 - 10, (ay + by) / 2 + 20, un(t.N) + " MN", { a: "end", w: 700, s: 15, f: C.red });
+        pu(bx, by, bx, ay, C.ink, 3); ln(bx, ay, ax, ay, { stroke: C.mut, "stroke-width": 1.6, "stroke-dasharray": "5 4" }); pu(bx, by, ax, ay, C.tr, 4); text(bx + 8, (by + ay) / 2 + 5, un(t.V), { a: "start", w: 700, s: 15 }); text((ax + bx) / 2 - 10, (ay + by) / 2 + 20, un(t.N) + " MN", { a: "end", w: 700, s: 15, f: C.tr });
       }
       const fila = (y0, h, v, max, col, tit) => { text(8, y0 - h - (m ? 26 : 20), tit, { a: "start", w: 700, s: m ? 13 : 15 }); ln(X(0), y0, X(102), y0, { stroke: C.rule || C.mut, "stroke-width": 1 }); T.forEach((u, i) => { const H = (h * v(u)) / max; S("rect", { x: X(u.x) - w / 2, y: y0 - H, width: w, height: H, rx: 2, fill: col, opacity: i === k ? 1 : 0.45, "pointer-events": "none" }, s1); text(X(u.x), y0 - H - 5, un(v(u)), { w: i === k ? 800 : 500, s: fs }); }); };
-      fila(r1, h1, (u) => u.V, Math.max(...T.map((u) => u.V)), C.ink, "Peso que sostiene, en MN"); fila(r2, h2, (u) => u.N, mN, C.red, "Fuerza del cable, en MN"); T.forEach((u, i) => text(X(u.x), r2 + 18, m ? u.id.slice(2) : u.id, { w: i === k ? 800 : 500, s: fs }));
+      fila(r1, h1, (u) => u.V, Math.max(...T.map((u) => u.V)), C.ink, "Peso que sostiene, en MN"); fila(r2, h2, (u) => u.N, mN, C.tr, "Fuerza del cable, en MN"); T.forEach((u, i) => text(X(u.x), r2 + 18, m ? u.id.slice(2) : u.id, { w: i === k ? 800 : 500, s: fs }));
     }
     function viga() { // deformada de los primeros tramos, integrando el flector del modelo con los anclajes quietos
       const H = 132, { W, C, ln, path, text } = lapiz(s2, H), per = Solver.solve({ ...state.model, cargas: state.model.cargas.filter((l) => l.tipo !== "variable") }), tr = per.els.filter((b) => tab.some((t) => t.id === b.id)).sort((a, b) => NU.get(a.i).x - NU.get(b.i).x).slice(0, 4), xf = NU.get(tr.at(-1).i).x + tr.at(-1).L, e = (W - 60) / xf, X = (x) => 34 + x * e, y0 = 52, P = [];
@@ -331,7 +331,7 @@
 
   function compare(svg, c) {
     const els = c.els, H = els.length * 22 + 16, { W, C, text } = pen(svg, H), mx = Math.max(...els.map((e) => Math.abs(e.Nmax))), x0 = 52, w = W - x0 - 84;
-    els.forEach((e, i) => { const y = 10 + i * 22, hot = e === c.cp.e; text(12, y + 12, e.id, { a: "start", w: hot ? 700 : 400 }); S("rect", { x: x0, y, width: Math.max(1, (w * Math.abs(e.Nmax)) / mx), height: 15, rx: 2, fill: e.Nmax >= 0 ? C.red : C.blue, opacity: hot ? 1 : 0.45 }, svg); text(x0 + (w * Math.abs(e.Nmax)) / mx + 8, y + 12, fmtF(e.Nmax), { a: "start", w: hot ? 700 : 400 }); });
+    els.forEach((e, i) => { const y = 10 + i * 22, hot = e === c.cp.e; text(12, y + 12, e.id, { a: "start", w: hot ? 700 : 400 }); S("rect", { x: x0, y, width: Math.max(1, (w * Math.abs(e.Nmax)) / mx), height: 15, rx: 2, fill: e.Nmax >= 0 ? C.tr : C.co, opacity: hot ? 1 : 0.45 }, svg); text(x0 + (w * Math.abs(e.Nmax)) / mx + 8, y + 12, fmtF(e.Nmax), { a: "start", w: hot ? 700 : 400 }); });
   }
 
   function section(svg, c) {
@@ -369,9 +369,9 @@
     ln(8, yn, W - 8, yn, C.mut, 1, { "stroke-dasharray": "3 4" }); // fibra neutra, por detrás de las cajitas
     const bN = ["N", cp.N >= 0], bM = ["M", cp.M >= 0];
     [["N/A", sg.n, sg.n, [bN]], ["−M·y/I", sg.ms, sg.mi, [bM]], ["suma", sg.sup, sg.inf, [bN, bM]]].forEach(([n, a, b, boxes], i) => {
-      const x = col * (i + 0.5), part = (y1, v1, y2, v2) => path(`M${x} ${y1}L${x + v1 * k} ${y1}L${x + v2 * k} ${y2}L${x} ${y2}Z`, v1 + v2 > 0 ? C.red : C.blue, 1.3, v1 + v2 > 0 ? C.redt : C.bluet);
+      const x = col * (i + 0.5), part = (y1, v1, y2, v2) => path(`M${x} ${y1}L${x + v1 * k} ${y1}L${x + v2 * k} ${y2}L${x} ${y2}Z`, v1 + v2 > 0 ? C.tr : C.co, 1.3, v1 + v2 > 0 ? C.trt : C.cot);
       if (a * b < 0) { const ym = y0 + (h * a) / (a - b); part(y0, a, ym, 0); part(ym, 0, y0 + h, b); } else part(y0, a, y0 + h, b);
-      ln(x, y0 - 5, x, y0 + h + 5, C.ink, 1.8); text(x, 14, n, { w: 700 }); text(x + (a > 0 ? 1 : -1) * 4, y0 - 9, mpa(a), { size: 11.5, a: a > 0 ? "start" : "end", c: a > 0 ? C.red : C.blue }); text(x + (b > 0 ? 1 : -1) * 4, y0 + h + 18, mpa(b), { size: 11.5, a: b > 0 ? "start" : "end", c: b > 0 ? C.red : C.blue });
+      ln(x, y0 - 5, x, y0 + h + 5, C.ink, 1.8); text(x, 14, n, { w: 700 }); text(x + (a > 0 ? 1 : -1) * 4, y0 - 9, mpa(a), { size: 11.5, a: a > 0 ? "start" : "end", c: a > 0 ? C.tr : C.co }); text(x + (b > 0 ? 1 : -1) * 4, y0 + h + 18, mpa(b), { size: 11.5, a: b > 0 ? "start" : "end", c: b > 0 ? C.tr : C.co });
       if (i < 2) text(col * (i + 1), y0 + h / 2 + 5, i ? "=" : "+", { size: 18, w: 700 });
       // cajitas de los esfuerzos: dentro de la zona de color si caben; si no, justo al lado del eje
       const v = (y) => (a + ((b - a) * (y - y0)) / h) * k, side = Math.abs(a) > Math.abs(b) ? Math.sign(a) : Math.sign(b);

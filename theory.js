@@ -24,7 +24,7 @@
 
   function draw(svg) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    const C = { ink: col("--ink"), mut: col("--mut"), red: col("--red"), blue: col("--blue"), redt: col("--redt"), bluet: col("--bluet"), soft: col("--fig"), steel: col("--steel"), conc: col("--conc"), soil: col("--soil"), hard: col("--hard"), water: col("--water"), snow: col("--snow") };
+    const C = { ink: col("--ink"), mut: col("--mut"), red: col("--red"), blue: col("--blue"), tr: col("--trac"), co: col("--comp"), trt: col("--tract"), cot: col("--compt"), redt: col("--redt"), bluet: col("--bluet"), soft: col("--fig"), steel: col("--steel"), conc: col("--conc"), soil: col("--soil"), hard: col("--hard"), water: col("--water"), snow: col("--snow") };
     let g = el("g", {}, svg);
     const ln = (x1, y1, x2, y2, c = C.ink, w = 1.6, extra = {}) => el("line", { x1, y1, x2, y2, stroke: c, "stroke-width": w, "stroke-linecap": "round", ...extra }, g);
     const path = (d, c = C.ink, w = 1.6, fill = "none", extra = {}) => el("path", { d, stroke: c, "stroke-width": w, fill, "stroke-linejoin": "round", ...extra }, g);
@@ -64,7 +64,7 @@
     };
     // Símbolo de signo dentro del diagrama, como en los apuntes
     const sym = (k, pos, x, y, z = 1) => {
-      const G = g, q = Math.PI / 4, d = pos ? 1 : -1, c = k === "N" ? (pos ? C.red : C.blue) : C.ink; g = el("g", { transform: `translate(${x} ${y}) scale(${z})` }, G);
+      const G = g, q = Math.PI / 4, d = pos ? 1 : -1, c = k === "N" ? (pos ? C.tr : C.co) : C.ink; g = el("g", { transform: `translate(${x} ${y}) scale(${z})` }, G);
       box(0, 0, 22, pos ? "+" : "−", c);
       if (k === "N") for (const s of [-1, 1]) pos ? arrow(s * 13, 0, s * 38, 0, c) : arrow(s * 38, 0, s * 14, 0, c);
       else if (k === "Mt") for (const s of [-1, 1]) dbl(s * 13, 0, s * 40, 0, c);
@@ -129,32 +129,32 @@
       }
       case "n1": {
         const x = 45;
-        box(x, 34, 22, "+", C.red); arrow(x + 13, 34, x + 38, 34, C.red); arrow(x - 13, 34, x - 38, 34, C.red);
-        txt(x, 62, "N > 0", { w: 700, c: C.red }); txt(x, 75, "tracción", { c: C.red, size: 11 });
-        box(x, 112, 22, "−", C.blue); arrow(x + 39, 112, x + 14, 112, C.blue); arrow(x - 39, 112, x - 14, 112, C.blue);
-        txt(x, 140, "N < 0", { w: 700, c: C.blue }); txt(x, 153, "compresión", { c: C.blue, size: 11 });
+        box(x, 34, 22, "+", C.tr); arrow(x + 13, 34, x + 38, 34, C.tr); arrow(x - 13, 34, x - 38, 34, C.tr);
+        txt(x, 62, "N > 0", { w: 700, c: C.tr }); txt(x, 75, "tracción", { c: C.tr, size: 11 });
+        box(x, 112, 22, "−", C.co); arrow(x + 39, 112, x + 14, 112, C.co); arrow(x - 39, 112, x - 14, 112, C.co);
+        txt(x, 140, "N < 0", { w: 700, c: C.co }); txt(x, 153, "compresión", { c: C.co, size: 11 });
         break;
       }
       case "n2": {
         wall(28, 22, 54); el("rect", { x: 28, y: 31, width: 160, height: 14, fill: C.soft, stroke: C.ink, "stroke-width": 1.4 }, g);
-        arrow(190, 38, 222, 38, C.red); m(208, 27, "P", { c: C.red, size: 15, w: 700 }); cotaH(28, 188, 72, "L");
-        el("rect", { x: 28, y: 112, width: 160, height: 34, fill: C.redt, stroke: C.red, "stroke-width": 1.2 }, g); axis(28, 188, 146);
+        arrow(190, 38, 222, 38, C.tr); m(208, 27, "P", { c: C.tr, size: 15, w: 700 }); cotaH(28, 188, 72, "L");
+        el("rect", { x: 28, y: 112, width: 160, height: 34, fill: C.trt, stroke: C.tr, "stroke-width": 1.2 }, g); axis(28, 188, 146);
         sym("N", true, 108, 129); m(195, 118, "+P", { a: "start" }); m(14, 134, "N", { w: 700 });
         break;
       }
       case "n3": {
         wall(24, 38, 84);
-        el("rect", { x: 24, y: 45, width: 158, height: 32, fill: C.redt, stroke: C.red, "stroke-width": 1.6 }, g);
+        el("rect", { x: 24, y: 45, width: 158, height: 32, fill: C.trt, stroke: C.tr, "stroke-width": 1.6 }, g);
         el("rect", { x: 24, y: 44, width: 150, height: 34, fill: "none", stroke: C.mut, "stroke-width": 1.2, ...dash }, g);
-        arrow(183, 61, 214, 61, C.red); m(202, 51, "P", { c: C.red, w: 700 });
+        arrow(183, 61, 214, 61, C.tr); m(202, 51, "P", { c: C.tr, w: 700 });
         cotaH(24, 174, 100, "L"); ln(174, 82, 174, 96, C.mut, 1); ln(182, 80, 182, 96, C.mut, 1); m(181, 112, "δ", { size: 15, w: 700 });
-        txt(24, 136, "- - -  barra antes de cargar", { a: "start", c: C.mut, size: 11 }); txt(24, 153, "▬  barra alargada (exagerada)", { a: "start", c: C.red, size: 11 });
+        txt(24, 136, "- - -  barra antes de cargar", { a: "start", c: C.mut, size: 11 }); txt(24, 153, "▬  barra alargada (exagerada)", { a: "start", c: C.tr, size: 11 });
         break;
       }
       case "n4": {
         el("rect", { x: 20, y: 40, width: 120, height: 70, fill: C.soft, stroke: C.ink, "stroke-width": 1.6 }, g); ln(140, 34, 140, 116, C.ink, 2.4);
-        for (let y = 46; y <= 104; y += 11.6) arrow(142, y, 184, y, C.red, 1.4);
-        ln(186, 40, 186, 110, C.red, 1); m(206, 79, "σ", { c: C.red, size: 17, w: 700 });
+        for (let y = 46; y <= 104; y += 11.6) arrow(142, y, 184, y, C.tr, 1.4);
+        ln(186, 40, 186, 110, C.tr, 1); m(206, 79, "σ", { c: C.tr, size: 17, w: 700 });
         txt(80, 79, "barra de lado", { c: C.mut, size: 11 }); txt(140, 132, "corte", { size: 11 }); m(120, 157, "σ = N / A");
         break;
       }
@@ -165,7 +165,7 @@
         break;
       }
       case "t2": {
-        viga(); path("M30 124L30 84L120 124Z", C.red, 1.2, C.redt); path("M120 124L210 164L210 124Z", C.blue, 1.2, C.bluet); axis(30, 210, 124);
+        viga(); path("M30 124L30 84L120 124Z", C.tr, 1.2, C.trt); path("M120 124L210 164L210 124Z", C.co, 1.2, C.cot); axis(30, 210, 124);
         m(62, 94, "+qL/2", { a: "start" }); m(172, 163, "−qL/2", { a: "end" }); m(14, 128, "T", { w: 700 });
         sym("T", true, 47, 111, 0.62); sym("T", false, 193, 137, 0.62);
         break;
@@ -203,7 +203,7 @@
         break;
       }
       case "m2": {
-        viga(); path("M30 162Q120 70 210 162Z", C.red, 1.2, C.redt); axis(30, 210, 162);
+        viga(); path("M30 162Q120 70 210 162Z", C.tr, 1.2, C.trt); axis(30, 210, 162);
         sym("M", true, 120, 141, 0.9); m(120, 108, "qL²/8"); m(14, 164, "M", { w: 700 });
         break;
       }
@@ -212,13 +212,13 @@
         el("rect", { x: 34, y: y0, width: 170, height: y1 - y0, fill: C.soft, stroke: "none" }, g);
         ln(34, y0, 204, y0, C.ink, 2); ln(34, y1, 204, y1, C.ink, 2); ln(204, y0 - 6, 204, y1 + 6, C.ink, 2.6);
         path(`M34 ${y0}L28 ${y0 + 25}L40 ${y0 + 50}L28 ${y0 + 75}L34 ${y1}`, C.mut, 1.2);
-        path(`M204 ${cy}L204 ${y0}L278 ${y0}Z`, C.blue, 1.2, C.bluet); path(`M204 ${cy}L204 ${y1}L278 ${y1}Z`, C.red, 1.2, C.redt);
-        for (const d of [50, 34, 18]) { const L = 74 * d / 50; arrow(204 + L, cy - d, 206, cy - d, C.blue, 1.5); arrow(206, cy + d, 204 + L, cy + d, C.red, 1.5); }
+        path(`M204 ${cy}L204 ${y0}L278 ${y0}Z`, C.co, 1.2, C.cot); path(`M204 ${cy}L204 ${y1}L278 ${y1}Z`, C.tr, 1.2, C.trt);
+        for (const d of [50, 34, 18]) { const L = 74 * d / 50; arrow(204 + L, cy - d, 206, cy - d, C.co, 1.5); arrow(206, cy + d, 204 + L, cy + d, C.tr, 1.5); }
         ln(24, cy, 288, cy, C.mut, 1.2, dash); txt(112, cy - 6, "fibra neutra (σ = 0)", { size: 13, c: C.mut });
-        txt(112, y0 + 18, "se acorta", { size: 13, c: C.blue }); txt(112, y1 - 10, "se alarga", { size: 13, c: C.red });
-        txt(240, 38, "compresión", { size: 13, w: 700, c: C.blue }); txt(240, 168, "tracción", { size: 13, w: 700, c: C.red });
+        txt(112, y0 + 18, "se acorta", { size: 13, c: C.co }); txt(112, y1 - 10, "se alarga", { size: 13, c: C.tr });
+        txt(240, 38, "compresión", { size: 13, w: 700, c: C.co }); txt(240, 168, "tracción", { size: 13, w: 700, c: C.tr });
         txt(112, 22, "Barra de lado, cortada", { size: 14, w: 700 }); txt(358, 22, "Corte de frente", { size: 14, w: 700 });
-        el("rect", { x: 332, y: y0, width: 52, height: cy - y0, fill: C.bluet }, g); el("rect", { x: 332, y: cy, width: 52, height: y1 - cy, fill: C.redt }, g);
+        el("rect", { x: 332, y: y0, width: 52, height: cy - y0, fill: C.cot }, g); el("rect", { x: 332, y: cy, width: 52, height: y1 - cy, fill: C.trt }, g);
         el("rect", { x: 332, y: y0, width: 52, height: y1 - y0, fill: "none", stroke: C.ink, "stroke-width": 2 }, g);
         ln(318, cy, 396, cy, C.mut, 1.2, dash); m(404, cy + 5, "z", { size: 15 }); cotaV(306, y0, y1, "h", { size: 16 }); cotaH(332, 384, 168, "b", { size: 16 });
         arrow(358, cy, 358, 62, C.ink, 1.4); m(368, 72, "y", { size: 15 });
@@ -254,7 +254,7 @@
       case "q2": {
         wall(28, 20, 56); el("rect", { x: 28, y: 29, width: 160, height: 18, rx: 3, fill: C.soft, stroke: C.ink, "stroke-width": 1.4 }, g);
         dbl(189, 38, 228, 38, C.red); m(210, 25, "M_{t}", { c: C.red, w: 700, size: 14 }); cotaH(28, 188, 74, "L");
-        el("rect", { x: 28, y: 112, width: 160, height: 34, fill: C.redt, stroke: C.red, "stroke-width": 1.2 }, g); axis(28, 188, 146);
+        el("rect", { x: 28, y: 112, width: 160, height: 34, fill: C.trt, stroke: C.tr, "stroke-width": 1.2 }, g); axis(28, 188, 146);
         sym("Mt", true, 108, 129); m(194, 118, "+M_{t}", { a: "start" }); m(14, 134, "M_{t}", { w: 700, size: 12 });
         break;
       }
@@ -341,7 +341,7 @@
         if (k === "p4") {
           const y0 = Y(0) - 4, mx = Math.max(...R.res.els.map((e) => Math.abs(e.Mmax))), sc = 34 / mx; let d = `M${X(0)} ${y0}`;
           for (const e of R.res.els.filter((q) => !q.truss)) for (const q of e.pts) d += `L${X((e.id === "b" ? 6 : 0) + q.x)} ${y0 - q.M * sc}`;
-          stay(C.red, 2.4); m(X(3) + 24, Y(2.5) - 8, "N", { c: C.red, w: 700, size: 15 });
+          stay(C.tr, 2.4); m(X(3) + 24, Y(2.5) - 8, "N", { c: C.tr, w: 700, size: 15 });
           path(d + `L${X(12)} ${y0}Z`, C.ink, 1.6, C.bluet); axis(X(0), X(12), y0); m(X(12) - 2, y0 - 26, "M", { w: 700, size: 15 });
         }
         break;

@@ -305,7 +305,7 @@ window.Cimiento = (function () {
     if (list.length) {
       const g = mk("div", "apo"), Vm = Math.max(...list.map((a) => Math.abs(a.V)), 1);
       for (const a of list) {
-        const d = mk("div"), sv = S("svg", { viewBox: "0 0 90 96", "aria-hidden": "true" }), up = a.V < 0, col = up ? css("--red") : css("--blue"), z = 16 + 26 * Math.sqrt(Math.abs(a.V) / Vm);
+        const d = mk("div"), sv = S("svg", { viewBox: "0 0 90 96", "aria-hidden": "true" }), up = a.V < 0, col = up ? css("--trac") : css("--comp"), z = 16 + 26 * Math.sqrt(Math.abs(a.V) / Vm);
         S("rect", { x: 0, y: 58, width: 90, height: 38, fill: css("--soil") }, sv); S("path", { d: "M0 58H90", stroke: css("--ink"), "stroke-width": 1.4 }, sv); S("rect", { x: 20, y: 66, width: 50, height: up ? 24 : 13, fill: css("--conc"), stroke: css("--ink"), "stroke-width": 1.4 }, sv); S("rect", { x: 40, y: 50, width: 10, height: 16, fill: css("--conc"), stroke: css("--ink"), "stroke-width": 1.4 }, sv);
         const ya = up ? 48 : 48 - z, yb = up ? 48 - z : 48; S("path", { d: `M45 ${ya}V${yb + (up ? 6 : -6)}`, stroke: col, "stroke-width": 3 }, sv); S("path", { d: up ? `M45 ${yb}l-6 9h12Z` : `M45 ${yb}l-6 -9h12Z`, fill: col }, sv);
         const t = mk("div"); t.append(mk("b", null, a.nombre || "Apoyo " + a.id), mk("p", "big", fmtF(Math.abs(a.V))), mk("p", "meta", (up ? "tracción hacia arriba: necesita peso o anclaje" : "aprieta el suelo, unas " + ton(a.V) + " t") + (Math.abs(a.H) > 0.02 * Vm ? "; además empuja " + fmtF(Math.abs(a.H)) + " en horizontal" : "") + (Math.abs(a.M) > 0.02 * Vm ? "; momento " + fmtM(Math.abs(a.M)) : "") + "."));

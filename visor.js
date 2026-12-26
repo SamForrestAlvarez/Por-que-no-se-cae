@@ -205,10 +205,10 @@ function drawOne(svg, kind) {
   const ox = (W - spanX * k) / 2 - x0 * k, oy = padT + (H - padT - padB - spanY * k) / 2 + y1 * k;
   const P = (x, y) => [ox + x * k, oy - y * k];
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
-  const ink = css("--ink"), mut = css("--mut"), red = css("--red"), blue = css("--blue"), rule = css("--rule");
+  const ink = css("--ink"), mut = css("--mut"), red = css("--red"), trac = css("--trac"), comp = css("--comp"), rule = css("--rule");
   const defs = S("defs", {}, svg);
   const mid = (c) => svg.id + "-" + c;
-  for (const [c, col] of [["r", red], ["b", blue], ["k", ink]]) {
+  for (const [c, col] of [["r", trac], ["b", comp], ["k", ink]]) {
     const m = S("marker", { id: mid(c), viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
     S("path", { d: "M0 0L10 5L0 10z", fill: col }, m);
   }
@@ -244,13 +244,13 @@ function drawOne(svg, kind) {
   if (kind === "s-ax") {
     for (const e of res.els) {
       const [a, b] = ends(e); const N = e.Nmax, small = Math.abs(N) < 0.03 * Nm;
-      line(a, b, { stroke: small ? mut : N > 0 ? red : blue, "stroke-width": e.truss ? 1.3 : 2.2 });
+      line(a, b, { stroke: small ? mut : N > 0 ? trac : comp, "stroke-width": e.truss ? 1.3 : 2.2 });
     }
     drawSupports(model, res, P, g, ink);
     for (const e of res.els) {
       const N = e.Nmax; if (Math.abs(N) < 0.03 * Nm) continue;
       const [a, b] = ends(e); const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
-      const col = N > 0 ? red : blue, mk2 = N > 0 ? "r" : "b";
+      const col = N > 0 ? trac : comp, mk2 = N > 0 ? "r" : "b";
       const sg = S("g", { transform: `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${angOf(e).toFixed(1)})` }, g);
       S("rect", { x: -7, y: -7, width: 14, height: 14, fill: css("--fig"), stroke: col, "stroke-width": 1.6 }, sg);
       const arr = (x1, x2) => S("line", { x1, y1: 0, x2, y2: 0, stroke: col, "stroke-width": 1.5, "marker-end": `url(#${mid(mk2)})` }, sg);
@@ -264,12 +264,12 @@ function drawOne(svg, kind) {
     for (const e of res.els) {
       if (e.truss || Math.abs(e[key + "max"]) < 0.01 * mx) continue;
       const [a, b] = ends(e);
-      // relleno por tramos de signo: rojo si positivo, azul si negativo
+      // relleno por tramos de signo: azul si positivo, rojo si negativo
       const ps = pts.get(e.id), base = e.pts.map((q) => [res.nodes[e.i].x + e.c * q.x, res.nodes[e.i].y + e.s * q.x]);
       for (let n = 0; n < ps.length - 1; n++) {
         const v = (e.pts[n][key] + e.pts[n + 1][key]) / 2; if (Math.abs(v) < 1e-9 * mx) continue;
         const poly = [base[n], ps[n], ps[n + 1], base[n + 1]].map((q) => P(q[0], q[1]).map((z) => z.toFixed(1)).join(" "));
-        S("path", { d: "M" + poly.join("L") + "Z", fill: v > 0 ? css("--redt") : css("--bluet"), stroke: "none" }, g);
+        S("path", { d: "M" + poly.join("L") + "Z", fill: v > 0 ? css("--tract") : css("--compt"), stroke: "none" }, g);
       }
       S("path", { d: "M" + ps.map((q) => P(q[0], q[1]).map((z) => z.toFixed(1)).join(" ")).join("L"), fill: "none", stroke: ink, "stroke-width": 1.2 }, g);
     }

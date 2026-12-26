@@ -67,15 +67,15 @@ window.CIM = (function () {
   // --- El acero de la zapata ---
   T.z5 = (d) => { // se dobla: abajo se estira
     const { C, arrow, txt, path, ln } = d; soil(d, 6, 60, 238, 134); conc(d, 113, 34, 24, 68); path("M35 88Q125 112 215 88V122Q125 148 35 122Z", C.ink, 1.5, C.conc);
-    path("M35 88Q72 98 112 99.6M138 99.6Q178 98 215 88", C.blue, 4); path("M35 122Q125 148 215 122", C.red, 4); for (const x of [104, 125, 146]) ln(x, 134 - Math.abs(x - 125) * 0.06, x, 123, C.red, 1.6);
+    path("M35 88Q72 98 112 99.6M138 99.6Q178 98 215 88", C.co, 4); path("M35 122Q125 148 215 122", C.tr, 4); for (const x of [104, 125, 146]) ln(x, 134 - Math.abs(x - 125) * 0.06, x, 123, C.tr, 1.6);
     load(d, 125, 32, 26); for (let i = 0; i < 9; i++) { const x = 41 + i * 21, y = 122 + 13 * (1 - ((x - 125) / 90) ** 2) + 5; arrow(x, y + 20, x, y, C.steel, 1.4); }
-    txt(70, 78, "se aprieta", { c: C.blue, w: 700, size: 13 }); txt(125, 180, "abajo se estira", { c: C.red, w: 700, size: 13 });
+    txt(70, 78, "se aprieta", { c: C.co, w: 700, size: 13 }); txt(125, 180, "abajo se estira", { c: C.tr, w: 700, size: 13 });
   };
   T.z6 = (d) => { // parrilla de acero abajo
     const { C, txt, path, ln } = d; soil(d, 6, 60, 238, 134); d.el("rect", { x: 28, y: 134, width: 194, height: 9, fill: C.soft, stroke: C.ink, "stroke-width": 1 }, d.g()); conc(d, 35, 92, 180, 42); conc(d, 109, 12, 32, 80);
-    d.el("rect", { x: 110, y: 90, width: 30, height: 4, fill: C.conc }, d.g()); path("M43 106V126H207V106", C.red, 3.2); for (let x = 53; x <= 198; x += 18) d.el("circle", { cx: x, cy: 121.5, r: 2.7, fill: C.red }, d.g());
+    d.el("rect", { x: 110, y: 90, width: 30, height: 4, fill: C.conc }, d.g()); path("M43 106V126H207V106", C.tr, 3.2); for (let x = 53; x <= 198; x += 18) d.el("circle", { cx: x, cy: 121.5, r: 2.7, fill: C.tr }, d.g());
     path("M116 14V118H102M134 14V118H148", C.steel, 2.4); for (let y = 22; y < 92; y += 13) ln(115, y, 135, y, C.steel, 1.3);
-    txt(100, 40, "acero del pilar", { a: "end", size: 12 }); ln(170, 128, 170, 160, C.red, 1.1); txt(125, 173, "parrilla de acero", { c: C.red, w: 700, size: 13 }); txt(125, 189, "donde se estira", { size: 12, c: C.mut });
+    txt(100, 40, "acero del pilar", { a: "end", size: 12 }); ln(170, 128, 170, 160, C.tr, 1.1); txt(125, 173, "parrilla de acero", { c: C.tr, w: 700, size: 13 }); txt(125, 189, "donde se estira", { size: 12, c: C.mut });
   };
   // --- El pie del pilar de una nave ---
   const portico = (d, emp) => { // pórtico empujado por el viento, con su zapata y el momento que le llega
@@ -170,8 +170,8 @@ window.CIM = (function () {
   };
   // --- Nuestro puente ---
   T.n1 = (d) => {
-    const { C, ln, arrow, txt } = d, X = (x) => 128 + x * 2.6, Y = (y) => 128 - y * 2.6; soil(d, 6, 128, 414, 60); for (let i = 1; i <= 9; i++) ln(X(-12), Y(39), X(9 + 9 * i), Y(0), C.mut, 0.9); ln(X(-12), Y(39), X(0), Y(0), C.ink, 5); ln(X(-12), Y(39), X(-30), Y(0), C.red, 3.4); ln(X(0), Y(0), X(102), Y(0), C.ink, 4);
-    conc(d, X(-30) - 24, 130, 48, 34); conc(d, X(0) - 24, 132, 48, 14); arrow(X(-30), 126, X(-30), 92, C.red, 2.8); txt(X(-30) - 6, 88, "36 MN", { c: C.red, w: 700, size: 13 }); txt(X(-30), 180, "contrapeso", { size: 12 }); arrow(X(0) + 16, 92, X(0) + 16, 128, C.blue, 2.8); txt(X(0) + 22, 88, "60 MN", { c: C.blue, w: 700, size: 13, a: "start", halo: true }); txt(X(0), 164, "cimiento del pilono", { size: 12, a: "start" }); arrow(X(102), 152, X(102), 134, C.steel, 2); txt(X(102) - 4, 166, "1,6 MN", { size: 12, w: 700, c: C.steel });
+    const { C, ln, arrow, txt } = d, X = (x) => 128 + x * 2.6, Y = (y) => 128 - y * 2.6; soil(d, 6, 128, 414, 60); for (let i = 1; i <= 9; i++) ln(X(-12), Y(39), X(9 + 9 * i), Y(0), C.mut, 0.9); ln(X(-12), Y(39), X(0), Y(0), C.ink, 5); ln(X(-12), Y(39), X(-30), Y(0), C.tr, 3.4); ln(X(0), Y(0), X(102), Y(0), C.ink, 4);
+    conc(d, X(-30) - 24, 130, 48, 34); conc(d, X(0) - 24, 132, 48, 14); arrow(X(-30), 126, X(-30), 92, C.tr, 2.8); txt(X(-30) - 6, 88, "36 MN", { c: C.tr, w: 700, size: 13 }); txt(X(-30), 180, "contrapeso", { size: 12 }); arrow(X(0) + 16, 92, X(0) + 16, 128, C.co, 2.8); txt(X(0) + 22, 88, "60 MN", { c: C.co, w: 700, size: 13, a: "start", halo: true }); txt(X(0), 164, "cimiento del pilono", { size: 12, a: "start" }); arrow(X(102), 152, X(102), 134, C.steel, 2); txt(X(102) - 4, 166, "1,6 MN", { size: 12, w: 700, c: C.steel });
   };
   // --- Tensión efectiva ---
   T.s6 = (d) => { // granos apretados, y con agua que ayuda a sostener
@@ -191,10 +191,10 @@ window.CIM = (function () {
     const { C, ln, arrow, txt, path } = d; path("M110 118L96 150H124Z", C.ink, 1.6, C.conc); ln(24, 116, 214, 116, C.ink, 4); d.el("rect", { x: 26, y: 82, width: 34, height: 32, fill: C.conc, stroke: C.ink, "stroke-width": 1.4 }, d.g()); d.el("rect", { x: 194, y: 98, width: 16, height: 16, fill: C.red }, d.g()); txt(43, 72, "11 t, cerca", { size: 12.5, w: 700 }); txt(190, 88, "1,3 t, lejos", { size: 12.5, w: 700, c: C.red }); d.cotaH(43, 110, 134, "10 m"); d.cotaH(110, 202, 134, "50 m");
   };
   T.g3 = (d) => { // pluma: cordones
-    const { C, ln, arrow, txt, sym } = d; ln(30, 34, 30, 118, C.ink, 3); lat(d, 30, 64, 236, 64, 30, 14); ln(30, 49, 236, 49, C.red, 3.4); ln(30, 79, 236, 79, C.blue, 3.4); arrow(226, 84, 226, 116, C.red, 2.4); txt(130, 40, "arriba, tracción", { c: C.red, w: 700, size: 12.5 }); txt(120, 98, "abajo, compresión", { c: C.blue, w: 700, size: 12.5 }); d.path("M30 126L30 162Q110 132 236 126Z", C.blue, 1.4, C.bluet); sym("M", false, 56, 141, 0.5); txt(226, 146, "M", { size: 14, c: C.blue, w: 700 });
+    const { C, ln, arrow, txt, sym } = d; ln(30, 34, 30, 118, C.ink, 3); lat(d, 30, 64, 236, 64, 30, 14); ln(30, 49, 236, 49, C.tr, 3.4); ln(30, 79, 236, 79, C.co, 3.4); arrow(226, 84, 226, 116, C.tr, 2.4); txt(130, 40, "arriba, tracción", { c: C.tr, w: 700, size: 12.5 }); txt(120, 98, "abajo, compresión", { c: C.co, w: 700, size: 12.5 }); d.path("M30 126L30 162Q110 132 236 126Z", C.co, 1.4, C.cot); sym("M", false, 56, 141, 0.5); txt(226, 146, "M", { size: 14, c: C.co, w: 700 });
   };
   T.g4 = (d) => { // sección del mástil: cuatro cordones
-    const { C, ln, txt, arrow } = d; const a = 40, b = 120, y = 40, z = 120; d.path(`M${a} ${y}H${b}V${z}H${a}Z`, C.steel, 1.4, "none", { "stroke-dasharray": "5 4" }); for (const [x, w, c] of [[a, y, C.red], [a, z, C.red], [b, y, C.blue], [b, z, C.blue]]) d.el("rect", { x: x - 8, y: w - 8, width: 16, height: 16, fill: c }, d.g()); txt(a - 2, 24, "+207", { c: C.red, w: 700, size: 13 }); txt(b + 4, 24, "−368", { c: C.blue, w: 700, size: 13 }); d.cotaH(a, b, 146, "1,2 m"); txt(80, 84, "kN en cada", { size: 11, c: C.mut }); txt(80, 97, "cordón", { size: 11, c: C.mut });
+    const { C, ln, txt, arrow } = d; const a = 40, b = 120, y = 40, z = 120; d.path(`M${a} ${y}H${b}V${z}H${a}Z`, C.steel, 1.4, "none", { "stroke-dasharray": "5 4" }); for (const [x, w, c] of [[a, y, C.tr], [a, z, C.tr], [b, y, C.co], [b, z, C.co]]) d.el("rect", { x: x - 8, y: w - 8, width: 16, height: 16, fill: c }, d.g()); txt(a - 2, 24, "+207", { c: C.tr, w: 700, size: 13 }); txt(b + 4, 24, "−368", { c: C.co, w: 700, size: 13 }); d.cotaH(a, b, 146, "1,2 m"); txt(80, 84, "kN en cada", { size: 11, c: C.mut }); txt(80, 97, "cordón", { size: 11, c: C.mut });
   };
   T.g5 = (d) => { // veleta, en planta
     const { C, ln, arrow, txt } = d; for (const y of [44, 84, 124]) arrow(8, y, 52, y, C.mut, 2); txt(30, 24, "viento", { size: 12.5, c: C.mut }); lat(d, 112, 84, 240, 84, 9, 16); ln(112, 84, 82, 84, C.steel, 5); conc(d, 74, 74, 12, 20); d.el("rect", { x: 104, y: 76, width: 16, height: 16, fill: C.ink }, d.g()); d.path("M112 84L226 30", C.mut, 1.2, "none", { "stroke-dasharray": "4 4" }); d.arcArrow(112, 84, 74, -0.44, -0.06, C.red, false); txt(170, 116, "gira sola hasta quedar", { size: 12 }); txt(170, 131, "a favor del viento", { size: 12 });
@@ -207,11 +207,11 @@ window.CIM = (function () {
   T.b1 = (d) => { // cuadrado y triángulo
     const { C, ln, txt, arrow } = d; const poly = (ps, c = C.ink, w = 4) => ps.forEach((p, i) => { const q = ps[(i + 1) % ps.length]; ln(...p, ...q, c, w); });
     d.path("M44 128V58H114V128Z", C.mut, 1.1, "none", { "stroke-dasharray": "4 4" }); const a = [[44, 128], [76, 66], [146, 66], [114, 128]]; poly(a); a.forEach((p) => hinge(d, ...p)); arrow(16, 66, 64, 66, C.red, 2.6); txt(88, 22, "cuadrado", { w: 700, size: 13.5 }); txt(88, 150, "se deforma", { size: 12.5, c: C.red, w: 700 });
-    const b = [[226, 128], [226, 58], [296, 58], [296, 128]]; ln(226, 128, 296, 58, C.red, 4); poly(b); b.forEach((p) => hinge(d, ...p)); arrow(176, 58, 215, 58, C.red, 2.6); txt(261, 22, "con diagonal", { w: 700, size: 13.5 }); txt(261, 150, "dos triángulos: estable", { size: 12.5 });
+    const b = [[226, 128], [226, 58], [296, 58], [296, 128]]; ln(226, 128, 296, 58, C.tr, 4); poly(b); b.forEach((p) => hinge(d, ...p)); arrow(176, 58, 215, 58, C.red, 2.6); txt(261, 22, "con diagonal", { w: 700, size: 13.5 }); txt(261, 150, "dos triángulos: estable", { size: 12.5 });
     const t = [[376, 128], [418, 58], [460, 128]]; poly(t); t.forEach((p) => hinge(d, ...p)); arrow(364, 58, 406, 58, C.red, 2.6); txt(418, 22, "triángulo", { w: 700, size: 13.5 }); txt(418, 150, "no cambia de forma", { size: 12.5 });
   };
   T.b2 = (d) => { // estantería
-    const { C, ln, txt } = d; for (const [x, s, n] of [[24, 26, "inestable"], [136, 0, "firme"]]) { const P = (u, v) => [x + u * 66 + s * v, 136 - v * 96]; for (const u of [0, 1]) ln(...P(u, 0), ...P(u, 1), C.steel, 3.4); if (!s) { ln(...P(0, 0), ...P(1, 1), C.red, 1.8); ln(...P(1, 0), ...P(0, 1), C.red, 1.8); } for (const v of [0.04, 0.36, 0.68, 1]) ln(...P(0, v), ...P(1, v), C.ink, 4); ln(x - 10, 138, x + 84, 138, C.mut, 1.2); txt(x + 34 + s * 0.4, 158, n, { size: 12.5, w: 700 }); } txt(56, 22, "sin cruz", { size: 12.5 }); txt(169, 22, "con cruz detrás", { size: 12.5 });
+    const { C, ln, txt } = d; for (const [x, s, n] of [[24, 26, "inestable"], [136, 0, "firme"]]) { const P = (u, v) => [x + u * 66 + s * v, 136 - v * 96]; for (const u of [0, 1]) ln(...P(u, 0), ...P(u, 1), C.steel, 3.4); if (!s) { ln(...P(0, 0), ...P(1, 1), C.tr, 1.8); ln(...P(1, 0), ...P(0, 1), C.tr, 1.8); } for (const v of [0.04, 0.36, 0.68, 1]) ln(...P(0, v), ...P(1, v), C.ink, 4); ln(x - 10, 138, x + 84, 138, C.mut, 1.2); txt(x + 34 + s * 0.4, 158, n, { size: 12.5, w: 700 }); } txt(56, 22, "sin cruz", { size: 12.5 }); txt(169, 22, "con cruz detrás", { size: 12.5 });
   };
   T.b12 = (d) => { // la pared, apoyada arriba en el marco y abajo en el suelo
     const { C, ln, txt, arrow } = d, L = (y, a, b, c) => { txt(150, y, a, { a: "start", w: 700, size: 13, c }); ["se transmite", b].forEach((t, i) => txt(150, y + 17 * (i + 1), t, { a: "start", size: 12.5 })); };
@@ -227,7 +227,7 @@ window.CIM = (function () {
     for (const g of [20, 45, 70]) {
       const a = (g * Math.PI) / 180, b = h / Math.tan(a), N = 10 / Math.cos(a), l = 5 / Math.sin(a), bien = g === 45, m = x + b / 2, r = Math.min(24, b * 0.7);
       arrow(x - 38, y0 - h, x - 7, y0 - h, C.red, 2.6); txt(x - 24, y0 - h - 10, "10 kN", { size: 12, c: C.red, w: 700 });
-      ln(x, y0, x + b, y0 - h, C.red, 1.5 + N / 9); for (const [p, q] of [[[x, y0], [x, y0 - h]], [[x + b, y0], [x + b, y0 - h]], [[x, y0 - h], [x + b, y0 - h]]]) ln(...p, ...q, C.steel, 4.5);
+      ln(x, y0, x + b, y0 - h, C.tr, 1.5 + N / 9); for (const [p, q] of [[[x, y0], [x, y0 - h]], [[x + b, y0], [x + b, y0 - h]], [[x, y0 - h], [x + b, y0 - h]]]) ln(...p, ...q, C.steel, 4.5);
       ln(x - 12, y0 + 3, x + b + 12, y0 + 3, C.ink, 1.4); d.path(`M${x + r} ${y0}A${r} ${r} 0 0 0 ${x + r * Math.cos(a)} ${y0 - r * Math.sin(a)}`, C.ink, 1.3, "none");
       txt(m, y0 + 24, g + "°", { w: 700, size: 16 }); txt(m, y0 + 43, N.toFixed(1).replace(".", ",") + " kN", { size: 13, w: 700, c: g === 70 ? C.red : C.ink }); txt(m, y0 + 60, l.toFixed(1).replace(".", ",") + " m", { size: 13, w: 700, c: g === 20 ? C.red : C.ink }); txt(m, y0 + 78, bien ? "equilibrio" : g < 45 ? "más longitud" : "más axil", { size: 12.5 });
       x += b + 62;
@@ -243,16 +243,16 @@ window.CIM = (function () {
     const { C, ln, txt, arrow, sym } = d, x0 = 46, x1 = 136, y0 = 22, y1 = 132, cae = modo ? 0 : 13, Y = (x, y) => y + (cae * (x - x0)) / (x1 - x0), cuad = (a, b, c, e, st, w, f) => d.path(`M${a} ${Y(a, c)}L${b} ${Y(b, c)}L${b} ${Y(b, e)}L${a} ${Y(a, e)}Z`, st, w, f);
     ln(14, 146, 172, 146, C.ink, 1.6); d.el("rect", { x: 24, y: 10, width: 13, height: 136, fill: C.conc, stroke: C.ink, "stroke-width": 1.3 }, d.g());
     for (let k = 0; k < 5; k++) cuad(x0 + k * 18, x0 + (k + 1) * 18, y0, y1, C.mut, 1, C.soil); for (const y of [34, 109]) cuad(x0, x1, y, y + 11, C.ink, 1.3, C.conc);
-    if (modo === "madera") d.path(`M50 109L119 45H133L64 109Z`, C.blue, 1.8, C.bluet); if (modo === "cable") { ln(50, 40, 132, 114, C.red, 3); for (const [x, y] of [[50, 40], [132, 114]]) d.el("circle", { cx: x, cy: y, r: 3.5, fill: C.red }, d.g()); }
+    if (modo === "madera") d.path(`M50 109L119 45H133L64 109Z`, C.co, 1.8, C.cot); if (modo === "cable") { ln(50, 40, 132, 114, C.tr, 3); for (const [x, y] of [[50, 40], [132, 114]]) d.el("circle", { cx: x, cy: y, r: 3.5, fill: C.tr }, d.g()); }
     for (const y of [35, 110]) d.el("rect", { x: 33, y, width: 19, height: 9, fill: C.ink }, d.g()); d.el("circle", { cx: 128, cy: Y(128, 77), r: 3, fill: C.ink }, d.g());
     if (!modo) { d.path(`M${x0} ${y0}H${x1}V${y1}H${x0}Z`, C.mut, 1.2, "none"); arrow(91, 64, 91, 94, C.red, 2.6); txt(98, 82, "peso", { a: "start", c: C.red, w: 700, size: 13 }); arrow(152, 106, 152, 126, C.red, 2); txt(91, 163, "la esquina libre roza el suelo", { size: 11.5, c: C.red, w: 700 }); }
-    else { const m = modo === "madera", q = d.group(m ? "translate(91 77) rotate(-43)" : "translate(104 66) rotate(42)"); sym("N", !m, 0, 0, 0.62); q(); txt(91, 163, m ? "madera: comprimida" : "cable: traccionado", { size: 12, c: m ? C.blue : C.red, w: 700 }); }
+    else { const m = modo === "madera", q = d.group(m ? "translate(91 77) rotate(-43)" : "translate(104 66) rotate(42)"); sym("N", !m, 0, 0, 0.62); q(); txt(91, 163, m ? "madera: comprimida" : "cable: traccionado", { size: 12, c: m ? C.co : C.tr, w: 700 }); }
   };
   T.b3 = puerta(""); T.b10 = puerta("madera"); T.b11 = puerta("cable");
   const cel = (kind) => (d) => { // celosía calculada por la web: color y grosor según el axil
     const { C, ln, txt, arrow, sym } = d, r = window.Celosia.truss(kind), k = 43, x0 = 21, yb = 116, h = 56, X = (q) => x0 + q.x * k, Y = (q) => yb - q.y * h, vals = r.bars.filter((b) => Math.abs(b.a.y - b.b.y) > 0.5);
     for (const c of r.car) { const n = r.nud.find((q) => q.id === c.nudo); arrow(X(n), Y(n) - 30, X(n), Y(n) - 6, C.ink, 1.3); }
-    for (const b of r.bars) { const z = Math.abs(b.N) < 0.05; ln(X(b.a), Y(b.a), X(b.b), Y(b.b), z ? C.mut : b.N > 0 ? C.red : C.blue, z ? 1.2 : 1.8 + Math.abs(b.N) * 0.95, z ? { "stroke-dasharray": "3 4" } : {}); }
+    for (const b of r.bars) { const z = Math.abs(b.N) < 0.05; ln(X(b.a), Y(b.a), X(b.b), Y(b.b), z ? C.mut : b.N > 0 ? C.tr : C.co, z ? 1.2 : 1.8 + Math.abs(b.N) * 0.95, z ? { "stroke-dasharray": "3 4" } : {}); }
     for (const n of r.nud) d.el("circle", { cx: X(n), cy: Y(n), r: 2.8, fill: C.soft, stroke: C.ink, "stroke-width": 1.2 }, d.g());
     d.path(`M${x0} ${yb + 3}l-7 11h14Z`, C.ink, 1.4); d.path(`M${x0 + 6 * k} ${yb + 3}l-7 11h14Z`, C.ink, 1.4); ln(x0 + 6 * k - 9, yb + 18, x0 + 6 * k + 9, yb + 18, C.ink, 1.2);
   };
@@ -282,19 +282,19 @@ window.CIM = (function () {
     path("M" + [P(-0.3, -0.12, 0), P(n + 0.3, -0.12, 0), P(n + 0.3, 1.12, 0), P(-0.3, 1.12, 0)].map((q) => q.join(" ")).join("L") + "Z", "none", 0, C.soil);
     const roof = (x, y) => [x, y, 1 + 0.5 * (1 - Math.abs(y * 2 - 1))], th = { op: 1 };
     for (let i = n; i >= 0; i--) { L([i, 1, 0], [i, 1, 1], C.steel, 2.4); }
-    for (const x of [0, n - 1]) { L([x, 1, 0], [x + 1, 1, 1], C.red, 1.6); L([x + 1, 1, 0], [x, 1, 1], C.red, 1.6); }
+    for (const x of [0, n - 1]) { L([x, 1, 0], [x + 1, 1, 1], C.tr, 1.6); L([x + 1, 1, 0], [x, 1, 1], C.tr, 1.6); }
     for (const y of [0, 0.25, 0.5, 0.75, 1]) L(roof(0, y), roof(n, y), C.mut, 1.1);
-    for (const x of [0, n - 1]) for (const y of [0, 0.25, 0.5, 0.75]) { L(roof(x, y), roof(x + 1, y + 0.25), C.red, 1.6); L(roof(x + 1, y), roof(x, y + 0.25), C.red, 1.6); }
+    for (const x of [0, n - 1]) for (const y of [0, 0.25, 0.5, 0.75]) { L(roof(x, y), roof(x + 1, y + 0.25), C.tr, 1.6); L(roof(x + 1, y), roof(x, y + 0.25), C.tr, 1.6); }
     for (let i = n; i >= 0; i--) { L([i, 0, 0], [i, 0, 1], C.steel, 4); L(roof(i, 0), roof(i, 0.5), C.steel, 3.4); L(roof(i, 0.5), roof(i, 1), C.steel, 3.4); }
-    for (const x of [0, n - 1]) { L([x, 0, 0], [x + 1, 0, 1], C.red, 2.6); L([x + 1, 0, 0], [x, 0, 1], C.red, 2.6); }
+    for (const x of [0, n - 1]) { L([x, 0, 0], [x + 1, 0, 1], C.tr, 2.6); L([x + 1, 0, 0], [x, 0, 1], C.tr, 2.6); }
     for (const [y, z] of [[0.2, 0.55], [0.5, 0.75], [0.8, 0.55]]) { const q = P(0, y, z); arrow(q[0] - 50, q[1] + 5, q[0] - 6, q[1] + 1, C.blue, 2.6); }
-    txt(40, 100, "viento", { c: C.blue, w: 700, size: 14 }); txt(250, 40, "cruces en la cubierta", { c: C.red, w: 700, size: 13.5 }); txt(108, 262, "cruz lateral", { c: C.red, w: 700, size: 13.5 }); txt(272, 250, "pórticos: resisten el viento de lado", { size: 12.5 }); 
+    txt(40, 100, "viento", { c: C.co, w: 700, size: 14 }); txt(250, 40, "cruces en la cubierta", { c: C.tr, w: 700, size: 13.5 }); txt(108, 262, "cruz lateral", { c: C.tr, w: 700, size: 13.5 }); txt(272, 250, "pórticos: resisten el viento de lado", { size: 12.5 }); 
   };
   T.b8 = (d) => { // pandeo: sujetar a media altura
-    const { C, ln, txt, arrow, cotaV } = d; for (const [x, m] of [[52, 0], [176, 1]]) { ln(x - 16, 146, x + 16, 146, C.ink, 2.4); ln(x, 40, x, 146, C.mut, 1.1, { "stroke-dasharray": "4 4" }); if (m) { d.path(`M${x} 40Q${x + 24} 66 ${x} 93Q${x - 24} 120 ${x} 146`, C.ink, 4); ln(x, 93, x + 52, 93, C.red, 3); ln(x + 52, 84, x + 52, 102, C.ink, 2); cotaV(x - 38, 93, 146, "L/2"); } else { d.path(`M${x} 40Q${x + 50} 93 ${x} 146`, C.ink, 4); cotaV(x - 30, 40, 146, "L"); } arrow(x, 14, x, 36, C.blue, 2.8); txt(x + 14, 24, m ? "4 P" : "P", { a: "start", c: C.blue, w: 700, size: 14 }); }
+    const { C, ln, txt, arrow, cotaV } = d; for (const [x, m] of [[52, 0], [176, 1]]) { ln(x - 16, 146, x + 16, 146, C.ink, 2.4); ln(x, 40, x, 146, C.mut, 1.1, { "stroke-dasharray": "4 4" }); if (m) { d.path(`M${x} 40Q${x + 24} 66 ${x} 93Q${x - 24} 120 ${x} 146`, C.ink, 4); ln(x, 93, x + 52, 93, C.tr, 3); ln(x + 52, 84, x + 52, 102, C.ink, 2); cotaV(x - 38, 93, 146, "L/2"); } else { d.path(`M${x} 40Q${x + 50} 93 ${x} 146`, C.ink, 4); cotaV(x - 30, 40, 146, "L"); } arrow(x, 14, x, 36, C.co, 2.8); txt(x + 14, 24, m ? "4 P" : "P", { a: "start", c: C.co, w: 700, size: 14 }); }
   };
   T.b9 = (d) => { // tipos
-    const { C, ln, txt } = d; [["en cruz", "X"], ["una diagonal", "D"], ["en K", "K"]].forEach(([n, t], i) => { const x = 22 + i * 108, w = 74, y = 34, b = 118, xm = x + w / 2; if (t === "X") { ln(x, b, x + w, y, C.red, 2); ln(x + w, b, x, y, C.red, 2); } if (t === "D") ln(x, b, x + w, y, C.red, 4); if (t === "K") { ln(x, b, xm, y, C.red, 4); ln(xm, y, x + w, b, C.red, 4); } ln(x, y, x, b, C.steel, 4); ln(x + w, y, x + w, b, C.steel, 4); ln(x, y, x + w, y, C.steel, 4); ln(x - 10, b + 2, x + w + 10, b + 2, C.mut, 1.2); txt(xm, 20, n, { w: 700, size: 13 }); txt(xm, 138, t === "X" ? "barras finas," : t === "D" ? "barra que no" : "deja sitio para", { size: 11.5, c: C.mut }); txt(xm, 152, t === "X" ? "solo a tracción" : t === "D" ? "pandee" : "una puerta", { size: 11.5, c: C.mut }); });
+    const { C, ln, txt } = d; [["en cruz", "X"], ["una diagonal", "D"], ["en K", "K"]].forEach(([n, t], i) => { const x = 22 + i * 108, w = 74, y = 34, b = 118, xm = x + w / 2; if (t === "X") { ln(x, b, x + w, y, C.tr, 2); ln(x + w, b, x, y, C.tr, 2); } if (t === "D") ln(x, b, x + w, y, C.tr, 4); if (t === "K") { ln(x, b, xm, y, C.tr, 4); ln(xm, y, x + w, b, C.co, 4); } ln(x, y, x, b, C.steel, 4); ln(x + w, y, x + w, b, C.steel, 4); ln(x, y, x + w, y, C.steel, 4); ln(x - 10, b + 2, x + w + 10, b + 2, C.mut, 1.2); txt(xm, 20, n, { w: 700, size: 13 }); txt(xm, 138, t === "X" ? "barras finas," : t === "D" ? "barra que no" : "deja sitio para", { size: 11.5, c: C.mut }); txt(xm, 152, t === "X" ? "solo a tracción" : t === "D" ? "pandee" : "una puerta", { size: 11.5, c: C.mut }); });
   };
   return T;
 })();

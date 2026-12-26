@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=cd097b15">
+<link rel="stylesheet" href="web.css?v=a8cfdd74">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
 <div class="mando"><div class="wrap"><div><label for="h-x">Mueve un camión de 40 toneladas</label><input type="range" id="h-x" min="3" max="99" step="0.5" value="20"></div>
 <div><b id="h-t">0 mm</b><span>baja el tablero, dibujado 100 veces mayor</span></div><div><b id="h-n">0 kN</b><span id="h-c"></span></div><div><b id="h-r">0 kN</b><span>de más en la pata trasera, que evita el vuelco</span></div></div></div>
 
-<section class="wrap color"><div><h2 class="h2g">Código de colores</h2><p class="lead">Dentro de cualquier estructura hay barras traccionadas, que se alargan, y barras comprimidas, que se acortan: es el <a href="#axil">esfuerzo axil</a>. En toda la web, <b class="t-r">rojo es tracción</b> y <b class="t-b">azul es compresión</b>.</p></div>
+<section class="wrap color"><div><h2 class="h2g">Código de colores</h2><p class="lead">Dentro de cualquier estructura hay barras traccionadas, que se alargan, y barras comprimidas, que se acortan: es el <a href="#axil">esfuerzo axil</a>. En toda la web, <b class="t-b">rojo es compresión</b> y <b class="t-r">azul es tracción</b>. Los tirantes del puente se dibujan en rojo porque ese es su color real.</p></div>
 <div><svg id="espuma" viewBox="0 0 640 220" role="img" aria-label="Una barra a tracción o a compresión"></svg><input type="range" id="e-x" min="-100" max="100" value="62" aria-label="Aplastar o estirar la barra"><div class="pie"><span>Comprimir</span><span>Traccionar</span></div><p class="dice" id="e-d" aria-live="polite"></p></div></section>
 
 <div class="mos"><a class="pan c" href="#puente"><h2>Puente</h2><p>Puerta de Las Rozas, analizado pieza a pieza: materiales, cargas y diagramas.</p><svg class="arte" data-arte="puente" aria-hidden="true"></svg></a>
@@ -82,7 +82,7 @@
         <figure><svg id="s-def" role="img" aria-label="Deformada"></svg><figcaption id="c-def"><b>Deformada</b> amplificada.</figcaption></figure>
       </div>
       <h3 id="parte">Esfuerzos en cada elemento</h3>
-      <div class="key"><span class="t">Rojo: positivo (en axil, tracción: flechas que salen)</span><span class="c">Azul: negativo (en axil, compresión: flechas que entran)</span></div>
+      <div class="key"><span class="t">Azul: positivo (en axil, tracción: flechas que salen)</span><span class="c">Rojo: negativo (en axil, compresión: flechas que entran)</span></div>
       <p class="meta" style="margin:-6px 0 14px">Criterio de signos de Resistencia de Materiales: N &gt; 0 tracción; T &gt; 0 si la cara izquierda sube; M &gt; 0 si tracciona la fibra inferior. Positivos hacia arriba, con cada barra leída de izquierda a derecha. <a href="#esfuerzos">Cómo se leen</a></p>
       <div id="partes"></div>
       <details class="todo"><summary>Ver los diagramas de toda la estructura a la vez</summary>
@@ -498,7 +498,7 @@
       <figure style="--w:300"><svg data-th="cim-b5" viewBox="0 0 300 148" role="img" aria-label="Celosía Howe con sus axiles"></svg><figcaption><b>Howe.</b> Al revés: diagonales a compresión. Típica en madera, que se une mejor comprimida.</figcaption></figure>
       <figure style="--w:300"><svg data-th="cim-b6" viewBox="0 0 300 148" role="img" aria-label="Celosía Warren con sus axiles"></svg><figcaption><b>Warren.</b> Triángulos seguidos, sin montantes. Pocas barras y pocas uniones. Típica en muchas plumas de grúa.</figcaption></figure>
     </div>
-    <p class="meta">Calculadas por la web con la misma carga en cada nudo de arriba. Rojo, tracción; azul, compresión; más gruesa, más fuerza; a puntos, axil casi nulo.</p>
+    <p class="meta">Calculadas por la web con la misma carga en cada nudo de arriba. Rojo, compresión; azul, tracción; más gruesa, más fuerza; a puntos, axil casi nulo.</p>
     <h3 id="celosias-4">En una nave industrial</h3>
     <div class="figs">
       <figure style="--w:530"><svg data-th="cim-b7" viewBox="0 0 530 272" role="img" aria-label="Nave industrial con cruces en la cubierta y en los laterales"></svg><figcaption><b>El camino del viento.</b> Empuja la fachada, las cruces de la cubierta lo transmiten a los lados y las cruces laterales lo bajan a la cimentación.</figcaption></figure>
@@ -973,17 +973,17 @@
 <footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Estructuras"><a href="#puente">Puente</a><a href="#nave">Nave industrial</a><a href="#gruas">Grúa</a><a href="#calculadora">Cimentación</a></nav><nav aria-label="Teoría"><a href="#teoria">Conceptos teóricos</a><a href="#esfuerzos">Esfuerzos</a><a href="#estructuras">Estructuras</a><a href="#cimentaciones">Cimentaciones</a></nav></div></footer>
 <script src="solver.js?v=8e24c75c"></script>
 <script src="demo.js?v=9fdf428d"></script>
-<script src="piezas.js?v=99228c4c"></script>
+<script src="piezas.js?v=acedeea9"></script>
 <script src="colapso.js?v=29c2fee7"></script>
-<script src="calc.js?v=15e6fde4"></script>
+<script src="calc.js?v=ef7162ed"></script>
 <script src="pilotes.js?v=3ca094f1"></script>
-<script src="grua.js?v=3eca4784"></script>
-<script src="celosia.js?v=5e94e11c"></script>
-<script src="nave.js?v=f0c83bad"></script>
-<script src="materiales.js?v=1e68fb5e"></script>
-<script src="visor.js?v=c4d6c1f2"></script>
-<script src="cimientos.js?v=bb2c3b7b"></script>
-<script src="theory.js?v=4760a62d"></script>
-<script src="web.js?v=7f150764"></script>
+<script src="grua.js?v=c3414557"></script>
+<script src="celosia.js?v=2cf93df7"></script>
+<script src="nave.js?v=9f315f8e"></script>
+<script src="materiales.js?v=c0ead756"></script>
+<script src="visor.js?v=b90ffc53"></script>
+<script src="cimientos.js?v=870fea48"></script>
+<script src="theory.js?v=35664b4a"></script>
+<script src="web.js?v=3d746a01"></script>
 </body>
 </html>

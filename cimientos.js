@@ -288,8 +288,14 @@ window.CIM = (function () {
   T.q5 = (d) => { // esquina de la nave, con los valores de la figura interactiva
     const { C } = d, q = libre(d), o = [118, 122], a = [118, 238], u = [0.9806, -0.1961], b = [o[0] + u[0] * 127, o[1] + u[1] * 127], w = (t, h) => [o[0] + u[0] * t + u[1] * h, o[1] + u[1] * t - u[0] * h]; q.barra([a, o, b]);
     q.trazo(`M${w(12, 28).join(" ")}L${w(112, 28).join(" ")}`, C.mut, 1.4); for (let i = 0; i < 5; i++) { const p = w(20 + i * 21, 28); q.fl(p, [p[0], p[1] + 19], C.mut, 1.3); } q.t(166, 44, "nieve y cubierta", C.mut); q.t(158, 60, "12,1 kN", C.mut);
-    q.M(a, [0, 1], true); q.T(a, [0, 1], -1); q.N(a, [0, 1], false); q.t(54, 280, "M 92,1 kN·m", q.MA); q.t(172, 280, "T 22,8 kN"); q.t(118, 318, "N 57,0 kN", C.co); q.M(b, u, false); q.T(b, u, 1); q.N(b, u, false); q.t(256, 58, "M 38,8 kN·m", q.MA); q.t(282, 136, "T 39,6 kN"); q.t(318, 72, "N 31,2 kN", C.co);
-    q.cota([84, o[1]], [84, a[1]]); q.t(54, 184, "1,97 m", C.mut); q.cota(w(4, -31), w(127, -31)); q.t(196, 154, "2,16 m", C.mut); q.O(o, 102, 108);
+    q.M(a, [0, 1], true); q.T(a, [0, 1], -1); q.N(a, [0, 1], false); q.t(54, 280, "M 92,1 kN·m", q.MA); q.t(172, 280, "T 22,8 kN"); q.t(118, 318, "N 57,0 kN", C.co); q.M(b, u, false); q.T(b, u, 1); q.N(b, u, false); q.t(256, 58, "M 38,8 kN·m", q.MA); q.t(300, 134, "T 39,6 kN"); q.t(318, 72, "N 31,2 kN", C.co);
+    q.cota([84, o[1]], [84, a[1]]); q.t(54, 184, "1,97 m", C.mut); q.cota(w(4, -46), w(127, -46)); q.t(200, 174, "2,16 m", C.mut);
+    q.trazo(`M${o[0] + 8} ${o[1]}H236`, C.ink, 1.4, { "stroke-dasharray": "5 4" }); q.trazo(`M${o[0] + 92} ${o[1]}A92 92 0 0 0 ${w(92, 0).map((v) => v.toFixed(1)).join(" ")}`, C.ink, 1.6); q.t(188, 139, "α = 11,3°"); q.O(o, 102, 108);
+  };
+  T.q7 = (d) => { // componentes del axil y del cortante en el corte del dintel
+    const { C } = d, q = libre(d), s = 0.1961, k = 0.9806, L = 150, a = [178, 62], b = [a[0] - L * k, a[1] + L * s], e = [a[0], b[1]], f = [308, 34], g = [f[0] + L * s, f[1] + L * k], h = [f[0], g[1]], arco = (p, r, A, B) => q.trazo(`M${p[0] + r * Math.cos(A)} ${p[1] + r * Math.sin(A)}A${r} ${r} 0 0 0 ${p[0] + r * Math.cos(B)} ${p[1] + r * Math.sin(B)}`, C.ink, 1.4), al = Math.asin(s), pt = { "stroke-dasharray": "5 4" };
+    const comp = (p, r, c) => { q.fl(p, r, c, 1.8); }; comp(a, e, C.co); comp(e, b, C.co); comp(f, h, C.ink); comp(h, g, C.ink); q.fl(a, b, C.co, 3.4); q.fl(f, g, C.ink, 3.4); arco(b, 74, 0, -al); arco(f, 74, Math.PI / 2, Math.PI / 2 - al);
+    q.t(90, 62, "N 31,2 kN", C.co); q.t(100, 113, "N·cos α = 30,6", C.co); q.t(186, 82, "N·sen α = 6,1", C.co, { a: "start" }); q.t(b[0] + 92, 88.5, "α"); q.t(338, 104, "T 39,6 kN", null, { a: "start" }); q.t(299, 144, "T·cos α = 38,8", null, { a: "end" }); q.t(322, 202, "T·sen α = 7,8"); q.t(f[0] + 9, 126, "α", null, { size: 12 });
   };
   T.q6 = (d) => { // un tramo de pilar: el flector cambia de un corte a otro
     const { C } = d, q = libre(d), a = [150, 236], b = [150, 116]; q.barra([a, b]); q.M(a, [0, 1], true); q.T(a, [0, 1], -1); q.N(a, [0, 1], false); q.M(b, [0, -1], false); q.T(b, [0, -1], -1); q.N(b, [0, -1], false);

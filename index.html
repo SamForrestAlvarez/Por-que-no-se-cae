@@ -343,10 +343,17 @@
 <dt>Comprobación</dt><dd>En la parte izquierda, la pared aporta P y un momento PL. Respecto a la pared: <span class="f">PL − P·L/4 − 3PL/4 = 0</span>. Sale lo mismo desde los dos lados.</dd></dl>
 <h3 id="solido-libre-4">Ejemplo 2: la esquina de una nave</h3>
 <p>Es la zona «Esquina» de <a href="#nave-zona">la nave interactiva</a>, con 60 kg/m² de nieve y 120 km/h de viento de frente. Se corta el pilar y se corta el dintel, y se toman momentos respecto a la esquina, O.</p>
-<div class="figs"><figure style="--w:370"><svg data-th="cim-q5" viewBox="0 0 370 330" role="img" aria-label="Esquina de la nave aislada, con los esfuerzos en el corte del pilar y en el del dintel, y las distancias a la esquina"></svg><figcaption><b>La esquina aislada.</b> Los dos axiles pasan por O, así que no dan momento.</figcaption></figure></div>
-<dl class="facts"><dt>Horizontales</dt><dd>+22,8 del pilar y −22,8 del dintel. Suman cero.</dd>
-<dt>Verticales</dt><dd>+57,0 del pilar, −44,9 del dintel y −12,1 de la nieve y la cubierta. Suman cero. El dintel está inclinado: sus valores horizontal y vertical salen de descomponer N y T.</dd>
-<dt>Momentos en O</dt><dd>Pilar: <span class="f">92,1 + 22,8·1,97 = 137,0</span>. Dintel: <span class="f">−38,8 − 39,6·2,16 = −124,3</span>. Nieve y cubierta, con su resultante a 1,06 m: <span class="f">−12,1·1,06 = −12,8</span>. Suman cero, salvo el redondeo.</dd></dl>
+<div class="figs"><figure style="--w:370"><svg data-th="cim-q5" viewBox="0 0 370 330" role="img" aria-label="Esquina de la nave aislada, con los esfuerzos en el corte del pilar y en el del dintel, y las distancias a la esquina"></svg><figcaption><b>La esquina aislada.</b> Los dos axiles pasan por O, así que no dan momento.</figcaption></figure><figure style="--w:410"><svg data-th="cim-q7" viewBox="0 0 410 212" role="img" aria-label="Descomposición del axil y del cortante del dintel en sus componentes horizontal y vertical con el ángulo alfa"></svg><figcaption><b>El corte del dintel.</b> Componentes horizontal y vertical de N y de T, en kN.</figcaption></figure></div>
+<p>El dintel forma un ángulo α con la horizontal. Sube 2 m en 10 m: <span class="f">tan α = 2/10</span>, luego <span class="f">α = 11,3°</span>, <span class="f">cos α = 0,981</span> y <span class="f">sen α = 0,196</span>. Para sumar fuerzas hay que descomponer sus dos esfuerzos, porque tanto el axil como el cortante tienen parte horizontal y parte vertical.</p>
+<div class="zt"><table><thead><tr><th scope="col">Fuerza</th><th scope="col">Horizontal (kN)</th><th scope="col">Vertical (kN)</th></tr></thead><tbody>
+<tr><th scope="row">Pilar, axil N</th><td>0,0</td><td>+57,0</td></tr>
+<tr><th scope="row">Pilar, cortante T</th><td>+22,8</td><td>0,0</td></tr>
+<tr><th scope="row">Dintel, axil N</th><td>−30,6<small>−31,2·cos α</small></td><td>−6,1<small>−31,2·sen α</small></td></tr>
+<tr><th scope="row">Dintel, cortante T</th><td>+7,8<small>+39,6·sen α</small></td><td>−38,8<small>−39,6·cos α</small></td></tr>
+<tr><th scope="row">Nieve y cubierta</th><td>0,0</td><td>−12,1</td></tr>
+<tr class="suma"><th scope="row">Suma</th><td>0,0</td><td>0,0</td></tr></tbody></table></div>
+<p class="meta">Positivo: hacia la derecha y hacia arriba. En total, el dintel aporta −30,6 + 7,8 = −22,8 kN en horizontal y −6,1 − 38,8 = −44,9 kN en vertical.</p>
+<dl class="facts"><dt>Momentos en O</dt><dd>Pilar: <span class="f">92,1 + 22,8·1,97 = 137,0</span>. Dintel: <span class="f">−38,8 − 39,6·2,16 = −124,3</span>. Nieve y cubierta, con su resultante a 1,06 m: <span class="f">−12,1·1,06 = −12,8</span>. Suman cero, salvo el redondeo.</dd></dl>
 <h3 id="solido-libre-5">Por qué el flector no es igual en los dos cortes</h3>
 <p>Es una duda habitual: en este tramo de pilar el flector vale 77,5 kN·m arriba y 29,8 kN·m abajo, y aun así está en equilibrio. La diferencia la compensa el cortante.</p>
 <div class="figs"><figure style="--w:300"><svg data-th="cim-q6" viewBox="0 0 300 330" role="img" aria-label="Tramo de pilar de 2,09 metros con los esfuerzos en sus dos cortes"></svg><figcaption><b>Un tramo de pilar.</b> Los dos cortantes son iguales y opuestos, pero no están en la misma línea.</figcaption></figure></div>
@@ -1005,10 +1012,10 @@
 <script src="pilotes.js?v=3ca094f1"></script>
 <script src="grua.js?v=c3414557"></script>
 <script src="celosia.js?v=2cf93df7"></script>
-<script src="nave.js?v=f0dd0d50"></script>
+<script src="nave.js?v=adb155e8"></script>
 <script src="materiales.js?v=c0ead756"></script>
 <script src="visor.js?v=b90ffc53"></script>
-<script src="cimientos.js?v=de9a3c26"></script>
+<script src="cimientos.js?v=2d56d9c4"></script>
 <script src="theory.js?v=35664b4a"></script>
 <script src="web.js?v=b0911304"></script>
 </body>

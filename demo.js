@@ -210,7 +210,7 @@ window.DEMO={
   ],
   "porque_asi": "Había que salvar la A-6 y sus vías de servicio sin apoyos intermedios ni cortes de tráfico, con un esviaje de unos 20° [Fuente 1]. Un atirantado de un solo pilono deja el tablero libre por debajo y permite montarlo por tramos [Fuente 3]. El Ayuntamiento quería además una puerta de entrada reconocible; el arco se descartó porque con la altura posible no encajaba con el esviaje y destacaba poco [Fuente 1]. Inclinar el pilono hacia atrás ayuda a equilibrar el tirón de los tirantes con su propio peso, y el resto lo recoge la retenida.",
   "estructural_estetico": "Estructural: pilono, cabeza de anclaje, tirantes, retenidas, tablero y estribo contrapeso. Estético: los colores (rojo de la cabeza y de las vainas de los tirantes, blanco del pilono) y la forma escultórica de los cartabones; la inclinación del pilono es a la vez estética y estructural.",
-  "dudas": "La foto no muestra la sección interior del tablero ni la cimentación. El modelo 2D no incluye el esviaje, la torsión ni el viento. La tensión que se dio de verdad a cada tirante no está publicada: la web calcula la que deja el tablero recto con las cargas permanentes.",
+  "dudas": "La foto no muestra la sección interior del tablero ni la cimentación. El modelo 2D no incluye el esviaje, la torsión ni el viento. La torsión se estima aparte, con un cálculo simplificado. La tensión que se dio de verdad a cada tirante no está publicada: la web calcula la que deja el tablero recto con las cargas permanentes.",
   "confianza": "alta",
   "modelo": {
    "plano": "alzado longitudinal",
@@ -735,7 +735,7 @@ window.DEMO={
     "limite_sup_MPa": 16,
     "limite_texto": "60 % del límite elástico del acero",
     "por_que_seccion": "Los 8,30 m son el ancho del cajón, no su altura. La losa solo tiene 22 cm porque es una placa: es ancha y va apoyada en el cajón y en las costillas. La altura de todo el conjunto es de 1,78 m, muy poca para salvar 102 m, y es posible porque los tirantes lo sujetan cada 9 m.",
-    "no_incluye": "La torsión. Los tirantes van en un solo plano central, así que el tráfico cargado a un lado retuerce el tablero, y eso lo resiste el cajón cerrado. Hace falta un modelo 3D para calcularlo.",
+    "no_incluye": "La torsión. Los tirantes van en un solo plano central, así que el tráfico cargado a un lado retuerce el tablero, y eso lo resiste el cajón cerrado. Hay una estimación más abajo, en «Torsión: el tráfico en un solo lado».",
     "etiqueta": "Fuente 3"
    }
   ]

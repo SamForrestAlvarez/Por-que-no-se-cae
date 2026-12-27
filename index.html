@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=b11ca555">
+<link rel="stylesheet" href="web.css?v=b89e2b92">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -26,7 +26,7 @@
 <figure class="f0v"><button type="button" data-ej="puente" aria-label="Abrir el ejemplo del puente en celosía"><svg id="foto-pv" role="img" aria-label="Foto de un puente en celosía con sus barras coloreadas según el axil"></svg></button><figcaption>Un puente en celosía con su peso y un tren encima. Sobre cada barra, su diagrama de axil: <b class="t-r">azul</b>, tracción; <b class="t-b">rojo</b>, compresión. Foto: <a href="https://www.flickr.com/photos/armadano/16312925392" target="_blank" rel="noopener">Dan Grogan</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>.</figcaption></figure></div>
 <div id="foto-ed" hidden></div>
 <ol class="f0l"><li><b>Marca las barras</b>Toca los dos extremos de cada pilar, viga, diagonal o cable. Después, elige su material y su sección.</li><li><b>Pon los apoyos y una medida</b>Indica dónde se sujeta. Con una sola distancia real, la web sabe cuánto mide todo lo demás.</li><li><b>Añade las cargas</b>Elige qué pesa o empuja sobre ella: personas, un coche, nieve o viento.</li><li><b>Mira los esfuerzos</b>El <a href="#axil">axil</a>, el <a href="#cortante">cortante</a> y el <a href="#flector">flector</a> se dibujan sobre la foto y cambian al momento.</li></ol>
-<p class="meta f0n">Funciona con estructuras planas fotografiadas de frente: un pórtico, una valla publicitaria, una estantería, una celosía. La foto no sale de tu dispositivo. Es un cálculo aproximado, para aprender: no sirve para saber si algo es seguro.</p>
+<p class="meta f0n">Funciona con estructuras planas fotografiadas de frente: un pórtico, una valla publicitaria, una estantería, una celosía. La foto no sale de tu dispositivo. El cálculo es plano: da el axil, el cortante y el flector, pero no la <a href="#torsor">torsión</a>, que aparece cuando una carga queda fuera del plano de la foto. Es aproximado, para aprender: no sirve para saber si algo es seguro.</p>
 </div></section>
 <div class="hero2" id="recorrido"><div class="tit"><div class="wrap"><div><h2>Un camión sobre el puente</h2><p>Arrastra el camión. El grosor de cada cable es proporcional a su tracción.</p></div></div></div>
 <svg class="puente" id="hero-p" role="img" aria-label="Puente atirantado con un camión que se puede arrastrar"></svg></div>
@@ -48,7 +48,7 @@
 </article>
 <article class="pag" id="p-puente" data-z="puente" data-t="Puente Puerta de Las Rozas" data-v="el puente" hidden>
 <header class="portadilla c"><div class="wrap"><div class="txt"><h1>Puerta de Las Rozas</h1><p>Un puente que cruza la A-6 con un vano de 102 metros, sin pilares en medio.</p><p>Este puente es el origen de esta web. Todo empezó por pura curiosidad: entender cómo trabaja una estructura tan estética.</p></div><svg data-arte="puente" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#camino">El camino de la carga</a><a href="#resumen">Resumen</a><a href="#materiales">Materiales</a><a href="#cargas">Cargas</a><a href="#esquemas">Esquemas</a><a href="#parte">Esfuerzos en cada elemento</a><a href="#cimiento">Cimiento</a><a href="#tecnico">Análisis técnico</a><a href="#historia">Historia</a><a href="#fuentes">Dudas y fuentes</a></div></nav>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#camino">El camino de la carga</a><a href="#resumen">Resumen</a><a href="#materiales">Materiales</a><a href="#cargas">Cargas</a><a href="#esquemas">Esquemas</a><a href="#parte">Esfuerzos en cada elemento</a><a href="#torsion">Torsión</a><a href="#cimiento">Cimiento</a><a href="#tecnico">Análisis técnico</a><a href="#historia">Historia</a><a href="#fuentes">Dudas y fuentes</a></div></nav>
 <section class="camino" style="padding:0" id="camino"><div class="wrap"><ol class="pasosc" style="padding-left:0"><li><h3>El tablero recibe la carga del camión</h3><p>Un camión de 40 toneladas pesa unos 400 kN. El tablero se dobla un poco entre un cable y el siguiente, como una balda con libros.</p></li><li><h3>Los tirantes trabajan a tracción</h3><p>Hay nueve parejas de tirantes, una cada 9 metros. Cada una sube su parte del peso hasta la cabeza de la torre, siempre a tracción. La de la mitad lleva <b data-n="Ti5"></b> con el puente en servicio.</p></li><li><h3>El pilono trabaja a compresión</h3><p>Todos los cables tiran de la cabeza de la torre. La torre responde comprimida, con unos <b data-n="Py"></b>. Por eso es tan robusta.</p></li><li><h3>La retenida equilibra el pilono</h3><p>Como los cables tiran solo de un lado, la torre caería hacia la autovía. La retenida la equilibra con una tracción de unos <b data-n="Re"></b>, dos tercios de lo que baja por ella.</p></li><li><h3>La cimentación transmite la carga al terreno</h3><p>Bajo la torre, el cimiento comprime el terreno. Detrás ocurre lo contrario: la retenida intenta arrancar el suyo, y un bloque de hormigón enterrado lo impide con su peso.</p></li></ol><div class="fijo"><svg class="puente" id="cam-p" role="img" aria-label="El puente, con la parte que trabaja en cada paso resaltada"></svg></div></div></section>
 
 
@@ -82,7 +82,7 @@
 
   <section id="esquemas"><div class="wrap">
     <h2>Cómo trabaja: esquemas calculados</h2><p class="teo"><b>Teoría de esta figura</b> <a href="#esfuerzos">Cómo se lee un diagrama</a> <a href="#axil">Axil</a> <a href="#cortante">Cortante</a> <a href="#flector">Momento flector</a> <a href="#inercia">Momento de inercia</a> <a href="#fatiga">Fatiga</a> <a href="#metodo">Método de la rigidez</a></p>
-    <p class="warn"><b>Modelo 2D aproximado.</b> La geometría y las cargas son una estimación hecha con IA a partir de la foto y las fuentes, y la web lo calcula por el <a href="#metodo">método de la rigidez</a>. Sirve para entender cómo trabaja la estructura y el orden de magnitud, no para diseñar. No incluye efectos 3D, así que no calcula el momento torsor. <span id="tesado"></span> <span id="mconf"></span></p>
+    <p class="warn"><b>Modelo 2D aproximado.</b> La geometría y las cargas son una estimación hecha con IA a partir de la foto y las fuentes, y la web lo calcula por el <a href="#metodo">método de la rigidez</a>. Sirve para entender cómo trabaja la estructura y el orden de magnitud, no para diseñar. No incluye efectos 3D. El momento torsor se estima aparte, en <a href="#torsion">Torsión</a>. <span id="tesado"></span> <span id="mconf"></span></p>
     <div class="msg" id="calcerr"></div>
     <div id="schemes">
       <h3>La estructura entera</h3>
@@ -99,6 +99,23 @@
       <div class="top3" id="top3"></div>
       <div class="msg" id="mism"></div>
     </div>
+  </div></section>
+
+  <section id="torsion"><div class="wrap">
+    <h2>Torsión: el tráfico en un solo lado</h2><p class="teo"><b>Teoría de esta figura</b> <a href="#torsor">Momento torsor</a> <a href="#esfuerzos">Cómo se lee un diagrama</a></p>
+    <p>Los tirantes sujetan el tablero por el centro. Si los vehículos se paran solo en un lado, su peso queda descentrado y tiende a girarlo sobre su eje. Llena los dos carriles de ese lado y mira cuánto gira el puente.</p>
+    <div id="ts"></div>
+    <details class="todo"><summary>Cómo se calcula y qué datos son estimados</summary>
+      <dl class="facts">
+        <dt>Publicado</dt><dd>Vano de 102 m, tablero de 22 m, cajón cerrado de 8,30 m, losa de 22 cm, canto de 1,78 m, dos carriles de 3,25 m por sentido y mediana de 5,80 m [<a href="#fuentes">Ferrovial</a>]. Las parejas de tirantes están separadas 72 cm, y en el estribo del pilono el tablero descansa en dos apoyos de neopreno [<a href="#fuentes">Revista de Obras Públicas</a>].</dd>
+        <dt>Estimado</dt><dd>El grosor de las chapas: 14 mm abajo y 15 mm en las almas. El peso y el largo de los vehículos. También que los apoyos de los dos estribos impiden el giro; de uno de ellos no se ha encontrado cómo son.</dd>
+        <dt>Torsor</dt><dd>Cada vehículo aporta <span class="f">P·e</span>, con e su distancia al eje: 4,5 m en el carril de dentro y 7,8 m en el de fuera. Con el giro impedido en los estribos, el torsor se reparte entre los dos, igual que las reacciones de una viga apoyada.</dd>
+        <dt>Tensiones</dt><dd>Fórmula de Bredt para una sección cerrada: <span class="f">τ = M<sub>t</sub> / (2·Ω·e)</span>, con e el espesor y Ω = 13,8 m², el área encerrada. El límite es el 60 % del límite elástico dividido entre √3. <a href="#torsor">Momento torsor</a></dd>
+        <dt>Giro</dt><dd><span class="f">Δθ = ∫ M<sub>t</sub> / (G·I<sub>t</sub>) dx</span>, con I<sub>t</sub> = 0,74 m⁴ de acero equivalente. La losa cierra el cajón por arriba y cuenta con su propia rigidez.</dd>
+        <dt>Tirantes</dt><dd>Al estar tan juntos, su ayuda contra el giro es menor del 1 % de la del cajón. No se ha contado.</dd>
+        <dt>No incluye</dt><dd>El fondo del cajón real es curvo: encierra menos área, así que el giro y las tensiones reales serían mayores. Tampoco se cuentan el esviaje, el alabeo, las vibraciones ni las fisuras de la losa. Para proyectar un puente se usan las cargas de la norma, mayores que las de un atasco.</dd>
+      </dl>
+    </details>
   </div></section>
 
   <section id="cimiento"><div class="wrap">
@@ -447,7 +464,7 @@
       <dt>Deformación</dt><dd>Giro <span class="f">Δθ = ∫ M<sub>t</sub> / (G·I<sub>0</sub>) dx</span>; en secciones no circulares se usa la inercia torsional I<sub>t</sub> y la sección alabea (deja de ser plana).</dd>
       <dt>En un puente</dt><dd>Aparece en tableros curvos en planta (como una glorieta elevada) y con cargas descentradas (un solo carril lleno). Por eso muchos tableros son cajones cerrados: a igualdad de material, su rigidez a torsión es muchísimo mayor que la de un perfil abierto.</dd>
     </dl>
-  <p class="meta">Notación y signos según los apuntes de Resistencia de Materiales (UPM). <a href="#esfuerzos">Cómo se lee un diagrama</a></p><p class="teo"><b>Dónde se ve</b> <a href="#gr-esfuerzos">El mástil de la grúa al girar</a></p></div></div>
+  <p class="meta">Notación y signos según los apuntes de Resistencia de Materiales (UPM). <a href="#esfuerzos">Cómo se lee un diagrama</a></p><p class="teo"><b>Dónde se ve</b> <a href="#torsion">El tablero del puente, con tráfico en un solo lado</a> <a href="#gr-esfuerzos">El mástil de la grúa al girar</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#flector"><span>Anterior</span>Momento flector</a><a href="#inercia"><span>Siguiente</span>Momento de inercia</a></nav>
 </article>
 <article class="pag" id="p-inercia" data-z="teoria" data-g="esfuerzos" data-t="Momento de inercia (I): una propiedad de la sección, no un esfuerzo" hidden>
@@ -1016,7 +1033,7 @@
 <button type="button" id="vuelve" hidden></button>
 <footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Estructuras"><a href="#inicio">Analizar una foto</a><a href="#puente">Puente</a><a href="#nave">Nave industrial</a><a href="#gruas">Grúa</a><a href="#calculadora">Cimentación</a></nav><nav aria-label="Teoría"><a href="#teoria">Conceptos teóricos</a><a href="#esfuerzos">Esfuerzos</a><a href="#estructuras">Estructuras</a><a href="#cimentaciones">Cimentaciones</a></nav></div></footer>
 <script src="solver.js?v=8dbf4720"></script>
-<script src="demo.js?v=4ea013a9"></script>
+<script src="demo.js?v=0f42b786"></script>
 <script src="piezas.js?v=0b818802"></script>
 <script src="colapso.js?v=29c2fee7"></script>
 <script src="calc.js?v=ef7162ed"></script>
@@ -1025,10 +1042,11 @@
 <script src="celosia.js?v=2cf93df7"></script>
 <script src="nave.js?v=485ba33e"></script>
 <script src="materiales.js?v=c0ead756"></script>
+<script src="torsion.js?v=ad2f93ff"></script>
 <script src="visor.js?v=27e27f8e"></script>
-<script src="foto.js?v=ae7b1122"></script>
+<script src="foto.js?v=5bc34a8b"></script>
 <script src="cimientos.js?v=75dfdeb8"></script>
 <script src="theory.js?v=35664b4a"></script>
-<script src="web.js?v=4de3fb23"></script>
+<script src="web.js?v=0a7dcd91"></script>
 </body>
 </html>

@@ -487,10 +487,10 @@ juntas(g, c, xd + (nar ? 6 : 16), W - (nar ? 6 : 24), y2, h);
       for (const [y1, v1, y2, v2] of tr) if (v1 * v2 < 0) { const ym = y1 + ((y2 - y1) * v1) / (v1 - v2); parte(y1, v1, ym, 0); parte(ym, 0, y2, v2); } else parte(y1, v1, y2, v2);
       for (const [z, r] of [[tr[0][1], rs], [tr.at(-1)[3], ri]]) r.push({ x: X(z), v: z, t: t + " " + (z > 0 ? "+" : "") + mpa(z), pos: z > 0 });
     }
-    ln(xe, y0 - 5, xe, y0 + h + 5, C.ink, 1.8); text(xe + 7, y0 + h * 0.52, "σ = 0", { a: "start", size: 12, w: 600 });
+    ln(xe, y0 - 5, xe, y0 + h + 5, C.ink, 1.8);
     // en cada zona del flector, un trozo de la pieza ya curvado con sus fibras estiradas o acortadas
     if (vt.M && sg.ms * sg.mi < 0) {
-      const ym = (h * sg.ms) / (sg.ms - sg.mi);
+      const ym = (h * sg.ms) / (sg.ms - sg.mi); S("circle", { cx: xe, cy: y0 + ym, r: 4, fill: C.fig, stroke: C.ink, "stroke-width": 1.8 }, svg); text(xe + 8, y0 + ym + 16, "σ = 0", { a: "start", size: 12.5, w: 700 }); // solo el flector se anula en la fibra neutra
       for (const [arriba, v, y] of [[true, sg.ms, ym / 2], [false, sg.mi, h - 20 * zs - 5]]) { const an = Math.abs(v * k * (arriba ? 1 - y / ym : (y - 15 * zs - ym) / (h - ym))), dentro = !vt.N && !vt.S && an > 2 * hs + 10; curvada(g, X(0) + (dentro ? (Math.sign(v) * an) / 2 : 0) + (dentro ? 0 : v > 0 ? X(b) - xe + hs + 8 : hs + 8), y0 + y, zs, c.cp.M > 0, arriba, v > 0); }
     }
     const R = (y, q, f) => S("rect", { x: xs, y, width: w, height: q, fill: f, stroke: C.ink, "stroke-width": 1.6 }, svg); if (mix) { R(y0, tl, C.conc); R(y0 + tl, h - tl, C.steel); const xt = xs + w + 8; text(xt, y0 + tl / 2 + 5, "hormigón", { a: "start", size: 12.5, w: 700 }); text(xt, y0 + tl + (h - tl) / 2 + 4, "acero", { a: "start", size: 12.5, w: 700, c: C.steel }); } else R(y0, h, C.steel);

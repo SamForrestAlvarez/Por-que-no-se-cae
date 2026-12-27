@@ -256,13 +256,17 @@
 
   // Símbolo de signo de los apuntes (rebanada con sus fuerzas o momentos), centrado en x, y con
   // escala z. Va dentro de la zona de color del diagrama.
-  const HALF = { N: [39, 12], T: [22, 16], M: [24, 17] };
+  const HALF = { N: [39, 12], T: [22, 16], M: [24, 17], MT: [46, 15] };
   function symbol(g, k, pos, x, y, z) {
     const { C, svg } = g, n0 = svg.childNodes.length, col = pos ? C.tr : C.co, q = Math.PI / 4, d = pos ? 1 : -1;
     const arc = (a0, a1, ccw) => { const r = 20, at = (a) => [r * Math.cos(a), r * Math.sin(a)], b = at(a1); g.path(`M${at(a0).join(" ")}A${r} ${r} 0 0 ${ccw ? 0 : 1} ${b.join(" ")}`, C.ink, 1.8); g.head(...b, ccw ? a1 - Math.PI / 2 : a1 + Math.PI / 2, C.ink); };
     const c = k === "N" ? col : C.ink;
     S("rect", { x: -11, y: -11, width: 22, height: 22, fill: C.fig, stroke: c, "stroke-width": 1.8 }, svg); g.text(0, 5, pos ? "+" : "−", { w: 700, size: 15, c }).setAttribute("stroke", "none");
     if (k === "N") for (const s of [-1, 1]) pos ? g.arrow(s * 13, 0, s * 38, 0, c, 1.8) : g.arrow(s * 39, 0, s * 14, 0, c, 1.8);
+    else if (k === "MT") for (const s of [-1, 1]) { // doble flecha hacia fuera si es positivo y, por la regla de la mano derecha, el giro visto por delante
+      const [a, b] = pos ? [13, 45] : [45, 13], e = s * d, xg = s * (pos ? 23 : 35), o = s * (pos ? 1 : -1); g.arrow(s * a, 0, s * b, 0, C.ink, 1.8); g.head(s * b - o * 7, 0, o > 0 ? 0 : Math.PI, C.ink);
+      const D = `M${xg + 2} ${-13 * e}A5 13 0 0 ${e > 0 ? 0 : 1} ${xg + 2} ${13 * e}`; g.path(D, C.fig, 4.5); g.path(D, C.ink, 1.6); g.head(xg + 3, 13 * e, (e * Math.PI) / 2 - e * 0.5, C.ink);
+    }
     else if (k === "T") { g.arrow(-18, 15 * d, -18, -15 * d, C.ink, 1.8); g.arrow(18, -15 * d, 18, 15 * d, C.ink, 1.8); }
     else if (pos) { arc(3 * q, 5 * q, false); arc(q, -q, true); } else { arc(5 * q, 3 * q, true); arc(-q, q, false); }
     const own = [...svg.childNodes].slice(n0), G = S("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${z})` }, svg); G.append(...own);

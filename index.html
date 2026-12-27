@@ -104,15 +104,16 @@
 
   <section id="torsion"><div class="wrap">
     <h2>Torsión: el tráfico en un solo lado</h2><p class="teo"><b>Teoría de esta figura</b> <a href="#torsor">Momento torsor</a> <a href="#esfuerzos">Cómo se lee un diagrama</a></p>
-    <p>Los tirantes sujetan el tablero por el centro. Si los vehículos se paran solo en un lado, su peso queda descentrado y tiende a girarlo sobre su eje. Llena los dos carriles de ese lado y mira cuánto gira el puente.</p>
+    <div class="resu"><div><p>Los tirantes sujetan el tablero por el centro. Si los vehículos se paran solo en un lado, su peso queda descentrado y tiende a girarlo sobre su eje. Llena los dos carriles de ese lado y mira cuánto gira el puente.</p><p>En la foto se ve por qué: los tirantes bajan por el paseo central, con una calzada a cada lado. Al estar en el eje, sostienen el peso, pero casi no ayudan a impedir el giro. La torsión la resiste el cajón que hay debajo del tablero.</p></div>
+    <figure><img src="puente-paseo.jpg" width="524" height="338" loading="lazy" alt="Foto desde el paseo central del puente: los tirantes bajan juntos por el centro, las cuatro piezas blancas del pilono y las retenidas se abren a los lados y hay una calzada a cada lado, tras las barandillas"><figcaption>El puente desde el paseo central. Los tirantes quedan en el eje del tablero.</figcaption></figure></div>
     <div id="ts"></div>
     <details class="todo"><summary>Cómo se calcula y qué datos son estimados</summary>
       <dl class="facts">
         <dt>Publicado</dt><dd>Vano de 102 m, tablero de 22 m, cajón cerrado de 8,30 m, losa de 22 cm, canto de 1,78 m, dos carriles de 3,25 m por sentido y mediana de 5,80 m [<a href="#fuentes">Ferrovial</a>]. Las parejas de tirantes están separadas 72 cm, y en el estribo del pilono el tablero descansa en dos apoyos de neopreno [<a href="#fuentes">Revista de Obras Públicas</a>].</dd>
-        <dt>Estimado</dt><dd>El grosor de las chapas: 14 mm abajo y 15 mm en las almas. El peso y el largo de los vehículos. También que los apoyos de los dos estribos impiden el giro; de uno de ellos no se ha encontrado cómo son.</dd>
+        <dt>Estimado</dt><dd>El grosor de las chapas: 14 mm abajo y arriba, y 15 mm en las almas. El peso y el largo de los vehículos. También que los apoyos de los dos estribos impiden el giro; de uno de ellos no se ha encontrado cómo son.</dd>
         <dt>Torsor</dt><dd>Cada vehículo aporta <span class="f">P·e</span>, con e su distancia al eje: 4,5 m en el carril de dentro y 7,8 m en el de fuera. Con el giro impedido en los estribos, el torsor se reparte entre los dos, igual que las reacciones de una viga apoyada.</dd>
         <dt>Tensiones</dt><dd>Fórmula de Bredt para una sección cerrada: <span class="f">τ = M<sub>t</sub> / (2·Ω·e)</span>, con e el espesor y Ω = 13,8 m², el área encerrada. El límite es el 60 % del límite elástico dividido entre √3. <a href="#torsor">Momento torsor</a></dd>
-        <dt>Giro</dt><dd><span class="f">Δθ = ∫ M<sub>t</sub> / (G·I<sub>t</sub>) dx</span>, con I<sub>t</sub> = 0,74 m⁴ de acero equivalente. La losa cierra el cajón por arriba y cuenta con su propia rigidez.</dd>
+        <dt>Giro</dt><dd><span class="f">Δθ = ∫ M<sub>t</sub> / (G·I<sub>t</sub>) dx</span>, con I<sub>t</sub> = 0,78 m⁴ de acero equivalente. Por arriba cuentan la chapa y la losa, cada una con su rigidez.</dd>
         <dt>Tirantes</dt><dd>Al estar tan juntos, su ayuda contra el giro es menor del 1 % de la del cajón. No se ha contado.</dd>
         <dt>No incluye</dt><dd>El fondo del cajón real es curvo: encierra menos área, así que el giro y las tensiones reales serían mayores. Tampoco se cuentan el esviaje, el alabeo, las vibraciones ni las fisuras de la losa. Para proyectar un puente se usan las cargas de la norma, mayores que las de un atasco.</dd>
       </dl>
@@ -1035,7 +1036,7 @@
 <footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Estructuras"><a href="#inicio">Analizar una foto</a><a href="#puente">Puente</a><a href="#nave">Nave industrial</a><a href="#gruas">Grúa</a><a href="#calculadora">Cimentación</a></nav><nav aria-label="Teoría"><a href="#teoria">Conceptos teóricos</a><a href="#esfuerzos">Esfuerzos</a><a href="#estructuras">Estructuras</a><a href="#cimentaciones">Cimentaciones</a></nav></div></footer>
 <script src="solver.js?v=8dbf4720"></script>
 <script src="demo.js?v=0f42b786"></script>
-<script src="piezas.js?v=3aa7053e"></script>
+<script src="piezas.js?v=a3041355"></script>
 <script src="colapso.js?v=29c2fee7"></script>
 <script src="calc.js?v=ef7162ed"></script>
 <script src="pilotes.js?v=3ca094f1"></script>
@@ -1043,7 +1044,7 @@
 <script src="celosia.js?v=2cf93df7"></script>
 <script src="nave.js?v=485ba33e"></script>
 <script src="materiales.js?v=c0ead756"></script>
-<script src="torsion.js?v=ad2f93ff"></script>
+<script src="torsion.js?v=061aa996"></script>
 <script src="visor.js?v=27e27f8e"></script>
 <script src="foto.js?v=b4b13bb1"></script>
 <script src="cimientos.js?v=75dfdeb8"></script>

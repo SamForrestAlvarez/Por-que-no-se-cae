@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=ef1c6c0f">
+<link rel="stylesheet" href="web.css?v=ab866332">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -155,10 +155,25 @@
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#inicio"><span>Anterior</span>Portada</a><a href="#nave"><span>Siguiente</span>Nave industrial</a></nav></article>
 <article class="pag" id="p-nave" data-z="nave" data-t="Nave industrial" data-v="la nave" hidden>
 <header class="portadilla n"><div class="wrap"><div class="txt"><h1>Nave industrial</h1><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p></div><svg data-arte="nave" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-sim">La nave interactiva</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-sim">La nave interactiva</a><a href="#nave-ansys">La esquina en Ansys</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
     <p class="lead">Una nave tiene que resistir en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Quita piezas para comprobarlo.</p><p class="teo"><b>Teoría de esta figura</b> <a href="#flector">Momento flector</a> <a href="#axil">Axil</a> <a href="#celosias">Cruces y arriostramientos</a> <a href="#pies">Pies de pilar y pernos</a> <a href="#fatiga">Fatiga</a> <a href="#cel-viento">Del viento a la fuerza</a> <a href="#metodo">Método de la rigidez</a></p>
     <div class="sim" id="nave-sim"></div><div id="nave-zona"></div>
+    <h3 id="nave-ansys">La esquina, calculada en Ansys</h3>
+    <p>El cálculo de barras da el flector de la esquina, pero no cómo se reparte la tensión dentro de la unión. Para verlo, la esquina se ha modelado chapa a chapa en Ansys, un programa de elementos finitos. Cambia la cartela, el pilar y la nieve.</p>
+    <div id="an"></div>
+    <dl class="facts">
+      <dt>Por qué ayuda la cartela</dt><dd>El dintel transmite el flector al pilar con dos fuerzas: arriba tira de él y abajo lo empuja. La cartela las separa. Con más distancia entre ellas, el mismo flector necesita menos fuerza, y el alma del pilar recibe menos tensión.</dd>
+      <dt>Tensión de von Mises</dt><dd>En cada punto de la unión hay a la vez tensiones <a href="#axil">normales</a> y <a href="#cortante">tangenciales</a>. Von Mises las combina en un solo número, que se compara con el límite elástico: 275 MPa en este acero. Es el criterio habitual en metales dúctiles, como el acero.</dd>
+      <dt>Ángulo vivo</dt><dd>Es una esquina entrante sin redondear, donde el ala del pilar se une a la de abajo del dintel o de la cartela. El cálculo elástico da allí una tensión que crece cada vez que se afina la malla, así que su valor no es real. En la obra, el cordón de soldadura redondea la esquina y el acero cede en una zona muy pequeña.</dd>
+    </dl>
+    <details class="todo"><summary>Cómo se ha calculado y qué no incluye</summary><dl class="facts">
+      <dt>El modelo</dt><dd>12 esquinas calculadas con Ansys Student 2027 R1: cuatro cartelas y tres pilares. Dintel IPE 400 y acero S275. Los esfuerzos que recibe cada una salen del cálculo de barras de esta nave, con su propio pilar.</dd>
+      <dt>La nieve</dt><dd>Se calculó con 150 kg/m². Las demás salen por proporción, que es exacta mientras el acero no cede.</dd>
+      <dt>Estimado</dt><dd>El pilar lleva dentro de la unión dos chapas horizontales de refuerzo de 13,5 mm, una arriba y otra abajo.</dd>
+      <dt>Comprobación</dt><dd>Lejos de la unión, Ansys y la fórmula de la viga difieren menos de un 0,5 %. En el alma del pilar, afinar la malla no cambia el resultado.</dd>
+      <dt>No incluye</dt><dd>El pandeo de las chapas, las soldaduras, los coeficientes de seguridad ni la rigidez que la cartela añade a todo el pórtico. Tampoco cómo se reparte la tensión después de ceder.</dd>
+    </dl></details>
     <h3 id="nave-piezas">Qué hace cada pieza</h3>
     <div class="piezas"><div>
       <figure><svg data-th="cim-b15" viewBox="0 0 540 398" role="img" aria-label="Una nave en perspectiva. Cada pieza tiene un color, con su nombre y su flecha: pórtico, pilar, dintel, esquina rígida, alero, tirante, correas, cruces en la cubierta y cruces laterales"></svg></figure>
@@ -166,7 +181,7 @@
         <dt data-p="portico">Pórtico</dt><dd data-p="portico">El conjunto de dos pilares y dos dinteles. Es la estructura principal, que se repite cada pocos metros. Trabaja sobre todo a <a href="#flector">flector</a>.</dd>
         <dt data-p="pilar">Pilar</dt><dd data-p="pilar">La barra vertical. Transmite la carga del tejado a la <a href="#cimentaciones">cimentación</a>.</dd>
         <dt data-p="dintel">Dintel</dt><dd data-p="dintel">La viga inclinada del tejado. Va del pilar a la cumbrera, el punto más alto.</dd>
-        <dt data-p="esquina">Esquina rígida</dt><dd data-p="esquina">Pilar y dintel soldados o atornillados para que no giren entre sí. Como la escuadra de una balda: si la unión pierde rigidez, la balda gira. Se suele reforzar con una cartela, una chapa triangular. La esquina rígida es la unión; la cartela, la pieza que la refuerza. No aparece en el dibujo ni se tiene en cuenta en el cálculo.</dd>
+        <dt data-p="esquina">Esquina rígida</dt><dd data-p="esquina">Pilar y dintel soldados o atornillados para que no giren entre sí. Como la escuadra de una balda: si la unión pierde rigidez, la balda gira. Se suele reforzar con una cartela, una chapa triangular. La esquina rígida es la unión; la cartela, la pieza que la refuerza. No aparece en el dibujo ni se tiene en cuenta en el cálculo de barras; su efecto está en <a href="#nave-ansys">la esquina calculada en Ansys</a>.</dd>
         <dt data-p="alero">Alero</dt><dd data-p="alero">El borde inferior del tejado, donde el dintel se une al pilar.</dd>
         <dt data-p="tirante">Tirante</dt><dd data-p="tirante">Une los dos aleros para que la nieve no los separe. Como la cadena que impide que se abra una escalera de tijera.</dd>
         <dt data-p="correas">Correas</dt><dd data-p="correas">Las barras largas del tejado. Sostienen la chapa y, además, unen cada pórtico con el siguiente.</dd>
@@ -777,7 +792,7 @@
     </tbody></table></div>
     <p style="margin-top:14px"><b>Datos de entrada:</b> los apoyos, las cargas y el material los define quien calcula. Si son erróneos, el resultado también lo es, por fina que sea la malla. Por eso conviene hacer antes un cálculo sencillo y comprobar que ANSYS da algo parecido.</p>
   </article>
-<p class="teo"><b>Dónde se ve</b> <a href="#esquemas">Los esquemas del puente</a> <a href="#nave">La nave</a></p></div></div>
+<p class="teo"><b>Dónde se ve</b> <a href="#esquemas">Los esquemas del puente</a> <a href="#nave">La nave</a> <a href="#nave-ansys">La esquina de la nave, con elementos finitos</a></p></div></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#fatiga"><span>Anterior</span>La fatiga</a><a href="#cimentaciones"><span>Siguiente</span>Cimentaciones</a></nav>
 </article>
 <article class="pag" id="p-cimentaciones" data-z="teoria" data-g="cimentaciones" data-t="Cimentaciones" hidden>
@@ -1042,13 +1057,14 @@
 <script src="pilotes.js?v=3ca094f1"></script>
 <script src="grua.js?v=c3414557"></script>
 <script src="celosia.js?v=2cf93df7"></script>
-<script src="nave.js?v=485ba33e"></script>
+<script src="nave.js?v=2312e928"></script>
 <script src="materiales.js?v=c0ead756"></script>
 <script src="torsion.js?v=ae85c581"></script>
+<script src="ansys.js?v=051f7d0f"></script>
 <script src="visor.js?v=27e27f8e"></script>
 <script src="foto.js?v=b4b13bb1"></script>
 <script src="cimientos.js?v=75dfdeb8"></script>
 <script src="theory.js?v=35664b4a"></script>
-<script src="web.js?v=0a7dcd91"></script>
+<script src="web.js?v=3c4e0b0b"></script>
 </body>
 </html>

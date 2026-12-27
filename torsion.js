@@ -68,7 +68,7 @@ window.Torsion = (() => {
 
     // ----- la sección en el corte elegido, mirando hacia el estribo del otro lado -----
     function seccion() {
-      const W = ss.clientWidth; if (!W) return; const k = (W - 16) / 24.4, nar = W < 520, sz = nar ? 13 : 15, y0 = Math.max(nar ? 132 : 112, 7 * k), H = Math.round(y0 + 1.78 * k + (nar ? 74 : 92)), cx = W / 2; ss.replaceChildren(); ss.setAttribute("viewBox", `0 0 ${W} ${H}`); ss.style.height = H + "px"; const p = Piezas.lapiz(ss, W, C), X = (m) => cx + m * k, Y = (m) => y0 + m * k;
+      const W = ss.clientWidth; if (!W) return; const k = (W - 16) / 24.4, nar = W < 520, sz = nar ? 13 : 15, y0 = Math.max(nar ? 132 : 112, 7 * k, 3.55 * k + 86), H = Math.round(y0 + 1.78 * k + (nar ? 74 : 92)), cx = W / 2; ss.replaceChildren(); ss.setAttribute("viewBox", `0 0 ${W} ${H}`); ss.style.height = H + "px"; const p = Piezas.lapiz(ss, W, C), X = (m) => cx + m * k, Y = (m) => y0 + m * k;
       const f = en(vis.fi, st.x), M = en(vis.Mt, st.x), T = (x, y, s, o) => p.text(x, y, s, { size: sz, ...o }), ap = st.x < 0.6 || st.x > L - 0.6, yc = Y(CANTO * 0.5);
       // posición sin girar
       if (Math.abs(f) > 2e-5) S("path", { d: `M${X(-11)} ${Y(0)}H${X(11)}V${Y(LOSA)}H${X(4.15)}V${Y(CANTO)}H${X(-4.15)}V${Y(LOSA)}H${X(-11)}Z`, fill: "none", stroke: C.mut, "stroke-width": 1.3, "stroke-dasharray": "6 5" }, ss);

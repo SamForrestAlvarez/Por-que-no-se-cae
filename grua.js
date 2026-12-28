@@ -3,12 +3,14 @@
 // Presión del viento: q = (V/14,4)² kg/m², como en la guía de la UPV. Unidades: m, kN.
 window.Grua = (function () {
   const G9 = 9.81, H = 35.4, SM = 1.2; // altura de la torre (tramo base de 12 m + 2 de 11,70 m) y lado del mástil
-  const PLUMA = [[10.06, 1.81], [10.23, 1.12], [10.2, 0.74], [5.21, 0.47], [7.68, 0.39], [5.17, 0.19], [1.24, 0.06]]; // [largo m, peso t]
-  const X0 = 0.7, CONTRA = 11.4, PC = 2.34, LASTRE = 11.2, XL = 10.4, CARRO = 0.17, TORRE = 9.15, GIRO = 5.31;
+  const PLUMA = [[9.85, 1.81], [10, 1.12], [5, 0.47], [10, 0.74], [2.5, 0.16], [7.5, 0.39], [5, 0.19], [0.47, 0.06]]; // tramos desde el mástil hasta la punta: [largo m, peso t]
+  const X0 = 0.92, CONTRA = 11.4, PC = 2.34, LASTRE = 11.2, XL = 10.4, CARRO = 0.17, TORRE = 9.15, GIRO = 5.31;
   const TABLA = [[2.4, 5], [15.8, 5], [17.5, 4.46], [20, 3.85], [22.5, 3.38], [25, 3], [27.5, 2.69], [30, 2.43], [32.5, 2.21], [35, 2.03], [37.5, 1.87], [40, 1.72], [42.5, 1.6], [45, 1.49], [47.5, 1.39], [50, 1.3]];
   const max = (r) => { for (let i = 1; i < TABLA.length; i++) if (r <= TABLA[i][0]) { const [a, b] = [TABLA[i - 1], TABLA[i]]; return a[1] + ((b[1] - a[1]) * (r - a[0])) / (b[0] - a[0]); } return 1.3; };
   const seg = (() => { let x = X0; return PLUMA.map(([l, w]) => { const s = { a: x, b: x + l, q: (w * G9) / l }; x += l; return s; }); })();
   const LJ = seg.at(-1).b;
+  // Canto y ancho de la pluma entre ejes de cordones: medidas exteriores de la ficha (1,93, 1,84 y 1,24 m de alto; 1,30 y 1,10 de ancho) menos medio cordón por lado, supuesto.
+  const canto = (x) => (x < 10.77 ? 1.81 : x < 25.77 ? 1.74 : x < 35.77 ? 1.74 - 0.057 * (x - 25.77) : 1.17), ancho = (x) => (x < 10.77 ? 1.2 : 1.01);
   // Flector de la pluma a distancia x del mástil (negativo: tracciona arriba)
   function mPluma(x, Q, r) { let m = 0; for (const s of seg) { const a = Math.max(s.a, x); if (s.b > a) m -= s.q * (s.b - a) * ((a + s.b) / 2 - x); } if (r > x) m -= (Q + CARRO) * G9 * (r - x); return m; }
   function mContra(x) { const q = (PC * G9) / CONTRA; return -(q * (CONTRA - x) ** 2) / 2 - (x < XL ? LASTRE * G9 * (XL - x) : 0); }
@@ -130,7 +132,7 @@ window.Grua = (function () {
   function draw() {
     if (ui.col && ui.col.f) { ruina(); const o = calc(st); return { ...o, B: st.B, F: (peso(o.V, st.B) * st.B) / 2 / Math.max(1, Math.abs(o.M)) }; }
     const { svg } = ui, W = svg.clientWidth || 700, o = calc(st), k = Math.min(11.5, (W - 24) / (LJ + CONTRA + 3)), Hh = Math.round(H * k + 132), xm = 12 + (CONTRA + 1.5) * k, yg = Hh - 62, yj = yg - H * k, C = { ink: css("--ink"), mut: css("--mut"), red: css("--red"), blue: css("--blue"), tr: css("--trac"), co: css("--comp"), trt: css("--tract"), cot: css("--compt"), steel: css("--steel"), conc: css("--conc"), fig: css("--fig"), bt: css("--bluet"), rt: css("--redt") };
-    clear(svg); svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`); svg.setAttribute("height", Hh); geo = { xm, k };
+    clear(svg); svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`); svg.setAttribute("height", Hh); geo = { xm, k, yg };
     const L = (a, b, c, d, s, w, ex) => S("line", { x1: a, y1: b, x2: c, y2: d, stroke: s, "stroke-width": w, "stroke-linecap": "round", ...ex }, svg), P = (d, s, w, f, ex) => S("path", { d, stroke: s || "none", "stroke-width": w || 1, fill: f || "none", "stroke-linejoin": "round", ...ex }, svg);
     const T = (x, y, s, ex) => { const t = S("text", { x, y, "font-size": W < 520 ? 12 : 13.5, "text-anchor": "middle", fill: C.ink, "font-family": "Overpass,system-ui,sans-serif", stroke: C.fig, "stroke-width": 4, "paint-order": "stroke", ...ex }, svg); t.textContent = s; };
     const X = (x) => xm + x * k, jh = Math.max(7, 1.5 * k), mw = Math.max(8, SM * k * 1.15);
@@ -146,9 +148,9 @@ window.Grua = (function () {
     for (let i = 1; i < dm.length; i++) { if (Math.sign(dm[i][1]) !== Math.sign(dm[i - 1][1])) { flush(); run = [dm[i]]; } else run.push(dm[i]); } flush();
     // celosías
     const cel = (x1, x2, y, h, p) => { L(x1, y, x2, y, C.steel, 1.8); L(x1, y + h, x2, y + h, C.steel, 1.8); const n = Math.max(1, Math.round(Math.abs(x2 - x1) / p)); let d = `M${x1} ${y + h}`; for (let i = 1; i <= n * 2; i++) d += `L${x1 + ((x2 - x1) * i) / (n * 2)} ${i % 2 ? y : y + h}`; P(d, C.steel, 1); };
-    cel(X(X0), X(LJ), yj, jh * 0.8, jh * 1.3); L(xm, yj + jh * 0.6, X(-CONTRA), yj + jh * 0.6, C.steel, 4);
+    { const yc = yj + jh * 0.8, n = 26, p = (LJ - X0) / n, top = (x) => yc - canto(x) * k; L(X(X0), yc, X(LJ), yc, C.steel, 1.8); P("M" + [X0, 10.77, 10.78, 25.77, 35.77, LJ].map((x) => X(x) + " " + top(x)).join("L"), C.steel, 1.8); let d = `M${X(X0)} ${yc}`; for (let i = 0; i < n; i++) d += `L${X(X0 + (i + 0.5) * p)} ${top(X0 + (i + 0.5) * p)}L${X(X0 + (i + 1) * p)} ${yc}`; P(d, C.steel, 1); } L(xm, yj + jh * 0.6, X(-CONTRA), yj + jh * 0.6, C.steel, 4);
     P(`M${X(-CONTRA)} ${yj + jh * 0.3}h${1.9 * k}v${jh * 1.9}h${-1.9 * k}Z`, C.ink, 1.2, C.conc);
-    { const st2 = mw * 1.15; L(xm - mw / 2, yg, xm - mw / 2, yj, C.steel, 2); L(xm + mw / 2, yg, xm + mw / 2, yj, C.steel, 2); let d = `M${xm - mw / 2} ${yg}`; for (let y = yg, i = 1; y > yj; i++) { y = Math.max(yj, y - st2); d += `L${xm + (i % 2 ? 1 : -1) * mw / 2} ${y}`; } P(d, C.steel, 1); }
+    { const st2 = (H * k) / 30; L(xm - mw / 2, yg, xm - mw / 2, yj, C.steel, 2); L(xm + mw / 2, yg, xm + mw / 2, yj, C.steel, 2); let d = `M${xm - mw / 2} ${yg}`; for (let y = yg, i = 1; y > yj + 0.5; i++) { y = Math.max(yj, y - st2); d += `L${xm + (i % 2 ? 1 : -1) * mw / 2} ${y}`; } P(d, C.steel, 1); }
     P(`M${xm + mw / 2} ${yj + jh * 0.9}h${Math.max(9, 1.5 * k)}v${Math.max(11, 1.9 * k)}h${-Math.max(9, 1.5 * k)}Z`, C.steel, 1.2, C.fig); S("rect", { x: xm - mw * 0.75, y: yj - 3, width: mw * 1.5, height: jh + 4, fill: C.steel }, svg);
     // carro y carga
     const xr = X(o.r), yh = yj + H * k * (o.Q ? 0.62 : 0.2), b = 9 + 9 * Math.sqrt(o.Q); S("rect", { x: xr - 6, y: yj + jh * 0.8, width: 12, height: 5, rx: 2, fill: C.red }, svg); L(xr, yj + jh * 0.8 + 5, xr, yh, C.ink, 1.1); if (o.Q) { S("rect", { x: xr - b / 2, y: yh, width: b, height: b * 0.8, fill: C.red }, svg); T(Math.min(W - 24, xr), yh + b * 0.8 + 16, nf(o.Q, 2) + " t", { fill: C.red, "font-weight": 700 }); } else P(`M${xr} ${yh}q6 5 0 9q-6 0 -5 -5`, C.ink, 1.6);
@@ -158,12 +160,12 @@ window.Grua = (function () {
     const yc = -o.Mc * sc; const ac = Math.min(xm - mw / 2, px(o.M0)) - 7; T(ac > 72 ? ac : xm - mw / 2 - 7, yb0 + yc + 17, lab(o.Mc), { "text-anchor": "end", fill: C.co, "font-weight": 700 }); if (yc > need + 6) caja(svg, X(-2.4) - 4, yj + jh / 2 + yc * 0.42 + 4, zb, false);
     if (Math.abs(o.M) > 15) { const pos = o.M < 0, wM = Math.abs(o.M) * sc, inside = wM > 26 * zb + mw / 2 + 5, sd = pos ? -1 : 1; caja(svg, xm + sd * (inside ? mw / 2 + (wM - mw / 2) / 2 : Math.max(wM, mw / 2) + 14), yg - (inside ? 30 : 42), zb, pos, -90); T(Math.max(pos ? 68 : 0, xm + sd * (Math.max(wM, mw / 2) + 8)), yg - 10, lab(-o.M), { "text-anchor": pos ? "end" : "start", fill: pos ? C.tr : C.co, "font-weight": 700 }); punto(px(o.M), yg, pos ? C.tr : C.co); }
     // cada valor, unido por un punto a la sección donde se lee: el mástil, justo bajo la cabina, recibe la diferencia entre pluma y contrapluma
-    if (Math.abs(o.M0) > 15) { const c = o.M0 < 0 ? C.tr : C.co, x = px(o.M0), y = yg - H * k; T(x, y - 11, lab(o.M0), { fill: c, "font-weight": 700 }); punto(x, y, c); }
+    if (Math.abs(o.M0) > 15) { const c = o.M0 < 0 ? C.tr : C.co, x = px(o.M0), y = yg - H * k; T(x, y - 16, lab(o.M0), { fill: c, "font-weight": 700 }); punto(x, y, c); }
     punto(xm, yp, C.co); punto(xm, yb0 + yc, C.co);
     // zapata y resultante
     const B = st.B, hz = HZ; S("rect", { x: X(-B / 2), y: yg + 6, width: B * k, height: Math.max(9, hz * k), fill: C.conc, stroke: C.ink, "stroke-width": 1.5 }, svg);
     const Rz = peso(o.V, B), ez = o.M / Rz, xe = X(ez), yb = yg + 6 + Math.max(9, hz * k); L(xe, yb + 26, xe, yb + 8, C.blue, 3); P(`M${xe} ${yb + 1}l-6 9h12Z`, null, 0, C.blue); T(xe + 12, yb + 24, "reacción del suelo", { "text-anchor": "start", fill: C.blue, stroke: "none" });
-    const F = (Rz * B) / 2 / Math.max(1, Math.abs(o.M)); return { ...o, F, ez, B };
+    GruaZona.marca(); const F = (Rz * B) / 2 / Math.max(1, Math.abs(o.M)); return { ...o, F, ez, B };
   }
   const clave = () => JSON.stringify({ ...st, fat: 0 });
   function update() {
@@ -172,7 +174,7 @@ window.Grua = (function () {
     for (const i of ["lim", "vel"]) ui[i].checked = st[i]; for (const [k, q] of [["Q", ui.sQ], ["r", ui.sr], ["v", ui.sv], ["B", ui.sB]]) q.i.value = st[k]; ui.sB.o.textContent = nf(st.B, 1) + " m"; ui.sB.n.textContent = "Cuadrada y de 1,3 m de grosor. La habitual aquí sería de unos 5,4 m."; ui.pr.forEach(([b, e]) => b.setAttribute("aria-pressed", Object.keys(BASE).every((k) => ({ ...BASE, ...e })[k] === st[k])));
     const o = draw(), { sQ, sr, sv, out } = ui, cap = max(st.r); sQ.o.textContent = nf(o.Q, 2) + " t"; sr.o.textContent = nf(o.r, 0) + " m"; sv.o.textContent = nf(st.v, 0) + " km/h";
     sQ.n.textContent = o.fuera ? "Con este viento no se trabaja: sin carga." : st.Q > cap + 0.001 && !st.lim ? "Pasas del límite: a " + nf(st.r, 0) + " m se permiten " + nf(cap, 2) + " t." : st.Q > cap + 0.001 ? "El limitador no deja más: a " + nf(st.r, 0) + " m puede con " + nf(cap, 2) + " t." : "A " + nf(st.r, 0) + " m puede con " + nf(cap, 2) + " t."; sr.n.textContent = o.fuera ? "Carro recogido, como se deja al parar." : "También puedes arrastrar el carro en el dibujo."; sv.n.textContent = o.fuera ? "Por encima de 72 km/h se para y se deja en veleta." : st.v > 72 ? "A esta velocidad ya no se puede trabajar." : "Se puede trabajar hasta 72 km/h."; sQ.i.disabled = sr.i.disabled = o.fuera;
-    clear(out); const c = (a, b, t) => { const d = mk("div"); d.append(mk("b", null, a), mk("p", "big", b), mk("p", "meta", t)); out.append(d); }, lado = o.M > 0 ? "la pluma" : "el contrapeso";
+    GruaZona.pinta(calc(st), geo, !!ui.col.f); clear(out); const c = (a, b, t) => { const d = mk("div"); d.append(mk("b", null, a), mk("p", "big", b), mk("p", "meta", t)); out.append(d); }, lado = o.M > 0 ? "la pluma" : "el contrapeso";
     c("Momento en la base", nf(Math.round(Math.abs(o.M) / 10) * 10, 0) + " kN·m", Math.abs(o.M) < 15 ? "Casi equilibrada." : "Flector hacia " + lado + (st.v > 3 ? ", viento incluido." : "."));
     c("Peso total", nf(o.V, 0) + " kN", "Unas " + nf(o.V / G9, 0) + " toneladas, más o menos un tercio es el lastre.");
     c("Sin zapata volcaría", o.e > SM / 2 ? "Sí" : "No", "El peso cae a " + nf(o.e, 2) + " m del eje, y el mástil solo tiene " + nf(SM / 2, 1) + " m a cada lado.");
@@ -187,10 +189,10 @@ window.Grua = (function () {
     const root = document.getElementById("grua-sim"); if (!root) return; const fig = mk("figure"), svg = S("svg", { role: "img", "aria-label": "Grúa torre con sus diagramas de flectores" }); fig.append(svg); { const f = mk("figcaption"); f.append(mk("b", null, "Flectores en directo. "), document.createTextNode("Cada punto marca la sección donde se lee el valor: la contrapluma y la pluma, en su unión con el mástil, y el mástil, justo bajo la cabina y en la base. En la pluma y la contrapluma son negativos, porque la parte de arriba está traccionada. El mástil recibe arriba la diferencia entre los dos. El signo lo indican el símbolo de las flechas y el color.")); fig.append(f); }
     const pan = mk("div", "gpan"), sl = (id, t, a, b, s) => { const d = mk("div", "sl"), l = mk("label"), o = mk("output"), i = mk("input"), n = mk("p", "meta"); i.type = "range"; i.id = l.htmlFor = "g-" + id; i.min = a; i.max = b; i.step = s; i.value = st[id]; l.append(mk("span", null, t), o); d.append(l, i, n); i.oninput = () => { st[id] = Number(i.value); update(); }; pan.append(d); return { i, o, n }; };
     const sQ = sl("Q", "Carga en el gancho", 0, 5, 0.05), sr = sl("r", "Distancia al mástil", 3, 50, 0.5), sv = sl("v", "Viento", 0, 200, 1), sB = sl("B", "Lado de la zapata", 2, 8, 0.1), chk = (id, t) => { const l = mk("label", "chk"), i = mk("input"); i.type = "checkbox"; i.id = "g-" + id; l.append(i, document.createTextNode(t)); i.onchange = () => { st[id] = i.checked; update(); }; pan.append(l); return i; }, lim = chk("lim", "Limitador de carga: no deja levantar de más"), vel = chk("vel", "Pararla y dejarla en veleta si pasa de 72 km/h"), an = Colapso.anios({ st, clave, update, texto: "Cada izado aumenta y reduce la tensión en la pluma. Aunque la carga esté permitida, las soldaduras acumulan daño por fatiga.", ctl: [{ id: "g-n", k: "n", t: "Izados al día", min: 10, max: 300, step: 10, fmt: (v) => nf(v, 0) }], puede: () => ui.no, fig: svg }), pr = [], bp = mk("div", "pru"), out = mk("div", "gout"); out.setAttribute("aria-live", "polite"); for (const [t, e] of PRU) { const b = mk("button", "alt", t); b.type = "button"; b.onclick = () => { Object.assign(st, BASE, e); update(); svg.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }; bp.append(b); pr.push([b, e]); }
-    root.classList.add("sim2"); root.append(bp, fig, pan, out, an.el); ui = { svg, sQ, sr, sv, sB, out, lim, vel, pr, an }; ui.col = Colapso.crea({ svg, root, pinta: draw });
-    const drag = (ev) => { if (!geo || ui.col.f || (st.v > 72 && st.vel)) return; const b = svg.getBoundingClientRect(); st.r = Math.min(50, Math.max(3, Math.round(((ev.clientX - b.left - geo.xm) / geo.k) * 2) / 2)); sr.i.value = st.r; update(); };
-    svg.style.touchAction = "pan-y"; svg.addEventListener("pointerdown", (ev) => { const b = svg.getBoundingClientRect(); if (Math.abs(ev.clientX - b.left - geo.xm - st.r * geo.k) < 34) { svg.setPointerCapture(ev.pointerId); drag(ev); } }); svg.addEventListener("pointermove", (ev) => { if (svg.hasPointerCapture(ev.pointerId)) drag(ev); });
+    root.classList.add("sim2"); const gz = GruaZona.crea(svg, root, () => update()); root.append(bp, fig, gz.gz, pan, out, gz.eq, an.el); ui = { svg, sQ, sr, sv, sB, out, lim, vel, pr, an }; ui.col = Colapso.crea({ svg, root, pinta: draw });
+    const drag = (ev) => { if (!geo || GruaZona.eligiendo() || ui.col.f || (st.v > 72 && st.vel)) return; const b = svg.getBoundingClientRect(); st.r = Math.min(50, Math.max(3, Math.round(((ev.clientX - b.left - geo.xm) / geo.k) * 2) / 2)); sr.i.value = st.r; update(); };
+    svg.addEventListener("pointerdown", (ev) => { if (GruaZona.eligiendo()) return; const b = svg.getBoundingClientRect(); if (Math.abs(ev.clientX - b.left - geo.xm - st.r * geo.k) < 34) { svg.setPointerCapture(ev.pointerId); drag(ev); } }); svg.addEventListener("pointermove", (ev) => { if (!GruaZona.eligiendo() && svg.hasPointerCapture(ev.pointerId)) drag(ev); });
     new ResizeObserver(() => requestAnimationFrame(() => svg.clientWidth && update())).observe(fig); new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); update();
   }
-  return { caja, calc, zapata, fallo, cansa, st, get col() { return ui.col; }, max, build, mPluma, mContra, LJ };
+  return { caja, calc, zapata, fallo, cansa, st, get col() { return ui.col; }, max, build, modelo: { canto, ancho, H, SM, X0, CONTRA, XL, seg, LJ, mPluma, mContra, W: { torre: TORRE * G9, contra: PC * G9, lastre: LASTRE * G9, giro: GIRO * G9, gancho: (o) => (o.Q + CARRO) * G9 } }, mPluma, mContra, LJ };
 })();

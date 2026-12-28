@@ -20,7 +20,7 @@ window.Cimiento = (function () {
     pasarela: { n: "Pasarela", V: 800, e: 0, min: 100, max: 3000, ancho: 13, t: "La pasarela se ve de lado y está cortada: sigue a izquierda y derecha hasta sus otros pilares." },
     pila: { n: "Pila de puente", V: 5300, e: 0, min: 1000, max: 15000, ancho: 15, t: "El puente se ve de frente, como si la carretera viniera hacia ti." },
     pilono: { n: "Pilono atirantado", V: 60000, e: 0, min: 10000, max: 100000, ancho: 24, t: "El puente se ve de lado. Solo sale la parte de abajo del pilono, que sigue hacia arriba. Los cables están juntos para que quepan." },
-    grua: { n: "Grúa torre", V: 323, e: 2.1, min: 150, max: 1500, emax: 11, ancho: 13, t: "Solo sale el principio del mástil, que sigue hacia arriba." },
+    grua: { n: "Grúa torre", V: 325, e: 2.3, min: 150, max: 1500, emax: 11, ancho: 13, t: "Solo sale el principio del mástil, que sigue hacia arriba." },
   };
   const EUR = 200; // € por m³ de hormigón armado colocado (CYPE, zapata con 50 kg/m³ de acero: 200,88 €)
   const FH = 3, FV = 2; // seguridad frente a hundimiento y vuelco
@@ -216,7 +216,7 @@ window.Cimiento = (function () {
 
   // ---------- Calculadora ----------
   const st = { carga: "pila", suelo: "arena_media", V: 5300, e: 0, D: 2, agua: false, B: null, n: 2000, psi: 25, fat: false }; // B: lado elegido; null, el recomendado
-  const PRU = [["La arena se abre", { carga: "pila", suelo: "arena_media", V: 9000, e: 0, B: 1.9 }], ["La arcilla resbala", { carga: "pila", suelo: "arcilla_firme", V: 5300, e: 0, B: 3 }], ["La roca se parte", { carga: "pilono", suelo: "roca", V: 60000, e: 0, B: 3.9 }], ["La arena suelta se compacta", { carga: "pasarela", suelo: "arena_suelta", V: 3000, e: 0, B: 1.4 }], ["La grúa vuelca", { carga: "grua", suelo: "arena_densa", V: 323, e: 2.1, B: 2.2 }], ["En el límite", { carga: "pila", suelo: "arena_media", V: 9000, e: 0, B: 2.2 }], ["Zapata enana", { carga: "pila", suelo: "arena_media", V: 15000, e: 0, B: 1.8 }]];
+  const PRU = [["La arena se abre", { carga: "pila", suelo: "arena_media", V: 9000, e: 0, B: 1.9 }], ["La arcilla resbala", { carga: "pila", suelo: "arcilla_firme", V: 5300, e: 0, B: 3 }], ["La roca se parte", { carga: "pilono", suelo: "roca", V: 60000, e: 0, B: 3.9 }], ["La arena suelta se compacta", { carga: "pasarela", suelo: "arena_suelta", V: 3000, e: 0, B: 1.4 }], ["La grúa vuelca", { carga: "grua", suelo: "arena_densa", V: 325, e: 2.3, B: 2.2 }], ["En el límite", { carga: "pila", suelo: "arena_media", V: 9000, e: 0, B: 2.2 }], ["Zapata enana", { carga: "pila", suelo: "arena_media", V: 15000, e: 0, B: 1.8 }]];
   let cur = null, raf = 0, tm = 0, ui = null;
   const lim = () => { const c = CARGAS[st.carga]; return [Math.log(c.min), Math.log(c.max)]; }, quiet = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
   const round2 = (v) => { const p = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; };

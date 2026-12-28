@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=ab866332">
+<link rel="stylesheet" href="web.css?v=fff71bd9">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -163,7 +163,8 @@
     <p>El cálculo de barras da el flector de la esquina, pero no cómo se reparte la tensión dentro de la unión. Para verlo, la esquina se ha modelado chapa a chapa en Ansys, un programa de elementos finitos. Cambia la cartela, el pilar y la nieve.</p>
     <div id="an"></div>
     <dl class="facts">
-      <dt>Por qué ayuda la cartela</dt><dd>El dintel transmite el flector al pilar con dos fuerzas: arriba tira de él y abajo lo empuja. La cartela las separa. Con más distancia entre ellas, el mismo flector necesita menos fuerza, y el alma del pilar recibe menos tensión.</dd>
+      <dt>La cartela</dt><dd>Es un triángulo de acero que rellena el rincón bajo el dintel: una chapa vertical y otra inclinada que cierra el borde de abajo. La fuerza de abajo baja por la chapa inclinada y entra en el pilar más abajo. Con más distancia entre las dos fuerzas, el mismo flector necesita menos fuerza y el alma del pilar recibe menos tensión.</dd>
+      <dt>Cómo se une</dt><dd>Va soldada a la cara de abajo del dintel. Al pilar se suelda directamente o, muy a menudo, se suelda a una placa en el extremo del dintel que se atornilla al pilar en la obra. Dentro del pilar, una chapa horizontal recibe la fuerza de abajo.</dd>
       <dt>Tensión de von Mises</dt><dd>En cada punto de la unión hay a la vez tensiones <a href="#axil">normales</a> y <a href="#cortante">tangenciales</a>. Von Mises las combina en un solo número, que se compara con el límite elástico: 275 MPa en este acero. Es el criterio habitual en metales dúctiles, como el acero.</dd>
       <dt>Ángulo vivo</dt><dd>Es una esquina entrante sin redondear, donde el ala del pilar se une a la de abajo del dintel o de la cartela. El cálculo elástico da allí una tensión que crece cada vez que se afina la malla, así que su valor no es real. En la obra, el cordón de soldadura redondea la esquina y el acero cede en una zona muy pequeña.</dd>
     </dl>
@@ -172,7 +173,7 @@
       <dt>La nieve</dt><dd>Se calculó con 150 kg/m². Las demás salen por proporción, que es exacta mientras el acero no cede.</dd>
       <dt>Estimado</dt><dd>El pilar lleva dentro de la unión dos chapas horizontales de refuerzo de 13,5 mm, una arriba y otra abajo.</dd>
       <dt>Comprobación</dt><dd>Lejos de la unión, Ansys y la fórmula de la viga difieren menos de un 0,5 %. En el alma del pilar, afinar la malla no cambia el resultado.</dd>
-      <dt>No incluye</dt><dd>El pandeo de las chapas, las soldaduras, los coeficientes de seguridad ni la rigidez que la cartela añade a todo el pórtico. Tampoco cómo se reparte la tensión después de ceder.</dd>
+      <dt>No incluye</dt><dd>El pandeo de las chapas, los tornillos y las soldaduras (las piezas se tratan como unidas del todo), los coeficientes de seguridad ni la rigidez que la cartela añade a todo el pórtico. Tampoco cómo se reparte la tensión después de ceder.</dd>
     </dl></details>
     <h3 id="nave-piezas">Qué hace cada pieza</h3>
     <div class="piezas"><div>
@@ -1060,7 +1061,7 @@
 <script src="nave.js?v=2312e928"></script>
 <script src="materiales.js?v=c0ead756"></script>
 <script src="torsion.js?v=ae85c581"></script>
-<script src="ansys.js?v=051f7d0f"></script>
+<script src="ansys.js?v=0a8fbbe4"></script>
 <script src="visor.js?v=27e27f8e"></script>
 <script src="foto.js?v=b4b13bb1"></script>
 <script src="cimientos.js?v=75dfdeb8"></script>

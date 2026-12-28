@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=373b2dca">
+<link rel="stylesheet" href="web.css?v=b88e23b5">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -275,7 +275,7 @@
 <article class="pag" id="p-calculadora" data-z="calculadora" data-t="Calculadora de cimentaciones" data-v="la calculadora" hidden>
 <header class="portadilla t"><div class="wrap"><div class="txt"><h1>Calculadora de cimentaciones</h1><p>¿Qué hay que poner debajo de una estructura para que no se hunda? Elige el peso y el suelo, y compruébalo.</p></div><svg data-arte="suelo" aria-hidden="true"></svg></div></header>
 <nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#cim-para">Para qué sirve</a><a href="#calc-zapata">Zapata</a><a href="#calc-pilotes">Pilotes</a><a href="#cimentaciones">Teoría de cimentaciones</a></div></nav>
-<section id="cim-para"><div class="wrap"><h2>Para qué sirve</h2><p class="lead">Todo lo que se construye termina apoyado en el suelo. Esta calculadora busca la cimentación que necesita una estructura: ni tan pequeña que se hunda, ni tan grande que gaste hormigón de más.</p><div class="vin" id="cim-vin"></div></div></section><section id="elige-c"><div class="wrap"><fieldset class="tipos"><legend>Elige el tipo de cimentación</legend><div class="ops"><label><input type="radio" name="c-tipo" value="zapata" checked><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 6h12v30H34ZM12 36h56v12H12Z"/><path class="a" d="M20 66V54M40 66V54M60 66V54"/></svg><span><b>Zapata</b><small>Un bloque ancho cerca de la superficie. Para suelos resistentes.</small></span></span></label><label><input type="radio" name="c-tipo" value="pilotes"><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 2h12v18H34ZM10 20h60v10H10ZM16 30h10v32H16ZM35 30h10v32H35ZM54 30h10v32H54Z"/><path class="a" d="M8 58V44M72 58V44"/></svg><span><b>Pilotes</b><small>Elementos esbeltos que transmiten la carga a mayor profundidad. Para suelos blandos o cargas grandes.</small></span></span></label></div></fieldset><p class="meta">Al cambiar de uno a otro se mantienen el peso y el suelo, para que puedas compararlos.</p><div id="calc-zapata" data-tipo="zapata"><h3>Zapata: dimensiones y comprobación</h3><p>La calculadora te da la zapata más pequeña que cumple. Reduce su tamaño, cambia el suelo o aumenta el peso para ver cómo falla. La zona roja es la parte del suelo más solicitada.</p>
+<section id="cim-para"><div class="wrap"><h2>Para qué sirve</h2><p class="lead">Todo lo que se construye termina apoyado en el suelo. Esta calculadora busca la cimentación que necesita una estructura: ni tan pequeña que se hunda, ni tan grande que gaste hormigón de más.</p><div class="uso"><div class="vin" id="cim-vin"></div><div class="como-uso"><h3>Cómo se usa</h3><p>Elige el tipo, el suelo, la estructura y las cargas. La calculadora recomienda las dimensiones. Después puedes cambiar cualquier valor: un aviso indica si resiste y qué falla.</p><p><b>Zapata.</b> Un bloque ancho cerca de la superficie, para suelos resistentes. <a href="#cim-zapatas">Zapatas y losas</a></p><p><b>Pilotes.</b> Elementos esbeltos que llevan la carga a más profundidad, para suelos blandos o cargas grandes. <a href="#cim-pilotes">Pilotes</a></p></div></div></div></section><section id="elige-c"><div class="wrap"><h2>Calcula la cimentación</h2><fieldset class="tipos"><legend>Elige el tipo de cimentación</legend><div class="ops"><label><input type="radio" name="c-tipo" value="zapata" checked><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 6h12v30H34ZM12 36h56v12H12Z"/><path class="a" d="M20 66V54M40 66V54M60 66V54"/></svg><span><b>Zapata</b><small>Un bloque ancho cerca de la superficie. Para suelos resistentes.</small></span></span></label><label><input type="radio" name="c-tipo" value="pilotes"><span class="op"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M34 2h12v18H34ZM10 20h60v10H10ZM16 30h10v32H16ZM35 30h10v32H35ZM54 30h10v32H54Z"/><path class="a" d="M8 58V44M72 58V44"/></svg><span><b>Pilotes</b><small>Elementos esbeltos que transmiten la carga a mayor profundidad. Para suelos blandos o cargas grandes.</small></span></span></label></div></fieldset><div id="calc-zapata" data-tipo="zapata">
   <p class="teo"><b>Teoría de esta figura</b> <a href="#cim-idea">Repartir el peso</a> <a href="#cim-suelo">El suelo</a> <a href="#cim-fallos">Hundimiento, asiento y vuelco</a> <a href="#cim-zapatas">Zapatas y losas</a> <a href="#calc-como">Cómo se calcula</a></p>
   <div class="calc" id="calc"></div>
   
@@ -340,7 +340,7 @@
     </dl>
     <h3>Lo que no tiene en cuenta</h3>
     <p>Fuerzas horizontales, terremotos, capas de suelos distintos, zapatas vecinas ni cuánto acero lleva dentro. Un proyecto real sí lo comprueba.</p>
-  </details></div><div id="calc-pilotes" data-tipo="pilotes"><h3>Pilotes: dimensiones y comprobación</h3><p>La resistencia de un pilote tiene dos componentes: el rozamiento del suelo en su fuste y la resistencia bajo la punta. Cambia el número, el diámetro y la longitud, y observa cuánto aporta cada una.</p><p class="teo"><b>Teoría de esta figura</b> <a href="#cim-pilotes">Pilotes</a> <a href="#cim-elegir">¿Superficial o profunda?</a> <a href="#cim-suelo">El suelo</a> <a href="#calc-como-p">Cómo se calcula</a></p><div class="calc" id="pilo"></div><details class="todo th" id="calc-como-p"><summary>Cómo funciona la calculadora de pilotes, dato a dato</summary>
+  </details></div><div id="calc-pilotes" data-tipo="pilotes"><p class="teo"><b>Teoría de esta figura</b> <a href="#cim-pilotes">Pilotes</a> <a href="#cim-elegir">¿Superficial o profunda?</a> <a href="#cim-suelo">El suelo</a> <a href="#calc-como-p">Cómo se calcula</a></p><div class="calc" id="pilo"></div><details class="todo th" id="calc-como-p"><summary>Cómo funciona la calculadora de pilotes, dato a dato</summary>
     <p>Prueba muchos grupos de pilotes y se queda con el que gasta menos hormigón entre los que cumplen tres cosas: que no se hundan, que su hormigón resista y que ninguno se arranque.</p>
     <h3>Lo que eliges tú</h3>
     <dl class="facts">
@@ -1119,8 +1119,9 @@
 <script src="demo.js?v=0f42b786"></script>
 <script src="piezas.js?v=ca88535c"></script>
 <script src="colapso.js?v=89ede3fd"></script>
-<script src="calc.js?v=f9adbc98"></script>
-<script src="pilotes.js?v=8d23c045"></script>
+<script src="calc.js?v=8e6abe9c"></script>
+<script src="pilotes.js?v=198ed90d"></script>
+<script src="mesa.js?v=9ceaf1f6"></script>
 <script src="grua.js?v=5ec77b3f"></script>
 <script src="celosia.js?v=2cf93df7"></script>
 <script src="nave.js?v=1d2765cb"></script>
@@ -1131,6 +1132,6 @@
 <script src="foto.js?v=b4b13bb1"></script>
 <script src="cimientos.js?v=75dfdeb8"></script>
 <script src="theory.js?v=f59b8cf9"></script>
-<script src="web.js?v=491e366a"></script>
+<script src="web.js?v=a225f81a"></script>
 </body>
 </html>

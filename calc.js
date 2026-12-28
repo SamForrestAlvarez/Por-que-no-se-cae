@@ -140,7 +140,7 @@ window.Cimiento = (function () {
   function scene(svg, v, o) {
     const col = ui && ui.col && svg === ui.svg && ui.col.f ? ui.col : null; if (col) { v = col.f.v; o = col.f.o; } // durante un colapso se dibujan los datos con los que empezó
     clear(svg);
-    const W = svg.clientWidth || 600, ver = CARGAS[o.carga] || CARGAS.pila, k = W / ver.ancho, y0 = W < 420 ? 176 : W < 520 ? 208 : 236, H = Math.round(y0 + (5 * W) / 13 + 82), id = "e" + ++uid; // k: píxeles por metro, fija para cada estructura
+    const W = svg.clientWidth || 600, ver = CARGAS[o.carga] || CARGAS.pila, k = W / ver.ancho, y0 = W < 480 ? 176 : 236, H = Math.round(y0 + (5 * W) / 13 + 82), id = "e" + ++uid; // k: píxeles por metro, fija para cada estructura
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
     const C = { ink: css("--ink"), mut: css("--mut"), red: css("--red"), blue: css("--blue"), conc: css("--conc"), fig: css("--fig"), steel: css("--steel") }; let G = svg; // G: grupo en el que se dibuja
     const cx = W * 0.5, [tone, pt] = TIERRA[o.suelo] || TIERRA.arena_media;
@@ -244,16 +244,14 @@ window.Cimiento = (function () {
     pan.append(group("¿Qué se apoya?", "gc", CARGAS, "carga"), sV.d, sE.d, group("¿Sobre qué terreno?", "gs", SUELOS, "suelo"), sD.d, ag); pan.prepend(sB.d); const og = mk("div", "msg"); og.hidden = true; og.style.gridColumn = "1/-1"; const an = Colapso.anios({ st, clave, update, texto: "Una carga que se resiste una vez puede romper la zapata si se repite mucho. Aquí el daño por fatiga lo acumula la armadura. El suelo no: solo baja un poco más.", ctl: [{ id: "cz-n", k: "n", t: "Veces al día", min: 100, max: 10000, step: 100, fmt: (v) => nf(v, 0) }, { id: "cz-p", k: "psi", t: "Parte variable del peso", min: 5, max: 90, step: 5, fmt: (v) => v + " %" }], puede: () => ui.no, fig: svg });
     const out = mk("div", "cout"); out.setAttribute("aria-live", "polite"); const left = mk("div", "cfig"); left.append(fig, out);
     const pr = mk("div", "pru"); pr.append(mk("b", "prt", "Casos de fallo:")); for (const [t, e] of PRU) { const b = mk("button", "alt", t); b.type = "button"; b.onclick = () => { Object.assign(st, { agua: false, D: 2, n: USO[e.carga][0], psi: USO[e.carga][1] }, e); sync(); update(); svg.scrollIntoView({ block: "nearest", behavior: quiet() ? "auto" : "smooth" }); }; pr.append(b); }
-    root.classList.add("sim2"); root.append(pr, og, left, pan, an.el); tabla(); const det = mk("details", "todo"); det.append(mk("summary", null, "Ver la cuenta paso a paso")); const pasos = mk("ol", "pasos"); det.append(pasos); root.after(det);
+    root.append(pr, og, left, pan, an.el); tabla(); const det = mk("details", "todo"); det.append(mk("summary", null, "Ver la cuenta paso a paso")); const pasos = mk("ol", "pasos"); det.append(pasos); root.after(det);
     ui = { svg, cap, out, sV, sE, sD, sB, rb, ac, pasos, root, an, og }; ui.col = Colapso.crea({ svg, root, pinta: () => cur && scene(svg, ui.col.f ? ui.col.f.v : cur, st) });
     new ResizeObserver(() => requestAnimationFrame(() => cur && scene(svg, cur, st))).observe(svg);
     new MutationObserver(() => { cur && scene(svg, cur, st); root.querySelectorAll(".sw").forEach((c) => { clear(c); paintSw(c, S("defs", {}, c)); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     sync(); update();
   }
   function paintSw(c, d) { const [tone, pt] = TIERRA[c._k], id = "w" + ++uid; pattern(d, id, pt); S("circle", { cx: 23, cy: 23, r: 22, fill: css(tone) }, c); S("circle", { cx: 23, cy: 23, r: 22, fill: `url(#${id})`, stroke: css("--mut"), "stroke-width": 1 }, c); }
-  function sync() { const [a, b] = lim(); ui.sV.i.value = (Math.log(st.V) - a) / (b - a); ui.sE.i.max = CARGAS[st.carga].emax || 3; ui.sE.i.value = st.e; ui.sD.i.value = st.D; ui.ac.checked = st.agua; ui.root.querySelectorAll("input[type=radio]").forEach((i) => { i.checked = st[i.name.slice(2)] === i.value; }); }
-  // Resultados en dos partes: la medida y las comprobaciones. En ordenador van una al lado de la otra
-  function reparte(out) { const a = mk("div", "co1"), b = mk("div", "co2"); for (const e of [...out.children]) (e.matches(".cbig,.csub") ? a : b).append(e); out.append(a, b); }
+  function sync() { const [a, b] = lim(); ui.sV.i.value = (Math.log(st.V) - a) / (b - a); ui.sE.i.max = CARGAS[st.carga].emax || 3; ui.sE.i.value = st.e; ui.sD.i.value = st.D; ui.ac.checked = st.agua; ui.root.querySelectorAll("input[type=radio]:not([name=c-tipo])").forEach((i) => { i.checked = st[i.name.slice(2)] === i.value; }); }
   function bar(t, u, a, main) { const d = mk("div", "chkb" + (main ? " main" : "")); const h = mk("div", "h"); h.append(mk("b", null, t), mk("span", null, nf(Math.min(999, u * 100), 0) + " %")); const m = mk("div", "meter"), i = mk("i"); i.style.width = Math.min(100, u * 100) + "%"; if (u > 1.001) i.className = "over"; m.append(i); d.append(h, m, mk("p", "meta", a)); return d; }
   const kp = (p) => (isFinite(p) ? nf(p, 0) : "∞");
   const compara = (B) => (B < 1.5 ? "como una mesa pequeña" : B < 2.6 ? "como una cama grande" : B < 3.8 ? "como un dormitorio pequeño" : B < 5.6 ? "como un salón" : B < 8 ? "como un garaje para tres coches" : B < 12 ? "como una pista de pádel de ancho" : B < 20 ? "como una cancha de baloncesto de ancho" : "enorme");
@@ -271,7 +269,6 @@ window.Cimiento = (function () {
     g.append(isFinite(r.asi) ? bar(why.asi, r.u.asi, kp(r.p) + " de " + nf(r.asi, 0) + " kPa", r.manda === "asi") : bar(why.asi, 0, "En roca casi no baja", false));
     g.append(M ? bar(why.vue, r.u.vue, "Seguridad " + nf(Math.min(99, r.fv), 1) + ", mínimo 2", r.manda === "vue") : bar(why.vue, 0, "Sin momento, no vuelca", false)); out.append(g);
     if (r.ok && st.B == null) out.append(mk("p", "meta", (r.B <= 1.05 ? "Es el tamaño mínimo que usa la calculadora." : r.manda === "asi" ? "La comprobación determinante es el asiento: el suelo resistiría más presión, pero descendería demasiado." : r.manda === "hund" ? "La comprobación determinante es el hundimiento." : "La comprobación determinante es el vuelco: exige anchura y peso.")));
-    reparte(out);
     clear(pasos); const li = (b, t) => { const l = mk("li"); l.append(mk("b", null, b + " ")); t.split("ensayo SPT").forEach((x, i) => { if (i) { const a = mk("a", null, "ensayo SPT"); a.href = "#spt"; l.append(a); } l.append(document.createTextNode(x)); }); pasos.append(l); };
     li("Peso total.", "Llegan " + fk(r.V) + " y se suman " + fk(r.W) + " de la zapata y de la tierra que tiene encima: " + fk(r.R) + ".");
     if (M) li("Ancho eficaz.", "El momento equivale a mover el peso total e = M / V = " + nf(r.e, 2) + " m. Solo cuenta un ancho B* = B − 2e = " + nf(r.b, 1) + " m.");

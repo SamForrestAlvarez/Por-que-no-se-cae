@@ -140,7 +140,7 @@ window.Cimiento = (function () {
   function scene(svg, v, o) {
     const col = ui && ui.col && svg === ui.svg && ui.col.f ? ui.col : null; if (col) { v = col.f.v; o = col.f.o; } // durante un colapso se dibujan los datos con los que empezó
     clear(svg);
-    const W = svg.clientWidth || 600, ver = CARGAS[o.carga] || CARGAS.pila, k = W / ver.ancho, y0 = W < 480 ? 176 : 236, H = Math.round(y0 + (5 * W) / 13 + 82), id = "e" + ++uid; // k: píxeles por metro, fija para cada estructura
+    const W = svg.clientWidth || 600, ver = CARGAS[o.carga] || CARGAS.pila, k = W / ver.ancho, y0 = W < 420 ? 176 : W < 480 ? 208 : 236, H = Math.round(y0 + (5 * W) / 13 + 82), id = "e" + ++uid; // k: píxeles por metro, fija para cada estructura
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
     const C = { ink: css("--ink"), mut: css("--mut"), red: css("--red"), blue: css("--blue"), conc: css("--conc"), fig: css("--fig"), steel: css("--steel") }; let G = svg; // G: grupo en el que se dibuja
     const cx = W * 0.5, [tone, pt] = TIERRA[o.suelo] || TIERRA.arena_media;

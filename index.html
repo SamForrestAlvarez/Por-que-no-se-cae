@@ -163,8 +163,8 @@
     <p>El cálculo de barras da el flector de la esquina, pero no cómo se reparte la tensión dentro de la unión. Para verlo, la esquina se ha modelado chapa a chapa en Ansys, un programa de elementos finitos. Cambia la cartela, el pilar y la nieve.</p>
     <div id="an"></div>
     <dl class="facts">
-      <dt>La cartela</dt><dd>Es un triángulo de acero que rellena el rincón bajo el dintel: una chapa vertical y otra inclinada que cierra el borde de abajo. La fuerza de abajo baja por la chapa inclinada y entra en el pilar más abajo. Con más distancia entre las dos fuerzas, el mismo flector necesita menos fuerza y el alma del pilar recibe menos tensión.</dd>
-      <dt>Cómo se une</dt><dd>Va soldada a la cara de abajo del dintel. Al pilar se suelda directamente o, muy a menudo, se suelda a una placa en el extremo del dintel que se atornilla al pilar en la obra. Dentro del pilar, una chapa horizontal recibe la fuerza de abajo.</dd>
+      <dt>La cartela</dt><dd>Es un triángulo de acero que rellena el rincón bajo el dintel: una chapa vertical y otra inclinada que cierra el borde de abajo. La compresión del ala inferior del dintel pasa a la chapa inclinada y llega al pilar más abajo que sin cartela. Así, las dos fuerzas quedan más separadas: el mismo flector necesita menos fuerza y el alma del pilar recibe menos tensión.</dd>
+      <dt>Cómo se une</dt><dd>Va soldada a la cara de abajo del dintel. Al pilar se suelda directamente o, muy a menudo, se suelda a una placa en el extremo del dintel que se atornilla al pilar en la obra. Dentro del pilar, un refuerzo horizontal recibe la fuerza que empuja.</dd>
       <dt>Tensión de von Mises</dt><dd>En cada punto de la unión hay a la vez tensiones <a href="#axil">normales</a> y <a href="#cortante">tangenciales</a>. Von Mises las combina en un solo número, que se compara con el límite elástico: 275 MPa en este acero. Es el criterio habitual en metales dúctiles, como el acero.</dd>
       <dt>Ángulo vivo</dt><dd>Es una esquina entrante sin redondear, donde el ala del pilar se une a la de abajo del dintel o de la cartela. El cálculo elástico da allí una tensión que crece cada vez que se afina la malla, así que su valor no es real. En la obra, el cordón de soldadura redondea la esquina y el acero cede en una zona muy pequeña.</dd>
     </dl>
@@ -1061,7 +1061,7 @@
 <script src="nave.js?v=2312e928"></script>
 <script src="materiales.js?v=c0ead756"></script>
 <script src="torsion.js?v=ae85c581"></script>
-<script src="ansys.js?v=a24c38d5"></script>
+<script src="ansys.js?v=243fb552"></script>
 <script src="visor.js?v=27e27f8e"></script>
 <script src="foto.js?v=b4b13bb1"></script>
 <script src="cimientos.js?v=75dfdeb8"></script>

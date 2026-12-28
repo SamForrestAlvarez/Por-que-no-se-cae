@@ -171,7 +171,7 @@
     <details class="todo"><summary>Cómo se ha calculado y qué no incluye</summary><dl class="facts">
       <dt>El modelo</dt><dd>12 esquinas calculadas con Ansys Student 2027 R1: cuatro cartelas y tres pilares. Dintel IPE 400 y acero S275. Los esfuerzos que recibe cada una salen del cálculo de barras de esta nave, con su propio pilar.</dd>
       <dt>La nieve</dt><dd>Se calculó con 150 kg/m². Las demás salen por proporción, que es exacta mientras el acero no cede.</dd>
-      <dt>Estimado</dt><dd>El pilar lleva dentro de la unión dos chapas horizontales de refuerzo de 13,5 mm, una arriba y otra abajo.</dd>
+      <dt>Estimado</dt><dd>El pilar lleva dentro dos chapas de refuerzo de 13,5 mm, marcadas con un 3 en el esquema. La de arriba cierra la cabeza del pilar y sigue la inclinación del dintel, como prolongación de su ala superior. La de abajo es horizontal y está a la altura del ala inferior del dintel o, si hay cartela, donde esta termina en el pilar. Cada una recibe una de las dos fuerzas.</dd>
       <dt>Comprobación</dt><dd>Lejos de la unión, Ansys y la fórmula de la viga difieren menos de un 0,5 %. En el alma del pilar, afinar la malla no cambia el resultado.</dd>
       <dt>No incluye</dt><dd>El pandeo de las chapas, los tornillos y las soldaduras (las piezas se tratan como unidas del todo), los coeficientes de seguridad ni la rigidez que la cartela añade a todo el pórtico. Tampoco cómo se reparte la tensión después de ceder.</dd>
     </dl></details>
@@ -1061,7 +1061,7 @@
 <script src="nave.js?v=2312e928"></script>
 <script src="materiales.js?v=c0ead756"></script>
 <script src="torsion.js?v=ae85c581"></script>
-<script src="ansys.js?v=0a8fbbe4"></script>
+<script src="ansys.js?v=a24c38d5"></script>
 <script src="visor.js?v=27e27f8e"></script>
 <script src="foto.js?v=b4b13bb1"></script>
 <script src="cimientos.js?v=75dfdeb8"></script>

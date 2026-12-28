@@ -32,7 +32,7 @@ function rich(container, text) {
 function richInline(el, text) { const d = mk("div"); rich(d, text); el.append(...(d.firstChild ? d.firstChild.childNodes : [])); }
 function nf(v, d) { return v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−"); }
 function fmtF(kN) { const a = Math.abs(kN); return a >= 1000 ? nf(kN / 1000, a >= 1e4 ? 0 : 1) + " MN" : nf(kN, 0).replace(/^−0$/, "0") + " kN"; }
-function fmtM(kNm) { return fmtF(kNm) + "·m"; }
+function fmtM(kNm) { return fmtF(Math.abs(kNm)) + "·m"; } // los flectores van sin signo: lo dan el símbolo y el color
 
 // ---------- Pintar resultados ----------
 function render(img, r1, r2) {

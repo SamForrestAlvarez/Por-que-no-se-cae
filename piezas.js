@@ -132,7 +132,7 @@
     if (geo && c.showM && pr.I && !junto) { const f = mk("figure", null), s = S("svg", { role: "img", "aria-label": "Tensiones del axil, del flector y su suma" }); f.append(s); const fc = mk("figcaption"); fc.append(mk("b", null, "Tensiones en la sección más cargada. "), document.createTextNode("Las del axil y las del flector se suman (superposición). Cada cajita dice qué esfuerzo crea esas tensiones; en la suma están los dos." + (mat === "mixto" ? " Dibujadas como si todo fuera acero; en la losa de hormigón son unas " + N_HORM + " veces menores." : ""))); f.append(fc); r2.append(f); state.cards.push([s, () => stress(s, c)]); }
     const box = mk("div", "num"), t = mk("table"), tb = mk("tbody"); t.append(tb);
     if (c.showN) row(tb, "Axil N", fmtF(cp.N) + (cp.N >= 0 ? " (tracción)" : " (compresión)"));
-    if (c.showM) { row(tb, "Flector M", fmtM(cp.M)); row(tb, "Cortante máximo", fmtF(Math.max(...lw.pts.map((q) => Math.abs(q.T))))); }
+    if (c.showM) { row(tb, "Flector M", fmtM(cp.M) + (cp.M < 0 ? ", tracción arriba" : ", tracción abajo")); row(tb, "Cortante máximo", fmtF(Math.max(...lw.pts.map((q) => Math.abs(q.T))))); }
     row(tb, "Área A", (pr.A < 0.1 ? es(pr.A * 1e4, 0) + " cm²" : es(pr.A) + " m²") + (pr.n > 1 ? " (las " + pr.n + " juntas)" : "") + (mat === "mixto" ? " de acero equivalente" : ""));
     if (c.showM && pr.I) row(tb, "Inercia I", pr.I < 0.01 ? es(pr.I * 1e8, 0) + " cm⁴" : es(pr.I) + " m⁴");
     let lim = num(inf.limite_MPa), used = null, sTop = null;
@@ -224,7 +224,7 @@
         let tr = []; const cierra = () => { if (tr.length > 1) { const v = tr.reduce((a, p) => a + p[q], 0) > 0, d = tr.map((p) => pt(p).map((z) => z.toFixed(1)).join(" ")); path("M" + b(tr[0]).join(" ") + "L" + d.join("L") + "L" + b(tr.at(-1)).join(" ") + "Z", "none", 0, trama(g, q, v, giro)); path("M" + d.join("L"), v ? C.tr : C.co, 1.6); } tr = []; };
         e.pts.forEach((p, i) => { const a = e.pts[i - 1]; if (a && a[q] * p[q] < 0) { const c = { x: a.x + ((p.x - a.x) * a[q]) / (a[q] - p[q]), [q]: 0 }; tr.push(c); cierra(); tr.push(c); } tr.push(p); const w = pt(p); if (!hi || p[q] > hi.v) hi = { v: p[q], w, b: b(p)[1] }; if (!lo || p[q] < lo.v) lo = { v: p[q], w, b: b(p)[1] }; }); cierra();
       }
-      for (const u of [hi, lo]) if (u && Math.abs(u.v) > 0.15 * m) rot.push({ k: q, pos: u.v > 0, x: u.w[0], y: u.v > 0 ? Math.max(u.w[1], u.b) : u.w[1], ...(q === "T" && u.v > 0 ? { y: u.w[1], d: -1, h: 0.9 } : { d: 1 }), t: (u.v > 0 ? "+" : "") + (q === "M" ? fmtM(u.v) : fmtF(u.v)) });
+      for (const u of [hi, lo]) if (u && Math.abs(u.v) > 0.15 * m) rot.push({ k: q, pos: u.v > 0, x: u.w[0], y: u.v > 0 ? Math.max(u.w[1], u.b) : u.w[1], ...(q === "T" && u.v > 0 ? { y: u.w[1], d: -1, h: 0.9 } : { d: 1 }), t: q === "M" ? fmtM(u.v) : (u.v > 0 ? "+" : "") + fmtF(u.v) });
     }
     for (const e of [...res.els].sort((a, b) => Math.abs(a.Nmax) - Math.abs(b.Nmax))) { const [a, b] = ends(e), r = Math.abs(e.Nmax) / Nm; ver.N && r > 0.01 ? ln(...a, ...b, e.Nmax > 0 ? C.tr : C.co, (nar ? 1.2 : 1.6) + (nar ? 5 : 8.5) * r) : ln(...a, ...b, e.truss ? C.mut : C.ink, e.truss ? 1.1 : 3); }
     for (const a of model.apoyos || []) { const n = res.idx.get(String(a.nudo)); if (n == null) continue; const [x, y] = P(ns[n].x, ns[n].y); if (key(a.tipo).startsWith("empotr")) path(`M${x - 11} ${y + 1}h22v8h-22Z`, C.ink, 1, C.ink); else { path(`M${x} ${y + 3}l-8 12h16Z`, C.ink, 1.6, C.fig); ln(x - 11, y + 18, x + 11, y + 18, C.ink, 1.4); } }
@@ -348,7 +348,7 @@
       const zones = zonesOf(k, y0, sc);
       for (const { P, sg: s } of zones) path(`M${P[0][0].toFixed(1)} ${y0}` + P.map((q) => `L${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join("") + `L${P.at(-1)[0].toFixed(1)} ${y0}Z`, s > 0 ? C.tr : C.co, 1.2, s > 0 ? C.trt : C.cot);
       ln(xa, y0, xb, y0, C.ink, 1.2); val(xa - 14, y0 + 5, k, { size: 15 });
-      const lab = (v, on, above) => { if (!on) return; const ps = lw.pts.filter((p) => Math.abs(p[k] - v) < 1e-6 * ref), p = ps[Math.floor((ps.length - 1) / 2)], s = (v > 0 ? "+" : "") + fmt(v), half = s.length * 3.8; val(Math.min(Math.max(X(p.s), xa + half + 3), xb - half), above ? y0 - v * sc - 6 : y0 - v * sc + 15, s); };
+      const lab = (v, on, above) => { if (!on) return; const ps = lw.pts.filter((p) => Math.abs(p[k] - v) < 1e-6 * ref), p = ps[Math.floor((ps.length - 1) / 2)], s = (v > 0 && k !== "M" ? "+" : "") + fmt(v), half = s.length * 3.8; val(Math.min(Math.max(X(p.s), xa + half + 3), xb - half), above ? y0 - v * sc - 6 : y0 - v * sc + 15, s); };
       lab(mx, sg[0], true); lab(mn, sg[1], false);
       place.forEach((q, i2) => {
         if (!q) return; const d = i2 ? 1 : -1;
@@ -461,7 +461,7 @@
 juntas(g, c, xd + (nar ? 6 : 16), W - (nar ? 6 : 24), y2, h);
     // nota junto a la fibra neutra: vale para el flector solo; con el axil sumado, la fibra de tensión nula cambia de sitio
     const { vt, sg, pr } = c, cerca = pr.ys < 0.95 * pr.yi ? (c.mat === "mixto" ? "de la losa" : "de arriba") : pr.yi < 0.95 * pr.ys ? "de abajo" : "", nota = vt.M ? ["Fibra neutra del flector (σ = 0):", "pasa por el centro de gravedad.", ...(cerca ? ["Está más cerca " + cerca + ", por", "eso no es simétrico."] : [])] : vt.S && sg.sup * sg.inf > 0 ? ["Al sumar el axil, toda la sección", "queda " + (sg.sup < 0 ? "comprimida" : "traccionada") + ": ninguna", "fibra tiene σ = 0."] : [];
-    if (vt.M) { const xf = nar ? 12 : xb + 62, yf = (nar ? y2 : y0) - (nar ? 60 : 44); symbol(g, "M", c.cp.M > 0, xf + HALF.M[0], yf, 1); text(xf + 2 * HALF.M[0] + 8, yf + 5, "M = " + (c.cp.M > 0 ? "+" : "") + fmtM(c.cp.M), { a: "start", w: 700 }); }
+    if (vt.M) { const xf = nar ? 12 : xb + 62, yf = (nar ? y2 : y0) - (nar ? 60 : 44); symbol(g, "M", c.cp.M > 0, xf + HALF.M[0], yf, 1); text(xf + 2 * HALF.M[0] + 8, yf + 5, "M = " + fmtM(c.cp.M), { a: "start", w: 700 }); }
     nota.forEach((t, i) => (nar ? text(12, y2 + h + 66 + i * 16, t, { a: "start", size: 12.5, w: i || !vt.M ? 400 : 700 }) : text(xb + 62, yn + 19 + i * 16, t, { a: "start", size: 12.5, w: i || !vt.M ? 400 : 700 })));
   }
 

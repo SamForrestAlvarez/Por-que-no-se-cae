@@ -15,7 +15,7 @@
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const nf = (v, d = 2) => v.toLocaleString("es-ES", { maximumFractionDigits: d, useGrouping: "min2" }).replace("-", "−");
   const cifra = (v) => { const a = Math.abs(v); return nf(v, a >= 100 ? 0 : a >= 10 ? 1 : 2); };
-  const fF = (v) => (Math.abs(v) >= 1000 ? cifra(v / 1000) + " MN" : cifra(v) + " kN"), fM = (v) => (Math.abs(v) >= 1000 ? cifra(v / 1000) + " MN·m" : cifra(v) + " kN·m"), sg = (v, f) => (v > 0 ? "+" : "") + f(v);
+  const fF = (v) => (Math.abs(v) >= 1000 ? cifra(v / 1000) + " MN" : cifra(v) + " kN"), fM = (v) => (Math.abs(v) >= 1000 ? cifra(Math.abs(v) / 1000) + " MN·m" : cifra(Math.abs(v)) + " kN·m"), sg = (v, f) => (v > 0 && f !== fM ? "+" : "") + f(v); // los flectores van sin signo: lo dan el símbolo y el color
   const FU = { N: fF, T: fF, M: fM }, clona = (o) => JSON.parse(JSON.stringify(o)), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
   // ---------- Materiales y secciones: A en cm², I en cm⁴, h en cm; E en kN/m²; peso en kN/m³ ----------

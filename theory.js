@@ -352,7 +352,7 @@
         else {
           el("rect", { x: x1, y: y1, width: x2 - x1, height: y2 - y1, fill: C.bluet, stroke: C.ink, "stroke-width": 1.6 }, g);
           for (let i = 1; i < 24; i++) ln(x1 + i * 8, y1, x1 + i * 8, y2, C.ink, 0.6); for (let j = 1; j < 5; j++) ln(x1, y1 + j * 8, x2, y1 + j * 8, C.ink, 0.6);
-          pin(x1 + 4, y2 + 1); roller(x2 - 4, y2 + 1); txt(120, 128, "150 nudos, 120 cuadraditos", { size: 12, c: C.mut });
+          pin(x1 + 4, y2 + 1); roller(x2 - 4, y2 + 1); txt(120, 128, "150 nudos, 120 elementos", { size: 12, c: C.mut });
         }
         break;
       }

@@ -94,10 +94,10 @@ window.GruaZona = (() => {
   }
 
   // Viento de lado: q por el área que ve el viento, con los coeficientes de forma ya incluidos. A: [de, a, m² por metro, altura del axil en Ansys] de cada tramo.
-  const A = [[0.92, 10.77, 0.6, 0.8885], [10.77, 20.77, 0.55, 0.8929], [20.77, 25.77, 0.535, 0.8457], [25.77, 35.77, 0.54, 0.6853], [35.77, 50.77, 0.378, 0.5144]], ACON = [[6.1, 7], [6, 10.9]]; // contrapluma: vigas y lastre, con su distancia al eje
+  const A = [[0.92, 10.77, 0.6, 0.8885], [10.77, 20.77, 0.55, 0.8929], [20.77, 25.77, 0.535, 0.8457], [25.77, 35.77, 0.54, 0.6853], [35.77, 38.27, 0.41, 0.5115], [38.27, 45.77, 0.375, 0.5212], [45.77, 50.77, 0.36, 0.5082]], ACON = [[6.1, 7], [6, 10.9]]; // contrapluma: vigas y lastre, con su distancia al eje
   function deLado(o) {
     const q = ((o.v / 14.4) ** 2 * G9) / 1000, F = q * SM * H, Fc = q * (ACON[0][0] + ACON[1][0]), Mc = q * ACON.reduce((t, [a, d]) => t + a * d, 0);
-    const pluma = (x) => { const y0 = (A.find((t) => x < t[1]) || A[4])[3]; let Fh = 0, L = 0, T = 0; for (const [a, b, w] of A) { const c = Math.max(a, x); if (c >= b) continue; const f = q * w * (b - c), m = (b + c) / 2; Fh += f; L -= f * (m - x); T += f * (0.55 * canto(m) - y0); } return { H: Fh, L, T }; }, P = pluma(0), zp = H - HP + 0.95, zc = H - HP + 0.1;
+    const pluma = (x) => { const y0 = (A.find((t) => x < t[1]) || A[A.length - 1])[3]; let Fh = 0, L = 0, T = 0; for (const [a, b, w] of A) { const c = Math.max(a, x); if (c >= b) continue; const f = q * w * (b - c), m = (b + c) / 2; Fh += f; L -= f * (m - x); T += f * (0.55 * canto(m) - y0); } return { H: Fh, L, T }; }, P = pluma(0), zp = H - HP + 0.95, zc = H - HP + 0.1;
     return { pluma, mastil: (z) => ({ H: P.H + Fc + F * (1 - (z / H) ** 2), L: -(P.H * (zp - z) + Fc * (zc - z) + F * ((2 * H) / 3 - z + z ** 3 / (3 * H * H))), T: P.L + Mc }) };
   }
   const datos = (o, lado) => {

@@ -102,7 +102,7 @@ window.GruaZona = (() => {
     // celosía: cada barra, recortada a la zona, con el color de su axil y el valor si cabe
     const w1 = Math.max(2, Math.min(4.6, k * 0.1)), w2 = Math.max(1.3, w1 * 0.62), rot = []; for (const b of q.lista) {
       const i = b.en === "Pluma" ? 0 : 1, [lo, hi] = i ? T : P, t = (v) => (v - b.A[i]) / (b.B[i] - b.A[i]), s = Math.max(0, t(lo)), e = Math.min(1, t(hi)), pt = (f) => [X(b.A[0] + (b.B[0] - b.A[0]) * f), Y(b.A[1] + (b.B[1] - b.A[1]) * f)]; if (e <= s) continue; const p1 = pt(s), p2 = pt(e), di = b.g === "diag" || b.g === "diagm";
-      b.el = L(p1, p2, Math.abs(b.N) < 0.05 ? C.steel : b.N > 0 ? C.tr : C.co, di ? w2 : w1, { "stroke-linecap": di ? "round" : "butt" }); b.p = [p1, p2]; const l = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), pan = i ? (b.B[1] - b.A[1]) * k : Math.min(1.6, NB[2] - NB[1]) * k; if (Math.abs(b.N) >= 0.05 && l > 40 && e - s > 0.55 && pan > (i ? 44 : 50)) rot.push({ b, p1, p2 });
+      b.el = L(p1, p2, Math.abs(b.N) < 0.05 ? C.steel : b.N > 0 ? C.tr : C.co, di ? w2 : w1, { "stroke-linecap": di ? "round" : "butt" }); b.p = [p1, p2]; const l = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), pan = i ? (b.B[1] - b.A[1]) * k : (b.B[0] < 25.8 ? 1.6 : canto(b.B[0])) * k; if (Math.abs(b.N) >= 0.05 && l > 40 && e - s > 0.55 && pan > (i ? 44 : 50)) rot.push({ b, p1, p2 });
     }
     const conN = rot.length > 0;
     if (K) L([X(-K[1]), Y(H - 0.9)], [X(-K[0]), Y(H - 0.9)], C.steel, Math.max(4, k * 0.3), { "stroke-linecap": "butt" });
@@ -178,7 +178,7 @@ window.GruaZona = (() => {
     svg.style.cursor = on && eligiendo() ? "crosshair" : ""; svg.style.touchAction = on && eligiendo() ? "none" : "pan-y"; if (!on) return; zch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === zona.n))); zn.replaceChildren();
     if (!ok) { zn.append(mk("b", null, zona.h ? "Ahí no hay ninguna barra. " : "Rodea una zona de la grúa. "), "Dibuja un círculo con el ratón o con el dedo sobre la figura, o elige una de estas."); return; }
     zn.append(mk("b", null, nombre(q)), " Fuerzas que recibe: N, axil; T, cortante; M, flector."); 
-    const lp = AnsysGrua.paneles(q, datos(o)), va = !!(lp.length && zona.ansys); ans.hidden = false; visor.ver.hidden = !lp.length; sin.hidden = !!lp.length; sin.textContent = "Esta parte todavía no está calculada en Ansys."; av.textContent = va ? "Ver los esfuerzos" : "Ver en Ansys"; visor.el.hidden = !va; visor.ver.classList.toggle("solo", !va); dib.style.display = va ? "none" : ""; lb.hidden = va || !q.lista.length; lb.textContent = "Señala una barra para leer su axil, en kN.";
+    const lp = AnsysGrua.paneles(q, datos(o)), va = !!(lp.length && zona.ansys); ans.hidden = false; visor.ver.hidden = !lp.length; sin.hidden = !!lp.length; sin.textContent = "Esta parte todavía no está calculada en Ansys."; av.textContent = va ? "Ver los esfuerzos" : "Ver en Ansys"; visor.el.hidden = !va; visor.ver.classList.toggle("solo", !va); dib.style.display = va ? "none" : ""; lb.hidden = va || !q.lista.length; lb.textContent = (matchMedia("(pointer:coarse)").matches ? "Toca" : "Señala") + " una barra para leer su axil, en kN.";
     if (va) visor.pinta(q, lp, (p) => aMano(o, p), JSON.stringify(zona.h)); else dibuja(dib, o, q);
     const abierta = !!tb.querySelector("details[open]"); tb.replaceChildren(); if (q.lista.length) {
       const col = (N, d) => (Math.abs(N) < 0.05 ? "0" : mk("b", d ? null : N > 0 ? "t-r" : "t-b", (d ? "±" : N > 0 ? "+" : "−") + fk(N))), dos = q.P && q.T;

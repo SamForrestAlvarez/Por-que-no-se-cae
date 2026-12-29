@@ -10,7 +10,10 @@ window.Grua = (function () {
   const seg = (() => { let x = X0; return PLUMA.map(([l, w]) => { const s = { a: x, b: x + l, q: (w * G9) / l }; x += l; return s; }); })();
   const LJ = seg.at(-1).b;
   // Canto y ancho de la pluma entre ejes de cordones: medidas exteriores de la ficha (1,93, 1,84 y 1,24 m de alto; 1,30 y 1,10 de ancho) menos medio cordón por lado, supuesto.
-  const canto = (x) => (x < 10.77 ? 1.81 : x < 25.77 ? 1.74 : x < 35.77 ? 1.74 - 0.057 * (x - 25.77) : 1.17), ancho = (x) => (x < 10.77 ? 1.2 : 1.01);
+  // Celosía de la pluma, medida en el dibujo de la ficha: distancia entre ejes de cordones y nudos de abajo (NB). La diagonal corta avanza SA hacia la punta.
+  const canto = (x) => (x < 25.77 ? 1.74 : x < 35.77 ? 1.74 - 0.066 * (x - 25.77) : 1.08), ancho = () => 1.01, SA = (x) => (x < 25.7 ? 0.45 : x < 35.7 ? 0.38 : 0.4);
+  const NB = [X0]; for (const [x, n, p] of [[10.77, 5, 5 / 3], [25.77, 9, 5 / 3], [35.77, 7, 10 / 7], [50.77, 12, 1.25]]) for (let i = n - 1; i >= 0; i--) NB.push(x - i * p); NB.splice(1, 0, 10.77 - 25 / 3);
+  const pluma2 = (X, y, top, L) => { L([X(X0), y], [X(LJ), y], 1); for (const [a, b] of [[X0, 25.77], [25.77, 35.77], [35.77, 50.77]]) L([X(a), top(a)], [X(b), top(b)], 1); L([X(50.77), top(50.77)], [X(LJ), y], 1); for (let i = 0; i < NB.length - 1; i++) { const t = NB[i] + SA(NB[i]); L([X(NB[i]), y], [X(t), top(t)], 0); L([X(t), top(t)], [X(NB[i + 1]), y], 0); } };
   // Flector de la pluma a distancia x del mástil (negativo: tracciona arriba)
   function mPluma(x, Q, r) { let m = 0; for (const s of seg) { const a = Math.max(s.a, x); if (s.b > a) m -= s.q * (s.b - a) * ((a + s.b) / 2 - x); } if (r > x) m -= (Q + CARRO) * G9 * (r - x); return m; }
   function mContra(x) { const q = (PC * G9) / CONTRA; return -(q * (CONTRA - x) ** 2) / 2 - (x < XL ? LASTRE * G9 * (XL - x) : 0); }
@@ -148,7 +151,7 @@ window.Grua = (function () {
     for (let i = 1; i < dm.length; i++) { if (Math.sign(dm[i][1]) !== Math.sign(dm[i - 1][1])) { flush(); run = [dm[i]]; } else run.push(dm[i]); } flush();
     // celosías
     const cel = (x1, x2, y, h, p) => { L(x1, y, x2, y, C.steel, 1.8); L(x1, y + h, x2, y + h, C.steel, 1.8); const n = Math.max(1, Math.round(Math.abs(x2 - x1) / p)); let d = `M${x1} ${y + h}`; for (let i = 1; i <= n * 2; i++) d += `L${x1 + ((x2 - x1) * i) / (n * 2)} ${i % 2 ? y : y + h}`; P(d, C.steel, 1); };
-    { const yc = yj + jh * 0.8, n = 26, p = (LJ - X0) / n, top = (x) => yc - canto(x) * k; L(X(X0), yc, X(LJ), yc, C.steel, 1.8); P("M" + [X0, 10.77, 10.78, 25.77, 35.77, LJ].map((x) => X(x) + " " + top(x)).join("L"), C.steel, 1.8); let d = `M${X(X0)} ${yc}`; for (let i = 0; i < n; i++) d += `L${X(X0 + (i + 0.5) * p)} ${top(X0 + (i + 0.5) * p)}L${X(X0 + (i + 1) * p)} ${yc}`; P(d, C.steel, 1); } L(xm, yj + jh * 0.6, X(-CONTRA), yj + jh * 0.6, C.steel, 4);
+    { const yc = yj + jh * 0.8, top = (x) => yc - canto(x) * k; let g = ["", ""]; pluma2(X, yc, top, (a, b, q) => { g[q] += `M${a.join(" ")}L${b.join(" ")}`; }); P(g[1], C.steel, 1.8); P(g[0], C.steel, 1); } L(xm, yj + jh * 0.6, X(-CONTRA), yj + jh * 0.6, C.steel, 4);
     P(`M${X(-CONTRA)} ${yj + jh * 0.3}h${1.9 * k}v${jh * 1.9}h${-1.9 * k}Z`, C.ink, 1.2, C.conc);
     { const st2 = (H * k) / 30; L(xm - mw / 2, yg, xm - mw / 2, yj, C.steel, 2); L(xm + mw / 2, yg, xm + mw / 2, yj, C.steel, 2); let d = `M${xm - mw / 2} ${yg}`; for (let y = yg, i = 1; y > yj + 0.5; i++) { y = Math.max(yj, y - st2); d += `L${xm + (i % 2 ? 1 : -1) * mw / 2} ${y}`; } P(d, C.steel, 1); }
     P(`M${xm + mw / 2} ${yj + jh * 0.9}h${Math.max(9, 1.5 * k)}v${Math.max(11, 1.9 * k)}h${-Math.max(9, 1.5 * k)}Z`, C.steel, 1.2, C.fig); S("rect", { x: xm - mw * 0.75, y: yj - 3, width: mw * 1.5, height: jh + 4, fill: C.steel }, svg);
@@ -194,5 +197,5 @@ window.Grua = (function () {
     svg.addEventListener("pointerdown", (ev) => { if (GruaZona.eligiendo()) return; const b = svg.getBoundingClientRect(); if (Math.abs(ev.clientX - b.left - geo.xm - st.r * geo.k) < 34) { svg.setPointerCapture(ev.pointerId); drag(ev); } }); svg.addEventListener("pointermove", (ev) => { if (!GruaZona.eligiendo() && svg.hasPointerCapture(ev.pointerId)) drag(ev); });
     new ResizeObserver(() => requestAnimationFrame(() => svg.clientWidth && update())).observe(fig); new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); update();
   }
-  return { caja, calc, zapata, fallo, cansa, st, get col() { return ui.col; }, max, build, modelo: { canto, ancho, H, SM, X0, CONTRA, XL, seg, LJ, mPluma, mContra, W: { torre: TORRE * G9, contra: PC * G9, lastre: LASTRE * G9, giro: GIRO * G9, gancho: (o) => (o.Q + CARRO) * G9 } }, mPluma, mContra, LJ };
+  return { caja, calc, zapata, fallo, cansa, st, get col() { return ui.col; }, max, build, modelo: { canto, ancho, SA, NB, H, SM, X0, CONTRA, XL, seg, LJ, mPluma, mContra, W: { torre: TORRE * G9, contra: PC * G9, lastre: LASTRE * G9, giro: GIRO * G9, gancho: (o) => (o.Q + CARRO) * G9 } }, mPluma, mContra, LJ };
 })();

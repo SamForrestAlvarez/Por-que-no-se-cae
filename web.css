@@ -373,3 +373,5 @@ h1[tabindex]{outline:0}@media(min-width:1100px){.tw .sim{grid-template-columns:m
 @media(min-width:1000px){.gz .zn{margin-bottom:6px;font-size:14.5px}.gz-cab .gz-lb,.gz>.gz-lb{margin:0;font-size:13.5px}.gz-an{margin-top:8px;padding-top:12px}.gz-f{min-height:34px}.gz-f .ag-w .alt{min-height:32px}.ag-c{margin-top:6px}.ag-c p{font-size:14px;line-height:1.35}}
 @media(min-width:1000px) and (max-width:1239px){.gz h4.gz-t{font-size:17px}.gz-f .ag-w .alt{padding:2px 8px;font-size:12.5px}}
 @media(min-width:1000px) and (max-width:1199px){#grua-sim.sim2.conzona .gpan .slc{grid-template-columns:minmax(0,1fr) auto}#grua-sim.sim2.conzona .slc .chk.chk{grid-area:3/1/4/3;margin-top:4px}}
+/* página de la grúa: menos hueco entre apartados */
+section:is(#grua-calc,#gr-partes){padding-bottom:26px}section:is(#gr-partes,#gr-tipos){padding-top:20px}#grua-calc .gzap{margin-bottom:0}

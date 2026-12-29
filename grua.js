@@ -4,7 +4,8 @@
 window.Grua = (function () {
   const G9 = 9.81, H = 35.4, SM = 1.2; // altura de la torre (tramo base de 12 m + 2 de 11,70 m) y lado del mástil
   const PLUMA = [[9.85, 1.81], [10, 1.12], [5, 0.47], [10, 0.74], [2.5, 0.16], [7.5, 0.39], [5, 0.19], [0.47, 0.06]]; // tramos desde el mástil hasta la punta: [largo m, peso t]
-  const X0 = 0.92, CONTRA = 11.4, PC = 2.34, LASTRE = 11.2, XL = 10.4, CARRO = 0.17, TORRE = 9.15, GIRO = 5.31;
+  const X0 = 0.92, CONTRA = 12.6, XC = 1.3, PC = 2.34, LASTRE = 11.2, XL = 10.9, XT = 9.3, CARRO = 0.17, TORRE = 9.15, GIRO = 5.31;
+  // Contrapluma: de XC a CONTRA desde el eje del mástil; XL, centro del lastre, y XT, enganche de los tirantes, medidos en el dibujo de la ficha.
   const TABLA = [[2.4, 5], [15.8, 5], [17.5, 4.46], [20, 3.85], [22.5, 3.38], [25, 3], [27.5, 2.69], [30, 2.43], [32.5, 2.21], [35, 2.03], [37.5, 1.87], [40, 1.72], [42.5, 1.6], [45, 1.49], [47.5, 1.39], [50, 1.3]];
   const max = (r) => { for (let i = 1; i < TABLA.length; i++) if (r <= TABLA[i][0]) { const [a, b] = [TABLA[i - 1], TABLA[i]]; return a[1] + ((b[1] - a[1]) * (r - a[0])) / (b[0] - a[0]); } return 1.3; };
   const seg = (() => { let x = X0; return PLUMA.map(([l, w]) => { const s = { a: x, b: x + l, q: (w * G9) / l }; x += l; return s; }); })();
@@ -16,7 +17,7 @@ window.Grua = (function () {
   const pluma2 = (X, y, top, L) => { L([X(X0), y], [X(LJ), y], 1); for (const [a, b] of [[X0, 25.77], [25.77, 35.77], [35.77, 50.77]]) L([X(a), top(a)], [X(b), top(b)], 1); L([X(50.77), top(50.77)], [X(LJ), y], 1); for (let i = 0; i < NB.length - 1; i++) { const t = NB[i] + SA(NB[i]); L([X(NB[i]), y], [X(t), top(t)], 0); L([X(t), top(t)], [X(NB[i + 1]), y], 0); } };
   // Flector de la pluma a distancia x del mástil (negativo: tracciona arriba)
   function mPluma(x, Q, r) { let m = 0; for (const s of seg) { const a = Math.max(s.a, x); if (s.b > a) m -= s.q * (s.b - a) * ((a + s.b) / 2 - x); } if (r > x) m -= (Q + CARRO) * G9 * (r - x); return m; }
-  function mContra(x) { const q = (PC * G9) / CONTRA; return -(q * (CONTRA - x) ** 2) / 2 - (x < XL ? LASTRE * G9 * (XL - x) : 0); }
+  function mContra(x) { const q = (PC * G9) / (CONTRA - XC), a = Math.max(x, XC); return -q * (CONTRA - a) * ((CONTRA + a) / 2 - x) - (x < XL ? LASTRE * G9 * (XL - x) : 0); }
   function calc(o) {
     const fuera = o.v > 72 && o.vel !== false, r = fuera ? 3 : o.r, Q = fuera ? 0 : o.lim === false ? o.Q : Math.min(o.Q, max(r)), Mp = mPluma(0, Q, r), Mc = mContra(0);
     const M0 = -Mp + Mc; // > 0: vuelca hacia la pluma
@@ -102,7 +103,7 @@ window.Grua = (function () {
     const G = dir > 0 ? -th : th, suelo = (h, L) => -Math.asin(tope(h / L, 0, 1)), hT = Math.max(0.6, top[1]);
     const punta = (p, a, L) => [p[0] + Math.cos(a) * L, p[1] + Math.sin(a) * L];
     // contrapluma con el lastre
-    let ac = Math.PI + G; if (dir < 0 && f.vu && Math.sin(ac) * CONTRA + hT < 0) ac = Math.PI - suelo(hT, CONTRA); if (dir > 0 && f.vu && !pl && cae && t > f.cae) { const s = t - f.cae; ac = Math.max(0.12, ac - 0.7 * s - 1.5 * s * s); } const pc = punta(top, ac, CONTRA), pl1 = punta(top, ac, CONTRA - 1.9); pth([P0(...top), P0(...pc)], C.steel, 4.5 * Math.max(0.7, k / k0)); { const q = [pl1, pc, [pc[0] - Math.sin(ac) * 2.2, pc[1] + Math.cos(ac) * 2.2], [pl1[0] - Math.sin(ac) * 2.2, pl1[1] + Math.cos(ac) * 2.2]]; pth(q.map((p) => P0(p[0], Math.max(0, p[1]))), C.ink, 1.2, C.conc); }
+    let ac = Math.PI + G; if (dir < 0 && f.vu && Math.sin(ac) * CONTRA + hT < 0) ac = Math.PI - suelo(hT, CONTRA); if (dir > 0 && f.vu && !pl && cae && t > f.cae) { const s = t - f.cae; ac = Math.max(0.12, ac - 0.7 * s - 1.5 * s * s); } const pc = punta(top, ac, CONTRA), pl1 = punta(top, ac, XL - 1.45), pt = punta(top, ac, XT); pth([P0(...top), P0(...pc)], C.steel, 4.5 * Math.max(0.7, k / k0)); pth([P0(...pt), P0(top[0] + Math.sin(ac) * 1.2, top[1] - Math.cos(ac) * 1.2)], C.steel, 1.6); { const q = [pl1, pc, [pc[0] - Math.sin(ac) * 2.2, pc[1] + Math.cos(ac) * 2.2], [pl1[0] - Math.sin(ac) * 2.2, pl1[1] + Math.cos(ac) * 2.2]]; pth(q.map((p) => P0(p[0], Math.max(0, p[1]))), C.ink, 1.2, C.conc); }
     // pluma
     const jh = 1.15, carga = (p, y, c1) => { const b = (9 + 9 * Math.sqrt(o.Q)) / k0; const q = P0(p[0], y); S("rect", { x: q[0] - (b * k) / 2, y: q[1], width: b * k, height: b * 0.8 * k, fill: C.red }, svg); if (c1) pth([P0(...p), q], C.ink, 1.1); }, hb = (0.8 * (9 + 9 * Math.sqrt(o.Q))) / k0, y0 = H * 0.38; let cx1 = null;
     if (pl) {
@@ -152,7 +153,7 @@ window.Grua = (function () {
     // celosías
     const cel = (x1, x2, y, h, p) => { L(x1, y, x2, y, C.steel, 1.8); L(x1, y + h, x2, y + h, C.steel, 1.8); const n = Math.max(1, Math.round(Math.abs(x2 - x1) / p)); let d = `M${x1} ${y + h}`; for (let i = 1; i <= n * 2; i++) d += `L${x1 + ((x2 - x1) * i) / (n * 2)} ${i % 2 ? y : y + h}`; P(d, C.steel, 1); };
     { const yc = yj + jh * 0.8, top = (x) => yc - canto(x) * k; let g = ["", ""]; pluma2(X, yc, top, (a, b, q) => { g[q] += `M${a.join(" ")}L${b.join(" ")}`; }); P(g[1], C.steel, 1.8); P(g[0], C.steel, 1); } L(xm, yj + jh * 0.6, X(-CONTRA), yj + jh * 0.6, C.steel, 4);
-    P(`M${X(-CONTRA)} ${yj + jh * 0.3}h${1.9 * k}v${jh * 1.9}h${-1.9 * k}Z`, C.ink, 1.2, C.conc);
+    L(X(-XT), yj + jh * 0.6, X(-0.7), yj - jh * 0.45, C.steel, 1.6); P(`M${X(-XL - 1.45)} ${yj + jh * 0.3}h${2.9 * k}v${jh * 1.9}h${-2.9 * k}Z`, C.ink, 1.2, C.conc);
     { const st2 = (H * k) / 30; L(xm - mw / 2, yg, xm - mw / 2, yj, C.steel, 2); L(xm + mw / 2, yg, xm + mw / 2, yj, C.steel, 2); let d = `M${xm - mw / 2} ${yg}`; for (let y = yg, i = 1; y > yj + 0.5; i++) { y = Math.max(yj, y - st2); d += `L${xm + (i % 2 ? 1 : -1) * mw / 2} ${y}`; } P(d, C.steel, 1); }
     P(`M${xm + mw / 2} ${yj + jh * 0.9}h${Math.max(9, 1.5 * k)}v${Math.max(11, 1.9 * k)}h${-Math.max(9, 1.5 * k)}Z`, C.steel, 1.2, C.fig); S("rect", { x: xm - mw * 0.75, y: yj - 3, width: mw * 1.5, height: jh + 4, fill: C.steel }, svg);
     // carro y carga
@@ -197,5 +198,5 @@ window.Grua = (function () {
     svg.addEventListener("pointerdown", (ev) => { if (GruaZona.eligiendo()) return; const b = svg.getBoundingClientRect(); if (Math.abs(ev.clientX - b.left - geo.xm - st.r * geo.k) < 34) { svg.setPointerCapture(ev.pointerId); drag(ev); } }); svg.addEventListener("pointermove", (ev) => { if (!GruaZona.eligiendo() && svg.hasPointerCapture(ev.pointerId)) drag(ev); });
     new ResizeObserver(() => requestAnimationFrame(() => svg.clientWidth && update())).observe(fig); new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); update();
   }
-  return { caja, calc, zapata, fallo, cansa, st, get col() { return ui.col; }, max, build, modelo: { canto, ancho, SA, NB, H, SM, X0, CONTRA, XL, seg, LJ, mPluma, mContra, W: { torre: TORRE * G9, contra: PC * G9, lastre: LASTRE * G9, giro: GIRO * G9, gancho: (o) => (o.Q + CARRO) * G9 } }, mPluma, mContra, LJ };
+  return { caja, calc, zapata, fallo, cansa, st, get col() { return ui.col; }, max, build, modelo: { canto, ancho, SA, NB, H, SM, X0, CONTRA, XC, XL, XT, seg, LJ, mPluma, mContra, W: { torre: TORRE * G9, contra: PC * G9, lastre: LASTRE * G9, giro: GIRO * G9, gancho: (o) => (o.Q + CARRO) * G9 } }, mPluma, mContra, LJ };
 })();

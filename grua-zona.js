@@ -3,7 +3,7 @@
 // La geometría de la celosía es una hipótesis (los nudos se han medido en el dibujo de la ficha; el ancho y los perfiles no aparecen): pluma triangular con un cordón arriba y dos abajo, y mástil cuadrado.
 window.GruaZona = (() => {
   "use strict";
-  const { canto, ancho, SA, NB, H, X0, CONTRA, XL, seg, LJ, W, mPluma, mContra } = Grua.modelo, G9 = 9.81;
+  const { canto, ancho, SA, NB, H, X0, CONTRA, XC, XL, XT, seg, LJ, W, mPluma, mContra } = Grua.modelo, G9 = 9.81;
   const HP = 1.2, NZ = AnsysGrua.NZ, LM = 1.08; // HP: del borde de arriba del mástil al cordón de abajo de la pluma; NZ: alturas de los nudos del mástil; LM: lado del mástil entre ejes de cordones
   const SM = 1.2, dp = (x, y, h) => Math.hypot(y - x, h, ancho(x) / 2) / h, ZB = H - 0.5; // dp: largo de la diagonal entre su proyección; ZB: altura a la que se dibuja la pluma
   const nf = (v, d = 0) => v.toLocaleString("es-ES", { maximumFractionDigits: d, minimumFractionDigits: d, useGrouping: "min2" }).replace("-", "−"), fk = (v) => nf(Math.abs(v), Math.abs(v) < 99.95 ? 1 : 0);
@@ -12,7 +12,7 @@ window.GruaZona = (() => {
 
   // ---------- Esfuerzos en cualquier sección ----------
   const pesoPluma = (a, b) => seg.reduce((s, t) => { const x = Math.max(a, t.a), y = Math.min(b, t.b); if (y > x) { s.F += t.q * (y - x); s.S += (t.q * (y * y - x * x)) / 2; } return s; }, { F: 0, S: 0 });
-  const tPluma = (o, x) => pesoPluma(x, LJ).F + (o.r > x ? W.gancho(o) : 0), qC = W.contra / CONTRA, tContra = (x) => qC * (CONTRA - x) + (x < XL ? W.lastre : 0);
+  const tPluma = (o, x) => pesoPluma(x, LJ).F + (o.r > x ? W.gancho(o) : 0), qC = W.contra / (CONTRA - XC), tContra = (x) => qC * (CONTRA - Math.max(x, XC)) + (x < XL ? W.lastre : 0);
   const mastil = (o, z) => ({ N: -(o.V - (W.torre * z) / H), T: o.s * o.F * (1 - (z / H) ** 2), M: o.M0 + (o.Mv * ((2 * H) / 3 - z + z ** 3 / (3 * H * H))) / ((2 * H) / 3) }); // M > 0: comprime el lado de la pluma
 
   // ---------- Qué parte queda dentro ----------
@@ -40,7 +40,7 @@ window.GruaZona = (() => {
     if (K) {
       if (K[1] < CONTRA) corte({ en: "contrapluma", nom: "Contrapluma, corte izquierdo", p: [-K[1], H], n: [-1, 0], F: [0, -tContra(K[1])], M: -mContra(K[1]), T: tContra(K[1]), N: 0 });
       if (!nudo) corte({ en: "contrapluma", nom: "Contrapluma, corte derecho", p: [-K[0], H], n: [1, 0], F: [0, tContra(K[0])], M: mContra(K[0]), T: tContra(K[0]), N: 0 });
-      const w = qC * (K[1] - K[0]); if (w > 1e-6) cargas.push({ t: "peso", en: "contrapluma", n: "Peso de la contrapluma", c: "peso", p: [-(K[0] + K[1]) / 2, H], F: [0, -w] });
+      const kc = Math.max(K[0], XC), w = qC * Math.max(0, K[1] - kc); if (w > 1e-6) cargas.push({ t: "peso", en: "contrapluma", n: "Peso de la contrapluma", c: "peso", p: [-(kc + K[1]) / 2, H], F: [0, -w] });
       if (XL > K[0] && XL <= K[1]) cargas.push({ t: "lastre", en: "contrapluma", n: "Lastre", c: "lastre", p: [-XL, H], F: [0, -W.lastre] });
     }
     if (T) {
@@ -106,6 +106,7 @@ window.GruaZona = (() => {
     }
     const conN = rot.length > 0;
     if (K) L([X(-K[1]), Y(H - 0.9)], [X(-K[0]), Y(H - 0.9)], C.steel, Math.max(4, k * 0.3), { "stroke-linecap": "butt" });
+    if (K) { const l = [[-XT, H - 0.9], [-0.7, H + 0.35]], y = (x) => l[0][1] + ((x + XT) / (XT - 0.7)) * (l[1][1] - l[0][1]), a = Math.max(-K[1], -XT), b = Math.min(-K[0], -0.7); if (b - a > 0.1) L([X(a), Y(y(a))], [X(b), Y(y(b))], C.steel, Math.max(1.6, k * 0.07)); } // tirantes
     if (q.nudo) S("rect", { x: X(-SM * 0.65), y: Y(H) - 2, width: SM * 1.3 * k, height: HP * k + 4, fill: C.steel }, svg);
     const alto = (c) => (c.en === "pluma" ? canto(Math.max(c.p[0], X0)) : HP), m = (c) => [X(c.p[0]), c.n[0] ? Y(H - HP + alto(c) / 2) : Y(c.p[1])];
     // fuerzas de cada corte

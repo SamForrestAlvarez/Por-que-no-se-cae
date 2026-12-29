@@ -249,9 +249,9 @@
       <figure style="--w:236"><svg data-th="cim-g2" viewBox="0 0 236 160" role="img" aria-label="La grúa como una balanza"></svg><figcaption><b>Equilibrio de momentos.</b> Un peso grande con poco brazo equilibra un peso pequeño con mucho brazo.</figcaption></figure>
     </div>
     <dl class="facts">
-      <dt>Sin carga</dt><dd>El momento del lastre es mayor, y el mástil recibe un flector hacia atrás de unos 320 kN·m en el modelo de arriba.</dd>
+      <dt>Sin carga</dt><dd>El momento del lastre es mayor, y el mástil recibe un flector hacia atrás de unos 410 kN·m en el modelo de arriba.</dd>
       <dt>Con carga en la punta</dt><dd>El momento de la carga es mayor, y el flector es hacia delante, de unos 390 kN·m.</dd>
-      <dt>El equilibrio</dt><dd>El lastre se elige para que los dos valores se parezcan. Así el mástil recibe unos 470 kN·m como mucho, en vez de los 1750 que tendría sin lastre ni contrapluma. Todo esto, sin viento.</dd>
+      <dt>El equilibrio</dt><dd>El lastre se elige para que los dos valores se parezcan. Así el mástil recibe unos 410 kN·m como mucho, casi lo mismo hacia atrás sin carga que hacia delante con ella, en vez de los 1750 que tendría sin lastre ni contrapluma. Todo esto, sin viento.</dd>
       <dt>Por qué la carga admisible baja con la distancia</dt><dd>El momento es fuerza por distancia. Esta grúa sube 5 t hasta 15,8 m del mástil, pero solo 1,3 t a 50 m.</dd>
     </dl>
 </div></section><section id="gr-tipos"><div class="wrap th"><h2>Tipos de grúa</h2><p>Torre, móvil y pórtico, y cómo se asegura la estabilidad en cada una.</p>
@@ -696,8 +696,8 @@
       <figure style="--w:166"><svg data-th="cim-g4" viewBox="0 0 166 156" role="img" aria-label="Sección del mástil con la fuerza de cada cordón"></svg><figcaption><b>El mástil, cortado.</b> Compresión por el peso y flexión por el desequilibrio. Con viento de 150 km/h, unos cordones están traccionados y otros comprimidos.</figcaption></figure>
     </div>
     <h4>Los números del mástil</h4>
-    <div class="ej"><p>Con 745 kN·m en la base, 325 kN de peso y cuatro cordones separados 1,2 m:</p>
-    <ol class="pasos" style="margin:0"><li><b>Por el flector:</b> 745 / 1,2 = 621 kN en cada cara, 310 kN por cordón.</li><li><b>Por el peso:</b> 325 / 4 ≈ 81 kN de compresión por cordón.</li><li style="margin:0"><b>Suma:</b> 310 − 81 = 229 kN de tracción en un lado y 310 + 81 = 391 kN de compresión en el otro.</li></ol></div>
+    <div class="ej"><p>Con 662 kN·m en la base, 325 kN de peso y cuatro cordones separados 1,08 m:</p>
+    <ol class="pasos" style="margin:0"><li><b>Por el flector:</b> 662 / 1,08 = 613 kN en cada cara, unos 306 kN por cordón.</li><li><b>Por el peso:</b> 325 / 4 ≈ 81 kN de compresión por cordón.</li><li style="margin:0"><b>Suma:</b> 306 − 81 = 225 kN de tracción en un lado y 306 + 81 = 387 kN de compresión en el otro.</li></ol></div>
     <dl class="facts">
       <dt>Por qué celosía</dt><dd>El material se coloca lejos del eje, donde más inercia aporta, igual que en una <a href="#inercia">doble T</a>. Además, ofrece menos superficie al viento.</dd>
       <dt>Las diagonales</dt><dd>Resisten el <a href="#cortante">cortante</a>. Sin ellas, los cordones no trabajarían como una sola sección. <a href="#celosias">Por qué hay barras en diagonal</a></dd>
@@ -1088,7 +1088,7 @@
 <div class="wrap tw"><div class="cuerpo th">
     <p>Una grúa de 33 toneladas pesa mucho menos que un puente, y la presión media sobre el suelo es baja. La comprobación determinante es el vuelco, por el momento en la base. La función principal de la zapata es aportar peso y anchura, como la <b>base de una sombrilla</b>.</p>
     <dl class="facts">
-      <dt>Excentricidad</dt><dd><span class="f">e = M / V</span> dice a qué distancia del eje cae el peso. Con 745 kN·m y 325 kN son 2,3 m, muy fuera del mástil. La zapata añade peso y anchura hasta que cae dentro.</dd>
+      <dt>Excentricidad</dt><dd><span class="f">e = M / V</span> dice a qué distancia del eje cae el peso. Con 662 kN·m y 325 kN son 2,0 m, muy fuera del mástil. La zapata añade peso y anchura hasta que cae dentro.</dd>
       <dt>Dos situaciones</dt><dd>Trabajando (con carga y viento de hasta 72 km/h) y parada (sin carga y con temporal). Se calculan las dos y se dimensiona con la más desfavorable.</dd>
       <dt>Empotrada o con lastre</dt><dd>Si el mástil va metido en la zapata, el peso lo pone el hormigón. Si se apoya en una base con ruedas o en cruz, lo ponen bloques de lastre abajo.</dd>
       <dt>Normativa</dt><dd>El fabricante da las fuerzas sobre el cimiento y la norma española exige calcular la fundación con el caso más desfavorable.</dd>
@@ -1119,12 +1119,12 @@
 <script src="demo.js?v=0f42b786"></script>
 <script src="piezas.js?v=fb9cac93"></script>
 <script src="colapso.js?v=89ede3fd"></script>
-<script src="calc.js?v=e1274091"></script>
+<script src="calc.js?v=7c7abe69"></script>
 <script src="pilotes.js?v=198ed90d"></script>
 <script src="mesa.js?v=9ceaf1f6"></script>
-<script src="grua.js?v=1cd05479"></script>
+<script src="grua.js?v=4b42d138"></script>
 <script src="ansys-grua.js?v=d9de82cf"></script>
-<script src="grua-zona.js?v=f01a3f87"></script>
+<script src="grua-zona.js?v=be28750f"></script>
 <script src="celosia.js?v=7167ff9f"></script>
 <script src="nave.js?v=1d2765cb"></script>
 <script src="materiales.js?v=c0ead756"></script>
@@ -1132,7 +1132,7 @@
 <script src="ansys.js?v=82d391fc"></script>
 <script src="visor.js?v=4ee92e68"></script>
 <script src="foto.js?v=830ba189"></script>
-<script src="cimientos.js?v=a5e2df41"></script>
+<script src="cimientos.js?v=f63b7ea2"></script>
 <script src="theory.js?v=f59b8cf9"></script>
 <script src="web.js?v=a225f81a"></script>
 </body>

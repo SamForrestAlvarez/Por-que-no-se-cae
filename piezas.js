@@ -526,5 +526,11 @@ juntas(g, c, xd + (nar ? 6 : 16), W - (nar ? 6 : 24), y2, h);
   const ro2 = new ResizeObserver((list) => { if (!state) return; for (const en of list) { const w = Math.round(en.contentRect.width), s = en.target; if (s._w === w) continue; s._w = w; const c = state.cards.find((q) => q[0] === s); if (c) c[1](); } });
   new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   const uses = () => (state ? [...state.uses].sort((a, b) => b.used - a.used) : []);
-  window.Piezas = { uses, render, applySections, props, lapiz, trama, symbol, botones, HALF };
+  // Aumento con la rueda o pellizcando en el panel táctil: zoom(factor, evento). La rueda sola mueve la página, salvo después de hacer clic en la figura y hasta que el ratón sale de ella
+  function rueda(el, ampliada, zoom) {
+    let activa = false, g = 1; el.addEventListener("pointerdown", (e) => { activa = e.pointerType === "mouse"; }); el.addEventListener("pointerleave", () => { activa = false; });
+    el.addEventListener("wheel", (e) => { if (!e.ctrlKey && (!activa || (e.deltaY > 0 && !ampliada()))) return; e.preventDefault(); const d = e.deltaY * (e.deltaMode ? 30 : 1); zoom(Math.exp(-Math.max(-0.3, Math.min(0.3, d * (e.ctrlKey ? 0.01 : 0.0025)))), e); }, { passive: false });
+    el.addEventListener("gesturestart", (e) => { e.preventDefault(); g = 1; }); el.addEventListener("gesturechange", (e) => { e.preventDefault(); zoom(e.scale / g, e); g = e.scale; }); // Safari
+  }
+  window.Piezas = { uses, render, applySections, props, lapiz, trama, symbol, botones, rueda, HALF };
 })();

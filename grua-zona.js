@@ -12,6 +12,7 @@ window.GruaZona = (() => {
 
   // ---------- Esfuerzos en cualquier sección ----------
   const pesoPluma = (a, b) => seg.reduce((s, t) => { const x = Math.max(a, t.a), y = Math.min(b, t.b); if (y > x) { s.F += t.q * (y - x); s.S += (t.q * (y * y - x * x)) / 2; } return s; }, { F: 0, S: 0 });
+  const EJE = 0.6, mP = (o, x) => (mPluma(x, o.Q, o.r - EJE) + mPluma(x, o.Q, o.r + EJE)) / 2; // EJE: cada eje del carro, a 0,6 m de su centro. mP: flector de la pluma con los dos ejes
   const tPluma = (o, x) => pesoPluma(x, LJ).F + (o.r > x ? W.gancho(o) : 0), qC = W.contra / (CONTRA - XC), tContra = (x) => qC * (CONTRA - Math.max(x, XC)) + (x < XL ? W.lastre : 0);
   const mastil = (o, z) => ({ N: -(o.V - (W.torre * z) / H), T: o.s * o.F * (1 - (z / H) ** 2), M: o.M0 + (o.Mv * ((2 * H) / 3 - z + z ** 3 / (3 * H * H))) / ((2 * H) / 3) }); // M > 0: comprime el lado de la pluma
 
@@ -52,61 +53,74 @@ window.GruaZona = (() => {
     if (nudo) cargas.push({ t: "giro", en: "mástil", n: "Cabina y mecanismo de giro", c: "cabina y giro", p: [0, H], F: [0, -W.giro] });
     const O = nudo ? [0, H] : T && T[0] === 0 ? [0, 0] : cortes.length ? cortes[0].p : [0, H], fila = (n, F, M, p) => ({ n, H: F[0], V: F[1], M: M + (p[0] - O[0]) * F[1] - (p[1] - O[1]) * F[0] });
     const filas = [...cortes.map((c) => fila(c.nom, c.F, c.M, c.p)), ...cargas.map((c) => fila(c.n, c.F, 0, c.p))], suma = filas.reduce((s, q) => ({ H: s.H + q.H, V: s.V + q.V, M: s.M + q.M }), { H: 0, V: 0, M: 0 });
-    return { P, K, T, nudo, cortes, cargas, filas, suma, O, donde: nudo ? "la unión de la pluma con el mástil" : T && T[0] === 0 ? "la base del mástil" : "el primer corte de la tabla", lista: lista(o, P, T) };
+    return { P, K, T, nudo, cortes, cargas, filas, suma, O, donde: nudo ? "la unión de la pluma con el mástil" : T && T[0] === 0 ? "la base del mástil" : "el primer corte de la tabla", lista: lista(o, P, T, K) };
   }
   // ---------- Axil de las barras: método de las secciones ----------
   // Cada cordón se obtiene con el flector en el nudo opuesto; cada diagonal, con el cortante de su panel, menos lo que ya resiste el cordón de arriba donde la pluma baja en cuña.
   // Cada barra: { g, n, A, B, N }, con sus extremos en metros. Las de la pluma y las del mástil salen por parejas, una en cada cara.
-  function lista(o, P, T) {
+  // Contrapluma: las vigas van articuladas en el mástil, a 1,3 m del eje, y los tirantes compensan el momento del peso y del lastre respecto a esa articulación
+  const contra = () => { const t = (W.lastre * (XL - XC) + (W.contra * (CONTRA - XC)) / 2) / 2 / 1.552; return { t, v: -0.984 * t }; };
+  function lista(o, P, T, K) {
     const l = [], y = H - HP, u = NB.length - 1;
     if (P) {
       const mete = (g, n, A, B, N) => { if (B[0] > P[0] + 1e-6 && A[0] < P[1] - 1e-6) l.push({ en: "Pluma", g, n, A, B, N }); }; let t0 = X0;
-      for (let k = 0; k < u; k++) { const p = panel(o, k), { a, t, b } = p, U = [t, y + canto(t)]; mete("arriba", "Cordón de arriba", [t0, y + canto(t0)], U, -mPluma(a, o.Q, o.r) / canto(a)); mete("abajo", "Cada cordón de abajo", [a, y], [b, y], p.abajo); mete("diag", "Cada diagonal corta", [a, y], U, p.corta); mete("diag", "Cada diagonal larga", U, [b, y], p.larga); t0 = t; }
-      mete("arriba", "Cordón de arriba", [t0, y + canto(t0)], [NB[u], y + canto(NB[u])], -mPluma(NB[u], o.Q, o.r) / canto(NB[u]));
+      for (let k = 0; k < u; k++) { const p = panel(o, k), { a, t, b } = p, U = [t, y + canto(t)]; mete("arriba", "Cordón de arriba", [t0, y + canto(t0)], U, -mP(o, a) / canto(a)); mete("abajo", "Cada cordón de abajo", [a, y], [b, y], p.abajo); mete("diag", "Cada diagonal corta", [a, y], U, p.corta); mete("diag", "Cada diagonal larga", U, [b, y], p.larga); t0 = t; }
+      mete("arriba", "Cordón de arriba", [t0, y + canto(t0)], [NB[u], y + canto(NB[u])], -mP(o, NB[u]) / canto(NB[u]));
     }
+    if (K) { const { t, v } = contra(), z = H - 0.9; if (K[1] > 0.88) { if (K[1] > 1.3 && K[0] < XT) l.push({ en: "Contrapluma", g: "viga", n: "Cada viga", A: [-XT, z], B: [-XC, z], N: v }); if (K[0] < XT) l.push({ en: "Contrapluma", g: "tirante", n: "Cada tirante", A: [-XT, z], B: [-0.7, H + 0.35], N: t }); } }
     if (T) for (let i = 0; i < NZ.length - 1; i++) {
       const a = NZ[i], b = NZ[i + 1]; if (b <= T[0] + 1e-6 || a >= T[1] - 1e-6) continue; const e = mastil(o, (a + b) / 2), s = i % 2 ? -1 : 1, M = (z) => mastil(o, z).M / 2 / LM, d = Math.hypot(LM, b - a) / LM, x = LM / 2; // la diagonal sube hacia la pluma (s = 1) o hacia el lastre
       l.push({ en: "Mástil", g: "pluma", n: "Cada cordón del lado de la pluma", A: [x, a], B: [x, b], N: e.N / 4 - M(s > 0 ? a : b) }, { en: "Mástil", g: "lastre", n: "Cada cordón del lado del lastre", A: [-x, a], B: [-x, b], N: e.N / 4 + M(s > 0 ? b : a) }, { en: "Mástil", g: "diagm", n: "Cada diagonal", A: [-s * x, a], B: [s * x, b], N: (s * e.T * d) / 2 });
     }
     return l;
   }
-  const lugar = (b) => (b.en === "Pluma" ? "a " + nf((b.A[0] + b.B[0]) / 2, 1) + " m del mástil" : b.A[1] < 0.05 ? "en la base" : "a " + nf((b.A[1] + b.B[1]) / 2, 1) + " m de altura");
+  const lugar = (b) => (b.en === "Contrapluma" ? "de " + nf(b.g === "viga" ? XC : 0.9, 1) + " a " + nf(XT, 1) + " m del mástil" : b.en === "Pluma" ? "a " + nf((b.A[0] + b.B[0]) / 2, 1) + " m del mástil" : b.A[1] < 0.05 ? "en la base" : "a " + nf((b.A[1] + b.B[1]) / 2, 1) + " m de altura");
   function maximas(l) { // la barra más cargada de cada tipo
     const may = (n, f) => { const v = l.filter(f); return v.length ? [{ ...v.reduce((a, b) => (Math.abs(b.N) > Math.abs(a.N) ? b : a)), n }] : []; };
-    return [...may("Cordón de arriba", (b) => b.g === "arriba"), ...may("Cordones de abajo, cada uno", (b) => b.g === "abajo"), ...may("Diagonales traccionadas, cada una", (b) => b.g === "diag" && b.N > 0), ...may("Diagonales comprimidas, cada una", (b) => b.g === "diag" && b.N < 0), ...may("Cordones del lado de la pluma, cada uno", (b) => b.g === "pluma"), ...may("Cordones del lado del lastre, cada uno", (b) => b.g === "lastre"), ...may("Diagonales, cada una", (b) => b.g === "diagm")];
+    return [...may("Cordón de arriba", (b) => b.g === "arriba"), ...may("Cordones de abajo, cada uno", (b) => b.g === "abajo"), ...may("Diagonales traccionadas, cada una", (b) => b.g === "diag" && b.N > 0), ...may("Diagonales comprimidas, cada una", (b) => b.g === "diag" && b.N < 0), ...may("Cordones del lado de la pluma, cada uno", (b) => b.g === "pluma"), ...may("Cordones del lado del lastre, cada uno", (b) => b.g === "lastre"), ...may("Diagonales, cada una", (b) => b.g === "diagm"), ...may("Tirantes, cada uno", (b) => b.g === "tirante"), ...may("Vigas, cada una", (b) => b.g === "viga")];
   }
-  const cuna = (o, x) => (x > 25.77 && x < 35.77 ? (0.066 * -mPluma(x, o.Q, o.r)) / canto(x) : 0); // cortante que resiste el cordón de arriba por ir inclinado
+  const cuna = (o, x) => (x > 25.77 && x < 35.77 ? (0.066 * -mP(o, x)) / canto(x) : 0); // cortante que resiste el cordón de arriba por ir inclinado
   function aMano(o, p) { // axiles a mano del panel que se compara con Ansys
     if (p.en === "pluma") { const q = panel(o, p.k); return [["Cordón de arriba", "arriba", q.arriba], ["Cada cordón de abajo", "abajo+", q.abajo], ["Cada diagonal corta", "corta2+", q.corta], ["Cada diagonal larga", "larga2+", q.larga]]; }
+    if (p.en === "contrapluma") { const { t, v } = contra(); return [["Cada tirante", "tirante", t], ["Cada viga, entre el tirante y el mástil", "viga", v]]; }
     const d = (p.b - p.a) / 2, m = (p.M + p.V * d) / 2 / LM; return [["Cordón más cargado, lado de la pluma", "pluma+", p.N / 4 + m], ["Cordón más cargado, lado del lastre", "contra-", p.N / 4 - m], ["Cada diagonal", "cara3-3", (p.V / 2) * Math.hypot(LM, d) / LM, true]];
   }
 
   // Axiles del panel k: nudos de abajo en a y b, nudo de arriba en t. La diagonal corta va de a a t y la larga, de t a b.
   // El peso y las ruedas del carro llegan a los nudos: dentro del panel el cortante V es constante y el flector, una recta.
   function panel(o, k) {
-    const a = NB[k], b = NB[k + 1], t = a + SA(a), h = canto(t), Ma = mPluma(a, o.Q, o.r), Mb = mPluma(b, o.Q, o.r), V = (Mb - Ma) / (b - a), Mt = Ma + V * (t - a);
+    const a = NB[k], b = NB[k + 1], t = a + SA(a), h = canto(t), Ma = mP(o, a), Mb = mP(o, b), V = (Mb - Ma) / (b - a), Mt = Ma + V * (t - a);
     return { a, t, b, V, M: (Ma + Mb) / 2, arriba: -Mb / canto(b), abajo: Mt / h / 2, corta: (-(V - cuna(o, a + 1e-6)) / 2) * dp(a, t, h), larga: ((V - cuna(o, b - 1e-6)) / 2) * dp(t, b, h) };
   }
 
-  const datos = (o) => ({ panel: (k) => panel(o, k), cuna: (x) => cuna(o, x), mastil: (z) => mastil(o, z) });
+  // Viento de lado: q por el área que ve el viento, con los coeficientes de forma ya incluidos. A: [de, a, m² por metro, altura del axil en Ansys] de cada tramo.
+  const A = [[0.92, 10.77, 0.6, 0.8885], [10.77, 20.77, 0.55, 0.8929], [20.77, 25.77, 0.535, 0.8457], [25.77, 35.77, 0.54, 0.6853], [35.77, 50.77, 0.378, 0.5144]], ACON = [[6.1, 7], [6, 10.9]]; // contrapluma: vigas y lastre, con su distancia al eje
+  function deLado(o) {
+    const q = ((o.v / 14.4) ** 2 * G9) / 1000, F = q * SM * H, Fc = q * (ACON[0][0] + ACON[1][0]), Mc = q * ACON.reduce((t, [a, d]) => t + a * d, 0);
+    const pluma = (x) => { const y0 = (A.find((t) => x < t[1]) || A[4])[3]; let Fh = 0, L = 0, T = 0; for (const [a, b, w] of A) { const c = Math.max(a, x); if (c >= b) continue; const f = q * w * (b - c), m = (b + c) / 2; Fh += f; L -= f * (m - x); T += f * (0.55 * canto(m) - y0); } return { H: Fh, L, T }; }, P = pluma(0), zp = H - HP + 0.95, zc = H - HP + 0.1;
+    return { pluma, mastil: (z) => ({ H: P.H + Fc + F * (1 - (z / H) ** 2), L: -(P.H * (zp - z) + Fc * (zc - z) + F * ((2 * H) / 3 - z + z ** 3 / (3 * H * H))), T: P.L + Mc }) };
+  }
+  const datos = (o, lado) => {
+    const G = W.gancho(o), sinCarro = (x) => mPluma(x, o.Q, o.r) + G * Math.max(0, o.r - x), o2 = lado ? { ...o, F: 0, Mv: 0 } : o;
+    return { panel: (k) => { const Ma = sinCarro(NB[k]), Mb = sinCarro(NB[k + 1]); return { V: (Mb - Ma) / (NB[k + 1] - NB[k]), M: (Ma + Mb) / 2 }; }, cuna: (x) => cuna(o, x), mastil: (z) => mastil(o2, z), ejes: [[o.r - EJE, G / 2], [o.r + EJE, G / 2]], lado: lado ? deLado(o) : null };
+  };
   const compara = (o, q) => AnsysGrua.paneles(q, datos(o)).flatMap((p) => { const a = AnsysGrua.axiles(window.ANSYS_GRUA[p.id], p); return aMano(o, p).map(([n, c, m]) => ({ id: p.id, c: p.c, n, a: a[c], m })); }); // para las pruebas: Ansys frente a mano en todos los paneles
 
   // ---------- Dibujo de la zona aislada ----------
   function dibuja(svg, o, q) {
     const W0 = svg.clientWidth || 420, C = { ink: css("--ink"), mut: css("--mut"), tr: css("--trac"), co: css("--comp"), steel: css("--steel"), conc: css("--conc"), fig: css("--fig"), red: css("--red") }, MA = "light-dark(#a65a00,#f0a040)";
     const { P, K, T } = q, xs = [...(P ? P : []), ...(K ? [-K[0], -K[1]] : []), ...(T ? [-SM / 2, SM / 2] : [])], zs = [...(P ? [H - HP, H - HP + canto(Math.max(P[0], X0))] : []), ...(K || q.nudo ? [H, H - HP] : []), ...(T ? T : [])], x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
-    const lat = W0 < 400 ? 72 : 88, arr = 62 + (q.nudo ? 6 : 0), aba = 78, k = Math.min((W0 - 2 * lat) / Math.max(x1 - x0, 1), (P || K ? 210 : 330) / Math.max(z1 - z0, 1), 64), HH = Math.round((z1 - z0) * k + arr + aba), X = (x) => W0 / 2 + (x - (x0 + x1) / 2) * k, Y = (z) => arr + (z1 - z) * k;
+    const lat = W0 < 400 ? 72 : 88, arr = 62 + (q.nudo ? 6 : 0), aba = q.cortes.some((c) => c.n[1] < 0) || q.cargas.some((c) => c.t === "gancho" || c.t === "lastre") ? 78 : 56, k = Math.min((W0 - 2 * lat) / Math.max(x1 - x0, 1), (P || K ? 185 : W0 > 500 ? 185 : 225) / Math.max(z1 - z0, 1), 64), HH = Math.round((z1 - z0) * k + arr + aba), X = (x) => W0 / 2 + (x - (x0 + x1) / 2) * k, Y = (z) => arr + (z1 - z) * k;
     svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W0} ${HH}`); svg.setAttribute("height", HH);
     const L = (a, b, c, w, ex) => S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, "stroke-width": w, "stroke-linecap": "round", ...ex }, svg), et = [], tx = (x, y, t, c, an = "middle") => et.push({ x, y, t, c, an });
     const fl = (a, b, c, w = 2.8) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], h = 9 + w * 0.6; L(a, [b[0] - u[0] * h * 0.7, b[1] - u[1] * h * 0.7], c, w, { "stroke-linecap": "butt" }); S("path", { d: `M${b[0]} ${b[1]}L${b[0] - u[0] * h - u[1] * h * 0.5} ${b[1] - u[1] * h + u[0] * h * 0.5}L${b[0] - u[0] * h + u[1] * h * 0.5} ${b[1] - u[1] * h - u[0] * h * 0.5}Z`, fill: c }, svg); };
+    if (K) L([X(-K[1]), Y(H - 0.9)], [X(-K[0]), Y(H - 0.9)], C.steel, Math.max(4, k * 0.3), { "stroke-linecap": "butt" });
     // celosía: cada barra, recortada a la zona, con el color de su axil y el valor si cabe
     const w1 = Math.max(2, Math.min(4.6, k * 0.1)), w2 = Math.max(1.3, w1 * 0.62), rot = []; for (const b of q.lista) {
-      const i = b.en === "Pluma" ? 0 : 1, [lo, hi] = i ? T : P, t = (v) => (v - b.A[i]) / (b.B[i] - b.A[i]), s = Math.max(0, t(lo)), e = Math.min(1, t(hi)), pt = (f) => [X(b.A[0] + (b.B[0] - b.A[0]) * f), Y(b.A[1] + (b.B[1] - b.A[1]) * f)]; if (e <= s) continue; const p1 = pt(s), p2 = pt(e), di = b.g === "diag" || b.g === "diagm";
-      b.el = L(p1, p2, Math.abs(b.N) < 0.05 ? C.steel : b.N > 0 ? C.tr : C.co, di ? w2 : w1, { "stroke-linecap": di ? "round" : "butt" }); b.p = [p1, p2]; const l = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), pan = i ? (b.B[1] - b.A[1]) * k : (b.B[0] < 25.8 ? 1.6 : canto(b.B[0])) * k; if (Math.abs(b.N) >= 0.05 && l > 40 && e - s > 0.55 && pan > (i ? 44 : 50)) rot.push({ b, p1, p2 });
+      const co = b.en === "Contrapluma", i = b.en === "Mástil" ? 1 : 0, [lo, hi] = co ? [-K[1], -K[0]] : i ? T : P, t = (v) => (v - b.A[i]) / (b.B[i] - b.A[i]), s = Math.max(0, t(lo)), e = Math.min(1, t(hi)), pt = (f) => [X(b.A[0] + (b.B[0] - b.A[0]) * f), Y(b.A[1] + (b.B[1] - b.A[1]) * f)]; if (e <= s) continue; const p1 = pt(s), p2 = pt(e), di = b.g === "diag" || b.g === "diagm";
+      b.el = L(p1, p2, Math.abs(b.N) < 0.05 ? C.steel : b.N > 0 ? C.tr : C.co, di ? w2 : b.g === "viga" ? Math.max(4, k * 0.3) : co ? Math.max(2, k * 0.09) : w1, { "stroke-linecap": di ? "round" : "butt" }); b.p = [p1, p2]; const l = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), pan = co ? 99 : i ? (b.B[1] - b.A[1]) * k : (b.B[0] < 25.8 ? 1.6 : canto(b.B[0])) * k; if (Math.abs(b.N) >= 0.05 && l > 40 && (co || e - s > 0.55) && pan > (i ? 44 : 50)) rot.push({ b, p1, p2 });
     }
     const conN = rot.length > 0;
-    if (K) L([X(-K[1]), Y(H - 0.9)], [X(-K[0]), Y(H - 0.9)], C.steel, Math.max(4, k * 0.3), { "stroke-linecap": "butt" });
-    if (K) { const l = [[-XT, H - 0.9], [-0.7, H + 0.35]], y = (x) => l[0][1] + ((x + XT) / (XT - 0.7)) * (l[1][1] - l[0][1]), a = Math.max(-K[1], -XT), b = Math.min(-K[0], -0.7); if (b - a > 0.1) L([X(a), Y(y(a))], [X(b), Y(y(b))], C.steel, Math.max(1.6, k * 0.07)); } // tirantes
     if (q.nudo) S("rect", { x: X(-SM * 0.65), y: Y(H) - 2, width: SM * 1.3 * k, height: HP * k + 4, fill: C.steel }, svg);
     const alto = (c) => (c.en === "pluma" ? canto(Math.max(c.p[0], X0)) : HP), m = (c) => [X(c.p[0]), c.n[0] ? Y(H - HP + alto(c) / 2) : Y(c.p[1])];
     // fuerzas de cada corte
@@ -136,7 +150,7 @@ window.GruaZona = (() => {
     }
     // axil de cada barra, girado a lo largo de ella; el de los cordones, por dentro en la pluma y por fuera en el mástil
     for (const { b, p1, p2 } of rot) {
-      let x = (p1[0] + p2[0]) / 2, y = (p1[1] + p2[1]) / 2, a = (Math.atan2(p2[1] - p1[1], p2[0] - p1[0]) * 180) / Math.PI; if (a > 90) a -= 180; if (a <= -90) a += 180; if (b.g === "arriba") y += 11; else if (b.g === "abajo") y -= 10; else if (b.g === "pluma") x += 11; else if (b.g === "lastre") x -= 11;
+      let x = (p1[0] + p2[0]) / 2, y = (p1[1] + p2[1]) / 2, a = (Math.atan2(p2[1] - p1[1], p2[0] - p1[0]) * 180) / Math.PI; if (a > 90) a -= 180; if (a <= -90) a += 180; if (b.g === "tirante") y -= 11; else if (b.g === "viga") { x = p1[0] + (p2[0] - p1[0]) * 0.8; y -= Math.max(4, k * 0.3) / 2 + 9; } else if (b.g === "arriba") y += 11; else if (b.g === "abajo") y -= 10; else if (b.g === "pluma") x += 11; else if (b.g === "lastre") x -= 11;
       const t = S("text", { x, y, "text-anchor": "middle", dy: "0.35em", transform: `rotate(${a.toFixed(1)} ${x} ${y})`, "font-size": 11.5, "font-weight": 700, fill: b.N > 0 ? C.tr : C.co, "font-family": "Overpass,system-ui,sans-serif", stroke: C.fig, "stroke-width": 3.5, "paint-order": "stroke", "pointer-events": "none" }, svg); t.textContent = (b.N > 0 ? "+" : "−") + fk(b.N);
     }
     for (const b of q.lista) if (b.p) { const h = L(b.p[0], b.p[1], "transparent", 13, { "pointer-events": "stroke" }), pon = () => { svg.querySelector(".gz-sel")?.remove(); const s = L(b.p[0], b.p[1], C.ink, 8, { opacity: 0.28, class: "gz-sel", "pointer-events": "none" }); b.el.before(s); ui.lb.replaceChildren(mk("b", null, b.n + ", " + lugar(b) + ": "), Math.abs(b.N) < 0.05 ? "sin axil." : (b.N > 0 ? "+" : "−") + fk(b.N) + " kN, " + (b.N > 0 ? "tracción." : "compresión.")); }; h.addEventListener("pointerenter", pon); h.addEventListener("pointerdown", pon); }
@@ -147,51 +161,55 @@ window.GruaZona = (() => {
   }
 
   // ---------- Panel ----------
-  const zona = { on: false, h: null, n: "", dedo: false }; let ui = null;
-  const ZONAS = { "Arranque de la pluma": () => Nave.circulo(4.2, ZB, 3, 2.4), "Carro": (o) => Nave.circulo(Math.min(o.r, LJ - 2.5), ZB, 2.6, 2.4), "Unión con el mástil": () => Nave.circulo(0, H - 2.4, 4.4, 4.4), "Mitad del mástil": () => Nave.circulo(0, H / 2, 2.6, 3), "Base": () => Nave.circulo(0, 1.6, 2.8, 3.2) };
-  const eligiendo = () => zona.on && !(zona.h && zona.dedo);
+  const zona = { on: false, h: null, n: "" }; let ui = null;
+  const ZONAS = { "Arranque de la pluma": () => Nave.circulo(4.2, ZB, 3, 2.4), "Carro": (o) => Nave.circulo(Math.min(o.r, LJ - 2.5), ZB, 2.6, 2.4), "Contrapluma": () => Nave.circulo(-7.4, H - 0.6, 5.9, 2.2), "Unión con el mástil": () => Nave.circulo(0, H - 2.4, 4.4, 4.4), "Mitad del mástil": () => Nave.circulo(0, H / 2, 2.6, 3), "Base": () => Nave.circulo(0, 1.6, 2.8, 3.2) };
+  const eligiendo = () => zona.on && !ui.vista;
   function nombre(q) {
     const l = []; if (q.nudo) l.push("unión de la pluma, la contrapluma y el mástil"); else { if (q.P) l.push("pluma, de " + nf(q.P[0], 1) + " a " + nf(q.P[1], 1) + " m del mástil"); if (q.K) l.push("contrapluma, de " + nf(q.K[0], 1) + " a " + nf(q.K[1], 1) + " m del mástil"); if (q.T) l.push("mástil, de " + nf(q.T[0], 1) + " a " + nf(q.T[1], 1) + " m de altura"); }
     const s = l.join("; "); return s[0].toUpperCase() + s.slice(1) + ".";
   }
+  // Tres estados: sin zona, con la pregunta y el botón sobre el dibujo de la grúa; eligiendo; y con zona, que ocupa el sitio de la grúa
   function crea(svg, root, redibuja) {
-    const bt = mk("button", "alt", "Rodear una zona"), qt = mk("button", "zq", "✕ Quitar zona"), pie = mk("div", "gz-pie"), gz = mk("div", "gz"), zn = mk("p", "zn"), zch = mk("div", "zch"), otra = mk("button", "alt", "Rodear otra"), dib = S("svg", { role: "img", "aria-label": "Zona rodeada, aislada, con las fuerzas que recibe" }), tb = mk("div", "zt gz-b"), eq = mk("div", "zt gz-e"), ans = mk("div", "gz-an"), lb = mk("p", "meta gz-lb"), sin = mk("p", "meta"); for (const b of [bt, qt, otra]) b.type = "button"; zn.setAttribute("aria-live", "polite");
-    const av = mk("button", "alt", "Ver en Ansys"), visor = AnsysGrua.crea(); av.type = "button"; visor.el.hidden = true; ans.hidden = true; visor.ver.prepend(av); ans.append(visor.ver, sin, visor.el); av.onclick = () => { zona.ansys = !zona.ansys; redibuja(); };
-    const pista = mk("span", "gz-pista", "Dibuja un círculo sobre la figura"); pie.append(pista, bt, qt); svg.before(pie); gz.append(zn, zch, ans, dib, lb, tb); const pon = (h, n, dedo) => { zona.h = h; zona.n = n || ""; zona.dedo = !!dedo; redibuja(); if (h && innerWidth < 1000) gz.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
-    bt.onclick = () => { zona.on = true; pon(null); qt.focus({ preventScroll: true }); if (innerWidth < 1000) svg.scrollIntoView({ block: "center" }); }; qt.onclick = () => { zona.on = false; pon(null); bt.focus({ preventScroll: true }); }; otra.onclick = () => { pon(null); if (innerWidth < 1000) svg.scrollIntoView({ block: "center" }); };
-    for (const n in ZONAS) { const b = mk("button", "alt", n); b.type = "button"; b.onclick = () => pon(ZONAS[n](ui.o), n, matchMedia("(pointer:coarse)").matches); zch.append(b); } zch.append(otra);
+    const bn = (c, t) => { const b = mk("button", c, t); b.type = "button"; return b; }, bt = bn("gz-bt", "Rodear una zona"), qt = bn("alt", "Cancelar"), preg = mk("div", "gz-preg"), pt0 = mk("p"), pch = mk("div", "zch"), gz = mk("div", "gz"), cab = mk("div", "gz-cab"), vol = bn("gz-vol", "← Volver a la grúa"), otra = bn("alt", "Rodear otra zona"), zn = mk("p", "zn"), zch = mk("div", "zch");
+    const dib = S("svg", { role: "img", "aria-label": "Zona rodeada, aislada, con las fuerzas que recibe" }), lb = mk("p", "meta gz-lb"), sin = mk("p", "meta"), ans = mk("div", "gz-an"), visor = AnsysGrua.crea(redibuja), ex = mk("div", "gz-ex"), tb = mk("div", "zt gz-b"), ai = mk("div", "zt gz-b"), eq = mk("div", "zt gz-e"), h4 = (t) => mk("h4", null, t), t2 = h4("Las tensiones, con Ansys"); zn.setAttribute("aria-live", "polite"); pt0.setAttribute("aria-live", "polite");
+    preg.append(pt0, bt, qt); cab.append(vol, otra); t2.append(visor.ver); ans.append(t2, sin, visor.el); gz.append(cab, zch, zn, dib, lb, ans); ai.append(h4("El mapa de Ansys"), visor.info); ex.append(ai, tb, eq);
+    const suave = matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", pon = (h, n) => { zona.h = h; zona.n = n || ""; redibuja(); };
+    // al cambiar una figura por la otra, se deja a la vista la que acaba de aparecer
+    const ver = (e) => { const b = e.getBoundingClientRect(); if (b.top < 60 || b.top > (e === gz ? 160 : innerHeight * 0.4)) e.scrollIntoView({ block: "start", behavior: suave }); }, elige = (h, n) => { pon(h, n); if (!gz.hidden) { ver(gz); vol.focus({ preventScroll: true }); } };
+    bt.onclick = () => { zona.on = true; pon(null); qt.focus({ preventScroll: true }); }; qt.onclick = vol.onclick = () => { const v = !gz.hidden; zona.on = false; pon(null); if (v) ver(svg.parentNode); bt.focus({ preventScroll: true }); }; otra.onclick = () => { pon(null); ver(svg.parentNode); qt.focus({ preventScroll: true }); };
+    for (const c of [zch, pch]) for (const n in ZONAS) { const b = bn("alt", n); b.onclick = () => (c === pch ? elige : pon)(ZONAS[n](ui.o), n); c.append(b); }
     let pt = null, tr = null; const met = (e) => { const r = svg.getBoundingClientRect(), g = ui.g; return [(e.clientX - r.left - g.xm) / g.k, (g.yg - (e.clientY - r.top)) / g.k]; };
     svg.addEventListener("pointerdown", (e) => { if (!eligiendo() || ui.rota || e.button) return; e.preventDefault(); pt = [met(e)]; svg.setPointerCapture(e.pointerId); tr = S("path", { fill: "#e0a100", "fill-opacity": 0.15, stroke: css("--ink"), "stroke-width": 2.4, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg); });
     svg.addEventListener("pointermove", (e) => { if (!pt) return; pt.push(met(e)); tr.setAttribute("d", camino(pt)); });
-    svg.addEventListener("pointerup", (e) => { if (!pt) return; const p = pt, a = (i) => Math.max(...p.map((q) => q[i])) - Math.min(...p.map((q) => q[i])); pt = null; pon(Math.max(a(0), a(1)) * ui.g.k < 14 || Math.min(a(0), a(1)) < 0.4 ? Nave.circulo(p[0][0], p[0][1], 2.6) : Nave.envolvente(p), "", e.pointerType === "touch"); });
+    svg.addEventListener("pointerup", (e) => { if (!pt) return; const p = pt, a = (i) => Math.max(...p.map((q) => q[i])) - Math.min(...p.map((q) => q[i])); pt = null; elige(Math.max(a(0), a(1)) * ui.g.k < 14 || Math.min(a(0), a(1)) < 0.4 ? Nave.circulo(p[0][0], p[0][1], 2.6) : Nave.envolvente(p)); });
     svg.addEventListener("pointercancel", () => { if (pt) { pt = null; redibuja(); } });
-    ui = { svg, root, pista, bt, qt, pie, gz, zn, zch, otra, dib, tb, eq, ans, av, visor, lb, sin, g: null, o: null, rota: false }; return { gz, eq };
+    ui = { svg, root, bt, qt, preg, pt0, pch, gz, zn, zch, dib, ex, tb, ai, eq, t2, ans, visor, lb, sin, g: null, o: null, rota: false }; return { gz, ex, preg, pch };
   }
   const camino = (p) => "M" + p.map(([x, z]) => (ui.g.xm + x * ui.g.k).toFixed(1) + " " + (ui.g.yg - z * ui.g.k).toFixed(1)).join("L");
-  function marca() { if (zona.on && zona.h) S("path", { d: camino(zona.h) + "Z", fill: "#e0a100", "fill-opacity": 0.2, stroke: css("--ink"), "stroke-width": 2, "stroke-dasharray": "6 5", "stroke-linejoin": "round" }, ui.svg); }
+  function marca() { if (zona.on && zona.h && !ui.vista) S("path", { d: camino(zona.h) + "Z", fill: "#e0a100", "fill-opacity": 0.2, stroke: css("--ink"), "stroke-width": 2, "stroke-dasharray": "6 5", "stroke-linejoin": "round" }, ui.svg); }
   function tabla(cab, filas, suma) {
     const t = mk("table"), h = mk("thead"), b = mk("tbody"), fila = (l, th, c) => { const r = mk("tr", c); l.forEach((v, i) => { const x = mk(th || !i ? "th" : "td"); if (th || !i) x.scope = th ? "col" : "row"; x.append(...(Array.isArray(v) ? v : [v])); r.append(x); }); return r; };
     h.append(fila(cab, true)); for (const f of filas) b.append(fila(f)); if (suma) b.append(fila(suma, false, "suma")); t.append(h, b); return t;
   }
   function pinta(o, g, rota) { // se llama con cada cambio de la grúa
-    ui.o = o; ui.g = g; ui.rota = rota; const { bt, qt, pie, gz, zn, zch, otra, dib, tb, eq, ans, av, visor, lb, sin, svg, root } = ui, on = zona.on && !rota, q = on && zona.h ? solido(o, zona.h) : null, ok = !!(q && (q.P || q.K || q.T));
-    pie.hidden = rota; bt.hidden = on; ui.pista.hidden = !(on && eligiendo() && !zona.h); qt.hidden = !on; qt.textContent = ok ? "✕ Quitar zona" : "✕ Cancelar"; gz.hidden = !on; root.classList.toggle("conzona", on); dib.style.display = ok ? "" : "none"; tb.hidden = eq.hidden = !ok; if (!ok) ans.hidden = lb.hidden = true; otra.hidden = !(ok && zona.dedo);
-    svg.style.cursor = on && eligiendo() ? "crosshair" : ""; svg.style.touchAction = on && eligiendo() ? "none" : "pan-y"; if (!on) return; zch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === zona.n))); zn.replaceChildren();
-    if (!ok) { zn.append(mk("b", null, zona.h ? "Ahí no hay ninguna barra. " : "Rodea una zona de la grúa. "), "Dibuja un círculo con el ratón o con el dedo sobre la figura, o elige una de estas."); return; }
-    zn.append(mk("b", null, nombre(q)), " Fuerzas que recibe: N, axil; T, cortante; M, flector."); 
-    const lp = AnsysGrua.paneles(q, datos(o)), va = !!(lp.length && zona.ansys); ans.hidden = false; visor.ver.hidden = !lp.length; sin.hidden = !!lp.length; sin.textContent = "Esta parte todavía no está calculada en Ansys."; av.textContent = va ? "Ver los esfuerzos" : "Ver en Ansys"; visor.el.hidden = !va; visor.ver.classList.toggle("solo", !va); dib.style.display = va ? "none" : ""; lb.hidden = va || !q.lista.length; lb.textContent = (matchMedia("(pointer:coarse)").matches ? "Toca" : "Señala") + " una barra para leer su axil, en kN.";
-    if (va) visor.pinta(q, lp, (p) => aMano(o, p), JSON.stringify(zona.h)); else dibuja(dib, o, q);
-    const abierta = !!tb.querySelector("details[open]"); tb.replaceChildren(); if (q.lista.length) {
-      const col = (N, d) => (Math.abs(N) < 0.05 ? "0" : mk("b", d ? null : N > 0 ? "t-r" : "t-b", (d ? "±" : N > 0 ? "+" : "−") + fk(N))), dos = q.P && q.T;
+    ui.o = o; ui.g = g; ui.rota = rota; const { bt, qt, preg, pt0, pch, gz, zn, zch, dib, ex, tb, ai, eq, t2, ans, visor, lb, sin, svg, root } = ui, on = zona.on && !rota, q = on && zona.h ? solido(o, zona.h) : null, ok = !!(q && (q.P || q.K || q.T));
+    ui.vista = ok; root.classList.toggle("conzona", ok); gz.hidden = ex.hidden = !ok; preg.hidden = rota; bt.hidden = on; qt.hidden = pch.hidden = !on; svg.style.cursor = on ? "crosshair" : ""; svg.style.touchAction = on ? "none" : "pan-y";
+    if (!ok) { const t = !on ? "¿Quieres ver los esfuerzos y las tensiones de una zona concreta?" : (zona.h ? "Ahí no hay ninguna barra. " : "") + "Dibuja un círculo sobre la grúa, o elige una zona de la lista."; if (pt0.textContent !== t) pt0.textContent = t; return; }
+    zch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === zona.n))); zn.replaceChildren(mk("b", null, nombre(q)), " N, axil; T, cortante; M, flector.");
+    const lp = AnsysGrua.paneles(q, datos(o, visor.st.lado && o.v > 0 && !o.fuera)), va = lp.length > 0; visor.el.hidden = visor.ver.hidden = ai.hidden = !va; sin.hidden = va; sin.textContent = "Esta parte no está calculada en Ansys: la ficha no indica cómo es la pieza que une la pluma con el mástil."; lb.hidden = !q.lista.length; lb.textContent = (matchMedia("(pointer:coarse)").matches ? "Toca" : "Señala") + " una barra para leer su axil, en kN.";
+    dibuja(dib, o, q); if (va) visor.pinta(q, lp, (p) => aMano(o, p), JSON.stringify(zona.h), o);
+    const abierta = !!tb.querySelector("details[open]"); tb.replaceChildren(mk("h4", null, "Los esfuerzos en las barras")); if (q.lista.length) {
+      const col = (N, d) => (Math.abs(N) < 0.05 ? "0" : mk("b", d ? null : N > 0 ? "t-r" : "t-b", (d ? "±" : N > 0 ? "+" : "−") + fk(N))), dos = [q.P, q.T, q.K].filter(Boolean).length > 1;
       tb.append(tabla(["Barra más cargada de la zona", "Axil (kN)", "Dónde"], maximas(q.lista).map((b) => [(dos ? b.en + ". " : "") + b.n, [col(b.N, b.g === "diagm")], Math.abs(b.N) < 0.05 ? "" : lugar(b)])));
       const p = mk("p", "meta"); p.append("+ tracción, − compresión. ", q.T && Math.abs(mastil(o, q.T[0]).T) < 0.05 ? "Sin viento no hay cortante en el mástil, y sus diagonales no trabajan. " : q.T ? "En el mástil, las diagonales alternan tracción y compresión, y las de la cara de atrás van al revés que las dibujadas. " : ""); tb.append(p);
       const de = mk("details", "gz-todas"); de.open = abierta; de.append(mk("summary", null, "Axil de todas las barras de la zona")); const n1 = (v) => nf(v, 1);
       if (q.P) { const f = []; for (let k = 0; k < NB.length - 1; k++) if (NB[k + 1] > q.P[0] && NB[k] < q.P[1]) { const p = panel(o, k); f.push([n1(p.a) + " a " + n1(p.b), [col(p.arriba)], [col(p.abajo)], [col(p.corta)], [col(p.larga)]]); } de.append(tabla(["Pluma, m del mástil", "Cordón de arriba", "Cordones de abajo", "Diagonal corta", "Diagonal larga"], f)); }
       if (q.T) { const f = []; for (let i = NZ.length - 2; i >= 0; i--) { const m = q.lista.filter((b) => b.en === "Mástil" && b.A[1] === NZ[i]); if (m.length) f.push([n1(NZ[i]) + " a " + n1(NZ[i + 1]), ...["pluma", "lastre", "diagm"].map((g) => [col(m.find((b) => b.g === g).N, g === "diagm")])]); } de.append(tabla(["Mástil, m de altura", "Cordones, lado de la pluma", "Cordones, lado del lastre", "Diagonales"], f)); } tb.append(de);
     }
-    if (q.K && !q.P && !q.T) tb.append(mk("p", "meta", "La contrapluma no es una celosía: son dos vigas con dos tirantes que suben hasta la cabina. El flector y el cortante son los de la sección completa, vigas y tirantes juntos."));
-    const n1 = (v) => { const s = nf(Math.abs(v) < 0.05 ? 0 : v, 1); return v >= 0.05 ? "+" + s : s; }, a = mk("a", null, "Equilibrio y sólido libre"); a.href = "#solido-libre"; const hip = mk("p", "meta", "Las medidas exteriores son las de la ficha de Liebherr: la pluma es triangular, con un cordón arriba y dos abajo, mide 1,84 m de alto en los tres primeros tramos y 1,24 m en el último tercio; el mástil es cuadrado, de 1,20 m de lado. La posición de las diagonales está medida en el dibujo de la ficha. Los perfiles no aparecen en ella y son una suposición. El axil de cada barra sale de cortar la celosía y plantear el equilibrio, con las distancias entre ejes de cordones. No se cuentan la torsión al girar ni el viento sobre la pluma. "); hip.append(a);
-    eq.replaceChildren(mk("p", "zt1", "Comprobación del equilibrio de la zona"), mk("p", "meta", "Signos: positivo hacia la derecha, hacia arriba y en sentido antihorario. Los momentos se toman respecto a " + q.donde + "."), tabla(["Fuerza", "Horizontal (kN)", "Vertical (kN)", "Momento (kN·m)"], q.filas.filter((f) => Math.max(Math.abs(f.H), Math.abs(f.V), Math.abs(f.M)) >= 0.05).map((f) => [f.n, n1(f.H), n1(f.V), n1(f.M)]), ["Suma", n1(q.suma.H), n1(q.suma.V), n1(q.suma.M)]), hip);
+    if (q.K) tb.append(mk("p", "meta", "La contrapluma no es una celosía: son dos vigas con dos tirantes que suben hasta la cabina. El flector y el cortante de sus cortes son los de la sección completa, vigas y tirantes juntos. Los tirantes sostienen el lastre y, como van inclinados, comprimen las vigas."));
+    const n1 = (v) => { const s = nf(Math.abs(v) < 0.05 ? 0 : v, 1); return v >= 0.05 ? "+" + s : s; }, a = mk("a", null, "Equilibrio y sólido libre"); a.href = "#solido-libre"; const hip = mk("p", "meta", "Las medidas exteriores son las de la ficha de Liebherr: la pluma es triangular, con un cordón arriba y dos abajo, mide 1,84 m de alto en los tres primeros tramos y 1,24 m en el último tercio; el mástil es cuadrado, de 1,20 m de lado. La posición de las diagonales está medida en el dibujo de la ficha. Los perfiles no aparecen en ella y son una suposición. El axil de cada barra sale de cortar la celosía y plantear el equilibrio, con las distancias entre ejes de cordones. La carga y el carro llegan a la pluma por dos ejes de ruedas, separados 1,2 m, medidos a ojo en el dibujo. En este cálculo a mano no se cuentan la torsión al girar ni el viento sobre la pluma. "); hip.append(a);
+    eq.replaceChildren(mk("h4", null, "Comprobación del equilibrio de la zona"), mk("p", "meta", "Signos: positivo hacia la derecha, hacia arriba y en sentido antihorario. Los momentos se toman respecto " + (q.donde.startsWith("el ") ? "al " + q.donde.slice(3) : "a " + q.donde) + "."), tabla(["Fuerza", "Horizontal (kN)", "Vertical (kN)", "Momento (kN·m)"], q.filas.filter((f) => Math.max(Math.abs(f.H), Math.abs(f.V), Math.abs(f.M)) >= 0.05).map((f) => [f.n, n1(f.H), n1(f.V), n1(f.M)]), ["Suma", n1(q.suma.H), n1(q.suma.V), n1(q.suma.M)]), hip);
   }
-  return { solido, zona, eligiendo, crea, marca, pinta, ZONAS, NB, HP, visor: () => ui.visor, compara, datos };
+  const vuelve = () => { if (ui.rota && ui.o) pinta(ui.o, ui.g, false); }; // la grúa ya no se está rompiendo
+  return { vuelve, solido, zona, eligiendo, crea, marca, pinta, ZONAS, NB, HP, visor: () => ui.visor, compara, datos };
 })();

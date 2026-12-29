@@ -158,11 +158,13 @@ window.GruaZona = (() => {
     for (const e of et) { e.w = e.t.length * 7 + 4; const x = e.an === "start" ? e.x : e.an === "end" ? e.x - e.w : e.x - e.w / 2; e.l = Math.min(Math.max(3, x), W0 - e.w - 3); }
     for (let n = 0; n < 60; n++) { let ok = true; for (let i = 0; i < et.length; i++) for (let j = i + 1; j < et.length; j++) { const a = et[i], b = et[j], dx = Math.min(a.l + a.w, b.l + b.w) - Math.max(a.l, b.l), dy = 15 - Math.abs(a.y - b.y); if (dx > 0 && dy > 0) { ok = false; const s = a.y <= b.y ? 1 : -1; a.y -= (s * dy) / 2 + 0.2; b.y += (s * dy) / 2 + 0.2; } } for (const e of et) e.y = Math.min(HH - 5, Math.max(13, e.y)); if (ok) break; }
     for (const e of et) { const t = S("text", { x: e.l + e.w / 2, y: e.y, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: e.c, "font-family": "Overpass,system-ui,sans-serif", stroke: C.fig, "stroke-width": 4, "paint-order": "stroke" }, svg); t.textContent = e.t; }
+    // el botón de volver va en la esquina: si tapa algo, el dibujo baja lo justo
+    let sube = 0; for (const e of svg.children) { const b = e.getBBox(); if (b.x < 172 && b.x + b.width > 6 && b.y < 54) sube = Math.max(sube, 54 - b.y); }
+    if (sube) { sube = Math.ceil(sube); svg.setAttribute("viewBox", `0 ${-sube} ${W0} ${HH + sube}`); svg.setAttribute("height", HH + sube); }
   }
 
   // ---------- Panel ----------
   const zona = { on: false, h: null, n: "" }; let ui = null;
-  const ZONAS = { "Arranque de la pluma": () => Nave.circulo(4.2, ZB, 3, 2.4), "Carro": (o) => Nave.circulo(Math.min(o.r, LJ - 2.5), ZB, 2.6, 2.4), "Contrapluma": () => Nave.circulo(-7.4, H - 0.6, 5.9, 2.2), "Unión con el mástil": () => Nave.circulo(0, H - 2.4, 4.4, 4.4), "Mitad del mástil": () => Nave.circulo(0, H / 2, 2.6, 3), "Base": () => Nave.circulo(0, 1.6, 2.8, 3.2) };
   const eligiendo = () => zona.on && !ui.vista;
   function nombre(q) {
     const l = []; if (q.nudo) l.push("unión de la pluma, la contrapluma y el mástil"); else { if (q.P) l.push("pluma, de " + nf(q.P[0], 1) + " a " + nf(q.P[1], 1) + " m del mástil"); if (q.K) l.push("contrapluma, de " + nf(q.K[0], 1) + " a " + nf(q.K[1], 1) + " m del mástil"); if (q.T) l.push("mástil, de " + nf(q.T[0], 1) + " a " + nf(q.T[1], 1) + " m de altura"); }
@@ -170,20 +172,19 @@ window.GruaZona = (() => {
   }
   // Tres estados: sin zona, con la pregunta y el botón sobre el dibujo de la grúa; eligiendo; y con zona, que ocupa el sitio de la grúa
   function crea(svg, root, redibuja) {
-    const bn = (c, t) => { const b = mk("button", c, t); b.type = "button"; return b; }, bt = bn("gz-bt", "Rodear una zona"), qt = bn("alt", "Cancelar"), preg = mk("div", "gz-preg"), pt0 = mk("p"), pch = mk("div", "zch"), gz = mk("div", "gz"), cab = mk("div", "gz-cab"), vol = bn("gz-vol", "← Volver a la grúa"), otra = bn("alt", "Rodear otra zona"), zn = mk("p", "zn"), zch = mk("div", "zch");
+    const bn = (c, t) => { const b = mk("button", c, t); b.type = "button"; return b; }, bt = bn("gz-bt", "Rodear una zona"), qt = bn("alt", "Cancelar"), preg = mk("div", "gz-preg"), pt0 = mk("p"), gz = mk("div", "gz"), cab = mk("div", "gz-cab"), vol = bn("gz-vol", "← Volver a la grúa"), zn = mk("p", "zn");
     const dib = S("svg", { role: "img", "aria-label": "Zona rodeada, aislada, con las fuerzas que recibe" }), lb = mk("p", "meta gz-lb"), sin = mk("p", "meta"), ans = mk("div", "gz-an"), visor = AnsysGrua.crea(redibuja), ex = mk("div", "gz-ex"), tb = mk("div", "zt gz-b"), ai = mk("div", "zt gz-b"), eq = mk("div", "zt gz-e"), h4 = (t) => mk("h4", null, t), t2 = h4("Las tensiones, con Ansys"); zn.setAttribute("aria-live", "polite"); pt0.setAttribute("aria-live", "polite");
-    preg.append(pt0, bt, qt); cab.append(vol, otra); t2.append(visor.ver); ans.append(t2, sin, visor.el); gz.append(cab, zch, zn, dib, lb, ans); ai.append(h4("El mapa de Ansys"), visor.info); ex.append(ai, tb, eq);
+    preg.append(pt0, bt, qt); cab.append(vol, dib); t2.append(visor.ver); ans.append(t2, sin, visor.el); gz.append(zn, cab, lb, ans); ai.append(h4("El mapa de Ansys"), visor.info); ex.append(ai, tb, eq);
     const suave = matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", pon = (h, n) => { zona.h = h; zona.n = n || ""; redibuja(); };
     // al cambiar una figura por la otra, se deja a la vista la que acaba de aparecer
     const ver = (e) => { const b = e.getBoundingClientRect(); if (b.top < 60 || b.top > (e === gz ? 160 : innerHeight * 0.4)) e.scrollIntoView({ block: "start", behavior: suave }); }, elige = (h, n) => { pon(h, n); if (!gz.hidden) { ver(gz); vol.focus({ preventScroll: true }); } };
-    bt.onclick = () => { zona.on = true; pon(null); qt.focus({ preventScroll: true }); }; qt.onclick = vol.onclick = () => { const v = !gz.hidden; zona.on = false; pon(null); if (v) ver(svg.parentNode); bt.focus({ preventScroll: true }); }; otra.onclick = () => { pon(null); ver(svg.parentNode); qt.focus({ preventScroll: true }); };
-    for (const c of [zch, pch]) for (const n in ZONAS) { const b = bn("alt", n); b.onclick = () => (c === pch ? elige : pon)(ZONAS[n](ui.o), n); c.append(b); }
+    bt.onclick = () => { zona.on = true; pon(null); qt.focus({ preventScroll: true }); }; qt.onclick = vol.onclick = () => { const v = !gz.hidden; zona.on = false; pon(null); if (v) ver(svg.parentNode); bt.focus({ preventScroll: true }); };
     let pt = null, tr = null; const met = (e) => { const r = svg.getBoundingClientRect(), g = ui.g; return [(e.clientX - r.left - g.xm) / g.k, (g.yg - (e.clientY - r.top)) / g.k]; };
     svg.addEventListener("pointerdown", (e) => { if (!eligiendo() || ui.rota || e.button) return; e.preventDefault(); pt = [met(e)]; svg.setPointerCapture(e.pointerId); tr = S("path", { fill: "#e0a100", "fill-opacity": 0.15, stroke: css("--ink"), "stroke-width": 2.4, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg); });
     svg.addEventListener("pointermove", (e) => { if (!pt) return; pt.push(met(e)); tr.setAttribute("d", camino(pt)); });
     svg.addEventListener("pointerup", (e) => { if (!pt) return; const p = pt, a = (i) => Math.max(...p.map((q) => q[i])) - Math.min(...p.map((q) => q[i])); pt = null; elige(Math.max(a(0), a(1)) * ui.g.k < 14 || Math.min(a(0), a(1)) < 0.4 ? Nave.circulo(p[0][0], p[0][1], 2.6) : Nave.envolvente(p)); });
     svg.addEventListener("pointercancel", () => { if (pt) { pt = null; redibuja(); } });
-    ui = { svg, root, bt, qt, preg, pt0, pch, gz, zn, zch, dib, ex, tb, ai, eq, t2, ans, visor, lb, sin, g: null, o: null, rota: false }; return { gz, ex, preg, pch };
+    ui = { svg, root, bt, qt, preg, pt0, gz, zn, dib, ex, tb, ai, eq, t2, ans, visor, lb, sin, g: null, o: null, rota: false }; return { gz, ex, preg };
   }
   const camino = (p) => "M" + p.map(([x, z]) => (ui.g.xm + x * ui.g.k).toFixed(1) + " " + (ui.g.yg - z * ui.g.k).toFixed(1)).join("L");
   function marca() { if (zona.on && zona.h && !ui.vista) S("path", { d: camino(zona.h) + "Z", fill: "#e0a100", "fill-opacity": 0.2, stroke: css("--ink"), "stroke-width": 2, "stroke-dasharray": "6 5", "stroke-linejoin": "round" }, ui.svg); }
@@ -192,10 +193,10 @@ window.GruaZona = (() => {
     h.append(fila(cab, true)); for (const f of filas) b.append(fila(f)); if (suma) b.append(fila(suma, false, "suma")); t.append(h, b); return t;
   }
   function pinta(o, g, rota) { // se llama con cada cambio de la grúa
-    ui.o = o; ui.g = g; ui.rota = rota; const { bt, qt, preg, pt0, pch, gz, zn, zch, dib, ex, tb, ai, eq, t2, ans, visor, lb, sin, svg, root } = ui, on = zona.on && !rota, q = on && zona.h ? solido(o, zona.h) : null, ok = !!(q && (q.P || q.K || q.T));
-    ui.vista = ok; root.classList.toggle("conzona", ok); gz.hidden = ex.hidden = !ok; preg.hidden = rota; bt.hidden = on; qt.hidden = pch.hidden = !on; svg.style.cursor = on ? "crosshair" : ""; svg.style.touchAction = on ? "none" : "pan-y";
-    if (!ok) { const t = !on ? "¿Quieres ver los esfuerzos y las tensiones de una zona concreta?" : (zona.h ? "Ahí no hay ninguna barra. " : "") + "Dibuja un círculo sobre la grúa, o elige una zona de la lista."; if (pt0.textContent !== t) pt0.textContent = t; return; }
-    zch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === zona.n))); zn.replaceChildren(mk("b", null, nombre(q)), " N, axil; T, cortante; M, flector.");
+    ui.o = o; ui.g = g; ui.rota = rota; const { bt, qt, preg, pt0, gz, zn, dib, ex, tb, ai, eq, t2, ans, visor, lb, sin, svg, root } = ui, on = zona.on && !rota, q = on && zona.h ? solido(o, zona.h) : null, ok = !!(q && (q.P || q.K || q.T));
+    ui.vista = ok; root.classList.toggle("conzona", ok); gz.hidden = ex.hidden = !ok; preg.hidden = rota; bt.hidden = on; qt.hidden = !on; svg.style.cursor = on ? "crosshair" : ""; svg.style.touchAction = on ? "none" : "pan-y";
+    if (!ok) { const t = !on ? "¿Quieres ver los esfuerzos y las tensiones de una zona concreta?" : (zona.h ? "Ahí no hay ninguna barra. " : "") + "Dibuja un círculo sobre la parte de la grúa que quieras ver."; if (pt0.textContent !== t) pt0.textContent = t; return; }
+    zn.replaceChildren(mk("b", null, nombre(q)), " N, axil; T, cortante; M, flector.");
     const lp = AnsysGrua.paneles(q, datos(o, visor.st.lado && o.v > 0 && !o.fuera)), va = lp.length > 0; visor.el.hidden = visor.ver.hidden = ai.hidden = !va; sin.hidden = va; sin.textContent = "Esta parte no está calculada en Ansys: la ficha no indica cómo es la pieza que une la pluma con el mástil."; lb.hidden = !q.lista.length; lb.textContent = (matchMedia("(pointer:coarse)").matches ? "Toca" : "Señala") + " una barra para leer su axil, en kN.";
     dibuja(dib, o, q); if (va) visor.pinta(q, lp, (p) => aMano(o, p), JSON.stringify(zona.h), o);
     const abierta = !!tb.querySelector("details[open]"); tb.replaceChildren(mk("h4", null, "Los esfuerzos en las barras")); if (q.lista.length) {
@@ -211,5 +212,5 @@ window.GruaZona = (() => {
     eq.replaceChildren(mk("h4", null, "Comprobación del equilibrio de la zona"), mk("p", "meta", "Signos: positivo hacia la derecha, hacia arriba y en sentido antihorario. Los momentos se toman respecto " + (q.donde.startsWith("el ") ? "al " + q.donde.slice(3) : "a " + q.donde) + "."), tabla(["Fuerza", "Horizontal (kN)", "Vertical (kN)", "Momento (kN·m)"], q.filas.filter((f) => Math.max(Math.abs(f.H), Math.abs(f.V), Math.abs(f.M)) >= 0.05).map((f) => [f.n, n1(f.H), n1(f.V), n1(f.M)]), ["Suma", n1(q.suma.H), n1(q.suma.V), n1(q.suma.M)]), hip);
   }
   const vuelve = () => { if (ui.rota && ui.o) pinta(ui.o, ui.g, false); }; // la grúa ya no se está rompiendo
-  return { vuelve, solido, zona, eligiendo, crea, marca, pinta, ZONAS, NB, HP, visor: () => ui.visor, compara, datos };
+  return { vuelve, solido, zona, eligiendo, crea, marca, pinta, NB, HP, visor: () => ui.visor, compara, datos };
 })();

@@ -11,7 +11,7 @@ window.DEMO={
    "identificada": true,
    "nombre": "Puente Puerta de Las Rozas",
    "rasgos_coincidentes": [
-    "pilono de dos patas blancas inclinadas con remate rojo",
+    "pilono y retenidas blancos, inclinados hacia la autovía, con remate rojo",
     "un solo plano de 9 pares de tirantes rojos",
     "cruce sobre la A-6"
    ],
@@ -25,8 +25,8 @@ window.DEMO={
    },
    {
     "dato": "Pilono",
-    "valor": "unos 45 m sobre el terreno, 39 m sobre el tablero; dos cartabones de acero inclinados",
-    "fuente": 2
+    "valor": "dos cartabones triangulares de acero, inclinados hacia la autovía; cada uno pesa unas 250 t",
+    "fuente": 1
    },
    {
     "dato": "Tirantes",
@@ -45,7 +45,17 @@ window.DEMO={
    },
    {
     "dato": "Retenida",
-    "valor": "tirantes traseros rígidos anclados a un estribo contrapeso semienterrado",
+    "valor": "dos tirantes rígidos de acero, uno por cartabón, anclados a un estribo contrapeso semienterrado; el proyecto calcula cada uno para un tiro de hasta 59 MN con las cargas mayoradas",
+    "fuente": 1
+   },
+   {
+    "dato": "Puntal inferior",
+    "valor": "pieza de acero que une el pie del pilono con el de la retenida y cierra el triángulo",
+    "fuente": 1
+   },
+   {
+    "dato": "Tirantes, medidas",
+    "valor": "de unos 20 a 75 m de largo; unos 3,4 MN en servicio por cable",
     "fuente": 1
    }
   ],
@@ -97,29 +107,46 @@ window.DEMO={
  "r2": {
   "clase": "puente",
   "cimentacion": {
-   "tipo": "Un gran cimiento de hormigón bajo el pilono y un bloque de contrapeso semienterrado para la retenida.",
-   "etiqueta": "Estimado",
-   "por_que": "El estribo contrapeso está publicado [Fuente 1]. El cimiento del pilono no: con una carga así solo caben una zapata enorme o un grupo de pilotes con encepado [Estimado].",
+   "tipo": "Una zapata de 12 × 12 m bajo cada pie del pilono, unida al estribo contrapeso, que ancla las retenidas.",
+   "etiqueta": "Fuente 1",
+   "por_que": "El terreno es bueno a poca profundidad, así que la cimentación es directa. El estribo es un gran cajón de hormigón sobre una losa de 1,80 m, con 16 celdas rellenas de tierra para que pese más y sujete las retenidas [Fuente 1]. En el modelo, el empuje horizontal del tablero y el de la retenida llegan a ese mismo estribo, son iguales y de sentido contrario, y se anulan.",
    "terreno": {
-    "texto": "En esta zona al noroeste de Madrid son habituales las arenas con algo de arcilla que vienen de la sierra, firmes en cuanto se baja un poco [Estimado].",
+    "texto": "Arena de miga compacta, a más de 2 m de profundidad [Fuente 1].",
     "clase": "arena_densa"
    },
    "apoyos": [
-    {"nudo": "P0", "nombre": "Pilono", "tipo": "Zapata muy grande o pilotes con encepado"},
-    {"nudo": "K", "nombre": "Retenida", "tipo": "Estribo contrapeso"},
-    {"nudo": "D10", "nombre": "Estribo del otro lado", "tipo": "Zapata corrida bajo el estribo"}
+    {
+     "nudo": "P0",
+     "nombre": "Pilono",
+     "tipo": "Dos zapatas de 12 × 12 m, unidas al estribo"
+    },
+    {
+     "nudo": "K",
+     "nombre": "Retenida",
+     "tipo": "Estribo contrapeso"
+    },
+    {
+     "nudo": "E",
+     "nombre": "Estribo del pilono",
+     "tipo": "Apoyo del tablero en el estribo contrapeso"
+    },
+    {
+     "nudo": "D10",
+     "nombre": "Estribo del otro lado",
+     "tipo": "Zapata corrida bajo el estribo"
+    }
    ],
    "que_comprobar": "El asiento del pilono, porque si baja se aflojan los tirantes y cambia la forma del tablero, y que el peso del contrapeso supere con margen la tracción de la retenida [Estimado]."
   },
-  "parte_a": "Es la puerta de entrada a Las Rozas: un puente que cruza la A-6 con un solo vano de unos 100 metros, sin pilares en medio de la autovía. La carretera del puente cuelga de nueve parejas de cables rojos que suben hasta una gran torre blanca inclinada hacia atrás. La torre tira de los cables como una caña de pescar, y para que no se vuelque hacia la autovía está atada por detrás a un enorme bloque de hormigón enterrado. La punta roja de la torre es la pieza que recoge todos los cables. Se inauguró en 2007 y se montó sin cortar el tráfico de la autovía. [Fuente 1]",
+  "parte_a": "Es la puerta de entrada a Las Rozas: un puente que cruza la A-6 con un solo vano de unos 100 metros, sin pilares en medio de la autovía. La carretera del puente cuelga de nueve parejas de cables rojos que suben hasta la cabeza de un pilono blanco. El pilono y las retenidas están inclinados hacia el mismo lado, hacia la autovía, y una pieza de acero une sus pies: los tres forman un triángulo. Los cables tiran de la cabeza hacia la autovía, y las retenidas, ancladas a un gran estribo de hormigón, la sujetan por detrás. La punta roja es la pieza que recoge todos los cables. Se inauguró en 2007 y se montó sin cortar el tráfico de la autovía. [Fuente 1]",
   "nombre_corto": "Puente atirantado sobre la A-6",
   "tipologia": "Puente atirantado asimétrico de un solo pilono y un plano central de tirantes",
   "elementos": [
    {
     "nombre": "Pilono (dos cartabones)",
     "color": "blanco",
-    "donde": "Las dos grandes patas inclinadas de la izquierda",
-    "esfuerzo": "Compresión con flexión"
+    "donde": "Las dos patas inclinadas hacia la autovía, las más próximas a ella",
+    "esfuerzo": "Compresión"
    },
    {
     "nombre": "Cabeza del pilono (triángulo de anclaje)",
@@ -136,8 +163,14 @@ window.DEMO={
    {
     "nombre": "Retenidas",
     "color": "blanco",
-    "donde": "Detrás del pilono, hacia el estribo de la izquierda",
-    "esfuerzo": "Tracción (equilibran el pilono)"
+    "donde": "Detrás del pilono, inclinadas hacia el mismo lado y más tumbadas",
+    "esfuerzo": "Tracción (sujetan la cabeza del pilono)"
+   },
+   {
+    "nombre": "Puntales inferiores",
+    "color": "blanco",
+    "donde": "Abajo, entre el pie del pilono y el de la retenida",
+    "esfuerzo": "Compresión (impiden que los dos pies se acerquen)"
    },
    {
     "nombre": "Tablero",
@@ -152,25 +185,25 @@ window.DEMO={
     "esfuerzo": "Aporta peso para anclar las retenidas"
    }
   ],
-  "camino_carga": "El tráfico y el peso propio cargan el tablero (flexión entre anclajes, cada 9 m [Fuente 3]). Cada tirante recoge la carga de su tramo y la sube a la cabeza del pilono a tracción. Como los tirantes van inclinados, además de sostener empujan el tablero horizontalmente hacia el pilono: el tablero acaba comprimido, con el máximo junto al pilono. En la cabeza, la resultante de los tirantes tira del pilono hacia la autovía; la retenida la equilibra tirando hacia atrás y la lleva al estribo contrapeso [Fuente 1]. El pilono baja la suma de ambas a la cimentación trabajando a compresión.",
+  "camino_carga": "El tráfico y el peso propio cargan el tablero (flexión entre anclajes, cada 9 m [Fuente 3]). Cada tirante recoge la carga de su tramo y la sube a la cabeza del pilono a tracción. Como los tirantes van inclinados, además de sostener empujan el tablero horizontalmente hacia el pilono: el tablero acaba comprimido, con el máximo junto al pilono. En la cabeza, los tirantes tiran hacia la autovía y hacia abajo; la retenida la sujeta tirando hacia atrás, y el pilono baja la suma de las dos fuerzas a la cimentación trabajando a compresión. El pilono empuja su pie hacia atrás y la retenida tira del suyo hacia delante: el puntal inferior, comprimido entre los dos, lo impide. Lo que falta para equilibrar la retenida lo pone el tablero, que empuja contra el mismo estribo. Así, las fuerzas horizontales se cierran dentro del puente y al terreno le llegan casi solo fuerzas verticales [Fuente 1].",
   "zonas_criticas": [
    {
     "zona": "Retenidas y su anclaje en el estribo",
-    "porque": "Recogen la componente horizontal de todos los tirantes a la vez: es la barra más traccionada del modelo (unos 40 MN).",
+    "porque": "Sujetan la cabeza frente a los nueve tirantes. Como forman poco ángulo con el pilono, tienen que tirar mucho: unos 85 MN entre las dos.",
     "modo_fallo": "Rotura por tracción y fatiga del anclaje"
    },
    {
     "zona": "Pilono, sobre todo en la base",
-    "porque": "Recibe la compresión de tirantes y retenidas juntos (unos 60 MN), y es esbelto.",
+    "porque": "Recibe la compresión de tirantes y retenidas juntos, unos 81 MN, y es esbelto.",
     "modo_fallo": "Pandeo y plastificación local"
    },
    {
     "zona": "Tablero junto al pilono",
-    "porque": "Ahí se acumula la compresión que meten todos los tirantes y hay un momento negativo por el empotramiento.",
+    "porque": "Ahí se acumula la compresión que meten todos los tirantes. El primer tramo, de 18 m, es el doble de largo que los demás, y el flector es máximo sobre el primer tirante.",
     "modo_fallo": "Abolladura de las chapas del cajón y fisuración de la losa"
    }
   ],
-  "deformada": "Con el tráfico, el centro del vano baja y los tirantes se estiran; la cabeza del pilono se mueve ligeramente hacia la autovía hasta que la retenida la frena. La flecha máxima está hacia el 60 % del vano, lejos del pilono. Al construirlo, los tirantes se tesan (se tira de ellos con gatos) hasta que el tablero queda recto con su propio peso. Lo que baja después, con el tráfico de hora punta, son unos 50 mm en el modelo: 1/2000 de la luz [Estimado].",
+  "deformada": "Con el tráfico, el centro del vano baja y los tirantes se estiran; la cabeza del pilono se mueve ligeramente hacia la autovía hasta que la retenida la frena. La flecha máxima está hacia el 70 % del vano, lejos del pilono. Al construirlo, los tirantes se tesan (se tira de ellos con gatos) hasta que el tablero queda recto con su propio peso. Lo que baja después, con el tráfico de hora punta, son unos 50 mm en el modelo: 1/2000 de la luz [Estimado].",
   "medidas": [
    {
     "dato": "Luz",
@@ -179,8 +212,13 @@ window.DEMO={
    },
    {
     "dato": "Altura del pilono",
-    "valor": "45 m (39 m sobre el tablero)",
-    "etiqueta": "Fuente 2"
+    "valor": "unos 31 m sobre el tablero y 39 m sobre el terreno. Ferrovial publica 39 m sobre el terreno; los proyectistas, 45 m. Con los 39 m encaja la longitud publicada de los cables",
+    "etiqueta": "Estimado"
+   },
+   {
+    "dato": "Posición de los pies",
+    "valor": "el del pilono, casi en la vertical del apoyo del tablero; el de la retenida, unos 22 m más atrás. Medido en fotos y en una vista aérea",
+    "etiqueta": "Estimado"
    },
    {
     "dato": "Canto del tablero",
@@ -208,9 +246,9 @@ window.DEMO={
     "etiqueta": "Estimado"
    }
   ],
-  "porque_asi": "Había que salvar la A-6 y sus vías de servicio sin apoyos intermedios ni cortes de tráfico, con un esviaje de unos 20° [Fuente 1]. Un atirantado de un solo pilono deja el tablero libre por debajo y permite montarlo por tramos [Fuente 3]. El Ayuntamiento quería además una puerta de entrada reconocible; el arco se descartó porque con la altura posible no encajaba con el esviaje y destacaba poco [Fuente 1]. Inclinar el pilono hacia atrás ayuda a equilibrar el tirón de los tirantes con su propio peso, y el resto lo recoge la retenida.",
-  "estructural_estetico": "Estructural: pilono, cabeza de anclaje, tirantes, retenidas, tablero y estribo contrapeso. Estético: los colores (rojo de la cabeza y de las vainas de los tirantes, blanco del pilono) y la forma escultórica de los cartabones; la inclinación del pilono es a la vez estética y estructural.",
-  "dudas": "La foto no muestra la sección interior del tablero ni la cimentación. El modelo 2D no incluye el esviaje, la torsión ni el viento. La torsión se estima aparte, con un cálculo simplificado. La tensión que se dio de verdad a cada tirante no está publicada: la web calcula la que deja el tablero recto con las cargas permanentes.",
+  "porque_asi": "Había que salvar la A-6 y sus vías de servicio sin apoyos intermedios ni cortes de tráfico, con un esviaje de unos 20° [Fuente 1]. Un atirantado de un solo pilono deja el tablero libre por debajo y permite montarlo por tramos [Fuente 3]. El Ayuntamiento quería además una puerta de entrada reconocible; el arco se descartó porque con la altura posible no encajaba con el esviaje y destacaba poco [Fuente 1]. Al inclinar el pilono hacia la autovía, la cabeza queda sobre el tablero y los cables son más cortos y están menos tumbados. A cambio, el pilono y la retenida trabajan con fuerzas mayores.",
+  "estructural_estetico": "Estructural: pilono, cabeza de anclaje, tirantes, retenidas, puntales inferiores, tablero y estribo contrapeso. Estético: los colores (rojo de la cabeza y de las vainas de los tirantes, blanco del pilono) y la forma escultórica de los cartabones; la inclinación del pilono es a la vez estética y estructural.",
+  "dudas": "La foto no muestra la sección interior del tablero ni la cimentación. El modelo 2D no incluye el esviaje, la torsión, el viento ni el peso propio del pilono. La posición de los pies y de la cabeza está medida en fotos, con un error de 1 o 2 m. Se supone que el puntal inferior toma toda la fuerza horizontal del pie del pilono; en la obra la comparte con el muro del estribo [Fuente 1]. La torsión se estima aparte, con un cálculo simplificado. La tensión que se dio de verdad a cada tirante no está publicada: la web calcula la que deja el tablero recto con las cargas permanentes.",
   "confianza": "alta",
   "modelo": {
    "plano": "alzado longitudinal",
@@ -220,19 +258,24 @@ window.DEMO={
    },
    "nudos": [
     {
-     "id": "P0",
+     "id": "E",
      "x": 0,
      "y": 0
     },
     {
+     "id": "P0",
+     "x": 0.5,
+     "y": -6.5
+    },
+    {
      "id": "T",
-     "x": -12,
-     "y": 39
+     "x": 16.5,
+     "y": 24.5
     },
     {
      "id": "K",
-     "x": -30,
-     "y": 0
+     "x": -21.5,
+     "y": -4
     },
     {
      "id": "D1",
@@ -288,7 +331,7 @@ window.DEMO={
    "barras": [
     {
      "id": "Tb1",
-     "de": "P0",
+     "de": "E",
      "a": "D1",
      "tipo": "viga",
      "elemento": "tablero",
@@ -484,22 +527,40 @@ window.DEMO={
      "tipo": "cable",
      "elemento": "retenida",
      "material": "acero",
-     "EA_kN": 44000000,
+     "EA_kN": 100000000,
      "tesado": true
+    },
+    {
+     "id": "Pi",
+     "de": "K",
+     "a": "P0",
+     "tipo": "puntal",
+     "elemento": "puntal inferior",
+     "material": "acero",
+     "EA_kN": 71000000,
+     "EI_kNm2": 9000000,
+     "art": [
+      1,
+      1
+     ]
     }
    ],
    "apoyos": [
     {
-     "nudo": "P0",
-     "tipo": "empotrado"
+     "nudo": "E",
+     "tipo": "articulado"
     },
     {
-     "nudo": "D10",
+     "nudo": "P0",
      "tipo": "deslizante"
     },
     {
      "nudo": "K",
      "tipo": "articulado"
+    },
+    {
+     "nudo": "D10",
+     "tipo": "deslizante"
     }
    ],
    "cargas": [
@@ -554,6 +615,10 @@ window.DEMO={
     {
      "barra": "Tb5",
      "tipo": "flexion"
+    },
+    {
+     "barra": "Pi",
+     "tipo": "compresion"
     }
    ],
    "zonas_criticas": [
@@ -561,19 +626,19 @@ window.DEMO={
      "barras": [
       "Re"
      ],
-     "motivo": "La retenida equilibra el tirón de todos los tirantes"
+     "motivo": "La retenida sujeta la cabeza frente a todos los tirantes"
     },
     {
      "barras": [
       "Py"
      ],
-     "motivo": "Pilono comprimido y flectado"
+     "motivo": "Pilono muy comprimido y esbelto"
     },
     {
      "barras": [
       "Tb1"
      ],
-     "motivo": "Unión del tablero con el pilono"
+     "motivo": "Primer tramo del tablero, de 18 m"
     }
    ],
    "confianza": "media"
@@ -664,7 +729,7 @@ window.DEMO={
     "elemento": "tirante",
     "titulo": "Tirantes",
     "como_trabaja": "Son nueve parejas de cables. Cada pareja sostiene un trozo de tablero de unos 9 m y tira de él hacia la cabeza del pilono. Solo pueden trabajar a tracción. Los más lejanos están más cerca de la horizontal: para dar la misma fuerza hacia arriba tienen que tirar más. El último, además, sujeta un tramo más largo, y por eso es el más cargado.",
-     "explica_reparto": true,
+    "explica_reparto": true,
     "seccion": {
      "forma": "cordones",
      "n_piezas": 2,
@@ -681,15 +746,15 @@ window.DEMO={
    {
     "elemento": "retenida",
     "titulo": "Retenida (el tirante trasero)",
-    "como_trabaja": "Los tirantes tiran de la cabeza del pilono hacia la autovía. La retenida tira hacia el otro lado y la equilibra. Recoge en una sola pieza la fuerza horizontal de los nueve tirantes, así que es la pieza más traccionada del puente, y la ancla en el estribo contrapeso.",
+    "como_trabaja": "Los tirantes tiran de la cabeza del pilono hacia la autovía, y la retenida la sujeta por detrás. Está inclinada hacia el mismo lado que el pilono y forma con él un ángulo pequeño, así que necesita mucha fuerza para equilibrar la cabeza. Es la pieza más traccionada del puente. Se ancla en el estribo contrapeso.",
     "seccion": {
      "forma": "cajon",
      "n_piezas": 2,
-     "b_m": 0.6,
-     "h_m": 0.8,
-     "t_m": 0.04
+     "b_m": 0.9,
+     "h_m": 1.2,
+     "t_m": 0.06
     },
-    "nota_seccion": "Las fuentes solo dicen que es rígida; las medidas son una estimación.",
+    "nota_seccion": "Las medidas son una estimación. Con ellas, cada cartabón pesa unas 230 t, y se publican unas 250 t. Los 42 MN que lleva cada retenida en el modelo, mayorados, dan los 59 MN del proyecto [Fuente 1].",
     "material": "Acero estructural tipo S355: límite elástico de unos 355 MPa [Estimado]. No es un cable, sino una pieza rígida [Fuente 1].",
     "limite_MPa": 215,
     "limite_texto": "60 % del límite elástico",
@@ -699,7 +764,7 @@ window.DEMO={
    {
     "elemento": "pilono",
     "titulo": "Pilono",
-    "como_trabaja": "Los tirantes y la retenida tiran de su cabeza hacia abajo desde los dos lados. Las fuerzas horizontales se anulan y queda una compresión muy grande que baja hasta la base. Como los dos lados están equilibrados, casi no se dobla.",
+    "como_trabaja": "Los tirantes y la retenida tiran de su cabeza hacia abajo, cada uno hacia un lado. El pilono está en la dirección de la suma de las dos fuerzas, así que queda muy comprimido y casi no se dobla.",
     "seccion": {
      "forma": "cajon",
      "n_piezas": 2,
@@ -708,11 +773,30 @@ window.DEMO={
      "t_m": 0.04
     },
     "nota_seccion": "Los cartabones cambian de ancho con la altura; esta es una sección media estimada.",
-    "material": "Acero estructural en chapa soldada [Fuente 2], tipo S355: límite elástico de unos 355 MPa [Estimado].",
+    "material": "Acero estructural en chapa soldada [Fuente 2], tipo S355: límite elástico de unos 355 MPa [Estimado]. Está relleno de hormigón en más de la mitad de su altura [Fuente 1]; aquí no se cuenta.",
     "limite_MPa": 215,
     "limite_texto": "60 % del límite elástico",
-    "por_que_seccion": "Comprimido y con 41 m de largo, el riesgo es el pandeo. Un cajón hueco aleja el material del eje: mucha inercia con poco peso.",
+    "por_que_seccion": "Comprimido y con 35 m de largo, el riesgo es el pandeo. Un cajón hueco aleja el material del eje: mucha inercia con poco peso.",
     "no_incluye": "El pandeo lateral, fuera del plano del dibujo, y el viento de lado. Suelen ser determinantes en un pilono y necesitan un modelo 3D.",
+    "etiqueta": "Estimado"
+   },
+   {
+    "elemento": "puntal inferior",
+    "titulo": "Puntal inferior",
+    "como_trabaja": "Une el pie del pilono con el de la retenida. El pilono empuja su pie hacia atrás y la retenida tira del suyo hacia delante, así que los dos tienden a juntarse. El puntal lo impide y por eso está comprimido. Con él, el triángulo queda cerrado y las zapatas del pilono no reciben ese empuje horizontal.",
+    "seccion": {
+     "forma": "cajon",
+     "n_piezas": 2,
+     "b_m": 0.8,
+     "h_m": 1.0,
+     "t_m": 0.05
+    },
+    "nota_seccion": "La pieza y su función están publicadas [Fuente 1]; las medidas son una estimación.",
+    "material": "Acero estructural en chapa soldada, tipo S355: límite elástico de unos 355 MPa [Estimado].",
+    "limite_MPa": 215,
+    "limite_texto": "60 % del límite elástico",
+    "por_que_seccion": "Está comprimido y mide 22 m, así que puede pandear. Un cajón hueco aleja el material del eje y aumenta la inercia.",
+    "no_incluye": "El pandeo lateral y la parte de la compresión que lleva el muro del estribo, al que está unido [Fuente 1].",
     "etiqueta": "Estimado"
    },
    {

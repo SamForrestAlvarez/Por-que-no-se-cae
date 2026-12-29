@@ -170,8 +170,9 @@ window.CIM = (function () {
   };
   // --- Nuestro puente ---
   T.n1 = (d) => {
-    const { C, ln, arrow, txt } = d, X = (x) => 128 + x * 2.6, Y = (y) => 128 - y * 2.6; soil(d, 6, 128, 414, 60); for (let i = 1; i <= 9; i++) ln(X(-12), Y(39), X(9 + 9 * i), Y(0), C.mut, 0.9); ln(X(-12), Y(39), X(0), Y(0), C.ink, 5); ln(X(-12), Y(39), X(-30), Y(0), C.tr, 3.4); ln(X(0), Y(0), X(102), Y(0), C.ink, 4);
-    conc(d, X(-30) - 24, 130, 48, 34); conc(d, X(0) - 24, 132, 48, 14); arrow(X(-30), 126, X(-30), 92, C.tr, 2.8); txt(X(-30) - 6, 88, "36 MN", { c: C.tr, w: 700, size: 13 }); txt(X(-30), 180, "contrapeso", { size: 12 }); arrow(X(0) + 16, 92, X(0) + 16, 128, C.co, 2.8); txt(X(0) + 22, 88, "60 MN", { c: C.co, w: 700, size: 13, a: "start", halo: true }); txt(X(0), 164, "cimiento del pilono", { size: 12, a: "start" }); arrow(X(102), 152, X(102), 134, C.steel, 2); txt(X(102) - 4, 166, "1,6 MN", { size: 12, w: 700, c: C.steel });
+    const { C, ln, arrow, txt } = d, X = (x) => 118 + x * 2.7, Y = (y) => 104 - y * 2.7; soil(d, 6, 118, 414, 70); for (let i = 1; i <= 9; i++) ln(X(16.5), Y(24.5), X(9 + 9 * i), Y(0), C.mut, 0.9);
+    conc(d, X(-21.5) - 26, 116, 52, 40); conc(d, X(0.5) - 17, 122, 34, 14); ln(X(-21.5), Y(-4), X(0.5), Y(-6.5), C.co, 4); ln(X(0.5), Y(-6.5), X(16.5), Y(24.5), C.ink, 5); ln(X(16.5), Y(24.5), X(-21.5), Y(-4), C.tr, 3.4); ln(X(0), Y(0), X(102), Y(0), C.ink, 4);
+    arrow(X(-21.5) - 14, 114, X(-21.5) - 14, 74, C.tr, 2.8); txt(X(-21.5) - 14, 66, "55 MN", { c: C.tr, w: 700, size: 13 }); txt(X(-21.5), 172, "estribo contrapeso", { size: 12 }); arrow(X(0.5) + 28, 112, X(0.5) + 28, 152, C.co, 2.8); txt(X(0.5) + 36, 150, "77 MN", { c: C.co, w: 700, size: 13, a: "start" }); txt(X(0.5) + 36, 134, "zapatas del pilono", { size: 12, a: "start" }); arrow(X(102), 140, X(102), 110, C.steel, 2); txt(X(102) - 4, 156, "1,7 MN", { size: 12, w: 700, c: C.steel });
   };
   // --- Tensión efectiva ---
   T.s6 = (d) => { // granos apretados, y con agua que ayuda a sostener

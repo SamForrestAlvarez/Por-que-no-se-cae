@@ -10,13 +10,13 @@
 <meta property="og:description" content="Puentes, naves y grúas explicados con dibujos que se mueven y se calculan al momento.">
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M10 25L13 6M13 6L18 25M13 6L23 25M13 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=e82eac55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M4 25L15 6L9 25M15 6L18 25M15 6L23 25M15 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="web.css?v=bd4c1361">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
-<header class="cab"><div class="wrap"><a class="marca" href="#inicio"><svg viewBox="0 0 38 28" aria-hidden="true"><path d="M1 25H37" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M11 4L17 24M11 4L25 24M11 4L33 24" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"/><path d="M4 24L11 3L13 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Por qué no se cae</a><button class="alt" id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Principal"><a href="#inicio" data-z="inicio">Analizar una foto</a><a href="#puente" data-z="puente">Puente</a><a href="#nave" data-z="nave">Nave industrial</a><a href="#gruas" data-z="gruas">Grúa</a><a href="#calculadora" data-z="calculadora">Cimentación</a><button type="button" id="bteo" data-z="teoria" aria-expanded="false" aria-controls="mteo">Conceptos teóricos</button><div id="mteo" hidden><a class="todos" href="#teoria">Ver todos los conceptos</a><div><a class="mg" href="#esfuerzos">Esfuerzos</a><a href="#solido-libre">Equilibrio y sólido libre</a><a href="#axil">Axil</a><a href="#cortante">Cortante</a><a href="#flector">Momento flector</a><a href="#torsor">Momento torsor</a><a href="#inercia">Momento de inercia<small class="nota">propiedad de la sección, no un esfuerzo</small></a></div><div><a class="mg" href="#estructuras">Estructuras</a><a href="#celosias">Celosías y arriostramientos</a><a href="#pandeo">El pandeo</a><a href="#pies">Pies de pilar y pernos</a><a href="#grua-teoria">La grúa torre por dentro</a><a href="#fatiga">La fatiga</a><a href="#metodo">El método de la rigidez</a><a href="#ansys">Ansys y los elementos finitos</a></div><div><a class="mg" href="#cimentaciones">Cimentaciones</a><a href="#cim-idea">Repartir el peso</a><a href="#cim-suelo">El suelo</a><a href="#cim-elegir">¿Superficial o profunda?</a><a href="#cim-zapatas">Zapatas y losas</a><a href="#cim-pilotes">Pilotes</a><a href="#cim-fallos">Cómo puede fallar</a><a href="#cim-muros">Muros</a><a href="#cim-mejora">Mejorar el terreno</a><a href="#gr-zapata">La zapata de una grúa</a><a href="#cim-ejemplo">El puente de Las Rozas</a></div></div></nav></div></header>
+<header class="cab"><div class="wrap"><a class="marca" href="#inicio"><svg viewBox="0 0 38 28" aria-hidden="true"><path d="M1 25H37" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M15 4L18 24M15 4L26 24M15 4L34 24" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"/><path d="M3 24L15 3L9 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Por qué no se cae</a><button class="alt" id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Principal"><a href="#inicio" data-z="inicio">Analizar una foto</a><a href="#puente" data-z="puente">Puente</a><a href="#nave" data-z="nave">Nave industrial</a><a href="#gruas" data-z="gruas">Grúa</a><a href="#calculadora" data-z="calculadora">Cimentación</a><button type="button" id="bteo" data-z="teoria" aria-expanded="false" aria-controls="mteo">Conceptos teóricos</button><div id="mteo" hidden><a class="todos" href="#teoria">Ver todos los conceptos</a><div><a class="mg" href="#esfuerzos">Esfuerzos</a><a href="#solido-libre">Equilibrio y sólido libre</a><a href="#axil">Axil</a><a href="#cortante">Cortante</a><a href="#flector">Momento flector</a><a href="#torsor">Momento torsor</a><a href="#inercia">Momento de inercia<small class="nota">propiedad de la sección, no un esfuerzo</small></a></div><div><a class="mg" href="#estructuras">Estructuras</a><a href="#celosias">Celosías y arriostramientos</a><a href="#pandeo">El pandeo</a><a href="#pies">Pies de pilar y pernos</a><a href="#grua-teoria">La grúa torre por dentro</a><a href="#fatiga">La fatiga</a><a href="#metodo">El método de la rigidez</a><a href="#ansys">Ansys y los elementos finitos</a></div><div><a class="mg" href="#cimentaciones">Cimentaciones</a><a href="#cim-idea">Repartir el peso</a><a href="#cim-suelo">El suelo</a><a href="#cim-elegir">¿Superficial o profunda?</a><a href="#cim-zapatas">Zapatas y losas</a><a href="#cim-pilotes">Pilotes</a><a href="#cim-fallos">Cómo puede fallar</a><a href="#cim-muros">Muros</a><a href="#cim-mejora">Mejorar el terreno</a><a href="#gr-zapata">La zapata de una grúa</a><a href="#cim-ejemplo">El puente de Las Rozas</a></div></div></nav></div></header>
 <main>
 <article class="pag" id="p-inicio" data-z="inicio" data-v="la portada">
 <section class="foto0" id="foto"><div class="wrap">
@@ -31,7 +31,7 @@
 <div class="hero2" id="recorrido"><div class="tit"><div class="wrap"><div><h2>Un camión sobre el puente</h2><p>Arrastra el camión. El grosor de cada cable es proporcional a su tracción.</p></div></div></div>
 <svg class="puente" id="hero-p" role="img" aria-label="Puente atirantado con un camión que se puede arrastrar"></svg></div>
 <div class="mando"><div class="wrap"><div><label for="h-x">Mueve un camión de 40 toneladas</label><input type="range" id="h-x" min="3" max="99" step="0.5" value="20"></div>
-<div><b id="h-t">0 mm</b><span>baja el tablero, dibujado 100 veces mayor</span></div><div><b id="h-n">0 kN</b><span id="h-c"></span></div><div><b id="h-r">0 kN</b><span>de más en la pata trasera, que evita el vuelco</span></div></div></div>
+<div><b id="h-t">0 mm</b><span>baja el tablero, dibujado 100 veces mayor</span></div><div><b id="h-n">0 kN</b><span id="h-c"></span></div><div><b id="h-r">0 kN</b><span>de más en la retenida, que sujeta el pilono</span></div></div></div>
 
 <section class="wrap color"><div><h2 class="h2g">Código de colores</h2><p class="lead">Dentro de cualquier estructura hay barras traccionadas, que se alargan, y barras comprimidas, que se acortan: es el <a href="#axil">esfuerzo axil</a>. En toda la web, <b class="t-b">rojo es compresión</b> y <b class="t-r">azul es tracción</b>. Los tirantes del puente se dibujan en rojo porque ese es su color real.</p></div>
 <div><svg id="espuma" viewBox="0 0 640 220" role="img" aria-label="Una barra a tracción o a compresión"></svg><input type="range" id="e-x" min="-100" max="100" value="62" aria-label="Aplastar o estirar la barra"><div class="pie"><span>Comprimir</span><span>Traccionar</span></div><p class="dice" id="e-d" aria-live="polite"></p></div></section>
@@ -49,7 +49,7 @@
 <article class="pag" id="p-puente" data-z="puente" data-t="Puente Puerta de Las Rozas" data-v="el puente" hidden>
 <header class="portadilla c"><div class="wrap"><div class="txt"><h1>Puerta de Las Rozas</h1><p>Un puente que cruza la A-6 con un vano de 102 metros, sin pilares en medio.</p><p>Este puente es el origen de esta web. Todo empezó por pura curiosidad: entender cómo trabaja una estructura tan estética.</p></div><svg data-arte="puente" aria-hidden="true"></svg></div></header>
 <nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#camino">El camino de la carga</a><a href="#resumen">Resumen</a><a href="#materiales">Materiales</a><a href="#cargas">Cargas</a><a href="#esquemas">Esquemas</a><a href="#parte">Esfuerzos en cada elemento</a><a href="#torsion">Torsión</a><a href="#cimiento">Cimiento</a><a href="#tecnico">Análisis técnico</a><a href="#historia">Historia</a><a href="#fuentes">Dudas y fuentes</a></div></nav>
-<section class="camino" style="padding:0" id="camino"><div class="wrap"><ol class="pasosc" style="padding-left:0"><li><h3>El tablero recibe la carga del camión</h3><p>Un camión de 40 toneladas pesa unos 400 kN. El tablero se dobla un poco entre un cable y el siguiente, como una balda con libros.</p></li><li><h3>Los tirantes trabajan a tracción</h3><p>Hay nueve parejas de tirantes, una cada 9 metros. Cada una sube su parte del peso hasta la cabeza de la torre, siempre a tracción. La de la mitad lleva <b data-n="Ti5"></b> con el puente en servicio.</p></li><li><h3>El pilono trabaja a compresión</h3><p>Todos los cables tiran de la cabeza de la torre. La torre responde comprimida, con unos <b data-n="Py"></b>. Por eso es tan robusta.</p></li><li><h3>La retenida equilibra el pilono</h3><p>Como los cables tiran solo de un lado, la torre caería hacia la autovía. La retenida la equilibra con una tracción de unos <b data-n="Re"></b>, dos tercios de lo que baja por ella.</p></li><li><h3>La cimentación transmite la carga al terreno</h3><p>Bajo la torre, el cimiento comprime el terreno. Detrás ocurre lo contrario: la retenida intenta arrancar el suyo, y un bloque de hormigón enterrado lo impide con su peso.</p></li></ol><div class="fijo"><svg class="puente" id="cam-p" role="img" aria-label="El puente, con la parte que trabaja en cada paso resaltada"></svg></div></div></section>
+<section class="camino" style="padding:0" id="camino"><div class="wrap"><ol class="pasosc" style="padding-left:0"><li><h3>El tablero recibe la carga del camión</h3><p>Un camión de 40 toneladas pesa unos 400 kN. El tablero se dobla un poco entre un cable y el siguiente, como una balda con libros.</p></li><li><h3>Los tirantes trabajan a tracción</h3><p>Hay nueve parejas de tirantes, una cada 9 metros. Cada una sube su parte del peso hasta la cabeza del pilono, siempre a tracción. La de la mitad lleva <b data-n="Ti5"></b> con el puente en servicio.</p></li><li><h3>El pilono trabaja a compresión</h3><p>Los cables tiran de su cabeza hacia abajo y hacia la autovía, y la retenida tira hacia abajo y hacia atrás. El pilono baja la suma de las dos fuerzas a la cimentación, comprimido con unos <b data-n="Py"></b>.</p></li><li><h3>La retenida sujeta la cabeza</h3><p>El pilono está inclinado hacia la autovía y los cables tiran hacia ese mismo lado. La retenida lo sujeta por detrás, con una tracción de unos <b data-n="Re"></b>. Necesita tanta fuerza porque forma un ángulo pequeño con el pilono.</p></li><li><h3>El puntal inferior cierra el triángulo</h3><p>El pilono empuja su pie hacia atrás y la retenida tira del suyo hacia delante, así que los dos pies tienden a juntarse. La pieza de acero que los une lo impide, comprimida con unos <b data-n="Pi"></b>.</p></li><li><h3>La cimentación transmite la carga al terreno</h3><p>Bajo el pilono, dos zapatas comprimen el terreno. Detrás ocurre lo contrario: la retenida tira de su cimiento hacia arriba, y el peso del estribo, un gran cajón de hormigón relleno de tierra, lo impide.</p></li></ol><div class="fijo"><svg class="puente" id="cam-p" role="img" aria-label="El puente, con la parte que trabaja en cada paso resaltada"></svg></div></div></section>
 
 
   <section id="resumen"><div class="wrap">
@@ -140,7 +140,7 @@
 
   <section id="historia"><div class="wrap">
     <h2>Historia del proyecto</h2>
-    <figure class="fhist"><img src="puente-real.jpg" width="1200" height="443" loading="lazy" alt="Foto del puente: un pilono blanco inclinado del que salen nueve tirantes rojos hasta el tablero, sobre la A-6"><figcaption>El puente Puerta de Las Rozas, sobre la A-6.</figcaption></figure>
+    <figure class="fhist"><img src="puente-real.jpg" width="1200" height="443" loading="lazy" alt="Foto del puente: un pilono blanco y sus retenidas, inclinados hacia la autovía, de los que salen nueve tirantes rojos hasta el tablero, sobre la A-6"><figcaption>El puente Puerta de Las Rozas, sobre la A-6.</figcaption></figure>
     <div id="r-hist"></div>
   </div></section>
 
@@ -1100,11 +1100,11 @@
 <header class="portadilla fina t"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#cimentaciones">Cimentaciones</a></p><h1>¿Y en el puente de Las Rozas?</h1><p>Cargas que el modelo transmite al terreno, en orden de magnitud.</p></div></div></header>
 <div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
-      <figure style="--w:428"><svg data-th="cim-n1" viewBox="0 0 428 188" role="img" aria-label="Fuerzas que el puente de Las Rozas transmite al terreno"></svg><figcaption><b>Un cimiento a compresión y otro a tracción.</b> El pilono comprime el suelo con unos 60 MN en vertical, sumando lo que le llega del tablero. La retenida tira del suyo hacia arriba con 36 MN.</figcaption></figure>
+      <figure style="--w:428"><svg data-th="cim-n1" viewBox="0 0 428 188" role="img" aria-label="Fuerzas que el puente de Las Rozas transmite al terreno"></svg><figcaption><b>Un cimiento a compresión y otro a tracción.</b> El pilono comprime el suelo con unos 77 MN en vertical. La retenida tira del suyo hacia arriba con 55 MN. Las fuerzas horizontales se cierran entre el puntal inferior, el estribo y el tablero.</figcaption></figure>
     </div>
     <dl class="facts">
-      <dt>El pilono</dt><dd>60 MN son unas 6100 toneladas. Si el suelo fuera como la arena del <a href="#cim-pila" data-vuelve>ejemplo de la pila</a> (260 kPa), harían falta al menos 230 m²: un cuadrado de 15 m de lado.</dd>
-      <dt>La retenida</dt><dd>Transmite una tracción hacia arriba, que se equilibra con peso o con un anclaje: 36 MN son unos 1450 m³ de hormigón, un cubo de más de 11 m de lado. Esa es la función del estribo contrapeso.</dd>
+      <dt>El pilono</dt><dd>77 MN son unas 7800 toneladas. Se reparten en dos zapatas de 12 × 12 m [<a href="#fuentes">Revista de Obras Públicas</a>], que presionan el suelo con unos 270 kPa, sin contar su propio peso. Es casi lo mismo que admite la arena del <a href="#cim-pila" data-vuelve>ejemplo de la pila</a> (260 kPa).</dd>
+      <dt>La retenida</dt><dd>Transmite una tracción hacia arriba, que se equilibra con peso o con un anclaje: 55 MN son unos 2250 m³ de hormigón, un cubo de 13 m de lado. Esa es la función del estribo contrapeso, que además está relleno de tierra.</dd>
       <dt>Limitaciones</dt><dd>Son cuentas propias con las fuerzas del modelo de esta web, sin coeficientes de seguridad. No hay datos publicados de la cimentación real en las fuentes consultadas.</dd>
     </dl>
 <p class="teo"><b>Dónde se ve</b> <a href="#cimiento">El cimiento del puente</a></p><p class="meta"><a href="#cim-fuentes">Fuentes de esta parte</a></p></div></div>
@@ -1116,24 +1116,24 @@
 <button type="button" id="vuelve" hidden></button>
 <footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Estructuras"><a href="#inicio">Analizar una foto</a><a href="#puente">Puente</a><a href="#nave">Nave industrial</a><a href="#gruas">Grúa</a><a href="#calculadora">Cimentación</a></nav><nav aria-label="Teoría"><a href="#teoria">Conceptos teóricos</a><a href="#esfuerzos">Esfuerzos</a><a href="#estructuras">Estructuras</a><a href="#cimentaciones">Cimentaciones</a></nav></div></footer>
 <script src="solver.js?v=8dbf4720"></script>
-<script src="demo.js?v=0f42b786"></script>
-<script src="piezas.js?v=fb9cac93"></script>
+<script src="demo.js?v=3cb398f2"></script>
+<script src="piezas.js?v=c1605098"></script>
 <script src="colapso.js?v=89ede3fd"></script>
-<script src="calc.js?v=7c7abe69"></script>
-<script src="pilotes.js?v=198ed90d"></script>
+<script src="calc.js?v=a355416b"></script>
+<script src="pilotes.js?v=1f23d6a8"></script>
 <script src="mesa.js?v=9ceaf1f6"></script>
 <script src="grua.js?v=5e390df4"></script>
 <script src="ansys-grua.js?v=2b6619e7"></script>
 <script src="grua-zona.js?v=2aa08857"></script>
 <script src="celosia.js?v=7167ff9f"></script>
 <script src="nave.js?v=1d2765cb"></script>
-<script src="materiales.js?v=c0ead756"></script>
+<script src="materiales.js?v=537f08c1"></script>
 <script src="torsion.js?v=ae85c581"></script>
 <script src="ansys.js?v=82d391fc"></script>
 <script src="visor.js?v=4ee92e68"></script>
 <script src="foto.js?v=830ba189"></script>
-<script src="cimientos.js?v=f63b7ea2"></script>
+<script src="cimientos.js?v=ab295fcb"></script>
 <script src="theory.js?v=f59b8cf9"></script>
-<script src="web.js?v=a225f81a"></script>
+<script src="web.js?v=1269fdc1"></script>
 </body>
 </html>

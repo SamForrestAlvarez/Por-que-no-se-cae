@@ -173,10 +173,10 @@ window.Cimiento = (function () {
       for (const s of [-1, 1]) L(cx + s * mw / 2, top, cx + s * mw / 2, y1, C.steel, 2.6);
       for (let y = y1, i = 0; y > top + 1; y -= s1, i++) { const y2 = Math.max(top, y - s1); L(cx + (i % 2 ? 1 : -1) * mw / 2, y, cx + (i % 2 ? -1 : 1) * mw / 2, y2, C.steel, 1.4); L(cx - mw / 2, y2, cx + mw / 2, y2, C.steel, 1.4); }
     } else if (o.carga === "pilono") {
-      const t = 2.2 * k; const m = Z ? 2.6 : 1, yc = y0 - (y0 - top) * m; P(`M${cx - t / 2} ${yt}V${y0}L${cx - t / 2 - 26 * m} ${yc}H${cx + t / 2 - 34 * m}L${cx + t / 2} ${y0}V${yt}Z`, C.ink, 1.4, C.fig);
-      if (!Z) { for (let i = 1; i < 7; i++) L(cx + t / 2 - 34 + 5 * i, top + 8 * i, W + 6, top + 6 + i * ((y0 - top - 26) / 6) * 0.86, C.red, 1.1); R(cx + t / 2, y0 - 16, W, 7, C.conc, C.ink, 1); }
+      const t = 2.2 * k; const m = Z ? 2.6 : 1, yc = y0 - (y0 - top) * m; P(`M${cx - t / 2} ${yt}V${y0}L${cx - t / 2 + 34 * m} ${yc}H${cx + t / 2 + 26 * m}L${cx + t / 2} ${y0}V${yt}Z`, C.ink, 1.4, C.fig);
+      if (!Z) { for (let i = 1; i < 7; i++) L(cx + t / 2 + 26 * (1 - (8 * i) / (y0 - top)), top + 8 * i, W + 6, top + 6 + i * ((y0 - top - 26) / 6) * 0.86, C.red, 1.1); R(cx + t / 2, y0 - 16, W, 7, C.conc, C.ink, 1); }
       else { // los cables se van soltando y el tablero, que se queda sin ellos, cae sobre el terreno
-        G = svg; const q = Z.q; for (let i = 1; i < 7; i++) { const p0 = Z.punto(cx + t / 2 - 34 + 5 * i, top + 8 * i), y2 = top + 6 + i * ((y0 - top - 26) / 6) * 0.86, roto = q > 0.12 + i * 0.09, z = Math.min(1, (q - 0.12 - i * 0.09) * 3); if (!roto) L(p0[0], p0[1], W + 6, y2, C.red, 1.1 + 1.2 * Z.d); else { const l = 70 + 12 * i, b1 = Math.sin(Z.t * 9 + i) * 12 * Math.exp(-Z.t); P(`M${p0[0]} ${p0[1]}q${14 + 20 * (1 - z)} ${l * 0.45} ${b1 + 8 + 46 * (1 - z)} ${l * (0.6 + 0.4 * z)}`, C.red, 1.3); } }
+        G = svg; const q = Z.q; for (let i = 1; i < 7; i++) { const p0 = Z.punto(cx + t / 2 + 26 * (1 - (8 * i) / (y0 - top)), top + 8 * i), y2 = top + 6 + i * ((y0 - top - 26) / 6) * 0.86, roto = q > 0.12 + i * 0.09, z = Math.min(1, (q - 0.12 - i * 0.09) * 3); if (!roto) L(p0[0], p0[1], W + 6, y2, C.red, 1.1 + 1.2 * Z.d); else { const l = 70 + 12 * i, b1 = Math.sin(Z.t * 9 + i) * 12 * Math.exp(-Z.t); P(`M${p0[0]} ${p0[1]}q${14 + 20 * (1 - z)} ${l * 0.45} ${b1 + 8 + 46 * (1 - z)} ${l * (0.6 + 0.4 * z)}`, C.red, 1.3); } }
         const cae = Colapso.suave((q - 0.3) / 0.6); P(`M${cx + t / 2 + 4 + 14 * cae} ${y0 - 16 + 9 * cae + Z.d * 2}L${W + 6} ${y0 - 16 - 3 * cae}v7L${cx + t / 2 + 4 + 14 * cae} ${y0 - 9 + 9 * cae + Z.d * 2}Z`, C.ink, 1, C.conc); G = S("g", { transform: Z.pose }, svg); }
     } else if (o.carga === "pasarela") {
       top = luz; R(cx - 0.2 * k, top + 0.2 * k, 0.4 * k, yt - top - 0.2 * k, C.conc, C.ink); if (Z) { // el tablero se queda sin apoyo en el centro y se dobla en V, colgado de los otros pilares
@@ -196,13 +196,13 @@ window.Cimiento = (function () {
     for (const x of [x0 - 5, x0 + bw + 5]) if (!Z && yt - y0 > 3) L(x, y0, x, yb, C.ink, 1, { "stroke-dasharray": "3 4", opacity: 0.55 });
     if (Z && Z.fat && Z.fase !== "cede") for (const s of [-1, 1]) S("path", { d: s < 0 ? `M${x0} ${yt}H${cx + 3}L${cx - 4} ${yt + v.h * k * 0.5}L${cx + 2} ${yb}H${x0}Z` : `M${x1} ${yt}H${cx + 3}L${cx - 4} ${yt + v.h * k * 0.5}L${cx + 2} ${yb}H${x1}Z`, fill: C.conc, stroke: C.ink, "stroke-width": 1.8, transform: `${Z.pose} rotate(${-s * 17 * Z.q} ${cx} ${yt})` }, svg); else S("rect", { x: x0, y: yt, width: bw, height: v.h * k, rx: 1.5, fill: C.conc, stroke: C.ink, "stroke-width": 1.8, ...(Z ? { transform: Z.pose } : {}) }, svg); G = svg;
     if (Z && Z.fat && Z.fase === "cede") { // cargas que van y vienen, con su grieta y la lupa
-      const e = 0.5 + 0.5 * Math.sin(Z.seg * 9), lx = o.carga === "pilono" ? cx - 40 : cx; A(lx, top - 16 - 34 * e - 8, lx, top - 4, C.red, 2 + 2.4 * e); if (Z.df > 0.05) Colapso.grieta(svg, [[cx, yb], [cx + 3, yt + 3]], Z.df ** 2 * 1.02, 1 + 2 * Z.df, 5, C.red, 7); const rl = W < 480 ? 34 : 50, xl = W - rl - 14, yl = Math.min(H - rl - 26, yb + rl + 16); L(cx + 4, yb - 3, xl - rl * 0.8, yl - rl * 0.6, C.ink, 1.2); Colapso.lupa(svg, xl, yl, rl, Z.df, Z.seg, false, "barra de acero"); }
+      const e = 0.5 + 0.5 * Math.sin(Z.seg * 9), lx = cx; A(lx, top - 16 - 34 * e - 8, lx, top - 4, C.red, 2 + 2.4 * e); if (Z.df > 0.05) Colapso.grieta(svg, [[cx, yb], [cx + 3, yt + 3]], Z.df ** 2 * 1.02, 1 + 2 * Z.df, 5, C.red, 7); const rl = W < 480 ? 34 : 50, xl = W - rl - 14, yl = Math.min(H - rl - 26, yb + rl + 16); L(cx + 4, yb - 3, xl - rl * 0.8, yl - rl * 0.6, C.ink, 1.2); Colapso.lupa(svg, xl, yl, rl, Z.df, Z.seg, false, "barra de acero"); }
     if (!tr) {
     // respuesta del suelo, solo en la zona que trabaja
     const na = Math.max(3, Math.round(be / 22)); for (let i = 0; i <= na; i++) A(bx - be / 2 + 5 + ((be - 10) * i) / na, yb + 26, bx - be / 2 + 5 + ((be - 10) * i) / na, yb + 3, C.blue, 1.6);
     T(bx, yb + 43, (isFinite(v.p) ? nf(v.p, 0) + " kPa" : "el peso cae fuera"), { fill: C.blue, "font-weight": 700, "font-size": 15, halo: true });
     // carga
-    const lx = o.carga === "pilono" ? cx - 40 : cx; if (!tr) A(lx, 6, lx, top - 4, C.red, 3.4); if (!tr) T(lx + 12, 24, fk(v.V), { fill: C.red, "font-weight": 700, "font-size": 16, "text-anchor": "start", halo: true });
+    const lx = cx; if (!tr) A(lx, 6, lx, top - 4, C.red, 3.4); if (!tr) T(lx + 12, 24, fk(v.V), { fill: C.red, "font-weight": 700, "font-size": 16, "text-anchor": "start", halo: true });
     if (v.M > 1) { const r = 27, y = y0 - 30; P(`M${cx - r} ${y + 5}A${r} ${r * 0.62} 0 0 1 ${cx + r - 2} ${y - 4}`, C.red, 2.6); P(`M${cx + r + 2} ${y + 5}l-9 -6l9 -5Z`, null, 0, C.red); T(cx + r + 10, y + 4, fk(v.M) + "·m", { fill: C.red, "font-weight": 700, "text-anchor": "start", halo: true }); }
     // cotas
     const dim = (x1, y1, x2, y2, s) => { L(x1, y1, x2, y2, C.ink, 1); const h = y1 === y2; for (const [x, y] of [[x1, y1], [x2, y2]]) h ? L(x, y - 4, x, y + 4, C.ink, 1) : L(x - 4, y, x + 4, y, C.ink, 1); T((x1 + x2) / 2, (y1 + y2) / 2 + 5, s, { it: true, "font-size": 15, halo: true }); };
@@ -225,7 +225,7 @@ window.Cimiento = (function () {
     p("M4 37H56", 1.2);
     if (kind === "pasarela") { p("M6 20H54M6 12H54M6 12V20M18 12V20M30 12V20M42 12V20M54 12V20", 1.6); p("M30 20V37", 3); }
     if (kind === "pila") { p("M6 9H54L42 17H18Z"); p("M24 17V37M36 17V37", 3); }
-    if (kind === "pilono") { p("M14 4L20 37", 3); p("M20 29H56"); p("M14 5L30 29M14 5L42 29M14 5L54 29M14 5L5 37", 1.2); }
+    if (kind === "pilono") { p("M22 4L13 37", 3); p("M16 29H57"); p("M22 5L30 29M22 5L42 29M22 5L54 29M22 5L3 37H13", 1.2); }
     if (kind === "grua") { p("M20 37V9M27 37V9M20 37L27 30L20 23L27 16L20 9", 1.5); p("M7 9H56M23 9V3L52 9", 1.8); p("M8 10V16H14V10", 2.4); p("M46 9V22", 1.2); }
     return s;
   }

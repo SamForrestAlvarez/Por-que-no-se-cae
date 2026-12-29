@@ -121,7 +121,7 @@ window.AnsysGrua = (() => {
   // ---------- Visor ----------
   function crea(cambia) {
     const el = mk("div", "ag"), caja = mk("div", "ag-m"), cv = mk("canvas"), lec = mk("span", "ag-l"), esca = mk("div", "ag-e"), msj = mk("p", "meta ag-msj"), info = mk("div", "ag-i"), tit = mk("p", "ag-t", "Tensión de von Mises, en MPa"), aviso = mk("p"), tb = mk("div", "zt"), zoom = mk("div", "ag-z"), guia = mk("span", "ag-g", "Arrastra para girar"), vto = mk("div", "ag-w"), sop = mk("span", "ag-s"), marca = mk("i", "ag-p"), NS = "http://www.w3.org/2000/svg", rue = document.createElementNS(NS, "svg"), car = mk("div", "ag-c"), tam = mk("div", "ag-x"), uni = mk("p", "ag-u", "Donde se unen dos piezas de la pluma, el color puede cambiar de golpe: la fuerza es casi la misma a los dos lados, pero el tubo que va hacia la punta es más fino y su tensión sube."); uni.hidden = true; rue.setAttribute("class", "ag-r"); rue.setAttribute("aria-hidden", "true"); car.setAttribute("aria-live", "polite");
-    cv.setAttribute("role", "img"); cv.tabIndex = 0; caja.append(cv, rue, marca, lec, guia, sop, zoom); marca.hidden = true; sop.hidden = true; const bv = ["En el plano de la pluma", "De lado"].map((t, i) => { const b = mk("button", "alt", t); b.type = "button"; b.onclick = () => { st.lado = !!i; cambia(); }; return b; }); vto.append(mk("b", null, "Viento:"), ...bv); info.append(aviso, tb); lec.hidden = true;
+    cv.setAttribute("role", "img"); cv.tabIndex = 0; caja.append(cv, rue, marca, lec, guia, sop, zoom); marca.hidden = true; sop.hidden = true; const bv = ["En el plano", "De lado"].map((t, i) => { const b = mk("button", "alt", t); b.title = i ? "Perpendicular al dibujo" : "En el plano de la pluma, el del dibujo"; b.type = "button"; b.onclick = () => { st.lado = !!i; cambia(); }; return b; }); vto.append(mk("b", null, "Viento:"), ...bv); info.append(aviso, tb); lec.hidden = true;
     const bar = mk("div", "ag-b"), nums = mk("div", "ag-n"); for (const c of BANDAS) { const i = mk("i"); i.style.background = `rgb(${c})`; bar.append(i); } const be = PASOS.map((p) => { const b = mk("button", "alt", "Hasta " + 11 * p); b.type = "button"; b.onclick = () => { st.paso = p; st.fija = true; repinta(); }; tam.append(b); return b; }), cab = mk("div", "ag-h"); cab.append(tit, tam); esca.append(cab, bar, nums);
     const numera = () => { if (nums.dataset.p === String(st.paso)) return; nums.dataset.p = st.paso; nums.replaceChildren(...[0, 2, 4, 6, 8, 10].map((v) => { const s = mk("span", null, String(v * st.paso)); s.style.left = (100 * v) / 11 + "%"; return s; })); be.forEach((b, i) => b.setAttribute("aria-pressed", String(PASOS[i] === st.paso))); tit.textContent = st.paso === 25 ? "Tensión de von Mises, en MPa" : "Von Mises, en MPa. Escala ampliada: el acero cede a 275"; };
     const INI = { yaw: -0.42, pit: 0.2 }, st = { ...INI, z: 1, C: null, m: null, cl: "", lado: false, paso: 25, fija: false }; let mt, l = [], peor = null, caj = null, pend = false, vis = null;
@@ -130,7 +130,7 @@ window.AnsysGrua = (() => {
     const enPantalla = (e) => { const b = cv.getBoundingClientRect(), { k } = escala(); return [(e.clientX - b.left - b.width / 2) / k, (b.top + b.height / 2 - e.clientY) / k]; }, sobre = (q, f = 1) => vis.f[0].map((_, i) => (st.C || caj.c)[i] + (vis.f[0][i] * q[0] + vis.f[1][i] * q[1]) * f);
     const plano = (p) => { const C = st.C || caj.c; return [0, 1].map((j) => p.reduce((s, v, i) => s + (v - C[i]) * vis.f[j][i], 0)); };
     const acerca = (f, q) => { if (!vis) return; const e = escala(), z0 = e.k / e.k0, z1 = Math.max(0.8, Math.min(60, z0 * f)); if (!q && st.m) q = plano(st.m); if (z1 > z0) st.C = q ? sobre(q, 1 - z0 / z1) : st.C || caj.c; else if (z0 > 1) { const w = Math.max(0, z1 - 1) / (z0 - 1); st.C = (st.C || caj.c).map((c, i) => caj.c[i] + (c - caj.c[i]) * w); } st.z = z1; repinta(); }; boton("+", () => acerca(1.5), zoom, "Acercar"); boton("−", () => acerca(1 / 1.5), zoom, "Alejar");
-    el.append(vto, msj, caja, car, esca, uni);
+    el.append(msj, caja, esca, car, uni);
     const repinta = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; dibuja(); }); } };
     const giro = (y, p) => { const cy = Math.cos(y), sy = Math.sin(y), cp = Math.cos(p), sp = Math.sin(p); return [[cy, 0, sy], [sy * sp, cp, -cy * sp], [-sy * cp, sp, cy * cp]]; }; // filas: derecha, arriba y hacia quien mira
     function escala() { // píxeles por metro para que quepa la zona con la vista inicial
@@ -144,12 +144,11 @@ window.AnsysGrua = (() => {
     }
     // las ruedas del carro: una flecha en cada cordón, más larga cuanto mayor es la carga
     function pintaRuedas(W, A) {
-      rue.replaceChildren(); rue.setAttribute("viewBox", `0 0 ${W} ${A}`); const g = (a, x) => { const e = document.createElementNS(NS, a); for (const c in x) e.setAttribute(c, x[c]); rue.append(e); return e; }, R = ejes.filter(([x]) => x >= caj.x0 && x <= caj.x1); if (!R.length) return; let alto = null;
+      rue.replaceChildren(); rue.setAttribute("viewBox", `0 0 ${W} ${A}`); const g = (a, x) => { const e = document.createElementNS(NS, a); for (const c in x) e.setAttribute(c, x[c]); rue.append(e); return e; }, R = ejes.filter(([x]) => x >= caj.x0 && x <= caj.x1); if (!R.length) return;
       for (const z of [-0.505, 0.505]) for (const [x, P] of R) {
         const L = (18 + 1.5 * P) / vis.k, [u, v] = plano([x, Y0 + 0.05, z]), [a, b] = plano([x, Y0 + 0.05 + L, z]), x1 = W / 2 + u * vis.k, y1 = A / 2 - v * vis.k, x0 = W / 2 + a * vis.k, y0 = A / 2 - b * vis.k, l = Math.hypot(x1 - x0, y1 - y0); if (l < 6) continue; const c = (x1 - x0) / l, s = (y1 - y0) / l, h = Math.min(9, l * 0.5), pt = `M${x1} ${y1}L${x1 - h * c + h * 0.5 * s} ${y1 - h * s - h * 0.5 * c}L${x1 - h * c - h * 0.5 * s} ${y1 - h * s + h * 0.5 * c}Z`, li = { x1: x0, y1: y0, x2: x1 - h * 0.8 * c, y2: y1 - h * 0.8 * s };
-        g("line", { ...li, class: "f" }); g("path", { d: pt, class: "f" }); g("line", li); g("path", { d: pt }); if (!alto || y0 < alto[1]) alto = [x0, y0, P];
+        g("line", { ...li, class: "f" }); g("path", { d: pt, class: "f" }); g("line", li); g("path", { d: pt });
       }
-      if (!alto) return; const t = g("text", { x: Math.min(W - 70, Math.max(70, alto[0])), y: Math.max(38, alto[1] - 7) }); t.textContent = nf(alto[2] / 2, 1) + " kN por rueda";
     }
     const punto = (e) => { const b = cv.getBoundingClientRect(), r = cv.width / b.width; return mt && vis && l.length ? mt.lee(l, vis, Math.round((e.clientX - b.left) * r), Math.round((e.clientY - b.top) * r)) : null; };
     let pl = false; const lectura = (e) => { if (pl) return; pl = true; requestAnimationFrame(() => { pl = false; const p = punto(e); lec.hidden = !p; if (p) lec.textContent = p.s > TOPE ? "más de " + TOPE + " MPa" : nf(p.s) + " MPa"; }); };
@@ -175,14 +174,14 @@ window.AnsysGrua = (() => {
 
     // q: zona; lp: paneles(); mano(p): axiles a mano del panel p; clave: identifica la zona, para no perder el giro al mover la carga; o: la grúa
     const tubos = (p) => { const f = window.ANSYS_GRUA[p.id].perfiles; return f.arriba + "/" + f.abajo; }; let salto = false; // ¿hay en la zona una unión donde cambian los tubos?
-    let ejes = [], turno = 0; async function pinta(q, lp, mano, clave, o, lp0, ej) { // lp0: los mismos paneles con el gancho vacío; ej: ejes del carro
+    let ejes = [], turno = 0; async function pinta(q, lp, mano, clave, o, lp0, ej, alto) { // lp0: los mismos paneles con el gancho vacío; ej: ejes del carro
       const yo = ++turno, pueden = o.v > 0 && !o.fuera, ids = archivos(lp), faltan = ids.some((i) => !window.ANSYS_GRUA?.[i]); vto.hidden = !pueden || lp.every((p) => p.en === "contrapluma"); bv.forEach((b, i) => { b.setAttribute("aria-pressed", String(!!i === !!(st.lado && pueden))); });
       if (faltan) msj.textContent = "Cargando los resultados de Ansys…"; if (faltan && clave !== st.cl) { l = []; if (mt) { mt.g.clear(mt.g.COLOR_BUFFER_BIT); } }
       try { await Promise.all(ids.map(pide)); } catch { if (yo === turno) msj.textContent = "No se han podido cargar los resultados. Recarga la página."; return; } if (yo !== turno) return;
       if (!mt) { try { mt = motor(cv); } catch { mt = null; } caja.hidden = esca.hidden = !mt; } msj.textContent = mt ? "" : "Este navegador no puede dibujar el mapa en 3D. Los axiles de Ansys están en la tabla de abajo."; l = lp; ejes = ej; peor = lp.reduce((a, b) => (b.ref > a.ref ? b : a));
       const de = (n) => lp.filter((p) => p.en === n), plu = de("pluma"), mas = de("mástil"), con = de("contrapluma"), X = [], Y = []; if (plu.length) { X.push(plu[0].c0, plu.at(-1).c1); Y.push(Y0 - 0.05, Y0 + Math.max(...plu.map((p) => p.ha)) + 0.07); } if (mas.length) { X.push(-0.6, 0.6); Y.push(mas[0].c0, mas.at(-1).c1); } if (con.length) { X.push(con[0].c0, Math.min(con[0].c1, -0.88)); Y.push(YC - 0.15, YC + 1.7); }
       const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); caj = { c: [(x0 + x1) / 2, (y0 + y1) / 2, 0], x0: plu.length ? plu[0].c0 : 9e9, x1: plu.length ? plu.at(-1).c1 : -9e9, d: [(x1 - x0) / 2, (y1 - y0) / 2, con.length ? 0.7 : mas.length ? 0.6 : 0.555] };
-      const W = caja.clientWidth || 400; caja.style.height = (y1 - y0 > x1 - x0 ? 300 : Math.round(Math.min(262, Math.max(220, W * 0.46)))) + "px"; if (clave !== st.cl) { st.cl = clave; Object.assign(st, INI, { z: 1, C: null, m: null }); }
+      const W = caja.clientWidth || 400; caja.style.height = (alto ? Math.round(alto) : y1 - y0 > x1 - x0 ? 300 : Math.round(Math.min(262, Math.max(220, W * 0.46)))) + "px"; if (clave !== st.cl) { st.cl = clave; Object.assign(st, INI, { z: 1, C: null, m: null }); }
       cv.setAttribute("aria-label", "Zona rodeada en 3D, con la tensión de von Mises en color"); salto = plu.some((p, i) => i && tubos(p) !== tubos(plu[i - 1])); uni.hidden = !salto || !mt; compara(plu, lp0.filter((p) => p.en === "pluma"), o, clave); explica(q, lp, mano, o); dibuja();
     }
     // Debajo de la escala: cuánto suben las tensiones de la zona con la carga, y qué escala conviene
@@ -213,7 +212,7 @@ window.AnsysGrua = (() => {
       if (q.nudo) sal.push(P("Falta la pieza de giro, donde se unen la pluma, la contrapluma y el mástil. La ficha no indica cómo es, así que no se ha calculado."));
       sal.push(P("El cálculo es elástico y lineal: no incluye el pandeo de las barras ni la plastificación. Junto a las soldaduras, la tensión depende del tamaño de la malla: indica dónde se concentra, no cuánto vale exactamente." + (rued ? " Cada rueda se aplica repartida, así que el aplastamiento local bajo ella tampoco está." : ""))); tb.replaceChildren(...sal);
     }
-    return { el, info, pinta, st, get motor() { return mt; }, get vista() { return vis; } };
+    return { el, vto, info, pinta, st, get motor() { return mt; }, get vista() { return vis; } };
   }
   return { paneles, crea, axiles, factores, pide, archivos, NZ };
 })();

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M4 25L15 6L9 25M15 6L18 25M15 6L23 25M15 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=dc9a6760">
+<link rel="stylesheet" href="web.css?v=5b0eb1b1">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -155,12 +155,13 @@
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#inicio"><span>Anterior</span>Portada</a><a href="#nave"><span>Siguiente</span>Nave industrial</a></nav></article>
 <article class="pag" id="p-nave" data-z="nave" data-t="Nave industrial" data-v="la nave" hidden>
 <header class="portadilla n"><div class="wrap"><div class="txt"><h1>Nave industrial</h1><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p></div><svg data-arte="nave" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-sim">La nave interactiva</a><a href="#nave-ansys">La esquina en Ansys</a><a href="#nave-cartela">La cartela</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-prueba">Prueba la nave</a><a href="#nave-ansys">La esquina en Ansys</a><a href="#nave-cartela">La cartela</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
-    <p class="lead">Una nave tiene que resistir en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Quita piezas para comprobarlo.</p><p class="teo"><b>Teoría de esta figura</b> <a href="#flector">Momento flector</a> <a href="#axil">Axil</a> <a href="#celosias">Cruces y arriostramientos</a> <a href="#pies">Pies de pilar y pernos</a> <a href="#fatiga">Fatiga</a> <a href="#cel-viento">Del viento a la fuerza</a> <a href="#metodo">Método de la rigidez</a></p>
-    <div class="sim" id="nave-sim"></div><div id="nave-zona"></div>
+    <div class="gi" id="nave-prueba"><div><h2>Prueba la nave</h2><p>Una nave tiene que resistir en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Elige los pilares, quita o pon piezas, cambia el viento y la nieve, y mira si resiste. También puedes rodear una zona de un pórtico para ver sus esfuerzos y, en la esquina, las tensiones calculadas con Ansys.</p></div><details class="gi-b gi-e"><summary>Ejemplos para empezar <small>Pulsa uno para verlo en la figura</small></summary><div id="nave-ej"></div></details><details class="gi-b gi-t"><summary>Teoría de esta figura</summary><ul><li><a href="#flector">Momento flector</a></li><li><a href="#axil">Axil</a></li><li><a href="#celosias">Cruces y arriostramientos</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#cel-viento">Del viento a la fuerza</a></li><li><a href="#fatiga">Fatiga</a></li><li><a href="#metodo">Método de la rigidez</a></li></ul></details></div>
+    <div id="nave-sim"><div id="nave-zona"></div></div>
+    <div class="gzap"><div class="gz-mini" id="n-mini"><svg role="img"></svg></div><div class="gz-txt"><h3>Y ahora, ¿qué cimentación necesita cada pilar?</h3><p id="n-mini-t"></p><p>Cambia la nieve o el viento, o empotra el pie, y verás cómo varía la zapata. En la calculadora puedes cambiar también el terreno y la profundidad.</p><a class="btn" href="#calc-zapata" id="n-zap">Calcular su zapata</a></div></div>
     <h3 id="nave-ansys">La esquina, calculada en Ansys</h3>
-    <p>El cálculo de barras da el flector de la esquina, pero no cómo se reparte la tensión dentro de la unión. Para verlo, la esquina se ha modelado chapa a chapa en <a href="#ansys">Ansys</a>, un programa de elementos finitos. Cambia la cartela, el pilar y la nieve.</p>
+    <p>El cálculo de barras da el flector de la esquina, pero no cómo se reparte la tensión dentro de la unión. Para verlo, la esquina se ha modelado chapa a chapa en <a href="#ansys">Ansys</a>, un programa de elementos finitos. El mapa de tensiones aparece en la figura de la nave al rodear una esquina. Aquí se comparan las doce que se han calculado, con cuatro cartelas y tres pilares.</p>
     <div id="an"></div>
     <dl class="facts" id="an-lee">
       <dt>Tensión de von Mises</dt><dd>En cada punto de la unión hay a la vez tensiones <a href="#axil">normales</a> y <a href="#cortante">tangenciales</a>. Von Mises las combina en un solo número, que se compara con el límite elástico: 275 MPa en este acero. Es el criterio habitual en metales dúctiles, como el acero.</dd>
@@ -410,7 +411,7 @@
 <dt>Momentos en O</dt><dd>La carga está a 3L/4 del corte: <span class="f">M − P·3L/4 = 0</span>, luego <span class="f">M = 3PL/4</span>. Tracciona la cara de arriba, así que con el criterio de signos es negativo.</dd>
 <dt>Comprobación</dt><dd>En la parte izquierda, la pared aporta P y un momento PL. Respecto a la pared: <span class="f">PL − P·L/4 − 3PL/4 = 0</span>. Sale lo mismo desde los dos lados.</dd></dl>
 <h3 id="solido-libre-4">Ejemplo 2: la esquina de una nave</h3>
-<p>Es la zona «Esquina» de <a href="#nave-zona">la nave interactiva</a>, con 60 kg/m² de nieve y 120 km/h de viento de frente. Se corta el pilar y se corta el dintel, y se toman momentos respecto a la esquina, O.</p>
+<p>Es la esquina izquierda de un pórtico de <a href="#nave-zona">la nave interactiva</a>, con 60 kg/m² de nieve y 120 km/h de viento de frente. Se corta el pilar y se corta el dintel, y se toman momentos respecto a la esquina, O.</p>
 <div class="figs"><figure style="--w:370"><svg data-th="cim-q5" viewBox="0 0 370 330" role="img" aria-label="Esquina de la nave aislada, con los esfuerzos en el corte del pilar y en el del dintel, y las distancias a la esquina"></svg><figcaption><b>La esquina aislada.</b> Los dos axiles pasan por O, así que no dan momento.</figcaption></figure><figure style="--w:410"><svg data-th="cim-q7" viewBox="0 0 410 212" role="img" aria-label="Descomposición del axil y del cortante del dintel en sus componentes horizontal y vertical con el ángulo alfa"></svg><figcaption><b>El corte del dintel.</b> Componentes horizontal y vertical de N y de T, en kN.</figcaption></figure></div>
 <p>El dintel forma un ángulo α con la horizontal. Sube 2 m en 10 m: <span class="f">tan α = 2/10</span>, luego <span class="f">α = 11,3°</span>, <span class="f">cos α = 0,981</span> y <span class="f">sen α = 0,196</span>. Para sumar fuerzas hay que descomponer sus dos esfuerzos, porque tanto el axil como el cortante tienen parte horizontal y parte vertical.</p>
 <div class="zt"><table><thead><tr><th scope="col">Fuerza</th><th scope="col">Horizontal (kN)</th><th scope="col">Vertical (kN)</th></tr></thead><tbody>
@@ -1117,18 +1118,18 @@
 <script src="solver.js?v=8dbf4720"></script>
 <script src="demo.js?v=3cb398f2"></script>
 <script src="piezas.js?v=bbe2b57d"></script>
-<script src="colapso.js?v=4cefd91a"></script>
-<script src="calc.js?v=17f7c74f"></script>
-<script src="pilotes.js?v=fa202840"></script>
+<script src="colapso.js?v=359e5b1e"></script>
+<script src="calc.js?v=14ec0578"></script>
+<script src="pilotes.js?v=8e456f3f"></script>
 <script src="mesa.js?v=9ceaf1f6"></script>
 <script src="grua.js?v=d552a767"></script>
 <script src="ansys-grua.js?v=e0f0b0be"></script>
-<script src="grua-zona.js?v=cb7809b5"></script>
+<script src="grua-zona.js?v=5e9309ab"></script>
 <script src="celosia.js?v=6deefb3c"></script>
-<script src="nave.js?v=1d2765cb"></script>
+<script src="nave.js?v=f8928ae1"></script>
 <script src="materiales.js?v=537f08c1"></script>
 <script src="torsion.js?v=ae85c581"></script>
-<script src="ansys.js?v=db5ae825"></script>
+<script src="ansys.js?v=bb35754a"></script>
 <script src="visor.js?v=4ee92e68"></script>
 <script src="foto.js?v=830ba189"></script>
 <script src="cimientos.js?v=ab295fcb"></script>

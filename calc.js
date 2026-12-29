@@ -21,6 +21,7 @@ window.Cimiento = (function () {
     pila: { n: "Pila de puente", V: 5300, e: 0, min: 1000, max: 15000, ancho: 15, t: "El puente se ve de frente, como si la carretera viniera hacia ti." },
     pilono: { n: "Pilono atirantado", V: 60000, e: 0, min: 10000, max: 100000, ancho: 24, t: "El puente se ve de lado. Solo sale la parte de abajo del pilono, que sigue hacia arriba. Los cables están juntos para que quepan." },
     grua: { n: "Grúa torre", V: 325, e: 2.3, min: 150, max: 1500, emax: 11, ancho: 13, t: "Solo sale el principio del mástil, que sigue hacia arriba." },
+    nave: { n: "Pilar de nave", oculta: 1, V: 65, e: 0.5, min: 20, max: 1000, emax: 8, ancho: 11, t: "Es el pie de un pilar de la nave industrial, que sigue hacia arriba." }, // solo se llega desde la nave
   };
   const EUR = 200; // € por m³ de hormigón armado colocado (CYPE, zapata con 50 kg/m³ de acero: 200,88 €)
   const FH = 3, FV = 2; // seguridad frente a hundimiento y vuelco
@@ -64,7 +65,7 @@ window.Cimiento = (function () {
       return { id: vu ? "vuelco" : "hund", u: g, T: 9 / lim, lim, S: vu ? 0 : Math.min(1.9, Math.max(0.45, 0.35 * r.B)) * 0.6, suelo: o.suelo, carga: o.carga, v: r, o: { ...o }, fin: 0.2, aviso: vu ? "Resiste, pero la base empieza a despegarse" : "Resiste, pero aparecen grietas", nota: "Está al " + nf(g * 100, 0) + " % de romperse. Las grietas crecen despacio y se paran: el borde ha cedido y el resto aún sujeta." };
     }
     const k = o.suelo, ar = !!SUELOS[k].su, ro = k === "roca", suelta = k === "arena_suelta", u = vuelca ? Math.max(uv, 1) : uh, [T0, dur0] = CEDE[k], dur = dur0 / Math.min(1.7, Math.max(1, u) ** 0.5), T = Colapso.ritmo(vuelca ? 4 : T0, u), S = vuelca ? 0 : Math.min(1.9, Math.max(0.45, 0.35 * r.B)) * (suelta ? 1.25 : ro ? 0.6 : 1);
-    const rec = solve(o), caja = o.carga === "grua" ? "la grúa" : o.carga === "pilono" ? "el pilono" : o.carga === "pasarela" ? "el pilar de la pasarela" : "la pila", veces = u < 1.05 ? "justo el límite" : nf(u, 1) + " veces lo que resiste";
+    const rec = solve(o), caja = o.carga === "grua" ? "la grúa" : o.carga === "pilono" ? "el pilono" : o.carga === "pasarela" ? "el pilar de la pasarela" : o.carga === "nave" ? "el pilar de la nave" : "la pila", veces = u < 1.05 ? "justo el límite" : nf(u, 1) + " veces lo que resiste";
     const f = { id: vuelca ? "vuelco" : "hund", u, T, dur: 0, S, suelo: k, carga: o.carga, v: r, o: { ...o }, uh, uv };
     // hasta dónde gira: la pila se para cuando el tablero toca el suelo
     f.fin = o.carga === "pila" ? Math.max(0.12, Math.atan2(2.8 - S, 5)) : o.carga === "pasarela" ? (vuelca ? 0.6 : 0.26) : o.carga === "pilono" ? (vuelca ? 0.5 : 0.2) : vuelca ? 0.75 : 0.34; if (suelta && !vuelca && o.carga !== "grua") f.fin *= 0.55;
@@ -94,7 +95,7 @@ window.Cimiento = (function () {
   }
   // Fatiga de una zapata: el terreno no se agrieta por repetición, sino que baja un poco más cada vez. Lo que se cansa es su armadura.
   // Acero: curva del Eurocódigo 2 para barras rectas (162,5 MPa a un millón de ciclos, pendientes 5 y 9). Se supone armada justa: 310 MPa con toda la carga.
-  const USO = { pasarela: [500, 40, "pasos de grupos"], pila: [2000, 25, "camiones"], pilono: [2000, 15, "camiones"], grua: [100, 70, "izados"] };
+  const USO = { pasarela: [500, 40, "pasos de grupos"], pila: [2000, 25, "camiones"], pilono: [2000, 15, "camiones"], grua: [100, 70, "izados"], nave: [100, 40, "cargas"] };
   const baja = (r) => (isFinite(r.asi) ? (2.5 * r.p) / r.asi : 0);
   function cansa(o, r) {
     const s = 3.1 * o.psi, Nf = 1e6 * (162.5 / s) ** (s > 162.5 ? 5 : 9), an = o.n * 365, vida = Nf / an, s1 = baja(r), sN = (a) => s1 * (1 + (o.psi / 100) * 0.2 * Math.log10(Math.max(1, a * an))), nom = USO[o.carga][2], fin = Math.min(100, vida), rec = solve({ ...o, fat: false }), S = Math.min(1.9, Math.max(0.45, 0.35 * r.B)), dur = Math.max(1.3, CEDE[o.suelo][1]);
@@ -172,6 +173,8 @@ window.Cimiento = (function () {
         G = S("g", { transform: Z.pose }, svg); for (const s of [-1, 1]) L(cx + s * mw / 2, y1, cx + s * mw / 2, yt, C.steel, 2.6); for (let y = yt, i = 0; y > y1 + 2; y -= s1, i++) L(cx + (i % 2 ? 1 : -1) * mw / 2, y, cx + (i % 2 ? -1 : 1) * mw / 2, Math.max(y1, y - s1), C.steel, 1.4); P(`M${cx - mw / 2} ${y1}q${-0.05 * k} ${-0.3 * k} ${0.22 * k} ${-0.42 * k}`, C.steel, 2.6); P(`M${cx - mw / 2} ${y1 + 0.3 * k}q${0.5 * k} ${-0.1 * k} ${0.55 * k} ${-0.5 * k}M${cx + mw / 2} ${y1}q${0.24 * k} ${0.02 * k} ${0.2 * k} ${0.3 * k}`, C.steel, 1.4); G = S("g", { transform: Z.poseM }, svg); }
       for (const s of [-1, 1]) L(cx + s * mw / 2, top, cx + s * mw / 2, y1, C.steel, 2.6);
       for (let y = y1, i = 0; y > top + 1; y -= s1, i++) { const y2 = Math.max(top, y - s1); L(cx + (i % 2 ? 1 : -1) * mw / 2, y, cx + (i % 2 ? -1 : 1) * mw / 2, y2, C.steel, 1.4); L(cx - mw / 2, y2, cx + mw / 2, y2, C.steel, 1.4); }
+    } else if (o.carga === "nave") { // pilar de acero en H, visto por el alma, con su placa de base; sigue hacia arriba
+      const a = 0.42 * k, yp = y0 - 0.12 * k; top = Z ? y0 - 6 * k : 62; R(cx - 0.45 * k, yp, 0.9 * k, yt - yp + 1, C.conc, C.ink); R(cx - 0.36 * k, yp - 0.09 * k, 0.72 * k, 0.09 * k, C.steel, C.ink, 1); R(cx - a / 2, top, a, yp - 0.09 * k - top, C.fig, C.steel, 1.4); for (const s of [-1, 1]) R(cx + s * (a / 2 - 0.035 * k) - 0.035 * k, top, 0.07 * k, yp - 0.09 * k - top, C.steel);
     } else if (o.carga === "pilono") {
       const t = 2.2 * k; const m = Z ? 2.6 : 1, yc = y0 - (y0 - top) * m; P(`M${cx - t / 2} ${yt}V${y0}L${cx - t / 2 + 34 * m} ${yc}H${cx + t / 2 + 26 * m}L${cx + t / 2} ${y0}V${yt}Z`, C.ink, 1.4, C.fig);
       if (!Z) { for (let i = 1; i < 7; i++) L(cx + t / 2 + 26 * (1 - (8 * i) / (y0 - top)), top + 8 * i, W + 6, top + 6 + i * ((y0 - top - 26) / 6) * 0.86, C.red, 1.1); R(cx + t / 2, y0 - 16, W, 7, C.conc, C.ink, 1); }
@@ -234,7 +237,7 @@ window.Cimiento = (function () {
     const fig = mk("figure"), svg = S("svg", { role: "img", "aria-label": "Corte a escala del cimiento calculado" }); const cap = mk("figcaption"); fig.append(svg, cap);
     const pan = mk("div", "cpan gpan"), group = (t, cls, list, name) => {
       const f = mk("fieldset", cls); f.append(mk("legend", null, t)); const w = mk("div", "ops");
-      for (const [k, q] of Object.entries(list)) { const l = mk("label"), i = mk("input"); i.type = "radio"; i.name = "c-" + name; i.value = k; i.checked = st[name] === k; i.onchange = () => { st[name] = k; if (name === "carga") { st.B = null; [st.n, st.psi] = USO[k]; st.V = q.V; st.e = q.e; sync(); } update(); }; l.append(i); const b = mk("span", "op"); if (name === "carga") b.append(icon(k)); else { const c = S("svg", { viewBox: "0 0 46 46", class: "sw", "aria-hidden": "true" }), d = S("defs", {}, c); c._k = k; paintSw(c, d); b.append(c); } const x = mk("span"); x.append(mk("b", null, q.n)); if (q.s) x.append(mk("small", null, q.s)); b.append(x); l.append(b); w.append(l); }
+      for (const [k, q] of Object.entries(list)) { if (q.oculta) continue; const l = mk("label"), i = mk("input"); i.type = "radio"; i.name = "c-" + name; i.value = k; i.checked = st[name] === k; i.onchange = () => { st[name] = k; if (name === "carga") { st.B = null; [st.n, st.psi] = USO[k]; st.V = q.V; st.e = q.e; sync(); } update(); }; l.append(i); const b = mk("span", "op"); if (name === "carga") b.append(icon(k)); else { const c = S("svg", { viewBox: "0 0 46 46", class: "sw", "aria-hidden": "true" }), d = S("defs", {}, c); c._k = k; paintSw(c, d); b.append(c); } const x = mk("span"); x.append(mk("b", null, q.n)); if (q.s) x.append(mk("small", null, q.s)); b.append(x); l.append(b); w.append(l); }
       f.append(w); return f;
     };
     const slider = (id, t, min, max, step) => { const d = mk("div", "sl"), l = mk("label"), o = mk("output"), i = mk("input"), n = mk("p", "meta"); l.htmlFor = i.id = "cz-" + id; i.type = "range"; i.min = min; i.max = max; i.step = step; l.append(mk("span", null, t), o); d.append(l, i, n); return { d, i, o, n }; };
@@ -257,7 +260,7 @@ window.Cimiento = (function () {
   const compara = (B) => (B < 1.5 ? "como una mesa pequeña" : B < 2.6 ? "como una cama grande" : B < 3.8 ? "como un dormitorio pequeño" : B < 5.6 ? "como un salón" : B < 8 ? "como un garaje para tres coches" : B < 12 ? "como una pista de pádel de ancho" : B < 20 ? "como una cancha de baloncesto de ancho" : "enorme");
   const clave = () => JSON.stringify({ ...st, fat: 0 });
   function update() {
-    if (st.fat && st.fat !== clave()) st.fat = false; if (ui.de && (st.V !== ui.de.V || st.e !== ui.de.e || st.carga !== "grua")) ui.de = null; ui.og.hidden = !ui.de; const M = st.V * st.e, rec = solve({ ...st, M }); if (!rec) return; const mB = minB(st.V); if (st.B != null) st.B = Math.max(mB, st.B); const r = st.B == null ? rec : evalua({ ...st, M }, st.B), { sV, sE, sD, out, pasos, svg, sB, rb } = ui; sB.i.min = mB; sB.i.max = Math.min(20, Math.max(8, Math.ceil(rec.B * 1.5))); sB.i.value = r.B; sB.o.textContent = nf(r.B, 1) + " m"; sB.n.textContent = st.B == null && !rec.ok ? "Es la mayor que se comprueba, y no cumple." : st.B == null ? "Es el tamaño recomendado. Muévelo para elegirlo tú y ver qué ocurre si es insuficiente." : "Lo has elegido tú. Recomendado: " + (rec.ok ? nf(rec.B, 1) + " m." : "ninguno, no basta una zapata."); rb.hidden = st.B == null;
+    if (st.fat && st.fat !== clave()) st.fat = false; if (ui.de && (st.V !== ui.de.V || st.e !== ui.de.e || (st.carga !== "grua" && st.carga !== "nave"))) ui.de = null; ui.og.hidden = !ui.de; const M = st.V * st.e, rec = solve({ ...st, M }); if (!rec) return; const mB = minB(st.V); if (st.B != null) st.B = Math.max(mB, st.B); const r = st.B == null ? rec : evalua({ ...st, M }, st.B), { sV, sE, sD, out, pasos, svg, sB, rb } = ui; sB.i.min = mB; sB.i.max = Math.min(20, Math.max(8, Math.ceil(rec.B * 1.5))); sB.i.value = r.B; sB.o.textContent = nf(r.B, 1) + " m"; sB.n.textContent = st.B == null && !rec.ok ? "Es la mayor que se comprueba, y no cumple." : st.B == null ? "Es el tamaño recomendado. Muévelo para elegirlo tú y ver qué ocurre si es insuficiente." : "Lo has elegido tú. Recomendado: " + (rec.ok ? nf(rec.B, 1) + " m." : "ninguno, no basta una zapata."); rb.hidden = st.B == null;
     sV.o.textContent = fk(st.V); sV.n.textContent = "Unas " + ton(st.V) + " toneladas" + (st.V >= 3000 ? ", como " + nf(st.V / 392, 0) + " camiones cargados." : st.V >= 250 ? ", como " + nf(st.V / 14.7, 0) + " coches." : ".");
     sE.o.textContent = st.e ? fk(M) + "·m" : "nada"; sE.n.textContent = st.e ? "Como si el peso estuviera " + nf(st.e, st.e < 0.95 ? 2 : 1) + " m fuera del centro." : "El peso está centrado."; sD.o.textContent = nf(st.D, 1) + " m"; sD.n.textContent = r.D > st.D + 0.01 ? "La zapata es tan gruesa que hay que bajar a " + nf(r.D, 1) + " m." : "Hasta la base de la zapata.";
     ui.cap.textContent = CARGAS[st.carga].t + " La persona y la estructura no cambian de tamaño: crece o encoge la zapata.";
@@ -287,8 +290,8 @@ window.Cimiento = (function () {
     const step = (t) => { const x = Math.min(1, Math.max(0, (t - t0) / 320)), q = 1 - (1 - x) ** 3; cur = {}; for (const n in to) cur[n] = from[n] + (to[n] - from[n]) * q; cur.V = to.V; cur.M = to.M; cur.p = to.p; scene(svg, cur, st); if (x < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step); clearTimeout(tm); tm = setTimeout(() => { cancelAnimationFrame(raf); cur = to; scene(svg, cur, st); }, 420);
   }
-  function abrir({ exacto, origen, ...o }) { Object.assign(st, o); const c = CARGAS[st.carga]; st.B = null; [st.n, st.psi] = USO[st.carga]; st.V = Math.min(c.max, Math.max(c.min, exacto ? st.V : round2(st.V))); st.e = Math.min(c.emax || 3, exacto ? st.e : Math.round(st.e * 10) / 10);
-    ui.de = origen ? { V: st.V, e: st.e } : null; if (origen) { clear(ui.og); const a = mk("a", null, "Cambiar la grúa"); a.href = "#gruas"; ui.og.append(document.createTextNode(origen + " "), a); } sync(); update(); }
+  function abrir({ exacto, origen, vuelve, ...o }) { Object.assign(st, o); const c = CARGAS[st.carga]; st.B = null; [st.n, st.psi] = USO[st.carga]; st.V = Math.min(c.max, Math.max(c.min, exacto ? st.V : round2(st.V))); st.e = Math.min(c.emax || 3, exacto ? st.e : Math.round(st.e * 10) / 10);
+    ui.de = origen ? { V: st.V, e: st.e } : null; if (origen) { clear(ui.og); const a = mk("a", null, vuelve ? vuelve[0] : "Cambiar la grúa"); a.href = vuelve ? vuelve[1] : "#gruas"; ui.og.append(document.createTextNode(origen + " "), a); } sync(); update(); }
 
   // Tabla con los datos de cada suelo, sacada de SUELOS para que siempre coincida con el cálculo
   function tabla() {

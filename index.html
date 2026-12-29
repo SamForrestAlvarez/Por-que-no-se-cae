@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M4 25L15 6L9 25M15 6L18 25M15 6L23 25M15 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=b06b851a">
+<link rel="stylesheet" href="web.css?v=7efa9e34">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -241,7 +241,7 @@
   <div class="gi"><div><h2>Mueve la grúa</h2>
   <p>Cambia la carga, el carro y el viento, y mira cómo responden los flectores y la zapata. También puedes rodear una zona de la grúa para ver qué esfuerzos tiene cada barra y qué tensiones se producen en ella, calculadas con Ansys. Si después cambias la carga o el viento, los dos resultados se actualizan. Los pesos y la tabla de cargas son los de una grúa real de 50 m de pluma, la Liebherr <span style="white-space:nowrap">85 EC-B 5</span>.</p></div><details class="gi-b gi-e"><summary>Ejemplos para empezar <small>Pulsa uno para verlo en la figura</small></summary><div id="grua-ej"></div></details><details class="gi-b gi-t"><summary>Teoría de esta figura</summary><ul><li><a href="#flector">Momento flector</a></li><li><a href="#gr-esfuerzos">Qué esfuerzo resiste cada parte</a></li><li><a href="#gr-viento">El viento y la veleta</a></li><li><a href="#gr-zapata">La zapata de una grúa</a></li><li><a href="#cim-fallos">El vuelco</a></li><li><a href="#fatiga">Fatiga</a></li></ul></details></div>
   <div id="grua-sim"></div>
-  <div class="gzap"><div><h3>Y ahora, ¿qué cimentación necesita esta grúa?</h3><p>Depende del terreno. Sobre roca o arena densa, el tamaño de la zapata lo decide el vuelco. Sobre arena suelta o arcilla blanda tiene que ser más grande, porque el suelo resiste menos o se deforma más. La calculadora se abre con el peso y el flector que tiene la grúa en este momento.</p></div><a class="btn" href="#calc-zapata" id="g-zap">Calcular su zapata</a></div>
+  <div class="gzap"><div class="gz-mini" id="g-mini"><svg role="img"></svg></div><div class="gz-txt"><h3>Y ahora, ¿qué cimentación necesita esta grúa?</h3><p id="g-mini-t"></p><p>El tamaño depende del terreno: sobre arena suelta o arcilla blanda tiene que ser mayor. En la calculadora puedes cambiar el terreno y la profundidad, y ver qué ocurre si la zapata es pequeña.</p><a class="btn" href="#calc-zapata" id="g-zap">Calcular su zapata</a></div></div>
 </div></section><section id="gr-partes"><div class="wrap th"><h2>Las partes y cómo se equilibran</h2><p>Para qué sirve cada pieza y por qué el lastre pesa tanto.</p>
     <div class="figs">
       <figure style="--w:520"><svg data-th="cim-g1" viewBox="0 0 520 212" role="img" aria-label="Partes de una grúa torre"></svg><figcaption><b>Las partes de una grúa torre.</b> La corona de giro permite que todo lo de arriba gire sobre el mástil.</figcaption></figure>
@@ -1118,10 +1118,10 @@
 <script src="demo.js?v=3cb398f2"></script>
 <script src="piezas.js?v=bbe2b57d"></script>
 <script src="colapso.js?v=4cefd91a"></script>
-<script src="calc.js?v=f85b9086"></script>
+<script src="calc.js?v=17f7c74f"></script>
 <script src="pilotes.js?v=fa202840"></script>
 <script src="mesa.js?v=9ceaf1f6"></script>
-<script src="grua.js?v=e4efa5ba"></script>
+<script src="grua.js?v=d552a767"></script>
 <script src="ansys-grua.js?v=d507f7cd"></script>
 <script src="grua-zona.js?v=bfe1b4a5"></script>
 <script src="celosia.js?v=6deefb3c"></script>

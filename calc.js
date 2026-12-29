@@ -140,7 +140,7 @@ window.Cimiento = (function () {
   function scene(svg, v, o) {
     const col = ui && ui.col && svg === ui.svg && ui.col.f ? ui.col : null; if (col) { v = col.f.v; o = col.f.o; } // durante un colapso se dibujan los datos con los que empezó
     clear(svg);
-    const W = svg.clientWidth || 600, ver = CARGAS[o.carga] || CARGAS.pila, k = W / ver.ancho, y0 = W < 420 ? 176 : W < 480 ? 208 : 236, H = Math.round(y0 + (5 * W) / 13 + 82), id = "e" + ++uid; // k: píxeles por metro, fija para cada estructura
+    const W = svg.clientWidth || 600, ver = CARGAS[o.carga] || CARGAS.pila, k = W / ver.ancho, y0 = o.mini ? 132 : W < 420 ? 176 : W < 480 ? 208 : 236, H = Math.round(o.mini ? y0 + v.D * k + 74 : y0 + (5 * W) / 13 + 82), id = "e" + ++uid; // k: píxeles por metro, fija para cada estructura
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
     const C = { ink: css("--ink"), mut: css("--mut"), red: css("--red"), blue: css("--blue"), conc: css("--conc"), fig: css("--fig"), steel: css("--steel") }; let G = svg; // G: grupo en el que se dibuja
     const cx = W * 0.5, [tone, pt] = TIERRA[o.suelo] || TIERRA.arena_media;
@@ -296,6 +296,10 @@ window.Cimiento = (function () {
     h.append(fila("th", ["Suelo", "γ, kN/m³", "φ", "su, kPa", "N", "E, MPa"])); for (const s of Object.values(SUELOS)) b.append(fila("td", [s.n, nf(s.g, 0), v(s.fi, "°"), v(s.su, ""), v(s.N, ""), v(s.E && s.E / 1000, "")])); t.replaceChildren(h, b);
   }
 
+  // Vista previa junto a la grúa: la misma cuenta y el mismo dibujo que al abrir la calculadora con esos datos
+  function mini(svg, z) {
+    const o = { suelo: z.suelo, carga: z.carga, V: z.V, e: z.e, M: z.V * z.e, D: z.D, agua: false, mini: true }, r = solve(o); if (r && svg.clientWidth) scene(svg, { B: r.B, D: r.D, h: r.h, a: r.a, e: r.e, b: r.b, p: r.p, V: r.V, M: o.M }, o); return r;
+  }
   // ---------- Ficha de cada estructura ----------
   function ficha(model, res, r2) {
     const root = document.getElementById("r-cim"); if (!root) return; clear(root); const c = r2.cimentacion || {}, ter = c.terreno || {};
@@ -320,5 +324,5 @@ window.Cimiento = (function () {
     if (mx) { const b = mk("a", "btn", "Probarlo en la calculadora"); b.href = "#calc-zapata"; b.onclick = () => { const e = s0 && s0.M ? Math.abs(s0.M / mx.V) : 0; abrir({ V: mx.V, e, suelo, carga: r2.clase === "grua" ? "grua" : (r2.tipologia || "").toLowerCase().includes("atirant") ? "pilono" : (r2.tipologia || "").toLowerCase().includes("pasarela") ? "pasarela" : "pila" }); }; root.append(b); }
     root.append(mk("p", "meta", "El cimiento casi nunca se ve en la foto. Las fuerzas salen del modelo 2D; el tipo y el terreno son una suposición razonada, y solo un estudio geotécnico los confirma."));
   }
-  return { SUELOS, solve, evalua, fallo, get col() { return ui.col; }, asientoArena, scene, build, abrir, ficha, st, util: { SUELOS, CARGAS, TIERRA, CEDE, pattern, icon, paintSw, ton, fk, round2, bar } };
+  return { SUELOS, solve, evalua, fallo, get col() { return ui.col; }, asientoArena, scene, mini, build, abrir, ficha, st, util: { SUELOS, CARGAS, TIERRA, CEDE, pattern, icon, paintSw, ton, fk, round2, bar } };
 })();

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M4 25L15 6L9 25M15 6L18 25M15 6L23 25M15 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=a26b0f65">
+<link rel="stylesheet" href="web.css?v=6724b1c8">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -241,8 +241,7 @@
   <div class="gi"><div><h2>Mueve la grúa</h2>
   <p>Cambia la carga, el carro y el viento, y mira cómo responden los flectores y la zapata. También puedes rodear una zona de la grúa para ver qué esfuerzos tiene cada barra y qué tensiones se producen en ella, calculadas con Ansys. Si después cambias la carga o el viento, los dos resultados se actualizan. Los pesos y la tabla de cargas son los de una grúa real de 50 m de pluma, la Liebherr <span style="white-space:nowrap">85 EC-B 5</span>.</p></div><details class="gi-b gi-e"><summary>Ejemplos para empezar <small>Pulsa uno para verlo en la figura</small></summary><div id="grua-ej"></div></details><details class="gi-b gi-t"><summary>Teoría de esta figura</summary><ul><li><a href="#flector">Momento flector</a></li><li><a href="#gr-esfuerzos">Qué esfuerzo resiste cada parte</a></li><li><a href="#gr-viento">El viento y la veleta</a></li><li><a href="#gr-zapata">La zapata de una grúa</a></li><li><a href="#cim-fallos">El vuelco</a></li><li><a href="#fatiga">Fatiga</a></li></ul></details></div>
   <div id="grua-sim"></div>
-  <p><a class="btn" href="#calc-zapata" id="g-zap">Calcular su zapata</a></p>
-  <p class="meta">La calculadora se abre con el peso y el flector que tenga la grúa en ese momento.</p>
+  <div class="gzap"><div><h3>Y ahora, ¿qué cimentación necesita esta grúa?</h3><p>Depende del terreno. Sobre roca o arena densa, el tamaño de la zapata lo decide el vuelco. Sobre arena suelta o arcilla blanda tiene que ser más grande, porque el suelo resiste menos o se deforma más. La calculadora se abre con el peso y el flector que tiene la grúa en este momento.</p></div><a class="btn" href="#calc-zapata" id="g-zap">Calcular su zapata</a></div>
 </div></section><section id="gr-partes"><div class="wrap th"><h2>Las partes y cómo se equilibran</h2><p>Para qué sirve cada pieza y por qué el lastre pesa tanto.</p>
     <div class="figs">
       <figure style="--w:520"><svg data-th="cim-g1" viewBox="0 0 520 212" role="img" aria-label="Partes de una grúa torre"></svg><figcaption><b>Las partes de una grúa torre.</b> La corona de giro permite que todo lo de arriba gire sobre el mástil.</figcaption></figure>
@@ -1117,15 +1116,15 @@
 <footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Estructuras"><a href="#inicio">Analizar una foto</a><a href="#puente">Puente</a><a href="#nave">Nave industrial</a><a href="#gruas">Grúa</a><a href="#calculadora">Cimentación</a></nav><nav aria-label="Teoría"><a href="#teoria">Conceptos teóricos</a><a href="#esfuerzos">Esfuerzos</a><a href="#estructuras">Estructuras</a><a href="#cimentaciones">Cimentaciones</a></nav></div></footer>
 <script src="solver.js?v=8dbf4720"></script>
 <script src="demo.js?v=3cb398f2"></script>
-<script src="piezas.js?v=b43a77fc"></script>
-<script src="colapso.js?v=89ede3fd"></script>
-<script src="calc.js?v=a355416b"></script>
-<script src="pilotes.js?v=1f23d6a8"></script>
+<script src="piezas.js?v=bbe2b57d"></script>
+<script src="colapso.js?v=4cefd91a"></script>
+<script src="calc.js?v=f85b9086"></script>
+<script src="pilotes.js?v=fa202840"></script>
 <script src="mesa.js?v=9ceaf1f6"></script>
-<script src="grua.js?v=d6952dac"></script>
-<script src="ansys-grua.js?v=a54d4206"></script>
-<script src="grua-zona.js?v=2aa08857"></script>
-<script src="celosia.js?v=7167ff9f"></script>
+<script src="grua.js?v=e4efa5ba"></script>
+<script src="ansys-grua.js?v=3432cae5"></script>
+<script src="grua-zona.js?v=fa003353"></script>
+<script src="celosia.js?v=6deefb3c"></script>
 <script src="nave.js?v=1d2765cb"></script>
 <script src="materiales.js?v=537f08c1"></script>
 <script src="torsion.js?v=ae85c581"></script>
@@ -1133,7 +1132,7 @@
 <script src="visor.js?v=4ee92e68"></script>
 <script src="foto.js?v=830ba189"></script>
 <script src="cimientos.js?v=ab295fcb"></script>
-<script src="theory.js?v=f59b8cf9"></script>
+<script src="theory.js?v=62a4bca1"></script>
 <script src="web.js?v=1269fdc1"></script>
 </body>
 </html>

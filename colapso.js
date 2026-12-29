@@ -48,7 +48,7 @@ window.Colapso = (function () {
   }
   // Lupa sobre la soldadura: la grieta avanza un poco en cada ciclo y va dejando marcas
   function lupa(g, x, y, r, d, seg, rota, tit) {
-    const id = "lu" + Math.round(x) + Math.round(r), cp = S("clipPath", { id }, S("defs", {}, g)); S("circle", { cx: x, cy: y, r }, cp); const z = S("g", { "clip-path": `url(#${id})` }, g), a = (0.1 + 1.75 * d ** 3.2) * r, ab = rota ? 7 : 1 + 3 * d + 1.2 * Math.sin(seg * 22) * d; S("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, fill: css("--steel") }, z); S("path", { d: `M${x - r} ${y - r}H${x + r}V${y - r * 0.42}Q${x} ${y - r * 0.5} ${x - r} ${y - r * 0.12}Z`, fill: css("--conc") }, z);
+    const id = "lu" + Math.round(x) + Math.round(r), cp = S("clipPath", { id }, S("defs", {}, g)); S("circle", { cx: x, cy: y, r }, cp); const z = S("g", { "clip-path": `url(#${id})` }, g), a = (0.1 + 1.75 * d ** 3.2) * r, ab = rota ? 7 : 1 + 3 * d + 1.2 * Math.sin(seg * 22) * d; S("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, fill: "#7d8893" }, z); S("path", { d: `M${x - r} ${y - r}H${x + r}V${y - r * 0.42}Q${x} ${y - r * 0.5} ${x - r} ${y - r * 0.12}Z`, fill: "#c6cdd4" }, z);
     const o = [x - r * 0.72, y - r * 0.2]; for (let i = 1; i <= 9; i++) { const q = (i / 9) * a; if (q > r * 0.12) S("path", { d: `M${o[0] - q * 0.45} ${o[1] + q * 0.08}A${q * 0.62} ${q} 0 0 0 ${o[0] + q * 0.62} ${o[1] + q * 0.1}`, fill: "none", stroke: css("--fig"), "stroke-width": 1, opacity: 0.45 }, z); }
     const ps = quiebra([o, [o[0] + a * 0.5, o[1] + a * 0.42], [o[0] + a * 0.95, o[1] + a * 0.62]], r * 0.12, 7); S("path", { d: "M" + ps.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L") + "L" + [...ps].reverse().map((p, i) => p[0].toFixed(1) + " " + (p[1] + (ab * i) / ps.length + 0.4).toFixed(1)).join("L") + "Z", fill: css("--red"), stroke: css("--red"), "stroke-width": 1.4 }, z);
     S("circle", { cx: x, cy: y, r, fill: "none", stroke: css("--ink"), "stroke-width": 3 }, g); const t = S("text", { x, y: y + r + 17, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, "font-family": "Overpass,system-ui,sans-serif", fill: css("--ink"), stroke: css("--fig"), "stroke-width": 4, "paint-order": "stroke" }, g); t.textContent = tit;
@@ -132,12 +132,13 @@ window.Colapso = (function () {
     }
     // Se llama cada vez que cambian los datos. key identifica los datos: si no han cambiado, no se reconstruye nada.
     c.revisa = (f, key, n) => {
-      nota = n; ku = key; if (c.fase === "cae" || (c.fase === "caida" && key === kf)) return; if (c.fase === "caida") { c.d = 0; c.t = 0; c.f = null; tardo = 0; }
+      nota = n; if ((c.fase === "cae" && key === ku) || (c.fase === "caida" && key === kf)) return; if (c.fase === "cae" || c.fase === "caida") c.nuevo(); ku = key; // datos nuevos a media caída o con todo roto: se repara y se empieza otra vez
       if (f && f.lim && quieto()) { c.f = f; c.d = f.lim; c.fase = "cede"; informe(); hud(); cuenta(); return; }
       if (f && quieto()) { c.f = f; c.d = 1; c.fase = "caida"; c.t = f.dur; kf = key; hud(); informe(); cuenta(); return; }
       if (f) { c.f = f; if (c.fase !== "cede") c.fase = "cede"; } else c.fase = c.d > 0 ? "vuelve" : "ok"; if (c.fase === "ok") c.f = null;
       informe(); hud(); cuenta(); if (c.fase !== "ok") pide();
     };
+    c.nuevo = () => { c.fase = "ok"; c.d = 0; c.t = 0; c.f = null; tardo = 0; ku = kf = ""; }; // para elegir un ejemplo en cualquier momento
     c.para = () => { cancelAnimationFrame(id); id = 0; }; c.salta = (fase, d, t) => { c.para(); c.fase = fase; c.d = d; c.t = t; hud(); cuenta(); pinta(); }; // para las pruebas
     new IntersectionObserver((e) => { vis = e.at(-1).intersectionRatio >= 0.35; chips(); if (vis && c.fase !== "ok" && c.fase !== "caida") pide(); }, { threshold: [0, 0.35, 0.7] }).observe(svg); new IntersectionObserver((e) => { cerca = e.at(-1).isIntersecting; chips(); }).observe(root);
     return c;

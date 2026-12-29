@@ -261,7 +261,7 @@
     const { C, svg } = g, n0 = svg.childNodes.length, col = pos ? C.tr : C.co, q = Math.PI / 4, d = pos ? 1 : -1;
     const arc = (a0, a1, ccw) => { const r = 20, at = (a) => [r * Math.cos(a), r * Math.sin(a)], b = at(a1); g.path(`M${at(a0).join(" ")}A${r} ${r} 0 0 ${ccw ? 0 : 1} ${b.join(" ")}`, C.ink, 1.8); g.head(...b, ccw ? a1 - Math.PI / 2 : a1 + Math.PI / 2, C.ink); };
     const c = k === "N" ? col : C.ink;
-    S("rect", { x: -11, y: -11, width: 22, height: 22, fill: C.fig, stroke: c, "stroke-width": 1.8 }, svg); g.text(0, 5, pos ? "+" : "−", { w: 700, size: 15, c }).setAttribute("stroke", "none");
+    S("rect", { x: -11, y: -11, width: 22, height: 22, fill: C.fig, stroke: c, "stroke-width": 1.8 }, svg); if (k !== "M" && k !== "T") g.text(0, 5, pos ? "+" : "−", { w: 700, size: 15, c }).setAttribute("stroke", "none"); // flectores y cortantes, sin signo dentro, como en los apuntes
     if (k === "N") for (const s of [-1, 1]) pos ? g.arrow(s * 13, 0, s * 38, 0, c, 1.8) : g.arrow(s * 39, 0, s * 14, 0, c, 1.8);
     else if (k === "MT") for (const s of [-1, 1]) { // doble flecha hacia fuera si es positivo y, por la regla de la mano derecha, el giro visto por delante
       const [a, b] = pos ? [13, 45] : [45, 13], e = s * d, xg = s * (pos ? 23 : 35), o = s * (pos ? 1 : -1); g.arrow(s * a, 0, s * b, 0, C.ink, 1.8); g.head(s * b - o * 7, 0, o > 0 ? 0 : Math.PI, C.ink);

@@ -159,7 +159,7 @@ window.GruaZona = (() => {
     for (let n = 0; n < 60; n++) { let ok = true; for (let i = 0; i < et.length; i++) for (let j = i + 1; j < et.length; j++) { const a = et[i], b = et[j], dx = Math.min(a.l + a.w, b.l + b.w) - Math.max(a.l, b.l), dy = 15 - Math.abs(a.y - b.y); if (dx > 0 && dy > 0) { ok = false; const s = a.y <= b.y ? 1 : -1; a.y -= (s * dy) / 2 + 0.2; b.y += (s * dy) / 2 + 0.2; } } for (const e of et) e.y = Math.min(HH - 5, Math.max(13, e.y)); if (ok) break; }
     for (const e of et) { const t = S("text", { x: e.l + e.w / 2, y: e.y, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: e.c, "font-family": "Overpass,system-ui,sans-serif", stroke: C.fig, "stroke-width": 4, "paint-order": "stroke" }, svg); t.textContent = e.t; }
     // el botón de volver va en la esquina: si tapa algo, el dibujo baja lo justo
-    let sube = 0; for (const e of svg.children) { const b = e.getBBox(); if (b.x < 172 && b.x + b.width > 6 && b.y < 54) sube = Math.max(sube, 54 - b.y); }
+    let sube = 0; for (const e of svg.children) { const b = e.getBBox(); if (b.x < 180 && b.x + b.width > 6 && b.y < 68) sube = Math.max(sube, 68 - b.y); }
     if (sube) { sube = Math.ceil(sube); svg.setAttribute("viewBox", `0 ${-sube} ${W0} ${HH + sube}`); svg.setAttribute("height", HH + sube); }
   }
 
@@ -172,9 +172,9 @@ window.GruaZona = (() => {
   }
   // Tres estados: sin zona, con la pregunta y el botón sobre el dibujo de la grúa; eligiendo; y con zona, que ocupa el sitio de la grúa
   function crea(svg, root, redibuja) {
-    const bn = (c, t) => { const b = mk("button", c, t); b.type = "button"; return b; }, bt = bn("gz-bt", "Rodear una zona"), qt = bn("alt", "Cancelar"), preg = mk("div", "gz-preg"), pt0 = mk("p"), gz = mk("div", "gz"), cab = mk("div", "gz-cab"), vol = bn("gz-vol", "← Volver a la grúa"), zn = mk("p", "zn");
-    const dib = S("svg", { role: "img", "aria-label": "Zona rodeada, aislada, con las fuerzas que recibe" }), lb = mk("p", "meta gz-lb"), sin = mk("p", "meta"), ans = mk("div", "gz-an"), visor = AnsysGrua.crea(redibuja), ex = mk("div", "gz-ex"), tb = mk("div", "zt gz-b"), ai = mk("div", "zt gz-b"), eq = mk("div", "zt gz-e"), h4 = (t) => mk("h4", null, t), t2 = h4("Las tensiones, con Ansys"); zn.setAttribute("aria-live", "polite"); pt0.setAttribute("aria-live", "polite");
-    preg.append(pt0, bt, qt); cab.append(vol, dib); t2.append(visor.ver); ans.append(t2, sin, visor.el); gz.append(zn, cab, lb, ans); ai.append(h4("El mapa de Ansys"), visor.info); ex.append(ai, tb, eq);
+    const bn = (c, t) => { const b = mk("button", c, t); b.type = "button"; return b; }, bt = bn("gz-bt", "Rodear una zona"), qt = bn("alt", "Cancelar"), preg = mk("div", "gz-preg"), pt0 = mk("p"), gz = mk("div", "gz"), cab = mk("div", "gz-cab"), vol = bn("alt gz-vol", "← Volver a la grúa"), zn = mk("p", "zn");
+    const dib = S("svg", { role: "img", "aria-label": "Zona rodeada, aislada, con las fuerzas que recibe" }), lb = mk("p", "meta gz-lb"), sin = mk("p", "meta"), ans = mk("div", "gz-an"), visor = AnsysGrua.crea(redibuja), ex = mk("div", "gz-ex"), tb = mk("div", "zt gz-b"), ai = mk("div", "zt gz-b"), eq = mk("div", "zt gz-e"), h4 = (t) => mk("h4", null, t), t1 = h4("Diagrama de esfuerzos"), t2 = h4("Tensiones calculadas con Ansys"); zn.setAttribute("aria-live", "polite"); pt0.setAttribute("aria-live", "polite");
+    preg.append(pt0, bt, qt); cab.append(vol, dib); ans.append(t2, sin, visor.el); t1.className = t2.className = "gz-t"; gz.append(t1, zn, cab, lb, ans); ai.append(h4("El mapa de Ansys"), visor.info); ex.append(ai, tb, eq);
     const suave = matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", pon = (h, n) => { zona.h = h; zona.n = n || ""; redibuja(); };
     // al cambiar una figura por la otra, se deja a la vista la que acaba de aparecer
     const ver = (e) => { const b = e.getBoundingClientRect(); if (b.top < 60 || b.top > (e === gz ? 160 : innerHeight * 0.4)) e.scrollIntoView({ block: "start", behavior: suave }); }, elige = (h, n) => { pon(h, n); if (!gz.hidden) { ver(gz); vol.focus({ preventScroll: true }); } };
@@ -197,8 +197,8 @@ window.GruaZona = (() => {
     ui.vista = ok; root.classList.toggle("conzona", ok); gz.hidden = ex.hidden = !ok; preg.hidden = rota; bt.hidden = on; qt.hidden = !on; svg.style.cursor = on ? "crosshair" : ""; svg.style.touchAction = on ? "none" : "pan-y";
     if (!ok) { const t = !on ? "¿Quieres ver los esfuerzos y las tensiones de una zona concreta?" : (zona.h ? "Ahí no hay ninguna barra. " : "") + "Dibuja un círculo sobre la parte de la grúa que quieras ver."; if (pt0.textContent !== t) pt0.textContent = t; return; }
     zn.replaceChildren(mk("b", null, nombre(q)), " N, axil; T, cortante; M, flector.");
-    const lp = AnsysGrua.paneles(q, datos(o, visor.st.lado && o.v > 0 && !o.fuera)), va = lp.length > 0; visor.el.hidden = visor.ver.hidden = ai.hidden = !va; sin.hidden = va; sin.textContent = "Esta parte no está calculada en Ansys: la ficha no indica cómo es la pieza que une la pluma con el mástil."; lb.hidden = !q.lista.length; lb.textContent = (matchMedia("(pointer:coarse)").matches ? "Toca" : "Señala") + " una barra para leer su axil, en kN.";
-    dibuja(dib, o, q); if (va) visor.pinta(q, lp, (p) => aMano(o, p), JSON.stringify(zona.h), o);
+    const da = (x) => datos(x, visor.st.lado && o.v > 0 && !o.fuera), dt = da(o), lp = AnsysGrua.paneles(q, dt), va = lp.length > 0; visor.el.hidden = ai.hidden = !va; sin.hidden = va; sin.textContent = "Esta parte no está calculada en Ansys: la ficha no indica cómo es la pieza que une la pluma con el mástil."; lb.hidden = !q.lista.length; lb.textContent = (matchMedia("(pointer:coarse)").matches ? "Toca" : "Señala") + " una barra para leer su axil, en kN.";
+    dibuja(dib, o, q); if (va) visor.pinta(q, lp, (p) => aMano(o, p), JSON.stringify(zona.h), o, AnsysGrua.paneles(q, da({ ...o, Q: 0 })), dt.ejes);
     const abierta = !!tb.querySelector("details[open]"); tb.replaceChildren(mk("h4", null, "Los esfuerzos en las barras")); if (q.lista.length) {
       const col = (N, d) => (Math.abs(N) < 0.05 ? "0" : mk("b", d ? null : N > 0 ? "t-r" : "t-b", (d ? "±" : N > 0 ? "+" : "−") + fk(N))), dos = [q.P, q.T, q.K].filter(Boolean).length > 1;
       tb.append(tabla(["Barra más cargada de la zona", "Axil (kN)", "Dónde"], maximas(q.lista).map((b) => [(dos ? b.en + ". " : "") + b.n, [col(b.N, b.g === "diagm")], Math.abs(b.N) < 0.05 ? "" : lugar(b)])));

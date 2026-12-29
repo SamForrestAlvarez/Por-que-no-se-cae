@@ -9,7 +9,7 @@ window.AnsysGrua = (() => {
   const NZ = [...Array.from({ length: 12 }, (_, i) => i), ...Array.from({ length: 25 }, (_, i) => 12 + i * 0.975)]; // nudos del mástil
   // Tramos de la pluma con los mismos perfiles, en metros desde el eje del mástil
   const TRAMOS = [["pluma-1", 10.77], ["pluma-2", 20.77], ["pluma-3", 25.77], ["pluma-4", 35.77], ["pluma-5", 51]];
-  const TOPE = 275, PASO = 25, BANDAS = [[88, 58, 146], [66, 104, 226], [62, 155, 254], [27, 215, 208], [70, 248, 132], [166, 253, 60], [225, 221, 55], [254, 163, 49], [240, 91, 18], [195, 36, 3], [122, 4, 3]];
+  const TOPE = 275, PASOS = [25, 10], BANDAS = [[88, 58, 146], [66, 104, 226], [62, 155, 254], [27, 215, 208], [70, 248, 132], [166, 253, 60], [225, 221, 55], [254, 163, 49], [240, 91, 18], [195, 36, 3], [122, 4, 3]];
 
   const CASOS = ["N", "V", "M", "H", "L", "T", "R0", "R25", "R50", "R75"], FIJOS = ["lastre", "peso"], YC = Y0 + 0.1; // YC: altura del eje de las vigas de la contrapluma
   const pedidos = {}, pide = (id) => (pedidos[id] ||= new Promise((ok, mal) => { if (window.ANSYS_GRUA?.[id]) return ok(); const s = mk("script"); s.src = "ansys-grua-datos-" + id + ".js" + (/github\.io$/.test(location.hostname) ? "?v=2" : ""); /* súbelo al cambiar los datos */ s.onload = ok; s.onerror = () => { delete pedidos[id]; s.remove(); mal(); }; document.head.append(s); }));
@@ -46,6 +46,18 @@ window.AnsysGrua = (() => {
   const casos = (p) => (p.en === "contrapluma" ? FIJOS : CASOS);
   const axiles = (D, p) => { const o = {}, f = factores(D, p); casos(p).forEach((k, i) => { if (!f[i]) return; const a = grupo(p.id, k)?.axiles[k]; for (const b in a) o[b] = (o[b] || 0) + f[i] * a[b]; }); return o; };
 
+  // Tensiones de un panel de la pluma, en MPa, para comparar el gancho vacío con la carga. abajo: máxima en los cordones de abajo entre nudos, donde los flectan las ruedas. Las demás, axil entre área.
+  const vanos = {}; function vano(id) { // nudos de la malla en los cordones de abajo, lejos de las soldaduras, con las tensiones de cada caso
+    const d = window.ANSYS_GRUA[id], v = (vanos[id] ||= { c: {} }); if (!v.i) { const x = lee(d.x, d.n, 3), b = d.perfiles.abajo[0], y = (i, j) => d.min[j] + x[j * d.n + i] * d.esc; v.i = []; v.u = []; for (let i = 0; i < d.n; i++) { const u = (y(i, 0) - d.cx) / d.panel + 0.5; if (u > 0.12 && u < 0.88 && Math.abs(y(i, 1)) < b / 2 + 2 && Math.abs(y(i, 2)) > -d.min[2] - b - 1) { v.i.push(i); v.u.push(u); } } }
+    return (k) => { if (!v.c[k]) { const w = grupo(id, k)?.casos[k]; if (!w) return null; const t = new Int16Array(lee(w.s, d.n, 6).buffer), o = (v.c[k] = new Float32Array(6 * v.i.length)); v.i.forEach((i, n) => { for (let j = 0; j < 6; j++) o[6 * n + j] = t[j * d.n + i] * w.e; }); } return v.c[k]; };
+  }
+  function tension(p) {
+    const D = window.ANSYS_GRUA[p.id], f = factores(D, p), saca = vano(p.id), cs = CASOS.map((k, i) => (f[i] ? [f[i], saca(k)] : null)).filter((c) => c && c[1]), { u } = vanos[p.id], a = axiles(D, p), t = [0, 0, 0, 0, 0, 0]; let abajo = 0;
+    for (let n = 0; n < u.length; n++) { const x = p.a + u[n] * (p.b - p.a); if (x < p.c0 || x > p.c1) continue; t.fill(0); for (const [g, o] of cs) for (let j = 0; j < 6; j++) t[j] += g * o[6 * n + j]; abajo = Math.max(abajo, 0.5 * ((t[0] - t[1]) ** 2 + (t[1] - t[2]) ** 2 + (t[2] - t[0]) ** 2) + 3 * (t[3] ** 2 + t[4] ** 2 + t[5] ** 2)); }
+    const [b, e] = D.perfiles.arriba, [q, w] = D.perfiles.diagonal, A = Math.PI * (q - w) * w, di = {}; for (const k in a) if (/^(corta|larga)/.test(k)) di[k] = (a[k] * 1000) / A;
+    return { abajo: Math.sqrt(abajo), arriba: (Math.abs(a.arriba) * 1000) / (4 * (b - e) * e), di };
+  }
+
   // ---------- Dibujo con WebGL ----------
   const VS = `#version 300 es
   precision highp float;
@@ -64,18 +76,18 @@ window.AnsysGrua = (() => {
     vec3 q = uR * (w - uC); vW = q; vD = u; gl_Position = vec4(q.x * uVis.x, q.y * uVis.y, -q.z * uVis.z, 1.);
   }`, FS = `#version 300 es
   precision highp float;
-  in vec3 vW; in float vS; in float vD; uniform vec2 uCorte; uniform bool uPick; uniform vec3 uB[11]; uniform vec4 uVis; out vec4 c;
+  in vec3 vW; in float vS; in float vD; uniform vec2 uCorte; uniform bool uPick; uniform float uPaso; uniform vec3 uB[11]; uniform vec4 uVis; out vec4 c;
   void main() {
     if (vD < uCorte.x || vD > uCorte.y) discard;
     if (uPick) { float v = min(vS, 6000.) / 6000. * 65535., z = clamp(vW.z * uVis.z * .5 + .5, 0., 1.) * 65535.; c = vec4(floor(v / 256.) / 255., mod(floor(v), 256.) / 255., floor(z / 256.) / 255., mod(floor(z), 256.) / 255.); return; }
     vec3 n = normalize(cross(dFdx(vW), dFdy(vW))); float l = .66 + .34 * abs(dot(n, normalize(vec3(-.35, .5, .8)))); if (!gl_FrontFacing) l *= .62;
-    c = vec4(uB[int(clamp(floor(vS / ${PASO}.), 0., 10.))] * l, 1.);
+    c = vec4(uB[int(clamp(floor(vS / uPaso), 0., 10.))] * l, 1.);
   }`;
   function motor(cv) {
     const g = cv.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true }); if (!g) return null;
     const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS) && !g.isContextLost()) throw new Error(g.getShaderInfoLog(o)); return o; };
     const pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.bindAttribLocation(pr, 0, "aP"); g.linkProgram(pr); g.useProgram(pr);
-    const U = {}; for (const u of ["uMin", "uF", "uS", "uFila", "uTipo", "uEsc", "uY", "uEje", "uAlto", "uR", "uC", "uVis", "uCorte", "uPick", "uB"]) U[u] = g.getUniformLocation(pr, u); g.uniform3fv(U.uB, BANDAS.flat().map((v) => v / 255));
+    const U = {}; for (const u of ["uMin", "uF", "uS", "uFila", "uTipo", "uEsc", "uY", "uEje", "uAlto", "uR", "uC", "uVis", "uCorte", "uPick", "uPaso", "uB"]) U[u] = g.getUniformLocation(pr, u); g.uniform3fv(U.uB, BANDAS.flat().map((v) => v / 255));
     g.enable(g.DEPTH_TEST); const piezas = {}; let fb = null, fw = 0, fh = 0;
     function pieza(id) { // sube a la tarjeta la malla de un tramo, una sola vez, y deja sitio para las tensiones de sus casos
       if (piezas[id]) return piezas[id]; const d = window.ANSYS_GRUA[id], n = d.n, va = g.createVertexArray(), x = lee(d.x, n, 3), t = lee(d.t, d.nt, 3), P = new Uint16Array(4 * n), o = new Uint16Array(3 * d.nt), fila = Math.ceil(n / 1024), tx = g.createTexture();
@@ -89,7 +101,7 @@ window.AnsysGrua = (() => {
       g.bindTexture(g.TEXTURE_2D, q.tx); g.texSubImage2D(g.TEXTURE_2D, 0, 0, i * q.fila, 2048, q.fila, g.RGBA_INTEGER, g.SHORT, o); return (q.e[c] = d.e);
     }
     function pasa(l, v, pick) {
-      g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.uniformMatrix3fv(U.uR, false, v.R); g.uniform3fv(U.uC, v.C); g.uniform4f(U.uVis, ...v.vis, 0); g.uniform1i(U.uPick, pick ? 1 : 0); g.uniform2f(U.uY, Y0, YC); g.uniform1i(U.uS, 0);
+      g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.uniformMatrix3fv(U.uR, false, v.R); g.uniform3fv(U.uC, v.C); g.uniform4f(U.uVis, ...v.vis, 0); g.uniform1i(U.uPick, pick ? 1 : 0); g.uniform1f(U.uPaso, v.paso); g.uniform2f(U.uY, Y0, YC); g.uniform1i(U.uS, 0);
       for (const p of l) {
         const d = window.ANSYS_GRUA[p.id], q = pieza(p.id), f = factores(d, p), cs = casos(p); g.uniform1fv(U.uF, f.map((x, i) => (x && cs[i] ? x * (q.e[cs[i]] || sube(q, p.id, cs[i], i)) : 0))); g.bindTexture(g.TEXTURE_2D, q.tx); g.bindVertexArray(q.va); g.uniform3fv(U.uMin, d.min); g.uniform1f(U.uEsc, d.esc); g.uniform1i(U.uFila, q.fila); g.uniform1i(U.uTipo, p.en === "pluma" ? 0 : p.en === "mástil" ? 1 : 2);
         g.uniform4f(U.uEje, p.a, d.cx - d.panel / 2, (p.b - p.a) / (d.panel || 1), p.b - p.a); g.uniform3f(U.uAlto, p.ha || 0, p.hb || 0, d.alto / 1000); g.uniform2f(U.uCorte, p.c0, p.c1); g.drawElements(g.TRIANGLES, q.n, g.UNSIGNED_SHORT, 0);
@@ -108,22 +120,17 @@ window.AnsysGrua = (() => {
 
   // ---------- Visor ----------
   function crea(cambia) {
-    const el = mk("div", "ag"), caja = mk("div", "ag-m"), cv = mk("canvas"), lec = mk("span", "ag-l"), ver = mk("div", "zch ag-v"), esca = mk("div", "ag-e"), msj = mk("p", "meta ag-msj"), info = mk("div", "ag-i"), tit = mk("p", "ag-t", "Tensión de von Mises, en MPa"), aviso = mk("p"), tb = mk("div", "zt"), zoom = mk("div", "ag-z"), guia = mk("span", "ag-g", "Arrastra para girar"), vto = mk("div", "ag-w"), sop = mk("span", "ag-s"), marca = mk("i", "ag-p");
-    cv.setAttribute("role", "img"); cv.tabIndex = 0; caja.append(cv, marca, lec, guia, sop, zoom); marca.hidden = true; sop.hidden = true; const bv = ["En el plano de la pluma", "De lado"].map((t, i) => { const b = mk("button", "alt", t); b.type = "button"; b.onclick = () => { st.lado = !!i; cambia(); }; return b; }); vto.append(mk("b", null, "Viento:"), ...bv); info.append(aviso, tb); lec.hidden = true;
-    const bar = mk("div", "ag-b"), nums = mk("div", "ag-n"); for (const c of BANDAS) { const i = mk("i"); i.style.background = `rgb(${c})`; bar.append(i); } for (const v of [0, 50, 100, 150, 200, 250]) { const s = mk("span", null, String(v)); s.style.left = (100 * v) / TOPE + "%"; nums.append(s); } esca.append(tit, bar, nums);
-    const INI = { yaw: -0.42, pit: 0.2 }, st = { ...INI, z: 1, C: null, m: null, v: "todo", cl: "", lado: false }; let mt, l = [], peor = null, caj = null, pend = false, vis = null;
+    const el = mk("div", "ag"), caja = mk("div", "ag-m"), cv = mk("canvas"), lec = mk("span", "ag-l"), esca = mk("div", "ag-e"), msj = mk("p", "meta ag-msj"), info = mk("div", "ag-i"), tit = mk("p", "ag-t", "Tensión de von Mises, en MPa"), aviso = mk("p"), tb = mk("div", "zt"), zoom = mk("div", "ag-z"), guia = mk("span", "ag-g", "Arrastra para girar"), vto = mk("div", "ag-w"), sop = mk("span", "ag-s"), marca = mk("i", "ag-p"), NS = "http://www.w3.org/2000/svg", rue = document.createElementNS(NS, "svg"), car = mk("div", "ag-c"), tam = mk("div", "ag-x"); rue.setAttribute("class", "ag-r"); rue.setAttribute("aria-hidden", "true"); car.setAttribute("aria-live", "polite");
+    cv.setAttribute("role", "img"); cv.tabIndex = 0; caja.append(cv, rue, marca, lec, guia, sop, zoom); marca.hidden = true; sop.hidden = true; const bv = ["En el plano de la pluma", "De lado"].map((t, i) => { const b = mk("button", "alt", t); b.type = "button"; b.onclick = () => { st.lado = !!i; cambia(); }; return b; }); vto.append(mk("b", null, "Viento:"), ...bv); info.append(aviso, tb); lec.hidden = true;
+    const bar = mk("div", "ag-b"), nums = mk("div", "ag-n"); for (const c of BANDAS) { const i = mk("i"); i.style.background = `rgb(${c})`; bar.append(i); } const be = PASOS.map((p) => { const b = mk("button", "alt", "Hasta " + 11 * p); b.type = "button"; b.onclick = () => { st.paso = p; st.fija = true; repinta(); }; tam.append(b); return b; }), cab = mk("div", "ag-h"); cab.append(tit, tam); esca.append(cab, bar, nums);
+    const numera = () => { if (nums.dataset.p === String(st.paso)) return; nums.dataset.p = st.paso; nums.replaceChildren(...[0, 2, 4, 6, 8, 10].map((v) => { const s = mk("span", null, String(v * st.paso)); s.style.left = (100 * v) / 11 + "%"; return s; })); be.forEach((b, i) => b.setAttribute("aria-pressed", String(PASOS[i] === st.paso))); tit.textContent = st.paso === 25 ? "Tensión de von Mises, en MPa" : "Von Mises, en MPa. Escala ampliada: el acero cede a 275"; };
+    const INI = { yaw: -0.42, pit: 0.2 }, st = { ...INI, z: 1, C: null, m: null, cl: "", lado: false, paso: 25, fija: false }; let mt, l = [], peor = null, caj = null, pend = false, vis = null;
     const boton = (t, f, donde, et) => { const b = mk("button", "alt", t); b.type = "button"; if (et) b.setAttribute("aria-label", et); b.onclick = f; donde.append(b); return b; };
-    function nudo(arriba) { // el nudo más cargado de los que quedan dentro de la zona: el del panel más cargado puede haber quedado fuera del corte
-      const v = l.filter((p) => p.en === "pluma"); if (!v.length) return null; const x0 = v[0].c0, x1 = v.at(-1).c1, m = Math.min(0.15, (x1 - x0) / 4); let r = null;
-      for (const p of v) for (const x of arriba ? [p.a + SA(p.a)] : [p.a, p.b]) if (x > x0 + m && x < x1 - m && (!r || p.ref > r.ref)) r = { x, ref: p.ref }; return r && r.x;
-    }
-    const enfoca = (v) => { st.v = v; Object.assign(st, INI, { z: 1, C: null, m: null }); if (v !== "todo") { const p = peor, a = v === "arriba", x = p.en === "pluma"; const n = x && nudo(a); if (x && !n) return enfoca("todo"); st.C = p.en === "contrapluma" ? [-9.1, YC + 0.16, 0.55] : !x ? [0.54, Math.min(p.c1, Math.max(p.c0, p.c)), 0.54] : a ? [n, Y0 + canto(n), 0] : [n, Y0, 0.505]; st.pit = a ? -0.5 : 0.45; st.z = 0; } repinta(); };
-    const bT = boton("Zona entera", () => enfoca("todo"), ver), bA = boton("Nudo de arriba", () => enfoca("arriba"), ver), bB = boton("Nudo de abajo", () => enfoca("abajo"), ver);
     // Acerca hacia q, un punto de la pantalla en metros desde el centro: ese punto no se mueve. Sin q, hacia el punto marcado con un clic o, si no hay, hacia el centro. Al alejar, la vista vuelve poco a poco a la zona entera.
     const enPantalla = (e) => { const b = cv.getBoundingClientRect(), { k } = escala(); return [(e.clientX - b.left - b.width / 2) / k, (b.top + b.height / 2 - e.clientY) / k]; }, sobre = (q, f = 1) => vis.f[0].map((_, i) => (st.C || caj.c)[i] + (vis.f[0][i] * q[0] + vis.f[1][i] * q[1]) * f);
     const plano = (p) => { const C = st.C || caj.c; return [0, 1].map((j) => p.reduce((s, v, i) => s + (v - C[i]) * vis.f[j][i], 0)); };
     const acerca = (f, q) => { if (!vis) return; const e = escala(), z0 = e.k / e.k0, z1 = Math.max(0.8, Math.min(60, z0 * f)); if (!q && st.m) q = plano(st.m); if (z1 > z0) st.C = q ? sobre(q, 1 - z0 / z1) : st.C || caj.c; else if (z0 > 1) { const w = Math.max(0, z1 - 1) / (z0 - 1); st.C = (st.C || caj.c).map((c, i) => caj.c[i] + (c - caj.c[i]) * w); } st.z = z1; repinta(); }; boton("+", () => acerca(1.5), zoom, "Acercar"); boton("−", () => acerca(1 / 1.5), zoom, "Alejar");
-    el.append(vto, msj, caja, esca);
+    el.append(vto, msj, caja, car, esca);
     const repinta = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; dibuja(); }); } };
     const giro = (y, p) => { const cy = Math.cos(y), sy = Math.sin(y), cp = Math.cos(p), sp = Math.sin(p); return [[cy, 0, sy], [sy * sp, cp, -cy * sp], [-sy * cp, sp, cy * cp]]; }; // filas: derecha, arriba y hacia quien mira
     function escala() { // píxeles por metro para que quepa la zona con la vista inicial
@@ -131,9 +138,18 @@ window.AnsysGrua = (() => {
       const k0 = Math.min((W - 24) / 2 / u, (A - 24) / 2 / v); return { k0, k: st.z ? k0 * st.z : Math.min(W, A) / 0.75, W, A };
     }
     function dibuja() {
-      if (!mt || !l.length || !caja.clientWidth) return; bT.setAttribute("aria-pressed", String(st.v === "todo")); bA.setAttribute("aria-pressed", String(st.v === "arriba")); bB.setAttribute("aria-pressed", String(st.v === "abajo"));
+      if (!mt || !l.length || !caja.clientWidth) return; 
       const { k, W, A } = escala(), r = Math.min(2, devicePixelRatio || 1), w = Math.round(W * r), h = Math.round(A * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-      const R = giro(st.yaw, st.pit), m = [0, 1, 2].flatMap((c) => R.map((f) => f[c])), fondo = 1 / (2 * Math.hypot(...caj.d) + 1.5); vis = { R: m, f: R, C: st.C || caj.c, vis: [(2 * k) / W, (2 * k) / A, fondo], k, W, A }; mt.pinta(l, vis); marca.hidden = !st.m; if (st.m) { const q = plano(st.m); marca.style.left = W / 2 + q[0] * k + "px"; marca.style.top = A / 2 - q[1] * k + "px"; } sop.hidden = !l.some((p) => p.lado); const z = R[2][2]; sop.textContent = z > 0.35 ? "El viento viene hacia ti" : z < -0.35 ? "El viento se aleja de ti" : R[0][2] > 0 ? "El viento va hacia la derecha" : "El viento va hacia la izquierda";
+      const R = giro(st.yaw, st.pit), m = [0, 1, 2].flatMap((c) => R.map((f) => f[c])), fondo = 1 / (2 * Math.hypot(...caj.d) + 1.5); vis = { R: m, f: R, C: st.C || caj.c, vis: [(2 * k) / W, (2 * k) / A, fondo], k, W, A, paso: st.paso }; mt.pinta(l, vis); numera(); pintaRuedas(W, A); marca.hidden = !st.m; if (st.m) { const q = plano(st.m); marca.style.left = W / 2 + q[0] * k + "px"; marca.style.top = A / 2 - q[1] * k + "px"; } sop.hidden = !l.some((p) => p.lado); const z = R[2][2]; sop.textContent = z > 0.35 ? "El viento viene hacia ti" : z < -0.35 ? "El viento se aleja de ti" : R[0][2] > 0 ? "El viento va hacia la derecha" : "El viento va hacia la izquierda";
+    }
+    // las ruedas del carro: una flecha en cada cordón, más larga cuanto mayor es la carga
+    function pintaRuedas(W, A) {
+      rue.replaceChildren(); rue.setAttribute("viewBox", `0 0 ${W} ${A}`); const g = (a, x) => { const e = document.createElementNS(NS, a); for (const c in x) e.setAttribute(c, x[c]); rue.append(e); return e; }, R = ejes.filter(([x]) => x >= caj.x0 && x <= caj.x1); if (!R.length) return; let alto = null;
+      for (const z of [-0.505, 0.505]) for (const [x, P] of R) {
+        const L = (18 + 1.5 * P) / vis.k, [u, v] = plano([x, Y0 + 0.05, z]), [a, b] = plano([x, Y0 + 0.05 + L, z]), x1 = W / 2 + u * vis.k, y1 = A / 2 - v * vis.k, x0 = W / 2 + a * vis.k, y0 = A / 2 - b * vis.k, l = Math.hypot(x1 - x0, y1 - y0); if (l < 6) continue; const c = (x1 - x0) / l, s = (y1 - y0) / l, h = Math.min(9, l * 0.5), pt = `M${x1} ${y1}L${x1 - h * c + h * 0.5 * s} ${y1 - h * s - h * 0.5 * c}L${x1 - h * c - h * 0.5 * s} ${y1 - h * s + h * 0.5 * c}Z`, li = { x1: x0, y1: y0, x2: x1 - h * 0.8 * c, y2: y1 - h * 0.8 * s };
+        g("line", { ...li, class: "f" }); g("path", { d: pt, class: "f" }); g("line", li); g("path", { d: pt }); if (!alto || y0 < alto[1]) alto = [x0, y0, P];
+      }
+      if (!alto) return; const t = g("text", { x: Math.min(W - 70, Math.max(70, alto[0])), y: Math.max(38, alto[1] - 7) }); t.textContent = nf(alto[2] / 2, 1) + " kN por rueda";
     }
     const punto = (e) => { const b = cv.getBoundingClientRect(), r = cv.width / b.width; return mt && vis && l.length ? mt.lee(l, vis, Math.round((e.clientX - b.left) * r), Math.round((e.clientY - b.top) * r)) : null; };
     let pl = false; const lectura = (e) => { if (pl) return; pl = true; requestAnimationFrame(() => { pl = false; const p = punto(e); lec.hidden = !p; if (p) lec.textContent = p.s > TOPE ? "más de " + TOPE + " MPa" : nf(p.s) + " MPa"; }); };
@@ -158,16 +174,24 @@ window.AnsysGrua = (() => {
     cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); mt = undefined; }); cv.addEventListener("webglcontextrestored", () => { mt = motor(cv); repinta(); }); new ResizeObserver(repinta).observe(caja);
 
     // q: zona; lp: paneles(); mano(p): axiles a mano del panel p; clave: identifica la zona, para no perder el giro al mover la carga; o: la grúa
-    let turno = 0; async function pinta(q, lp, mano, clave, o) {
+    let ejes = [], turno = 0; async function pinta(q, lp, mano, clave, o, lp0, ej) { // lp0: los mismos paneles con el gancho vacío; ej: ejes del carro
       const yo = ++turno, pueden = o.v > 0 && !o.fuera, ids = archivos(lp), faltan = ids.some((i) => !window.ANSYS_GRUA?.[i]); vto.hidden = !pueden || lp.every((p) => p.en === "contrapluma"); bv.forEach((b, i) => { b.setAttribute("aria-pressed", String(!!i === !!(st.lado && pueden))); });
       if (faltan) msj.textContent = "Cargando los resultados de Ansys…"; if (faltan && clave !== st.cl) { l = []; if (mt) { mt.g.clear(mt.g.COLOR_BUFFER_BIT); } }
       try { await Promise.all(ids.map(pide)); } catch { if (yo === turno) msj.textContent = "No se han podido cargar los resultados. Recarga la página."; return; } if (yo !== turno) return;
-      if (!mt) { try { mt = motor(cv); } catch { mt = null; } caja.hidden = esca.hidden = !mt; } msj.textContent = mt ? "" : "Este navegador no puede dibujar el mapa en 3D. Los axiles de Ansys están en la tabla de abajo."; l = lp; peor = lp.reduce((a, b) => (b.ref > a.ref ? b : a));
+      if (!mt) { try { mt = motor(cv); } catch { mt = null; } caja.hidden = esca.hidden = !mt; } msj.textContent = mt ? "" : "Este navegador no puede dibujar el mapa en 3D. Los axiles de Ansys están en la tabla de abajo."; l = lp; ejes = ej; peor = lp.reduce((a, b) => (b.ref > a.ref ? b : a));
       const de = (n) => lp.filter((p) => p.en === n), plu = de("pluma"), mas = de("mástil"), con = de("contrapluma"), X = [], Y = []; if (plu.length) { X.push(plu[0].c0, plu.at(-1).c1); Y.push(Y0 - 0.05, Y0 + Math.max(...plu.map((p) => p.ha)) + 0.07); } if (mas.length) { X.push(-0.6, 0.6); Y.push(mas[0].c0, mas.at(-1).c1); } if (con.length) { X.push(con[0].c0, Math.min(con[0].c1, -0.88)); Y.push(YC - 0.15, YC + 1.7); }
-      const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); caj = { c: [(x0 + x1) / 2, (y0 + y1) / 2, 0], d: [(x1 - x0) / 2, (y1 - y0) / 2, con.length ? 0.7 : mas.length ? 0.6 : 0.555] };
-      const W = caja.clientWidth || 400; caja.style.height = (y1 - y0 > x1 - x0 ? 300 : Math.round(Math.min(290, Math.max(220, W * 0.46)))) + "px"; if (clave !== st.cl) { st.cl = clave; Object.assign(st, INI, { z: 1, C: null, m: null, v: "todo" }); }
-      bA.hidden = peor.en !== "pluma" || !nudo(true); bB.hidden = (peor.en === "pluma" && !nudo(false)) || (peor.en === "contrapluma" && !(peor.c0 < -9.3 && peor.c1 > -9)); if ((st.v === "arriba" && bA.hidden) || (st.v === "abajo" && bB.hidden)) Object.assign(st, INI, { z: 1, C: null, v: "todo" }); bB.textContent = peor.en === "pluma" ? "Nudo de abajo" : peor.en === "contrapluma" ? "Enganche del tirante" : "Nudo";
-      cv.setAttribute("aria-label", "Zona rodeada en 3D, con la tensión de von Mises en color"); explica(q, lp, mano, o); dibuja();
+      const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); caj = { c: [(x0 + x1) / 2, (y0 + y1) / 2, 0], x0: plu.length ? plu[0].c0 : 9e9, x1: plu.length ? plu.at(-1).c1 : -9e9, d: [(x1 - x0) / 2, (y1 - y0) / 2, con.length ? 0.7 : mas.length ? 0.6 : 0.555] };
+      const W = caja.clientWidth || 400; caja.style.height = (y1 - y0 > x1 - x0 ? 300 : Math.round(Math.min(262, Math.max(220, W * 0.46)))) + "px"; if (clave !== st.cl) { st.cl = clave; Object.assign(st, INI, { z: 1, C: null, m: null }); }
+      cv.setAttribute("aria-label", "Zona rodeada en 3D, con la tensión de von Mises en color"); compara(plu, lp0.filter((p) => p.en === "pluma"), o, clave); explica(q, lp, mano, o); dibuja();
+    }
+    // Debajo de la escala: cuánto suben las tensiones de la zona con la carga, y qué escala conviene
+    let clE = ""; function compara(plu, vac, o, clave) {
+      if (clave !== clE) { clE = clave; st.fija = false; } car.replaceChildren(); car.hidden = !plu.length; if (!plu.length) { if (!st.fija) st.paso = 25; return; }
+      const T = plu.map(tension), V = vac.map(tension), may = (d) => Object.keys(d).reduce((a, b) => (Math.abs(d[b]) > Math.abs(d[a]) ? b : a)), M = Math.max(...T.map((t) => Math.max(t.abajo, t.arriba, Math.abs(t.di[may(t.di)])))); if (!st.fija) st.paso = M > 125 ? 25 : M < 100 ? 10 : st.paso;
+      const R = plu.map((p) => p.R.reduce((a, b) => a + b, 0)), hay = R.some((v) => v > 0.02), i = hay ? R.indexOf(Math.max(...R)) : T.reduce((a, t, n) => (t.abajo > T[a].abajo ? n : a), 0), j = T.reduce((a, t, n) => (Math.abs(t.di[may(t.di)]) > Math.abs(T[a].di[may(T[a].di)]) ? n : a), 0), kd = may(T[j].di), n0 = (v) => nf(Math.abs(v)) + " MPa";
+      if (plu[0].c0 > o.r + 0.6) { car.append(mk("p", "meta", "El carro está a " + nf(o.r, o.r % 1 ? 1 : 0) + " m del mástil, antes de esta zona: su carga no pasa por estas barras. Para verla, aleja el carro.")); return; }
+      const con = o.Q > 0, p = mk("p"), dato = (a, b) => (con ? [" de " + nf(a) + " a ", mk("b", null, n0(b))] : [" ", mk("b", null, n0(a))]);
+      p.append(mk("b", null, con ? "Con " + nf(o.Q, 2) + " t colgadas, respecto al gancho vacío: " : "Con el gancho vacío: "), "el cordón de abajo pasa", ...dato(V[i].abajo, T[i].abajo), hay ? " bajo las ruedas" : " entre nudos", ", y la diagonal más cargada,", ...dato(Math.abs(V[j].di[kd]), T[j].di[kd]), "."); if (!con) p.replaceChildren(mk("b", null, "Con el gancho vacío: "), "el cordón de abajo llega a ", mk("b", null, n0(T[i].abajo)), hay ? " bajo las ruedas" : " entre nudos", ", y la diagonal más cargada, a ", mk("b", null, n0(T[j].di[kd])), ". Sube la carga para ver cómo cambia."); car.append(p);
     }
     // Debajo de todo: qué se ha calculado, los axiles del panel más cargado, los perfiles supuestos y lo que no se cuenta
     function explica(q, lp, mano, o) {
@@ -187,7 +211,7 @@ window.AnsysGrua = (() => {
       if (q.nudo) sal.push(P("Falta la pieza de giro, donde se unen la pluma, la contrapluma y el mástil. La ficha no indica cómo es, así que no se ha calculado."));
       sal.push(P("El cálculo es elástico y lineal: no incluye el pandeo de las barras ni la plastificación. Junto a las soldaduras, la tensión depende del tamaño de la malla: indica dónde se concentra, no cuánto vale exactamente." + (rued ? " Cada rueda se aplica repartida, así que el aplastamiento local bajo ella tampoco está." : ""))); tb.replaceChildren(...sal);
     }
-    return { el, ver, info, pinta, st, get motor() { return mt; }, get vista() { return vis; } };
+    return { el, info, pinta, st, get motor() { return mt; }, get vista() { return vis; } };
   }
   return { paneles, crea, axiles, factores, pide, archivos, NZ };
 })();

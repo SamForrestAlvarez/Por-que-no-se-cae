@@ -65,7 +65,7 @@
     // Símbolo de signo dentro del diagrama, como en los apuntes
     const sym = (k, pos, x, y, z = 1) => {
       const G = g, q = Math.PI / 4, d = pos ? 1 : -1, c = k === "N" ? (pos ? C.tr : C.co) : C.ink; g = el("g", { transform: `translate(${x} ${y}) scale(${z})` }, G);
-      box(0, 0, 22, pos ? "+" : "−", c);
+      box(0, 0, 22, k === "M" || k === "T" ? "" : pos ? "+" : "−", c);
       if (k === "N") for (const s of [-1, 1]) pos ? arrow(s * 13, 0, s * 38, 0, c) : arrow(s * 38, 0, s * 14, 0, c);
       else if (k === "Mt") for (const s of [-1, 1]) dbl(s * 13, 0, s * 40, 0, c);
       else if (k === "T") { arrow(-18, 15 * d, -18, -15 * d); arrow(18, -15 * d, 18, 15 * d); }

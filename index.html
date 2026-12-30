@@ -666,18 +666,18 @@
 <article class="pag" id="p-cartela" data-z="teoria" data-g="estructuras" data-t="El canto y la cartela" hidden>
 <header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#estructuras">Estructuras</a></p><h1>El canto y la cartela</h1><p>Con más canto, el mismo flector se resiste con menos fuerza. Vale para una viga, una celosía o la cartela de una nave.</p></div></div></header>
 <div class="wrap tw"><div class="cuerpo th"><h3 id="canto">Más canto, menos fuerza</h3>
-<p>Un flector se resiste con dos fuerzas iguales y opuestas: una comprime una cara de la pieza y la otra tracciona la contraria. Con el mismo flector, cuanto más separadas están, más pequeñas son. Por eso se aumenta el <b>canto</b>, que es la altura de la sección.</p>
+<p>Un <a href="#flector">momento flector</a> se resiste con un par de fuerzas iguales y opuestas: compresión en una cara de la pieza y tracción en la contraria. Para el mismo flector, cuanto mayor es la distancia entre ellas, menor es cada fuerza. Por eso se aumenta el <b>canto</b>, que es la altura de la sección.</p>
 <div id="canto-sim" class="pernos"></div>
 <dl class="facts">
-  <dt>Viga en I</dt><dd>Las dos fuerzas van casi por completo en las alas, y z es casi la distancia entre ellas. El alma las mantiene separadas y resiste el <a href="#cortante">cortante</a>.</dd>
-  <dt>Celosía</dt><dd>Las dos fuerzas son el <a href="#axil">axil</a> de los cordones, y z es la distancia entre ellos. Las <a href="#celosias">diagonales</a> hacen el papel del alma con mucho menos material. Así se consigue mucho canto con poco peso.</dd>
-  <dt>Cartela</dt><dd>Aumenta el canto solo en la esquina de la nave, que es donde el flector es mayor. En el resto del dintel no hace falta tanto.</dd>
-  <dt>Sección maciza</dt><dd>En un rectángulo, la tensión se reparte por todo el canto y es máxima en los bordes: <span class="f">σ = 6·M / (b·h²)</span>. Como el canto h va al cuadrado, con el doble de canto la tensión baja a la cuarta parte.</dd>
+  <dt>Viga en I</dt><dd>Es un perfil cuya sección tiene forma de I: dos chapas horizontales, las <b>alas</b>, unidas por una vertical, el <b>alma</b>. Es el caso del IPE de los dinteles. El HEB de los pilares es igual, pero con las alas más anchas, y también se llama perfil en H. Las alas resisten casi todo el flector, una comprimida y la otra traccionada, y z es aproximadamente la distancia entre sus ejes. El alma las mantiene separadas y resiste el <a href="#cortante">cortante</a>.</dd>
+  <dt>Celosía</dt><dd>El flector se resiste con el <a href="#axil">axil</a> de los cordones, las barras de arriba y de abajo, y z es la distancia entre sus ejes. Las <a href="#celosias">diagonales</a> resisten el cortante, como el alma de la viga, pero con menos material. Así se consigue un canto grande con poco peso.</dd>
+  <dt>Cartela</dt><dd>Aumenta el canto en la esquina del pórtico, donde el flector es máximo. En el resto del dintel el flector es menor y suele bastar con el canto del perfil. En la nave de esta web, con 60 kg/m² de nieve y el pie articulado, son 137 kN·m en la esquina y 104 como máximo en el resto del dintel.</dd>
+  <dt>Sección maciza</dt><dd>En una sección rectangular, la tensión varía de forma lineal a lo largo del canto y es máxima en los bordes: <span class="f">σ = 6·M / (b·h²)</span>. Como el canto h va al cuadrado, con el doble de canto la tensión máxima se reduce a la cuarta parte.</dd>
 </dl>
-<h3 id="canto-limites">Qué límites tiene</h3>
+<h3 id="canto-limites">Límites al aumentar el canto</h3>
 <dl class="facts">
-  <dt>El flector no baja</dt><dd>El canto reduce las fuerzas que crea el flector, no el flector. En una estructura hiperestática, como un pórtico, incluso puede subir: la parte más rígida suele atraer más flector.</dd>
-  <dt>Aparecen otros fallos</dt><dd>Un alma alta y delgada se abolla. En una celosía, las diagonales son más largas y <a href="#pandeo">pandean</a> antes.</dd>
+  <dt>El flector no disminuye</dt><dd>Al aumentar el canto se reducen las fuerzas internas de la sección, no el flector que actúa sobre ella. En una estructura hiperestática, como un pórtico, incluso puede aumentar, porque las barras más rígidas reciben más flector.</dd>
+  <dt>Inestabilidad</dt><dd>Un alma alta y delgada puede abollarse. En una celosía, las diagonales comprimidas son más largas y <a href="#pandeo">pandean</a> con menos carga.</dd>
 </dl>
 <h3 id="nave-cartela">La cartela y los refuerzos del pilar</h3>
     <p>La esquina es la parte del pórtico con más flector. La cartela y los refuerzos llevan ese flector del dintel al pilar sin que el acero ceda en la unión.</p>
@@ -1176,7 +1176,7 @@
 <script src="ansys-grua.js?v=e0f0b0be"></script>
 <script src="grua-zona.js?v=5e9309ab"></script>
 <script src="celosia.js?v=6deefb3c"></script>
-<script src="canto.js?v=bf87f5d8"></script>
+<script src="canto.js?v=053355f0"></script>
 <script src="seccion-ha.js?v=76565e82"></script>
 <script src="nave.js?v=159da901"></script>
 <script src="nave-pandeo-datos.js?v=da221d26"></script>

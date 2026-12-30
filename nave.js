@@ -11,7 +11,7 @@ window.Nave = (function () {
   let HEB = HEBS[260]; // el del último cálculo
   const IPE = { A: 84.5e-4, Iz: 23130e-8, Iy: 1318e-8, J: 51e-8, Wz: 1156e-6, Wy: 146e-6 }; // z local: eje fuerte
   // Pilar de hormigón armado de 50 × 50 cm con 8 barras de 25 mm, pasado a acero equivalente (E = 34 GPa). La inercia va a la mitad porque se fisura.
-  const HOR = { A: 0.25 * 0.162, Iz: 5.208e-3 * 0.162 * 0.5, Iy: 5.208e-3 * 0.162 * 0.5, J: 4.6e-4, horm: 1, M0: 410, kN: 0.19 }; // M0: flector que lo agota sin carga vertical (kN·m); kN: lo que ayuda cada kN de compresión (m). Salen de SeccionHA.agota
+  const HOR = { A: 0.25 * 0.162, Iz: 5.208e-3 * 0.162 * 0.5, Iy: 5.208e-3 * 0.162 * 0.5, J: 4.6e-4, horm: 1, M0: 400, kN: 0.18 }; // M0: flector que lo agota sin carga vertical (kN·m); kN: lo que ayuda cada kN de compresión (m). Salen de SeccionHA.agota
   let PIES = [0, 1, 2, 5]; // giros y movimientos sujetos en la base. 3: el pórtico no gira en su plano; 4: tampoco en el otro
   const pies = (o) => (o.pilar === "hormigon" ? [0, 1, 2, 3, 4, 5] : o.pie === "emp" ? [0, 1, 2, 3, 5] : [0, 1, 2, 5]);
   const IPC = { ...IPE, J: 30 * IPE.J }; // las correas impiden que el dintel gire sobre sí mismo
@@ -363,7 +363,7 @@ window.Nave = (function () {
     if (e >= 5) { o.e5 = N / 100; o.eInf = (M - 5 * N) / 100; } else { const i = EXC.findIndex((v, n) => e >= v && e < EXC[n + 1]), u = (e - EXC[i]) / (EXC[i + 1] - EXC[i]); o["e" + EXC[i]] = (N / 100) * (1 - u); o["e" + EXC[i + 1]] = (N / 100) * u; } return { f: o, m, e };
   }
   const CAR = [["n", "Sin"], ["p", "Pequeña"], ["m", "Mediana"], ["g", "Grande"]], ENG = ["oreja", "horquilla y barra", "bulon"];
-  const VER = { esq: "Esquina", cum: "Cumbrera", pie: "Pie", ti: "Tirante", pil: "Pilar", din: "Dintel", hor: "Pilar" };
+  const VER = { esq: "Esquina", cum: "Cumbrera", pie: "Pie", ti: "Tirante", pil: "Pilar", din: "Dintel", pha: "Pie", hor: "Sección" };
   // Lo que se puede ver de la zona rodeada. De cada barra, la sección con más tensión de lo rodeado que no se ve ya en una unión
   function vistas(q) {
     const v = {}, ac = st.pilar === "acero", hay = (t) => q.tramos.filter((x) => x.b.t === t), pi = hay("pilar"), di = hay("dintel"); if (enEsquina(q) && st.rigidas && ac) v.esq = 1; if (q.kO === 4 || di.some((t) => [t.p, t.q].some((p) => Math.abs(p[0] - LUZ / 2) < 1e-6))) v.cum = 1;
@@ -372,10 +372,16 @@ window.Nave = (function () {
       const b = t.b, at = (p) => (p[0] - NOD[b.i][1]) * b.c[1] + (p[1] - NOD[b.i][2]) * b.c[2], xs = [at(t.p), at(t.q)], z = b.i % 7, i0 = k === "pil" ? (v.pie ? 0.7 : 0) : (z === 2 && v.esq) || (z === 4 && v.cum) ? 1.3 : 0, i1 = k === "pil" ? (v.esq ? 1.3 : 0) : (z === 5 && v.esq) || (z === 3 && v.cum) ? 1.3 : 0, lo = Math.max(Math.min(...xs), i0), hi = Math.min(Math.max(...xs), b.L - i1), h = Math.min(0.5, (hi - lo) / 2); if (hi - lo < (i0 || i1 ? 0.9 : 0.02)) continue;
       for (let n = 0; n <= 16; n++) { const s = Math.max(0.5, Math.min(b.L - 0.5, lo + h + ((hi - lo - 2 * h) * n) / 16)), u = formula(b, s); if (!m || u.s > m.s + 1e-9) m = { b, x: s, ...u }; }
     } if (m) v[k] = m; }
-    if (!ac && pi.length) v.hor = 1; return v;
+    if (!ac && pi.length) { v.hor = 1; const p = pi.filter((t) => Math.min(t.p[1], t.q[1]) < 0.1).sort((a, b) => Math.abs(b.b.f12[5]) - Math.abs(a.b.f12[5]))[0]; if (p && Math.abs(p.b.f12[4]) <= Math.abs(p.b.f12[5])) v.pha = { b: p.b }; } return v;
   }
   // La fórmula de la viga en una sección: lo que dan el axil, el flector y el flector de lado, en MPa
   function formula(b, s) { const F = deTramo(b, s), N = F.N * 100, M = F.M * 100, L = F.L * 10, n = Math.abs(N) / b.s.A / 1000, m = Math.abs(M) / b.s.Wz / 1000, l = Math.abs(L) / b.s.Wy / 1000; return { n, m, l, s: n + m + l, N, M, F }; }
+  function curvaHa(sv, cu, e, M) { // flector del pie frente a movimiento arriba, con el caso que se ve
+    const W = 380, H = 190, x0 = 44, y0 = H - 38, X = (v) => x0 + (v / 62) * (W - x0 - 14), Y = (v) => y0 - (v / 420) * (y0 - 14), C = col(), P = (d, c, w, q) => S("path", { d, fill: "none", stroke: c, "stroke-width": w, "stroke-linejoin": "round", ...q }, sv); sv.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    for (const v of [0, 100, 200, 300, 400]) { P(`M${x0} ${Y(v)}H${W - 14}`, C.mut, v ? 0.5 : 1.3, v ? { opacity: 0.5 } : {}); txt(sv, x0 - 6, Y(v) + 4, nf(v, 0), { "text-anchor": "end", "font-size": 12, fill: C.mut }); } for (const v of [0, 20, 40, 60]) txt(sv, X(v), y0 + 16, nf(v, 0), { "font-size": 12, fill: C.mut });
+    const k = cu[0][1] / cu[0][0]; P(`M${X(0)} ${Y(0)}L${X(400 / k)} ${Y(400)}`, C.mut, 1.6, { "stroke-dasharray": "5 5" }); P("M" + [[0, 0], ...cu].map((p) => X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("L"), C.ink, 2.4);
+    S("circle", { cx: X(e[5]), cy: Y(e[0]), r: 6, fill: "#e0a100", stroke: C.ink, "stroke-width": 1.8 }, sv); txt(sv, X(e[5]) + 12, Y(e[0]) + 18, "caso que se ve", { "text-anchor": e[5] > 40 ? "end" : "start", "font-size": 12.5, "font-weight": 700, fill: C.ink }); txt(sv, (x0 + W) / 2, H - 5, "Movimiento a 6 m de altura, en mm", { "font-size": 12.5, fill: C.ink }); txt(sv, x0 + 74, 11, "Flector en el pie, en kN·m", { "font-size": 12.5, fill: C.ink });
+  }
   // El pilar de hormigón, cortado por su sección más cargada dentro de lo rodeado: qué parte se comprime, cuál se fisura y cuánto trabaja cada barra
   function pintaHorm(q) {
     const { sec, res3, dice, ap } = ui; let m = null; for (const { b, p, q: q2 } of q.tramos.filter((t) => t.b.t === "pilar")) { const a = Math.min(p[1], q2[1]), z = Math.max(p[1], q2[1]); for (let i = 0; i <= 24; i++) { const x = a + ((z - a) * i) / 24, f = b.f12, M = -f[5] + f[1] * x + (b.wl[1] * x * x) / 2, L = f[4] + f[2] * x, N = f[0] + b.wl[0] * x, u = (Math.abs(M) + Math.abs(L)) / (HOR.M0 + HOR.kN * Math.max(0, N)); if (!m || u > m.u) m = { x, M, L, N, u }; } }
@@ -389,9 +395,9 @@ window.Nave = (function () {
   const masDe = (v) => (v > 275 ? "más de 275 MPa" : nf(v, 0) + " MPa"), parte = (v) => (v > 275 ? "Ahí el acero cede." : "El " + nf((100 * v) / 275, 0) + " % de los 275 del acero.");
   function pintaZona(q) {
     const { zn, visor, sec, t4, ai, ap, zv, mandos, gc, res3, dice } = ui, ac = st.pilar === "acero", vs = vistas(q), ks = Object.keys(VER).filter((k) => vs[k]), ve = ks.includes(ui.ver) ? ui.ver : ks[0], an = ve !== "hor", hE = !!vs.esq, ti = ve === "ti"; zn.replaceChildren(mk("b", null, nombreZona(q)), " Pórtico " + (res.peor + 1) + " de " + NP + ". N, axil; T, cortante; M, flector."); dibujaLibre(q); tablaLibre(q);
-    visor.el.hidden = !an; sec.hidden = an; ai.hidden = mandos.hidden = false; gc.p.f.hidden = !ac; gc.c.f.hidden = ui.a12.hidden = ve !== "esq"; gc.z.f.hidden = ve !== "pie"; gc.c.pon(st.cartela); gc.p.pon(st.perfil); gc.z.pon(ui.soloZ ? "z" : "t"); zv.hidden = ks.length < 2; if (zv.dataset.k !== ks.join()) { zv.dataset.k = ks.join(); zv.replaceChildren(...ks.map((k) => { const b = mk("button", "alt", VER[k]); b.type = "button"; b.dataset.v = k; b.onclick = () => { ui.ver = k; pinta(); }; return b; })); } for (const b of zv.children) b.setAttribute("aria-pressed", String(b.dataset.v === ve)); t4.textContent = !an ? "El pilar de hormigón, cortado" : zv.hidden ? "Tensiones calculadas con Ansys" : ks.length > 4 ? "" : "Ansys"; zv.classList.toggle("mu", ks.length > 4); t4.append(zv);
-    ui.acol.hidden = !an; ui.aih.textContent = an ? "El mapa de Ansys" : "Dentro del hormigón";
-    if (!an) { pintaHorm(q); return; }
+    visor.el.hidden = !an; sec.hidden = an; ai.hidden = mandos.hidden = false; gc.p.f.hidden = !ac; gc.c.f.hidden = ui.a12.hidden = ve !== "esq"; gc.z.f.hidden = ve !== "pie"; gc.c.pon(st.cartela); gc.p.pon(st.perfil); gc.z.pon(ui.soloZ ? "z" : "t"); zv.hidden = ks.length < 2; if (zv.dataset.k !== ks.join()) { zv.dataset.k = ks.join(); zv.replaceChildren(...ks.map((k) => { const b = mk("button", "alt", VER[k]); b.type = "button"; b.dataset.v = k; b.onclick = () => { ui.ver = k; pinta(); }; return b; })); } for (const b of zv.children) b.setAttribute("aria-pressed", String(b.dataset.v === ve)); t4.textContent = !an && zv.hidden ? "El pilar de hormigón, cortado" : zv.hidden ? "Tensiones calculadas con Ansys" : ks.length > 4 ? "" : "Ansys"; zv.classList.toggle("mu", ks.length > 4); t4.append(zv);
+    ui.acol.hidden = !an || ve === "pha"; ui.aih.textContent = an ? "El mapa de Ansys" : "Dentro del hormigón";
+    if (ve !== "pha") ui.verHa = null; if (!an) { pintaHorm(q); return; }
     const alto = innerWidth >= 1000 ? altoZona() - 30 : 300, may = (s) => s[0].toUpperCase() + s.slice(1);
     if (ve === "pil" || ve === "din") {
       const m = vs[ve], pil = ve === "pil", b = m.b, cual = pil ? "pilar" + st.perfil : "dintel", h = pil ? HEBS[st.perfil].m[0] : 400, donde = dondeBarra(b, m.x), ex = (v) => (pil ? [-v[1], v[0], v[2]] : [v[0] * b.c[1] - v[1] * b.c[2], v[0] * b.c[2] + v[1] * b.c[1], v[2]]);
@@ -406,6 +412,18 @@ window.Nave = (function () {
         listo: () => { const mx = AnsysNave.maxima("cumbrera", F, AL); datos([["Máxima en las alas", masDe(mx), parte(mx), mx / 275], ["Con la fórmula de la viga", nf(sF, 0) + " MPa", "Axil más flector."], ["Flector en la cumbrera", nf(M, 0) + " kN·m", "Axil, " + nf(Math.abs(F.N) * 100, 0) + " kN."]]); } });
       dice.replaceChildren(mk("b", null, "Las chapas de unión son un supuesto. "), "Los dos dinteles se unen a través de dos chapas verticales, de 30 mm entre las dos. Sus tornillos no están en el modelo: se tratan como una pieza única.");
       ap.replaceChildren("En la cumbrera, el flector comprime el ala de arriba y tracciona la de abajo. Como los dos dinteles forman un ángulo, las alas cambian de dirección, y las chapas recogen la fuerza vertical que aparece ahí. " + (!st.cubierta && st.dir === "frente" && st.v ? "Sin cruces en la cubierta, los dinteles también se doblan de lado y se tuercen. Esa parte es aproximada, y la fórmula de la viga no cuenta la torsión. " : "")); return;
+    }
+    if (ve === "pha") { // el pie del pilar de hormigón: no se suman casos, se enseña el estado calculado más parecido
+      const b = vs.pha.b, N = b.f12[0], M = Math.abs(b.f12[5]), L = Math.abs(b.f12[4]), peso = Math.abs(N - 57) <= Math.abs(N - 111) ? 57 : 111, cual = "pieha" + peso, DEF = 12, yo = (ui.verHa = {});
+      AnsysNave.pide(cual).then(() => { // el estado depende de los datos: primero se cargan
+        if (ui.verHa !== yo) return; const d = AnsysNave.datos(cual), es = d.estados, i = es.reduce((m, e, j) => (Math.abs(e[0] - M) < Math.abs(es[m][0] - M) ? j : m), 0), e = es[i];
+        visor.pinta([{ id: cual, f: { ["s" + i]: 1 }, m: b.f12[5] < 0 ? -1 : 1, def: DEF, marco: ["barras"] }], { clave: "pha", alto: alto - (innerWidth >= 1000 ? 30 : 0), espejo: 0.65, pit: 0.16, nombre: "Pie del pilar de hormigón cortado por el centro, con las fisuras en color y dos de sus barras", rotulos: [{ p: [0, -380, 0], t: "zapata" }] });
+        datos([["Flector en el pie", nf(M, 0) + " kN·m", "Se ve el caso de " + nf(e[0], 0) + " kN·m y " + peso + " kN."], ["Barra más traccionada", nf(e[1], 0) + " MPa", "El " + nf(e[1] / 5, 0) + " % de los 500 del acero.", e[1] / 500], ["Fisuras", e[3] < 0.02 ? "Ninguna" : nf(e[3], e[3] < 1 ? 2 : 1) + " mm", e[3] < 0.02 ? "Resiste el hormigón entero." : "Lo que suman todas."]]);
+        dice.replaceChildren(mk("b", null, "Es el caso calculado más parecido, no el exacto. "), "Al fisurarse, el doble de carga ya no da el doble de tensión, y los resultados no se pueden sumar ni escalar. Por eso hay ocho flectores calculados para dos pesos, y se muestra el más próximo: " + nf(e[0], 0) + " kN·m con " + peso + " kN. En la nave son ahora " + nf(M, 0) + " kN·m y " + nf(N, 0) + " kN." + (L > 0.15 * M && L > 5 ? " El flector de lado, " + nf(L, 0) + " kN·m, no está incluido." : ""));
+        const sv = S("svg", { class: "ha-cur", role: "img", "aria-label": "Curva del flector del pie frente al movimiento a 6 m de altura" }), l = mk("a", null, "Más canto, menos fuerza"); l.href = "#canto";
+        ap.replaceChildren("La pieza está cortada por el centro. Los colores oscuros son las fisuras: cruzan la cara traccionada y se paran al llegar a la zona comprimida. Las barras van en azul si están traccionadas y en rojo si están comprimidas. En cada fisura la barra es la única que resiste la tracción, y por eso tiene ahí más tensión que entre dos fisuras. El movimiento está dibujado " + DEF + " veces mayor. ", sv, mk("span", "meta", "Al fisurarse, el pilar pierde rigidez y la curva se inclina. La línea a trazos es lo que haría sin fisuras. Encima de los primeros 1,5 m el pilar se ha supuesto rígido, así que el movimiento real es mayor. La posición y el ancho de cada fisura son orientativos: dependen de la malla. No hay estribos ni coeficientes de seguridad.")); curvaHa(sv, d.curva, e, M);
+      }, () => { visor.pinta([{ id: cual, f: {} }], { clave: "pha", alto }); });
+      return;
     }
     if (ve === "pie") {
       const b = vs.pie.b, emp = st.pie === "emp", { f: F, m } = delPie(b, emp), cual = (emp ? "empotrado" : "articulado") + st.perfil, N = b.f12[0], M = Math.abs(b.f12[5]), h = HEBS[st.perfil].m[0] / 2, z = ui.soloZ, AC = ["alas del pilar", "alma del pilar", "placa", "cartelas"];

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M4 25L15 6L9 25M15 6L18 25M15 6L23 25M15 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=67fee118">
+<link rel="stylesheet" href="web.css?v=0ee0afc6">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -175,6 +175,7 @@
       <dt>La cumbrera</dt><dd>Son los dos dinteles y las chapas que los unen. Esas chapas son un supuesto: 30 mm entre las dos, sin sus tornillos.</dd>
       <dt>El pie articulado</dt><dd>Es un supuesto: una placa de 20 mm con dos pernos de 24 mm en el eje del pilar, sobre una zapata de hormigón. No recibe flector.</dd>
       <dt>El pie empotrado</dt><dd>También es un supuesto: una placa de 30 mm, chapas triangulares de 12 mm y cuatro pernos de 30 mm, anclados a 40 cm y sin apretar de antemano. La placa puede separarse del hormigón por un lado, y cuánto se separa depende de la relación entre el flector y el axil. Por eso no se suman esfuerzos unidad: se calculó para diez relaciones distintas y la web interpola entre las dos más próximas. Alrededor de las tuercas la tensión es orientativa.</dd>
+      <dt>El pie de hormigón</dt><dd>Es un cálculo distinto: el hormigón se fisura y las barras pueden ceder. Se calcularon ocho flectores para dos pesos, 57 y 111 kN, en los primeros 1,5 m del pilar. Los materiales son un supuesto: hormigón de 38 MPa de resistencia media y 2,9 MPa a tracción, y acero de 500 MPa. No hay estribos, la zapata no se fisura y las barras no deslizan dentro del hormigón.</dd>
       <dt>La tabla</dt><dd>Se calculó con 150 kg/m² de nieve, sin viento ni tirante. Las demás nieves salen por proporción, que es exacta mientras el acero no cede.</dd>
       <dt>Estimado</dt><dd>El pilar lleva dos refuerzos de 13,5 mm de espesor, descritos en <a href="#nave-cartela">la teoría de la cartela</a>. El de arriba es una chapa que cierra la cabeza del pilar y sigue la inclinación del dintel, como prolongación de su ala superior. El de abajo es horizontal, con una chapa a cada lado del alma, y está a la altura del ala inferior del dintel o, si hay cartela, donde esta termina en el pilar. Cada refuerzo recibe una de las dos fuerzas.</dd>
       <dt>Comprobación</dt><dd>Lejos de la unión, Ansys y la fórmula de la viga difieren menos de un 0,5 %. En el alma del pilar, afinar la malla no cambia el resultado.</dd>
@@ -221,7 +222,7 @@
     <h3 id="nave-datos">Con qué datos se ha calculado</h3>
     <dl class="facts">
       <dt>La nave</dt><dd>30 m de largo por 20 m de ancho, pórticos cada 6 m, pilares de 6 m y cumbrera a 8 m. Pilares de acero HEB 260 o de hormigón armado de 50 × 50 cm. Al rodear la esquina se puede cambiar el de acero por un HEB 220 o un HEB 300, y se recalcula toda la nave. También lleva dinteles IPE 400, cruces de angular L 60 × 6 y tirante de 30 mm. Son medidas razonables elegidas para el ejemplo, no una nave real.</dd>
-      <dt>El pilar de hormigón</dt><dd>Lleva 8 barras de 25 mm y se agota con unos 410 kN·m, algo más con peso encima. El HEB 260 se agota con unos 353. Se cuenta con la mitad de su rigidez, porque el hormigón se fisura. Aun así es casi el triple de rígido que el de acero. El dintel sigue siendo de acero y solo se apoya encima.</dd>
+      <dt>El pilar de hormigón</dt><dd>Lleva 8 barras de 25 mm con el centro a 6 cm de la cara, y se agota con unos 400 kN·m, algo más con peso encima. Es el flector con el que ceden las barras traccionadas y se aplasta el borde comprimido, sin coeficientes de seguridad. El HEB 260 se agota con unos 353. Se cuenta con la mitad de su rigidez, porque el hormigón se fisura. Aun así es casi el triple de rígido que el de acero. El dintel sigue siendo de acero y solo se apoya encima.</dd>
       <dt>El pie</dt><dd>Se idealiza: articulado o empotrado perfecto. Uno real tiene una rigidez intermedia. En el de acero empotrado solo se sujeta el giro en el plano del pórtico, y en el de hormigón, en los dos.</dd>
       <dt>Viento</dt><dd>Presión <span class="f">q = ½·ρ·v²</span>, con la densidad del aire ρ = 1,225 kg/m³, v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. El 70 % empuja una fachada y el resto (30 o 40 %) tira de la contraria.</dd>
       <dt>Nieve</dt><dd>Carga vertical repartida, más 35 kg/m² de peso propio del tejado. Con menos de 30° de inclinación la norma cuenta toda la nieve, porque no resbala.</dd>
@@ -1177,14 +1178,14 @@
 <script src="grua-zona.js?v=5e9309ab"></script>
 <script src="celosia.js?v=6deefb3c"></script>
 <script src="canto.js?v=053355f0"></script>
-<script src="seccion-ha.js?v=76565e82"></script>
-<script src="nave.js?v=4b1e77c1"></script>
+<script src="seccion-ha.js?v=3f775fbd"></script>
+<script src="nave.js?v=20bca165"></script>
 <script src="nave-pandeo-datos.js?v=da221d26"></script>
 <script src="nave-pandeo.js?v=913735bb"></script>
 <script src="materiales.js?v=537f08c1"></script>
 <script src="torsion.js?v=ae85c581"></script>
 <script src="ansys.js?v=ca079e94"></script>
-<script src="ansys-nave.js?v=9aa64821"></script>
+<script src="ansys-nave.js?v=9bf3cd41"></script>
 <script src="visor.js?v=4ee92e68"></script>
 <script src="foto.js?v=830ba189"></script>
 <script src="cimientos.js?v=ab295fcb"></script>

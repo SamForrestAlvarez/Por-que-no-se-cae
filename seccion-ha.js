@@ -3,7 +3,7 @@
 // Ejes: y, hacia la izquierda del pórtico; z, a lo largo de la nave. Compresión positiva. Unidades: mm, N y MPa. mz comprime el lado +y; my, el lado +z.
 window.SeccionHA = (() => {
   "use strict";
-  const B = 500, REC = 50, FCK = 30, FY = 500, ES = 2e5, FCT = 2.9, NC = 50, a = B / 2 - REC, AS = Math.PI * 12.5 ** 2, BAR = [[a, a], [a, 0], [a, -a], [0, a], [0, -a], [-a, a], [-a, 0], [-a, -a]], c = Array.from({ length: NC }, (_, i) => ((i + 0.5) * B) / NC - B / 2), dA = (B / NC) ** 2;
+  const B = 500, REC = 60, FCK = 30, FY = 500, ES = 2e5, FCT = 2.9, NC = 50, a = B / 2 - REC, AS = Math.PI * 12.5 ** 2, BAR = [[a, a], [a, 0], [a, -a], [0, a], [0, -a], [-a, a], [-a, 0], [-a, -a]], c = Array.from({ length: NC }, (_, i) => ((i + 0.5) * B) / NC - B / 2), dA = (B / NC) ** 2;
   const horm = (e) => (e <= 0 ? [0, 0] : e < 0.002 ? [FCK * (1 - (1 - e / 0.002) ** 2), ((2 * FCK) / 0.002) * (1 - e / 0.002)] : [FCK, 0]), acero = (e) => (Math.abs(e) * ES < FY ? [e * ES, ES] : [Math.sign(e) * FY, ES * 1e-4]);
   function suma(p) { // esfuerzos y su derivada para la deformación p[0] + p[1]·y + p[2]·z
     const F = [0, 0, 0], K = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], pon = (y, z, s, t, A) => { const v = [1, y, z]; for (let i = 0; i < 3; i++) { F[i] += s * A * v[i]; for (let j = 0; j < 3; j++) K[i][j] += t * A * v[i] * v[j]; } };

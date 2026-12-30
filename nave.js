@@ -61,7 +61,25 @@ window.Nave = (function () {
     });
     const base = B.filter((b) => b.t === "pilar").map((b) => ({ N: Math.abs(b.f12[0]) + (b.s.horm ? 37.5 : 5.6), H: Math.hypot(b.f12[1], b.f12[2]), M: Math.hypot(b.f12[5], b.f12[4]) })).sort((x, y) => y.M + y.H * 1.5 - x.M - x.H * 1.5)[0];
     let dh = 0, dz = 0; for (let n = 0; n < NOD.length; n++) { dh = Math.max(dh, Math.hypot(u[n * 6], u[n * 6 + 1])); dz = Math.max(dz, -u[n * 6 + 2]); }
-    return Object.assign(r, { u, dh, dz, sig, Mm, peor, pl, plp, rot, base, max: (t, s) => B.reduce((m, b) => (b.t === t && (s ? b.N * s : Math.abs(b.N)) > (m ? Math.abs(m.N) : 0.05) ? b : m), null) });
+    for (const b of B) b.pan = pandea(b, o); const pan = B.reduce((m, b) => (b.pan && (!m || b.pan.u > m.u) ? b.pan : m), null);
+    return Object.assign(r, { u, pan, dh, dz, sig, Mm, peor, pl, plp, rot, base, max: (t, s) => B.reduce((m, b) => (b.t === t && (s ? b.N * s : Math.abs(b.N)) > (m ? Math.abs(m.N) : 0.05) ? b : m), null) });
+  }
+
+  // ---------- Pandeo ----------
+  // Eurocódigo 3 (EN 1993-1-1), 6.3.3 con el anexo B, sin coeficientes de seguridad. u = 1: la pieza pandea.
+  // Pilar: en el plano del pórtico, que se puede desplazar, la longitud sale de la rigidez del dintel; en el otro plano está sujeto en el pie y en el alero.
+  // Dintel: las correas le impiden girar y, con las cruces de la cubierta, también moverse de lado. Sin las cruces, los dinteles se mueven todos a la vez.
+  const FY = 275e3, PDO = { pilar: { ay: 0.34, az: 0.49, alt: 0.34, Iw: 753.7e-9 }, dintel: { ay: 0.21, az: 0.34, alt: 0.49, Iw: 490e-9 } };
+  const chi = (l, a) => { if (l <= 0.2) return 1; const f = 0.5 * (1 + a * (l - 0.2) + l * l); return 1 / (f + Math.sqrt(f * f - l * l)); }, chiLT = (l, a) => { if (l <= 0.4) return 1; const f = 0.5 * (1 + a * (l - 0.4) + 0.75 * l * l); return Math.min(1, 1 / (l * l), 1 / (f + Math.sqrt(f * f - 0.75 * l * l))); };
+  function esbelto(o) { // longitud de pandeo del pilar en el plano del pórtico (m)
+    const c = o.rigidas ? (6 * IPE.Iz * HP) / (2 * Math.hypot(LUZ / 2, HC - HP) * HEB.Iz) : 0, emp = o.pie === "emp"; let a = emp ? Math.PI / 2 : 1e-3, b = emp ? Math.PI - 1e-6 : Math.PI / 2 - 1e-6; const g = (x) => (emp ? -x / Math.tan(x) : x * Math.tan(x)) - c; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; g(m) < 0 ? (a = m) : (b = m); } return (Math.PI * HP) / a;
+  }
+  function pandea(b, o) {
+    if (!b.s || b.s.horm) return null; const p = PDO[b.t], s = b.s, pil = b.t === "pilar", todo = 2 * Math.hypot(LUZ / 2, HC - HP), Ly = pil ? esbelto(o) : todo / 2, Lz = pil ? HP : o.correas && o.cubierta ? b.L : todo, Lt = pil ? HP : o.correas ? b.L : todo, w = WPL[b.t], f = b.f12, NR = s.A * FY, MR = w[0] * FY;
+    const N = Math.max(0, f[0], -f[6]), ms = b.pts.map((q) => q[1]), My = Math.max(...ms.map(Math.abs)), Mz = Math.max(Math.abs(f[4]), Math.abs(f[10])), ncr = (I, L) => (Math.PI ** 2 * E * I) / L ** 2, ly = Math.sqrt(NR / ncr(s.Iz, Ly)), lz = Math.sqrt(NR / ncr(s.Iy, Lz)), xy = chi(ly, p.ay), xz = chi(lz, p.az), J = pil ? HEB.J : IPE.J;
+    const suelto = Lt === todo, m2 = suelto ? null : ms, C1 = m2 ? Math.sqrt((35 * My ** 2) / Math.max(1e-9, My ** 2 + 9 * m2[4] ** 2 + 16 * m2[8] ** 2 + 9 * m2[12] ** 2)) : 1.13, Pz = ncr(s.Iy, Lt), Mcr = C1 * Pz * Math.sqrt(p.Iw / s.Iy + (G * J) / Pz), lt = Math.sqrt(MR / Mcr), xt = chiLT(lt, p.alt), ny = N / (xy * NR), nz = N / (xz * NR), CT = 0.95;
+    const kyy = 0.9 * (1 + Math.min(ly - 0.2, 0.8) * ny), kzz = 0.95 * (1 + Math.min(Math.max(0, 2 * lz - 0.6), 1.4) * nz), kzy = Math.min(1, lz < 0.4 ? 0.6 + lz : 1 - (0.1 * Math.min(1, lz) * nz) / (CT - 0.25)), my = My / (xt * MR), mz = Mz / (w[1] * FY), u1 = ny + kyy * my + 0.6 * kzz * mz, u2 = nz + kzy * my + kzz * mz;
+    return { t: b.t, f: b.f, u: Math.max(u1, u2), L: u1 > u2 ? Ly : Math.max(Lz, 0), Lz, Ly, Lt, xy, xz, xt, C1, Mcr, N, My, Mz, ny, nz, kyy, kzz, kzy, u1, u2 };
   }
 
   // ---------- ¿Se cae? ----------

@@ -34,7 +34,7 @@ window.Canto = (function () {
   }
   function build() {
     const root = document.getElementById("canto-sim"); if (!root) return; const d = m0("div", "sl"), l = m0("label"), o = m0("output"), i = m0("input"), n = m0("p", "por"), fig = m0("figure"), svg = s0("svg", { role: "img", "aria-label": "Un trozo de viga en I y otro de celosía con el mismo flector. Arriba hay una fuerza de compresión y abajo, una igual de tracción" }), cap = m0("figcaption", null, "Los dos trozos reciben el mismo flector, M = 100 kN·m. A la derecha de cada uno, su sección, es decir, la pieza cortada y vista de frente. Solo se dibujan las fuerzas que produce ese flector. Rojo, compresión; azul, tracción.");
-    i.type = "range"; i.id = l.htmlFor = "canto-z"; i.min = 20; i.max = 120; i.step = 5; i.value = z; l.append(m0("span", null, "Distancia entre las dos fuerzas (z)"), o); d.append(l, i); n.style.minHeight = "0"; n.setAttribute("aria-live", "polite"); fig.append(svg, cap); root.append(d, n, fig); ui = { svg, i, o, n };
+    i.type = "range"; i.id = l.htmlFor = "canto-z"; i.min = 20; i.max = 120; i.step = 5; i.value = z; l.append(m0("span", null, "Distancia entre las dos fuerzas (z)"), o); d.append(l, i); n.style.minHeight = "0"; n.setAttribute("aria-live", "polite"); fig.append(svg, cap); const pa = m0("div", "pb pb1 pe-p"); pa.append(d, n); root.append(pa, fig); ui = { svg, i, o, n };
     i.oninput = pon; new ResizeObserver(() => requestAnimationFrame(() => svg.clientWidth && pinta())).observe(fig); new MutationObserver(pinta).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); matchMedia("(prefers-color-scheme:dark)").addEventListener("change", pinta); pon();
   }
   return { build };

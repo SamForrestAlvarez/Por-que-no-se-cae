@@ -372,16 +372,16 @@
           else { path(`M${x} 30H${x + w}V64L${x + 40} 60L${x + 22} 66L${x} 61Z`, C.ink, 1.6, C.bluet); path(`M${x} 74L${x + 22} 79L${x + 40} 73L${x + w} 77V112H${x}Z`, C.ink, 1.6, C.bluet); }
           arrow(x + w / 2, i < 2 ? 32 : 28, x + w / 2, 20, C.red, 1.6); arrow(x + w / 2, i < 2 ? 110 : 114, x + w / 2, 124, C.red, 1.6); txt(x + w / 2, 144, s, { size: 12.5 });
         });
-        txt(132, 162, "miles o millones de ciclos", { size: 11, c: C.mut });
+        txt(132, 162, "miles o millones de ciclos", { size: 13, c: C.mut });
         break;
       }
       case "f3": { // curva S-N de la categoría 80 (EN 1993-1-9), ejes logarítmicos
         const X = (N) => 44 + (Math.log10(N) - 5) * 54, Y = (s) => 132 - Math.log10(s / 25) * 112, D = 80 * Math.cbrt(2 / 5), L = D * Math.pow(0.05, 0.2);
         arrow(44, 136, 44, 10); arrow(44, 136, 272, 136); m(24, 20, "Δσ", { w: 700, size: 15 }); m(268, 154, "N", { w: 700, size: 15 });
-        for (const [N, s] of [[1e5, "10⁵"], [1e6, "10⁶"], [1e7, "10⁷"], [1e8, "10⁸"]]) { ln(X(N), 133, X(N), 139, C.ink, 1); txt(X(N), 151, s, { size: 11, c: C.mut }); }
+        for (const [N, s] of [[1e5, "10⁵"], [1e6, "10⁶"], [1e7, "10⁷"], [1e8, "10⁸"]]) { ln(X(N), 133, X(N), 139, C.ink, 1); txt(X(N), 151, s, { size: 13, c: C.mut }); }
         path(`M${X(1e5)} ${Y(80 * Math.cbrt(20))}L${X(5e6)} ${Y(D)}L${X(1e8)} ${Y(L)}L${X(6e8)} ${Y(L)}`, C.blue, 2.4);
-        for (const [N, s, a] of [[2.5e5, 160, "160 MPa: 250 000 ciclos"], [2e6, 80, "80 MPa: 2 millones"]]) { dot(X(N), Y(s)); txt(X(N) + 10, Y(s) - 5, a, { a: "start", size: 11.5, w: 700, c: C.red }); }
-        txt(X(6e8), Y(L) - 17, "casi no daña", { a: "end", size: 11, c: C.mut });
+        for (const [N, s, a] of [[2.5e5, 160, "160 MPa: 250 000 ciclos"], [2e6, 80, "80 MPa: 2 millones"]]) { dot(X(N), Y(s)); txt(X(N) + 10, Y(s) - 5, a, { a: "start", size: 12.8, w: 700, c: C.red }); }
+        txt(X(6e8), Y(L) - 17, "casi no daña", { a: "end", size: 13, c: C.mut });
         break;
       }
       case "f4": { // un agujero concentra las tensiones
@@ -389,7 +389,7 @@
         for (const s of [-1, 1]) for (const [a, b] of [[8, 19], [18, 25], [28, 32], [38, 39]]) path(`M24 ${78 + s * a}C70 ${78 + s * a} 88 ${78 + s * b} 120 ${78 + s * b}S170 ${78 + s * a} 216 ${78 + s * a}`, C.blue, 1.2);
         for (const s of [-1, 1]) el("circle", { cx: 120, cy: 78 + s * 21, r: 7, fill: C.redt, stroke: C.red, "stroke-width": 1.8 }, g);
         arrow(20, 78, 4, 78, C.red, 2); arrow(220, 78, 236, 78, C.red, 2); txt(120, 24, "aquí nace la grieta", { size: 12, w: 700, c: C.red }); ln(120, 28, 120, 49, C.red, 1);
-        txt(120, 144, "las líneas de fuerza se concentran", { size: 11, c: C.mut }); txt(120, 158, "junto al agujero", { size: 11, c: C.mut });
+        txt(120, 144, "las líneas de fuerza se concentran", { size: 13, c: C.mut }); txt(120, 158, "junto al agujero", { size: 13, c: C.mut });
         break;
       }
       case "q4": { // sección circular de frente: tau perpendicular al radio y proporcional a r

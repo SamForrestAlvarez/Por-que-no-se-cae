@@ -42,9 +42,9 @@ window.Cimiento = (function () {
   // Comprueba una zapata cuadrada de lado B
   const pilar = (V) => Math.max(0.4, up(Math.sqrt(V / 8000), 0.1)), minB = (V) => Math.max(1, Math.round((pilar(V) + 0.4) * 10) / 10);
   function evalua(o, B) {
-    const s = SUELOS[o.suelo] || SUELOS.arena_media, V = Math.max(10, o.V), M = Math.abs(o.M || 0), a = pilar(V), h = Math.max(0.5, up((B - a) / 4, 0.1)), D = Math.max(o.D, h), W = 25 * B * B * h + s.g * (D - h) * (B * B - a * a), R = V + W, e = M / R, b0 = B - 2 * e, b = Math.max(b0, B * 0.02);
+    const s = SUELOS[o.suelo] || SUELOS.arena_media, V = o.V < 0 ? o.V : Math.max(10, o.V), M = Math.abs(o.M || 0), a = pilar(Math.abs(V)), h = Math.max(0.5, up((B - a) / 4, 0.1)), D = Math.max(o.D, h), W = 25 * B * B * h + s.g * (D - h) * (B * B - a * a), R = V + W, e = M / R, b0 = B - 2 * e, b = Math.max(b0, B * 0.02);
     const p = b0 > 0 ? R / (B * b) : Infinity, q = admisible(o.suelo, b, B, D, o.agua), fv = M ? (R * B) / 2 / M : Infinity, r = { B: Math.round(B * 10) / 10, h, D, a, W, R, e, b, p, ...q, fv, V, M };
-    r.ok = b0 >= B / 3 - 1e-9 && p <= q.hund && p <= q.asi && fv >= FV; r.u = { hund: p / q.hund, asi: p / q.asi, vue: FV / fv }; r.manda = Object.keys(r.u).reduce((m, k) => (r.u[k] > r.u[m] ? k : m)); r.vol = r.B * r.B * h; r.grande = !r.ok || r.B > 10;
+    r.ok = b0 >= B / 3 - 1e-9 && p <= q.hund && p <= q.asi && fv >= FV && (V > 0 || W >= -1.5 * V); r.u = { hund: p / q.hund, asi: p / q.asi, vue: FV / fv }; r.manda = Object.keys(r.u).reduce((m, k) => (r.u[k] > r.u[m] ? k : m)); r.vol = r.B * r.B * h; r.grande = !r.ok || r.B > 10;
     const d = V > 20000 ? 1.5 : 1, A = (Math.PI * d * d) / 4; r.pil = { d, q: A * 4000, n: Math.max(4, Math.ceil(V / (A * 4000))) }; // tope estructural 4 MPa
     return r;
   }

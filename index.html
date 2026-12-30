@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M4 25L15 6L9 25M15 6L18 25M15 6L23 25M15 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=41accbe5">
+<link rel="stylesheet" href="web.css?v=f4b488d1">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -155,7 +155,7 @@
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#inicio"><span>Anterior</span>Portada</a><a href="#nave"><span>Siguiente</span>Nave industrial</a></nav></article>
 <article class="pag" id="p-nave" data-z="nave" data-t="Nave industrial" data-v="la nave" hidden>
 <header class="portadilla n"><div class="wrap"><div class="txt"><h1>Nave industrial</h1><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p></div><svg data-arte="nave" aria-hidden="true"></svg></div></header>
-<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-prueba">Prueba la nave</a><a href="#nave-ansys">La esquina en Ansys</a><a href="#nave-formas">Formas de pandeo</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
+<nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-prueba">Prueba la nave</a><a href="#nave-ansys">La esquina en Ansys</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
     <div class="gi" id="nave-prueba"><div><h2>Prueba la nave</h2><p>Una nave tiene que resistir en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Elige los pilares, quita o pon piezas, cambia el viento y la nieve, y mira si resiste. También puedes rodear cualquier zona de un pórtico para ver sus esfuerzos y sus tensiones: en 3D, calculadas con Ansys. En el pilar de hormigón se ven las fisuras del pie y la sección cortada.</p></div><details class="gi-b gi-e"><summary>Ejemplos para empezar <small>Pulsa uno para verlo en la figura</small></summary><div id="nave-ej"></div></details><details class="gi-b gi-t"><summary>Teoría de esta figura</summary><ul><li><a href="#flector">Momento flector</a></li><li><a href="#axil">Axil</a></li><li><a href="#celosias">Cruces y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#cartela">El canto y la cartela</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#cel-viento">Del viento a la fuerza</a></li><li><a href="#fatiga">Fatiga</a></li><li><a href="#metodo">Método de la rigidez</a></li></ul></details></div>
     <div id="nave-sim"><div id="nave-zona"></div></div>
@@ -181,29 +181,6 @@
       <dt>Comprobación</dt><dd>Lejos de la unión, Ansys y la fórmula de la viga difieren menos de un 0,5 %. En el alma del pilar, afinar la malla no cambia el resultado.</dd>
       <dt>No incluye</dt><dd>El pandeo de las chapas, los tornillos y las soldaduras (las piezas se tratan como unidas del todo), los coeficientes de seguridad ni la rigidez que la cartela añade a todo el pórtico. Tampoco cómo se reparte la tensión después de ceder.</dd>
     </dl></details>
-    <h3 id="nave-formas">Las formas de pandeo de la nave</h3>
-    <p>La comprobación de la nave estudia cada barra por separado. En <a href="#ansys">Ansys</a> se ha calculado también el <a href="#pandeo">pandeo</a> de la nave entera: qué forma tendría al pandear y con cuánta carga. Son siete ejemplos ya calculados, con pilares HEB 260 y correas. No cambian con los controles de la figura.</p>
-    <div id="nave-formas-fig" class="np"></div>
-    <dl class="facts" id="np-lee">
-      <dt>El dibujo</dt><dd>Este cálculo da la forma, pero no cuánto se mueve. El desplazamiento está dibujado muy exagerado para que se vea. Las líneas finas a trazos son los dinteles antes de moverse.</dd>
-      <dt>El número de Ansys</dt><dd>× 1,45 significa que esa nave, si fuera perfecta, pandearía al multiplicar toda la carga por 1,45. Es un límite teórico, no un coeficiente de seguridad, y no sustituye a la comprobación con el Eurocódigo.</dd>
-      <dt>El Eurocódigo</dt><dd>Es la misma comprobación de la barra «Pandeo» de la figura. Si pasa del 100 %, el pórtico no resiste.</dd>
-      <dt>La carga</dt><dd>En los casos de nieve, 150 kg/m². En los de viento, 160 km/h y 60 kg/m² de nieve. Todos incluyen el peso propio.</dd>
-    </dl>
-    <h4>Por qué no se contradicen</h4>
-    <p>Con nieve y sin cruces en la cubierta, Ansys da × 1,45 y el Eurocódigo, un 180 %. Parecen opuestos porque responden a preguntas distintas.</p>
-    <dl class="facts">
-      <dt>Ansys</dt><dd>Supone barras perfectamente rectas y un acero que nunca cede. Con esas condiciones, el dintel no pandearía hasta 1,45 veces la carga.</dd>
-      <dt>Eurocódigo</dt><dd>Cuenta con que las barras reales tienen pequeñas curvaturas y tensiones de fabricación, y con que el flector ya ocupa parte de la resistencia del acero. Aquí el axil usa un 105 % y el flector, otro 74 %. Juntos llegan al 180 %.</dd>
-      <dt>Lado seguro</dt><dd>En esta web, la comprobación supone además que el dintel recibe su axil máximo en los 20 m de largo. En realidad solo es máximo en una parte, así que el resultado es prudente.</dd>
-      <dt>Conclusión</dt><dd>Vale la comprobación del Eurocódigo: ese pórtico no resiste. La forma de Ansys sirve para ver por dónde pandearía y qué pieza lo evita.</dd>
-    </dl>
-    <details class="todo"><summary>Qué supone este cálculo</summary><dl class="facts">
-      <dt>Las barras</dt><dd>La nave se modela con barras, no con chapas. Se ve cómo se curvan los pilares y los dinteles, pero no la abolladura de un alma o de un ala.</dd>
-      <dt>Las correas</dt><dd>Impiden que el dintel se tuerza en los puntos donde se apoyan. No se cuenta con la ayuda de la chapa del tejado.</dd>
-      <dt>Las cruces</dt><dd>Solo están las diagonales que trabajan a tracción. Las comprimidas son tan esbeltas que no se cuentan.</dd>
-      <dt>La carga del tejado</dt><dd>Se aplica en el eje del dintel. En la nave real llega por encima, y eso adelanta un poco el pandeo.</dd>
-    </dl></details>
     <h3 id="nave-piezas">Qué hace cada pieza</h3>
     <div class="piezas"><div>
       <figure><svg data-th="cim-b15" viewBox="0 0 540 398" role="img" aria-label="Una nave en perspectiva. Cada pieza tiene un color, con su nombre y su flecha: pórtico, pilar, dintel, esquina rígida, alero, tirante, correas, cruces en la cubierta y cruces laterales"></svg></figure>
@@ -225,14 +202,21 @@
       <dt>El pilar de hormigón</dt><dd>Lleva 8 barras de 25 mm con el centro a 6 cm de la cara, y se agota con unos 400 kN·m, algo más con peso encima. Es el flector con el que ceden las barras traccionadas y se aplasta el borde comprimido, sin coeficientes de seguridad. El HEB 260 se agota con unos 353. Se cuenta con la mitad de su rigidez, porque el hormigón se fisura. Aun así es casi el triple de rígido que el de acero. El dintel sigue siendo de acero y solo se apoya encima.</dd>
       <dt>El pie</dt><dd>Se idealiza: articulado o empotrado perfecto. Uno real tiene una rigidez intermedia. En el de acero empotrado solo se sujeta el giro en el plano del pórtico, y en el de hormigón, en los dos.</dd>
       <dt>Viento</dt><dd>Presión <span class="f">q = ½·ρ·v²</span>, con la densidad del aire ρ = 1,225 kg/m³, v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. La fachada que recibe el viento se empuja con el 70 % de esa presión. De la contraria se tira con el 30 % si el viento viene de frente y con el 40 % si viene de lado.</dd>
+      <dt>Succión del tejado</dt><dd>El viento acelera al pasar por encima del tejado y tira de él hacia fuera. Los coeficientes son los del Código Técnico para cubiertas a dos aguas (anejo D, tabla D.6), interpolados para los 11,3° de este tejado. Con viento de lado, el tejado recibe entre el 41 % y el 120 % de la presión, y con viento de frente, entre el 54 % y el 141 %. Lo más alto está en el borde por el que entra el viento. En cada barra se aplica la media de su trozo de tejado. La norma obliga a comprobar la nave también sin succión, porque a veces ese caso es peor: por eso se puede quitar.</dd>
+      <dt>El tejado hacia arriba</dt><dd>Si la succión supera al peso, el dintel se dobla al revés, los pilares quedan traccionados y la zapata tiene que sujetar la nave con su peso, con un margen de 1,5. El ala comprimida del dintel pasa a ser la de abajo, y las correas están en la de arriba. El cálculo supone que hay tornapuntas, unas barras cortas que van de la correa al ala de abajo y la sujetan. Sin ellas, el dintel pandearía antes.</dd>
       <dt>Nieve</dt><dd>Carga vertical repartida, más 35 kg/m² de peso propio del tejado. Con menos de 30° de inclinación la norma cuenta toda la nieve, porque no resbala.</dd>
-      <dt>Lo que falta</dt><dd>La succión del viento sobre el tejado, que en una nave ligera puede levantarlo, la presión interior y los coeficientes de seguridad. Sirve para entender, no para construir.</dd>
+      <dt>Lo que falta</dt><dd>La succión del viento en las paredes paralelas a él, la presión interior, que con una puerta abierta levanta más el tejado, y los coeficientes de seguridad. Sirve para entender, no para construir.</dd>
       <dt id="nave-pandeo">El pandeo</dt><dd>Los pilares y los dinteles de acero se comprueban con las fórmulas del Eurocódigo 3 (EN 1993-1-1, apartado 6.3.3 y anexo B), sin coeficientes de seguridad. El 100 % es la carga con la que la barra pandearía. De lado, el pilar se cuenta suelto en sus 6 m. En el plano del pórtico, donde la cabeza se desplaza, con HEB 260 la longitud de pandeo es de 16 m con el pie articulado y de 8 m con el pie empotrado. El dintel se cuenta suelto entre correas, 5,1 m. Sin las cruces de la cubierta se cuentan 20 m, porque todos los dinteles se mueven a la vez. Se supone que las correas impiden también que el dintel se tuerza. En una nave real van más juntas, cada 1,5 o 2 m, y lo sujetan mejor. No se cuenta con la ayuda de la chapa del tejado. El pandeo de las correas y el del pilar de hormigón no están incluidos. <a href="#nave-formas">Formas de pandeo de la nave entera, calculadas en Ansys</a>.</dd>
       <dt>Las caídas</dt><dd>La nave cae cuando le falta sujeción, cuando una sección se agota entera (rótula plástica), cuando un pilar o un dintel pandea o cuando se parte el tirante. La caída sigue la física de barras que giran por su propio peso. Los segundos de aviso y el contagio de un pórtico al siguiente están simplificados.</dd>
       <dt>El puente grúa</dt><dd>Solo se cuenta en la fatiga. La ménsula es un IPE 300 con la carga a 0,5 m del pilar y una soldadura de categoría 71. Se trabajan 250 días al año.</dd>
       <dt>Comprobación</dt><dd>El mismo pórtico, resuelto aparte con el cálculo en 2D de esta web, da el mismo flector en la esquina: 137 kN·m con el peso propio y la nieve de Madrid.</dd>
     </dl>
-    <h3 id="nave-fuentes">Fuentes</h3><ol class="src"><li>Código Técnico de la Edificación, DB SE-AE. <a href="https://normatia.com/es/normativa/cte-db-se/ae-2009/3-acciones-variables/" target="_blank" rel="noopener"><i>Acciones variables</i></a>. Viento, tabla 3.5, y nieve por ciudades, tabla 3.8. Los coeficientes de viento son los simplificados de edificios; para una nave real se usa el anejo D.</li><li>Celigüeta, J. T. Tecnun, Universidad de Navarra. <a href="https://dadun.unav.edu/bitstream/10171/57937/5/Dise%c3%b1o%20de%20estructuras%20-%20Tipos%20de%20estructuras%20industriales.pdf" target="_blank" rel="noopener"><i>Diseño de estructuras: tipos de estructuras industriales</i></a>. Función de cada pieza y límite de movimiento, altura / 150.</li><li>Código Técnico de la Edificación. <a href="https://www.rockwool.com/syssiteassets/rw-es/herramientas/biblioteca-de-documentos/normativa-de-la-edificacion-nacional/cte-db-se-a.pdf" target="_blank" rel="noopener"><i>DB SE-A, Acero</i></a>. Curvas de pandeo y barras comprimidas y flectadas, apartado 6.3. Sigue el mismo método que el Eurocódigo 3.</li><li>Infosteel. <a href="https://www.infosteel.be/images/Steel-Buildings-in-Europe/SSB04/54" target="_blank" rel="noopener"><i>Steel Buildings in Europe, naves de una planta</i></a>. Cruces laterales y montaje.</li><li>Fundación MAPFRE. <a href="https://documentacion.fundacionmapfre.org/documentacion/es/media/group/1029014.do" target="_blank" rel="noopener"><i>Colapso de estructuras industriales sencillas</i></a>, de L. Rivero, <i>Gerencia de Riesgos y Seguros</i> 99, 2007. Casos reales, entre ellos el del tirante de Navarra.</li></ol></div>
+    <h3 id="nave-fuentes">Fuentes</h3><ol class="src"><li>Código Técnico de la Edificación, DB SE-AE. <a href="https://normatia.com/es/normativa/cte-db-se/ae-2009/3-acciones-variables/" target="_blank" rel="noopener"><i>Acciones variables</i></a>. Viento, tabla 3.5, y nieve por ciudades, tabla 3.8. Los coeficientes de las paredes son los simplificados de edificios.</li><li>Código Técnico de la Edificación, DB SE-AE. <a href="https://normatia.com/es/normativa/cte-db-se/ae-2009/anejo-d-accion-del-viento/" target="_blank" rel="noopener"><i>Anejo D, acción del viento</i></a>. Succión en cubiertas a dos aguas, tabla D.6.</li><li>Celigüeta, J. T. Tecnun, Universidad de Navarra. <a href="https://dadun.unav.edu/bitstream/10171/57937/5/Dise%c3%b1o%20de%20estructuras%20-%20Tipos%20de%20estructuras%20industriales.pdf" target="_blank" rel="noopener"><i>Diseño de estructuras: tipos de estructuras industriales</i></a>. Función de cada pieza y límite de movimiento, altura / 150.</li><li>Código Técnico de la Edificación. <a href="https://www.rockwool.com/syssiteassets/rw-es/herramientas/biblioteca-de-documentos/normativa-de-la-edificacion-nacional/cte-db-se-a.pdf" target="_blank" rel="noopener"><i>DB SE-A, Acero</i></a>. Curvas de pandeo y barras comprimidas y flectadas, apartado 6.3. Sigue el mismo método que el Eurocódigo 3.</li><li>Infosteel. <a href="https://www.infosteel.be/images/Steel-Buildings-in-Europe/SSB04/54" target="_blank" rel="noopener"><i>Steel Buildings in Europe, naves de una planta</i></a>. Cruces laterales y montaje.</li><li>Fundación MAPFRE. <a href="https://documentacion.fundacionmapfre.org/documentacion/es/media/group/1029014.do" target="_blank" rel="noopener"><i>Colapso de estructuras industriales sencillas</i></a>, de L. Rivero, <i>Gerencia de Riesgos y Seguros</i> 99, 2007. Casos reales, entre ellos el del tirante de Navarra.</li></ol>    <details class="todo" id="nave-formas"><summary>Cómo pandea la nave con mucha nieve, con cruces en la cubierta y sin ellas</summary>
+    <p>Es la nave entera, calculada con Ansys, con 150 kg/m² de nieve, pilares HEB 260 y correas. No cambia con los controles de la figura. El desplazamiento está muy exagerado, y las líneas a trazos son los dinteles antes de moverse.</p>
+    <div id="nave-formas-fig" class="np"></div>
+    <p>Ansys supone barras perfectas y un acero que nunca cede: así, sin cruces pandearía con 1,45 veces esa nieve y el peso, y con cruces, con 1,92. La comprobación de la nave sigue el Eurocódigo, que cuenta los defectos de las barras reales y el flector que ya llevan. Por eso es más exigente, y es la que vale.</p>
+    </details>
+</div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#puente"><span>Anterior</span>Puente</a><a href="#gruas"><span>Siguiente</span>Grúa</a></nav>
 </article>
 <article class="pag" id="p-gruas" data-z="gruas" data-t="Grúa" data-v="la grúa" hidden>
@@ -269,7 +253,7 @@
 <li>SafeWork NSW. <a href="https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/tower-crane-collapse" target="_blank" rel="noopener"><i>Tower crane collapse</i></a>. Grúa de Sídney, 2019, con tornillos agrietados por fatiga.</li>
 <li>OSHA (2018). <a href="https://www.osha.gov/sites/default/files/2019-12/2018_r_03.pdf" target="_blank" rel="noopener"><i>Investigación de tres grúas torre caídas en el huracán Irma</i></a>. Orden en que fallaron la pluma y el mástil.</li>
 </ol>
-<p class="meta">El cálculo es propio y simplificado: solo en el plano de la pluma, viento sobre el mástil como si fuera macizo y sin efectos dinámicos. Las fuerzas para una obra real las da el fabricante. En los colapsos se supone que la pluma rompe a 1,5 veces su flector máximo de trabajo y que, al soltarse la carga, la oscilación añade la mitad del cambio. El suelo bajo la zapata se toma como rígido. En la fatiga se supone que la pluma trabaja a 237 MPa con su flector máximo, soldaduras de categoría 71 y 250 días de trabajo al año, sin coeficientes de seguridad.</p></div>
+<p class="meta">El cálculo es propio y simplificado: solo en el plano de la pluma, viento sobre el mástil como si fuera macizo y sin efectos dinámicos. La fuerza del viento se aplica a 2/3 de la altura, como en la guía de la Universitat Politècnica de València. La guía no explica por qué. Con un viento igual en toda la altura actuaría a la mitad; a 2/3 el momento es un tercio mayor. Equivale a suponer que el viento sopla cada vez más fuerte hacia arriba, y queda del lado de la seguridad. Las fuerzas para una obra real las da el fabricante. En los colapsos se supone que la pluma rompe a 1,5 veces su flector máximo de trabajo y que, al soltarse la carga, la oscilación añade la mitad del cambio. El suelo bajo la zapata se toma como rígido. En la fatiga se supone que la pluma trabaja a 237 MPa con su flector máximo, soldaduras de categoría 71 y 250 días de trabajo al año, sin coeficientes de seguridad.</p></div>
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#nave"><span>Anterior</span>Nave industrial</a><a href="#calculadora"><span>Siguiente</span>Cimentación</a></nav>
 </article>
 <article class="pag" id="p-calculadora" data-z="calculadora" data-t="Calculadora de cimentaciones" data-v="la calculadora" hidden>
@@ -411,7 +395,7 @@
 <dt>Momentos en O</dt><dd>La carga está a 3L/4 del corte: <span class="f">M − P·3L/4 = 0</span>, luego <span class="f">M = 3PL/4</span>. Tracciona la cara de arriba, así que con el criterio de signos es negativo.</dd>
 <dt>Comprobación</dt><dd>En la parte izquierda, la pared aporta P y un momento PL. Respecto a la pared: <span class="f">PL − P·L/4 − 3PL/4 = 0</span>. Sale lo mismo desde los dos lados.</dd></dl>
 <h3 id="solido-libre-4">Ejemplo 2: la esquina de una nave</h3>
-<p>Es la esquina izquierda de un pórtico de <a href="#nave-zona">la nave interactiva</a>, con 60 kg/m² de nieve y 120 km/h de viento de frente. Se corta el pilar y se corta el dintel, y se toman momentos respecto a la esquina, O.</p>
+<p>Es la esquina izquierda de un pórtico de <a href="#nave-zona">la nave interactiva</a>, con 60 kg/m² de nieve y 120 km/h de viento de frente, sin contar la succión del tejado. Se corta el pilar y se corta el dintel, y se toman momentos respecto a la esquina, O.</p>
 <div class="figs"><figure style="--w:370"><svg data-th="cim-q5" viewBox="0 0 370 330" role="img" aria-label="Esquina de la nave aislada, con los esfuerzos en el corte del pilar y en el del dintel, y las distancias a la esquina"></svg><figcaption><b>La esquina aislada.</b> Los dos axiles pasan por O, así que no dan momento.</figcaption></figure><figure style="--w:410"><svg data-th="cim-q7" viewBox="0 0 410 212" role="img" aria-label="Descomposición del axil y del cortante del dintel en sus componentes horizontal y vertical con el ángulo alfa"></svg><figcaption><b>El corte del dintel.</b> Componentes horizontal y vertical de N y de T, en kN.</figcaption></figure></div>
 <p>El dintel forma un ángulo α con la horizontal. Sube 2 m en 10 m: <span class="f">tan α = 2/10</span>, luego <span class="f">α = 11,3°</span>, <span class="f">cos α = 0,981</span> y <span class="f">sen α = 0,196</span>. Para sumar fuerzas hay que descomponer sus dos esfuerzos, porque tanto el axil como el cortante tienen parte horizontal y parte vertical.</p>
 <div class="zt"><table><thead><tr><th scope="col">Fuerza</th><th scope="col">Horizontal (kN)</th><th scope="col">Vertical (kN)</th></tr></thead><tbody>
@@ -1170,7 +1154,7 @@
 <script src="demo.js?v=1403e3e0"></script>
 <script src="piezas.js?v=bbe2b57d"></script>
 <script src="colapso.js?v=359e5b1e"></script>
-<script src="calc.js?v=14ec0578"></script>
+<script src="calc.js?v=04444150"></script>
 <script src="pilotes.js?v=8e456f3f"></script>
 <script src="mesa.js?v=9ceaf1f6"></script>
 <script src="grua.js?v=d552a767"></script>
@@ -1179,13 +1163,13 @@
 <script src="celosia.js?v=da5b7b01"></script>
 <script src="canto.js?v=053355f0"></script>
 <script src="seccion-ha.js?v=3f775fbd"></script>
-<script src="nave.js?v=7a83da9c"></script>
+<script src="nave.js?v=a063edb7"></script>
 <script src="nave-pandeo-datos.js?v=da221d26"></script>
-<script src="nave-pandeo.js?v=913735bb"></script>
+<script src="nave-pandeo.js?v=33fddade"></script>
 <script src="materiales.js?v=537f08c1"></script>
 <script src="torsion.js?v=ae85c581"></script>
 <script src="ansys.js?v=ca079e94"></script>
-<script src="ansys-nave.js?v=9e98c9cd"></script>
+<script src="ansys-nave.js?v=adcaeffd"></script>
 <script src="visor.js?v=4ee92e68"></script>
 <script src="foto.js?v=830ba189"></script>
 <script src="cimientos.js?v=ab295fcb"></script>

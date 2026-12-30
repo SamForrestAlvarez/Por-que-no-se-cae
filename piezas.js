@@ -152,13 +152,13 @@
     if (dl.firstChild) art.append(dl);
     if (geo && inf.seccion.forma === "cordones" && Math.abs(lim - 837) < 60) { // qué significa el límite del 45 %
       const f = mk("div", "fat"), fig = mk("figure"), s = S("svg", { role: "img", "aria-label": "Tensión del cable en el tiempo, frente al límite y a la rotura" }), tx = mk("div"), P = (html) => { const q = mk("p"); q.append(...html); tx.append(q); }, B = (t) => mk("b", null, t);
-      fig.append(s); fig.append(mk("figcaption", null, "Esquema: el rango de tensión es orientativo, no está calculado.")); tx.append(mk("h4", null, "¿Qué significa «45 % de la rotura, por fatiga»?"));
+      fig.append(s); fig.append(mk("figcaption", null, "Esquema: el rango de tensión es orientativo, no está calculado.")); 
       P([B("La rotura "), "es la tensión a la que el cordón rompe en un ensayo de tracción: unos 1860 MPa. El límite es menos de la mitad: 0,45 · 1860 ≈ 837 MPa."]);
       P([B("La fatiga "), "es la rotura por cargas repetidas, como la de un clip que se dobla muchas veces. En un tirante, cada camión y cada racha de viento hacen variar un poco su tensión, millones de veces, y eso puede iniciar grietas pequeñas, sobre todo en los anclajes."]);
       const a = mk("a", null, "Astiz, 2021"); a.href = "https://hormigonyacero.com/index.php/ache/article/download/3064/255"; a.target = "_blank"; a.rel = "noopener";
       P([B("Por eso el límite es tan bajo. "), "El daño depende sobre todo del rango de tensión, que con un límite bajo también es pequeño. Los cables se ensayan en esas condiciones: con el 45 % como tensión máxima, un rango de 200 MPa y unos 2 millones de repeticiones (", a, ")."]);
       const l = mk("a", null, "La fatiga, en general"); l.href = "#fatiga"; P([l]);
-      f.append(fig, tx); art.append(f); state.cards.push([s, () => fatigue(s, c)]);
+      f.append(fig, tx); const pl = mk("details", "todo"); pl.append(mk("summary", null, "¿Qué significa «45 % de la rotura, por fatiga»?"), f); art.append(pl); state.cards.push([s, () => fatigue(s, c)]);
     }
     root.append(art); art.querySelectorAll("svg").forEach((s) => ro2.observe(s));
   }

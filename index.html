@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M4 25L15 6L9 25M15 6L18 25M15 6L23 25M15 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=0ee0afc6">
+<link rel="stylesheet" href="web.css?v=41accbe5">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -157,7 +157,7 @@
 <header class="portadilla n"><div class="wrap"><div class="txt"><h1>Nave industrial</h1><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p></div><svg data-arte="nave" aria-hidden="true"></svg></div></header>
 <nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-prueba">Prueba la nave</a><a href="#nave-ansys">La esquina en Ansys</a><a href="#nave-formas">Formas de pandeo</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
-    <div class="gi" id="nave-prueba"><div><h2>Prueba la nave</h2><p>Una nave tiene que resistir en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Elige los pilares, quita o pon piezas, cambia el viento y la nieve, y mira si resiste. También puedes rodear cualquier zona de un pórtico para ver sus esfuerzos y sus tensiones: en 3D y con Ansys si es de acero, y en una sección cortada si es el pilar de hormigón.</p></div><details class="gi-b gi-e"><summary>Ejemplos para empezar <small>Pulsa uno para verlo en la figura</small></summary><div id="nave-ej"></div></details><details class="gi-b gi-t"><summary>Teoría de esta figura</summary><ul><li><a href="#flector">Momento flector</a></li><li><a href="#axil">Axil</a></li><li><a href="#celosias">Cruces y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#cartela">El canto y la cartela</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#cel-viento">Del viento a la fuerza</a></li><li><a href="#fatiga">Fatiga</a></li><li><a href="#metodo">Método de la rigidez</a></li></ul></details></div>
+    <div class="gi" id="nave-prueba"><div><h2>Prueba la nave</h2><p>Una nave tiene que resistir en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Elige los pilares, quita o pon piezas, cambia el viento y la nieve, y mira si resiste. También puedes rodear cualquier zona de un pórtico para ver sus esfuerzos y sus tensiones: en 3D, calculadas con Ansys. En el pilar de hormigón se ven las fisuras del pie y la sección cortada.</p></div><details class="gi-b gi-e"><summary>Ejemplos para empezar <small>Pulsa uno para verlo en la figura</small></summary><div id="nave-ej"></div></details><details class="gi-b gi-t"><summary>Teoría de esta figura</summary><ul><li><a href="#flector">Momento flector</a></li><li><a href="#axil">Axil</a></li><li><a href="#celosias">Cruces y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#cartela">El canto y la cartela</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#cel-viento">Del viento a la fuerza</a></li><li><a href="#fatiga">Fatiga</a></li><li><a href="#metodo">Método de la rigidez</a></li></ul></details></div>
     <div id="nave-sim"><div id="nave-zona"></div></div>
     <div class="gzap"><div class="gz-mini" id="n-mini"><svg role="img"></svg></div><div class="gz-txt"><h3>Y ahora, ¿qué cimentación necesita cada pilar?</h3><p id="n-mini-t"></p><p>Cambia la nieve o el viento, o empotra el pie, y verás cómo varía la zapata. En la calculadora puedes cambiar también el terreno y la profundidad.</p><a class="btn" href="#calc-zapata" id="n-zap">Calcular su zapata</a></div></div>
     <h3 id="nave-ansys">La esquina, calculada en Ansys</h3>
@@ -175,7 +175,7 @@
       <dt>La cumbrera</dt><dd>Son los dos dinteles y las chapas que los unen. Esas chapas son un supuesto: 30 mm entre las dos, sin sus tornillos.</dd>
       <dt>El pie articulado</dt><dd>Es un supuesto: una placa de 20 mm con dos pernos de 24 mm en el eje del pilar, sobre una zapata de hormigón. No recibe flector.</dd>
       <dt>El pie empotrado</dt><dd>También es un supuesto: una placa de 30 mm, chapas triangulares de 12 mm y cuatro pernos de 30 mm, anclados a 40 cm y sin apretar de antemano. La placa puede separarse del hormigón por un lado, y cuánto se separa depende de la relación entre el flector y el axil. Por eso no se suman esfuerzos unidad: se calculó para diez relaciones distintas y la web interpola entre las dos más próximas. Alrededor de las tuercas la tensión es orientativa.</dd>
-      <dt>El pie de hormigón</dt><dd>Es un cálculo distinto: el hormigón se fisura y las barras pueden ceder. Se calcularon ocho flectores para dos pesos, 57 y 111 kN, en los primeros 1,5 m del pilar. Los materiales son un supuesto: hormigón de 38 MPa de resistencia media y 2,9 MPa a tracción, y acero de 500 MPa. No hay estribos, la zapata no se fisura y las barras no deslizan dentro del hormigón.</dd>
+      <dt>El pie de hormigón</dt><dd>Es un cálculo distinto: el hormigón se fisura y las barras pueden ceder. Se calcularon ocho flectores para dos pesos, 57 y 111 kN, en los primeros 1,5 m del pilar. Los materiales son un supuesto: hormigón de 38 MPa de resistencia media y 2,9 MPa a tracción, y acero de 500 MPa. Es el límite elástico del acero corriente para armar, el B 500, y casi el doble que el de los perfiles (S275). La barra va dentro del hormigón, que la sujeta y evita que pandee, así que esa resistencia se aprovecha y hace falta menos acero. No hay estribos, la zapata no se fisura y las barras no deslizan dentro del hormigón.</dd>
       <dt>La tabla</dt><dd>Se calculó con 150 kg/m² de nieve, sin viento ni tirante. Las demás nieves salen por proporción, que es exacta mientras el acero no cede.</dd>
       <dt>Estimado</dt><dd>El pilar lleva dos refuerzos de 13,5 mm de espesor, descritos en <a href="#nave-cartela">la teoría de la cartela</a>. El de arriba es una chapa que cierra la cabeza del pilar y sigue la inclinación del dintel, como prolongación de su ala superior. El de abajo es horizontal, con una chapa a cada lado del alma, y está a la altura del ala inferior del dintel o, si hay cartela, donde esta termina en el pilar. Cada refuerzo recibe una de las dos fuerzas.</dd>
       <dt>Comprobación</dt><dd>Lejos de la unión, Ansys y la fórmula de la viga difieren menos de un 0,5 %. En el alma del pilar, afinar la malla no cambia el resultado.</dd>
@@ -224,7 +224,7 @@
       <dt>La nave</dt><dd>30 m de largo por 20 m de ancho, pórticos cada 6 m, pilares de 6 m y cumbrera a 8 m. Pilares de acero HEB 260 o de hormigón armado de 50 × 50 cm. Al rodear la esquina se puede cambiar el de acero por un HEB 220 o un HEB 300, y se recalcula toda la nave. También lleva dinteles IPE 400, cruces de angular L 60 × 6 y tirante de 30 mm. Son medidas razonables elegidas para el ejemplo, no una nave real.</dd>
       <dt>El pilar de hormigón</dt><dd>Lleva 8 barras de 25 mm con el centro a 6 cm de la cara, y se agota con unos 400 kN·m, algo más con peso encima. Es el flector con el que ceden las barras traccionadas y se aplasta el borde comprimido, sin coeficientes de seguridad. El HEB 260 se agota con unos 353. Se cuenta con la mitad de su rigidez, porque el hormigón se fisura. Aun así es casi el triple de rígido que el de acero. El dintel sigue siendo de acero y solo se apoya encima.</dd>
       <dt>El pie</dt><dd>Se idealiza: articulado o empotrado perfecto. Uno real tiene una rigidez intermedia. En el de acero empotrado solo se sujeta el giro en el plano del pórtico, y en el de hormigón, en los dos.</dd>
-      <dt>Viento</dt><dd>Presión <span class="f">q = ½·ρ·v²</span>, con la densidad del aire ρ = 1,225 kg/m³, v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. El 70 % empuja una fachada y el resto (30 o 40 %) tira de la contraria.</dd>
+      <dt>Viento</dt><dd>Presión <span class="f">q = ½·ρ·v²</span>, con la densidad del aire ρ = 1,225 kg/m³, v en m/s y q en N/m². La norma permite tomar, simplificando, unos 100 kg/m² en ciudad: equivale a una racha de unos 145 km/h. La fachada que recibe el viento se empuja con el 70 % de esa presión. De la contraria se tira con el 30 % si el viento viene de frente y con el 40 % si viene de lado.</dd>
       <dt>Nieve</dt><dd>Carga vertical repartida, más 35 kg/m² de peso propio del tejado. Con menos de 30° de inclinación la norma cuenta toda la nieve, porque no resbala.</dd>
       <dt>Lo que falta</dt><dd>La succión del viento sobre el tejado, que en una nave ligera puede levantarlo, la presión interior y los coeficientes de seguridad. Sirve para entender, no para construir.</dd>
       <dt id="nave-pandeo">El pandeo</dt><dd>Los pilares y los dinteles de acero se comprueban con las fórmulas del Eurocódigo 3 (EN 1993-1-1, apartado 6.3.3 y anexo B), sin coeficientes de seguridad. El 100 % es la carga con la que la barra pandearía. De lado, el pilar se cuenta suelto en sus 6 m. En el plano del pórtico, donde la cabeza se desplaza, con HEB 260 la longitud de pandeo es de 16 m con el pie articulado y de 8 m con el pie empotrado. El dintel se cuenta suelto entre correas, 5,1 m. Sin las cruces de la cubierta se cuentan 20 m, porque todos los dinteles se mueven a la vez. Se supone que las correas impiden también que el dintel se tuerza. En una nave real van más juntas, cada 1,5 o 2 m, y lo sujetan mejor. No se cuenta con la ayuda de la chapa del tejado. El pandeo de las correas y el del pilar de hormigón no están incluidos. <a href="#nave-formas">Formas de pandeo de la nave entera, calculadas en Ansys</a>.</dd>
@@ -250,7 +250,7 @@
     </div>
     <dl class="facts">
       <dt>Sin carga</dt><dd>El momento del lastre es mayor, y el mástil recibe un flector hacia atrás de unos 410 kN·m en el modelo de arriba.</dd>
-      <dt>Con carga en la punta</dt><dd>El momento de la carga es mayor, y el flector es hacia delante, de unos 390 kN·m.</dd>
+      <dt>Con carga</dt><dd>El momento de la carga es mayor, y el flector es hacia delante: unos 310 kN·m con 1,3 t en la punta y unos 390 con 5 t a 15,8 m, el caso más desfavorable.</dd>
       <dt>El equilibrio</dt><dd>El lastre se elige para que los dos valores se parezcan. Así el mástil recibe unos 410 kN·m como mucho, casi lo mismo hacia atrás sin carga que hacia delante con ella, en vez de los 1750 que tendría sin lastre ni contrapluma. Todo esto, sin viento.</dd>
       <dt>Por qué la carga admisible baja con la distancia</dt><dd>El momento es fuerza por distancia. Esta grúa sube 5 t hasta 15,8 m del mástil, pero solo 1,3 t a 50 m.</dd>
     </dl>
@@ -380,14 +380,14 @@
       <li>Un diagrama siempre va con su criterio de signos. El signo se define con un trozo pequeño de barra (rebanada) y debe ser el mismo en su cara izquierda (dorsal) y en la derecha (frontal).</li>
       <li>Relaciones útiles: la carga repartida es la pendiente del cortante (q = dT/dx, con q positiva hacia arriba) y el cortante es la pendiente del flector (T = dM/dx). Donde T = 0, el flector tiene un máximo o un mínimo.</li>
       <li>Un extremo libre sin carga tiene esfuerzos nulos. Una carga puntual provoca un salto de su mismo valor en el diagrama que le corresponde.</li>
-      <li>En 3D hay seis componentes (N, T<sub>y</sub>, T<sub>z</sub>, M<sub>t</sub>, M<sub>y</sub>, M<sub>z</sub>). En un modelo plano como el de esta web solo quedan N, T y M<sub>f</sub>; el torsor aparece cuando las cargas salen del plano.</li>
+      <li>En 3D hay seis componentes (N, T<sub>y</sub>, T<sub>z</sub>, M<sub>t</sub>, M<sub>y</sub>, M<sub>z</sub>). En un modelo plano, como el del puente de esta web, solo quedan N, T y M<sub>f</sub>; el torsor aparece cuando las cargas salen del plano.</li>
     </ul>
   </div><h3 id="esfuerzos-2">Resumen</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Esfuerzo</th><th>Tensión que crea</th><th>Fórmula de tensión</th><th>Deformación</th><th>Fórmula de deformación</th></tr></thead><tbody>
     <tr><td>Axil N</td><td>Normal, uniforme</td><td>σ = N/A</td><td>Alargamiento</td><td>δ = ∫ N/(EA) dx</td></tr>
     <tr><td>Cortante T</td><td>Tangencial, máxima en la fibra neutra</td><td>τ = T·m<sub>z</sub>*/(b·I<sub>z</sub>)</td><td>Distorsión (casi siempre despreciable)</td><td>γ = τ/G</td></tr>
     <tr><td>Flector M<sub>f</sub></td><td>Normal, lineal en el canto</td><td>σ = −M<sub>z</sub>·y/I<sub>z</sub></td><td>Curvatura (flecha)</td><td>E·I<sub>z</sub>·y″ = M<sub>z</sub></td></tr>
-    <tr><td>Torsor M<sub>t</sub></td><td>Tangencial, crece con el radio</td><td>τ = M<sub>t</sub>·r/I<sub>0</sub></td><td>Giro de las secciones</td><td>Δθ = ∫ M<sub>t</sub>/(G·I<sub>0</sub>) dx</td></tr>
+    <tr><td>Torsor M<sub>t</sub></td><td>Tangencial; en sección circular, crece con el radio</td><td>τ = M<sub>t</sub>·r/I<sub>0</sub></td><td>Giro de las secciones</td><td>Δθ = ∫ M<sub>t</sub>/(G·I<sub>0</sub>) dx</td></tr>
   </tbody></table></div>
   <p class="meta">Notación y criterio de signos según los apuntes de Resistencia de Materiales (UPM): módulos I (torsión), II (cortante), VI (esfuerzos y diagramas), VII (esfuerzo normal) y VIII (momento flector). Textos y dibujos propios.</p>
 </div></div>
@@ -507,7 +507,7 @@
       <figure style="--w:148"><svg data-th="q4" viewBox="28 6 196 222" role="img" aria-label="Tensiones tangenciales en una sección circular"></svg><figcaption><b>Tensiones.</b> La sección vista de frente. Las flechas son perpendiculares al radio: cero en el centro y máximas en el borde.</figcaption></figure>
     </div>
     <dl class="facts">
-      <dt>Tensiones</dt><dd>Tangenciales. En sección circular crecen con el radio: <span class="f">τ = M<sub>t</sub>·r / I<sub>0</sub></span>, <span class="f">τ<sub>máx</sub> = M<sub>t</sub> / W<sub>t</sub></span>. En una sección cerrada de pared delgada (un cajón), fórmula de Bredt: <span class="f">τ = M<sub>t</sub> / (2·Ω·e)</span>, con Ω el área encerrada por la línea media y e el espesor.</dd>
+      <dt>Tensiones</dt><dd>Tangenciales. En sección circular crecen con el radio: <span class="f">τ = M<sub>t</sub>·r / I<sub>0</sub></span>, <span class="f">τ<sub>máx</sub> = M<sub>t</sub> / W<sub>t</sub></span>, con <span class="f">W<sub>t</sub> = I<sub>0</sub> / R</span>. En una sección cerrada de pared delgada (un cajón), fórmula de Bredt: <span class="f">τ = M<sub>t</sub> / (2·Ω·e)</span>, con Ω el área encerrada por la línea media y e el espesor.</dd>
       <dt>Deformación</dt><dd>Giro <span class="f">Δθ = ∫ M<sub>t</sub> / (G·I<sub>0</sub>) dx</span>; en secciones no circulares se usa la inercia torsional I<sub>t</sub> y la sección alabea (deja de ser plana).</dd>
       <dt>En un puente</dt><dd>Aparece en tableros curvos en planta (como una glorieta elevada) y con cargas descentradas (un solo carril lleno). Por eso muchos tableros son cajones cerrados: a igualdad de material, su rigidez a torsión es muchísimo mayor que la de un perfil abierto.</dd>
     </dl>
@@ -515,17 +515,17 @@
 <nav class="sigue" aria-label="Página anterior y siguiente"><a href="#flector"><span>Anterior</span>Momento flector</a><a href="#inercia"><span>Siguiente</span>Momento de inercia</a></nav>
 </article>
 <article class="pag" id="p-inercia" data-z="teoria" data-g="esfuerzos" data-t="Momento de inercia (I): una propiedad de la sección, no un esfuerzo" hidden>
-<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#esfuerzos">Esfuerzos</a></p><h1>Momento de inercia (I): una propiedad de la sección, no un esfuerzo</h1><p>No es una fuerza interna, como los otros cuatro. Está aquí porque hace falta para calcular tensiones y deformaciones. El momento de inercia mide cuánto se opone una sección a girar, es decir, a que la barra se doble. No depende del material ni de la carga, solo de la forma de la sección. Cada elemento de área cuenta multiplicado por su distancia al eje <b>al cuadrado</b>, así que el material alejado del eje contribuye mucho más que el cercano.</p></div></div></header>
+<header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#esfuerzos">Esfuerzos</a></p><h1>Momento de inercia (I): una propiedad de la sección, no un esfuerzo</h1><p>No es una fuerza interna, como los otros cuatro. Está aquí porque hace falta para calcular tensiones y deformaciones. El momento de inercia mide cuánto se opone una sección a girar, es decir, a que la barra se doble. No depende del material ni de la carga, solo de la forma y el tamaño de la sección. Cada elemento de área cuenta multiplicado por su distancia al eje <b>al cuadrado</b>, así que el material alejado del eje contribuye mucho más que el cercano.</p></div></div></header>
 <div class="wrap tw"><div class="cuerpo th">
     <div class="figs">
       <figure style="--w:132"><svg data-th="i1" viewBox="0 0 132 168" role="img" aria-label="Sección: Rectángulo de canto"></svg><figcaption><b>Rectángulo de canto.</b><br>b·h³ / 12</figcaption></figure>
       <figure style="--w:132"><svg data-th="i2" viewBox="0 0 132 168" role="img" aria-label="Sección: Rectángulo de plano"></svg><figcaption><b>Rectángulo de plano.</b><br>b·h³ / 12</figcaption></figure>
-      <figure style="--w:132"><svg data-th="i3" viewBox="0 0 132 168" role="img" aria-label="Sección: Redonda maciza"></svg><figcaption><b>Redonda maciza.</b><br>π·R⁴ / 4<br>R = 5,6 cm</figcaption></figure>
-      <figure style="--w:132"><svg data-th="i4" viewBox="0 0 132 168" role="img" aria-label="Sección: Tubo"></svg><figcaption><b>Tubo.</b><br>π·(R⁴ − r⁴) / 4<br>R = 10 cm, r = 8,3 cm</figcaption></figure>
+      <figure style="--w:132"><svg data-th="i3" viewBox="0 0 132 168" role="img" aria-label="Sección: Redonda maciza"></svg><figcaption><b>Redonda maciza.</b><br>π·R⁴ / 4<br>R = 5,64 cm</figcaption></figure>
+      <figure style="--w:132"><svg data-th="i4" viewBox="0 0 132 168" role="img" aria-label="Sección: Tubo"></svg><figcaption><b>Tubo.</b><br>π·(R⁴ − r⁴) / 4<br>R = 10 cm, r = 8,26 cm</figcaption></figure>
       <figure style="--w:132"><svg data-th="i5" viewBox="0 0 132 168" role="img" aria-label="Sección: Viga en C"></svg><figcaption><b>Viga en C.</b><br>[b·h³ − (b−t)·h<sub>i</sub>³] / 12</figcaption></figure>
       <figure style="--w:132"><svg data-th="i6" viewBox="0 0 132 168" role="img" aria-label="Sección: Doble T"></svg><figcaption><b>Doble T.</b><br>[b·h³ − (b−t)·h<sub>i</sub>³] / 12</figcaption></figure>
     </div>
-    <p><b>Las seis tienen casi la misma cantidad de material: unos 100 cm² de sección, dibujadas a la misma escala.</b> Solo cambia su distribución. La doble T tiene 34 veces más inercia que el rectángulo colocado de plano, así que, con el mismo material y la misma carga, se dobla 34 veces menos. En las dos secciones redondas R no es la misma. Con el mismo material, el tubo tiene mayor radio exterior y por eso su inercia es mayor. Con R = 10 cm en las dos, la maciza tendría más inercia (7854 frente a 4205 cm⁴), pero con el triple de material. En la C y en la doble T, t es el espesor del alma (la pared vertical) y h<sub>i</sub> la altura libre entre las alas (las piezas de arriba y abajo).</p>
+    <p><b>Las seis tienen casi la misma cantidad de material: unos 100 cm² de sección, dibujadas a la misma escala.</b> Solo cambia su distribución. La doble T tiene 34 veces más inercia que el rectángulo colocado de plano, así que, con el mismo material y la misma carga, se dobla 34 veces menos. En las dos secciones redondas R no es la misma. Con el mismo material, el tubo tiene mayor radio exterior y por eso su inercia es mayor. Con R = 10 cm en las dos, la maciza tendría más inercia (7850 frente a unos 4200 cm⁴), pero con el triple de material. En la C y en la doble T, t es el espesor del alma (la pared vertical) y h<sub>i</sub> la altura libre entre las alas (las piezas de arriba y abajo).</p>
     <dl class="facts">
       <dt>Fórmula</dt><dd><span class="f">I<sub>z</sub> = ∫ y² dA</span>, donde y es la distancia al eje z. En un rectángulo, <span class="f">I<sub>z</sub> = b·h³ / 12</span>. Se mide en m⁴ o cm⁴. El canto h va al cubo: con el doble de canto, 8 veces más inercia. <a href="#canto">Qué se gana con más canto</a>.</dd>
       <dt>En un puente</dt><dd>Por eso las vigas tienen forma de I o de cajón: casi todo el material está arriba y abajo, lejos del eje.</dd>
@@ -558,15 +558,15 @@
     <p>Los dos pilares están <b>articulados</b> en el suelo, no empotrados: pueden girar sobre su pie. Las uniones de arriba también giran, salvo en «Esquinas rígidas». Así, lo único que impide que el marco se pliegue es la diagonal. Si la quitas con viento, el marco tarda unos segundos en caer y puedes volver a colocarla.</p>
     <p>Elige también qué barra es la diagonal. A tracción, la forma de la sección apenas influye. A compresión puede <b>pandear</b>, y entonces la forma es determinante: con el mismo acero, un tubo resiste casi 100 veces más que una pletina.</p>
     <div class="sim" id="cel-sim"></div>
-    <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar resistiría el viento a flexión, como una ménsula. Pero con el viento máximo de aquí, 200 km/h y 26 kN en 5 m de fachada, se desplazaría arriba más de 10 cm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
+    <p class="meta">¿Y si los pies estuvieran empotrados? El marco no se plegaría, porque cada pilar resistiría el viento a flexión, como una ménsula. Pero con el viento máximo de aquí, 200 km/h y 31 kN en 5 m de fachada, se desplazaría arriba más de 10 cm y a la zapata le llegaría un momento. Lo tienes en <a href="#nave">la nave</a>.</p>
     <details class="todo" id="cel-viento"><summary>Cálculo de la fuerza que ejerce el viento</summary>
     <p>Es la fuerza que empuja el marco en el dibujo. Las cifras cambian con lo que elijas en el simulador.</p>
     <ol class="pasos" id="cel-cuenta">
       <li><b>La velocidad, en metros por segundo.</b> Se divide entre 3,6.<br><span class="f">v = <span data-n="vk">100</span> / 3,6 = <span data-n="v">27,8</span> m/s</span></li>
       <li><b>La presión del viento.</b> Depende de la densidad del aire, ρ = 1,225 kg/m³, y de la velocidad al cuadrado: con el doble de viento hay cuatro veces más presión.<br><span class="f">q = ½·ρ·v² = ½ · 1,225 · <span data-n="v">27,8</span>² = <span data-n="q">473</span> N/m² = <span data-n="qk">0,473</span> kN/m²</span></li>
-      <li><b>Las dos fachadas.</b> El viento empuja la de delante (0,7) y tira de la de detrás (0,4). Las dos fuerzas van en el mismo sentido y se suman.<br><span class="f">0,7 + 0,4 = 1,1</span></li>
+      <li><b>Las dos fachadas.</b> El viento empuja la de delante (0,8) y tira de la de detrás (0,5). Las dos fuerzas van en el mismo sentido y se suman. Son los coeficientes del Código Técnico para un edificio tan alto como ancho en la dirección del viento, como este, de 5 × 5 m.<br><span class="f">0,8 + 0,5 = 1,3</span></li>
       <li><b>La superficie que carga sobre el marco.</b> De ancho, la distancia entre marcos. De alto, solo la mitad de la pared, 2,5 de sus 5 m, porque el empuje de la otra mitad se transmite a la cimentación.<br><span class="f">A = <span data-n="w">5</span> m · 2,5 m = <span data-n="A">12,5</span> m²</span></li>
-      <li><b>La fuerza.</b> Presión por coeficiente y por superficie.<br><span class="f">F = q · 1,1 · A = <span data-n="qk">0,473</span> · 1,1 · <span data-n="A">12,5</span> = <span data-n="F">6,5</span> kN</span></li>
+      <li><b>La fuerza.</b> Presión por coeficiente y por superficie.<br><span class="f">F = q · 1,3 · A = <span data-n="qk">0,473</span> · 1,3 · <span data-n="A">12,5</span> = <span data-n="F">7,7</span> kN</span></li>
     </ol>
     <h4>¿Por qué solo la mitad de la pared?</h4>
     <div class="figs">
@@ -732,7 +732,7 @@
       <tr><td>Una zapata pequeña o el suelo es malo</td><td>Pie articulado</td><td>No le llega momento.</td><td>La nave se desplaza más y las esquinas tienen que ser rígidas.</td></tr>
       <tr><td>Que se mueva poco: puente grúa, mucho viento o pilares altos</td><td>Pie empotrado</td><td>El pilar no gira abajo.</td><td>Zapata y placa más grandes y caras.</td></tr>
       <tr><td>Montar rápido, mucha luz o ampliar después</td><td>Acero</td><td>Tiene una alta relación entre resistencia y peso, y se atornilla.</td><td>Hay que protegerlo del fuego y del óxido.</td></tr>
-      <tr><td>Resister mejor el fuego y los golpes, con poco mantenimiento</td><td>Hormigón</td><td>El hormigón protege las barras de dentro.</td><td>Pesa mucho más: hacen falta grúas y zapatas mayores.</td></tr>
+      <tr><td>Resistir mejor el fuego y los golpes, con poco mantenimiento</td><td>Hormigón</td><td>El hormigón protege las barras de dentro.</td><td>Pesa mucho más: hacen falta grúas y zapatas mayores.</td></tr>
     </tbody></table></div>
     <p>El pie y la esquina no pueden estar articulados a la vez: el pórtico sería un mecanismo. Pruébalo en <a href="#nave">la nave</a>, quitando las esquinas rígidas con el pie articulado.</p>
     <h3 id="pies-fuentes">Fuentes</h3><ol class="src"><li>Universidad Politécnica de Cartagena. <a href="https://ocw.bib.upct.es/pluginfile.php/15203/mod_resource/content/8/Tema%2013.Apoyos%20y%20bases.pdf" target="_blank" rel="noopener"><i>Apoyos y bases</i></a>. Pies articulados y empotrados, pernos y cartelas.</li><li>Infosteel. <a href="https://infosteel.be/images/Steel-Buildings-in-Europe/SSB04/69" target="_blank" rel="noopener"><i>Steel Buildings in Europe, bases de pilares</i></a>. Posición de los pernos y coste de cada tipo.</li><li>ANDECE. <a href="https://www.andece.org/wp-content/uploads/2021/10/Guia-Tecnica-Estructuras-prefabricadas-de-hormigon-ANDECE.-V4.pdf" target="_blank" rel="noopener"><i>Guía técnica de estructuras prefabricadas de hormigón</i></a>. Cáliz, tamaños y ventajas.</li></ol><p class="teo"><b>Dónde se ve</b> <a href="#nave">La nave</a></p></div></div>
@@ -746,7 +746,7 @@
       <figure style="--w:166"><svg data-th="cim-g4" viewBox="0 0 166 156" role="img" aria-label="Sección del mástil con la fuerza de cada cordón"></svg><figcaption><b>El mástil, cortado.</b> Compresión por el peso y flexión por el desequilibrio. Con viento de 150 km/h, unos cordones están traccionados y otros comprimidos.</figcaption></figure>
     </div>
     <h4>Los números del mástil</h4>
-    <div class="ej"><p>Con 662 kN·m en la base, 325 kN de peso y cuatro cordones separados 1,08 m:</p>
+    <div class="ej"><p>Sin carga, en veleta y con viento de 150 km/h, hay 662 kN·m en la base, 325 kN de peso y cuatro cordones separados 1,08 m:</p>
     <ol class="pasos" style="margin:0"><li><b>Por el flector:</b> 662 / 1,08 = 613 kN en cada cara, unos 306 kN por cordón. Es la idea de <a href="#canto">más canto, menos fuerza</a>.</li><li><b>Por el peso:</b> 325 / 4 ≈ 81 kN de compresión por cordón.</li><li style="margin:0"><b>Suma:</b> 306 − 81 = 225 kN de tracción en un lado y 306 + 81 = 387 kN de compresión en el otro.</li></ol></div>
     <dl class="facts">
       <dt>Por qué celosía</dt><dd>El material se coloca lejos del eje, donde más inercia aporta, igual que en una <a href="#inercia">doble T</a>. Además, ofrece menos superficie al viento.</dd>
@@ -862,7 +862,7 @@
 <article class="pag" id="p-ansys" data-z="teoria" data-g="estructuras" data-t="Ansys y los elementos finitos" hidden>
 <header class="portadilla fina r"><div class="wrap"><div class="txt"><p class="migas"><a href="#teoria">Conceptos teóricos</a> <span aria-hidden="true">/</span> <a href="#estructuras">Estructuras</a></p><h1>Ansys y los elementos finitos</h1><p>Qué es Ansys, qué pasos tiene un cálculo y cómo se lee un mapa de tensiones.</p></div></div></header>
 <div class="wrap tw"><div class="cuerpo th">
-  <p class="lead">Ansys es un conjunto de programas de simulación para ingeniería. Calcula estructuras, y también fluidos, temperatura o campos electromagnéticos. En estructuras sirve para saber cuánto se deforma una pieza y qué tensión hay en cada punto, aunque su forma sea complicada. En esta web se ha usado para <a href="#nave-ansys">la esquina de la nave</a>.</p>
+  <p class="lead">Ansys es un conjunto de programas de simulación para ingeniería. Calcula estructuras, y también fluidos, temperatura o campos electromagnéticos. En estructuras sirve para saber cuánto se deforma una pieza y qué tensión hay en cada punto, aunque su forma sea complicada. En esta web se ha usado para las piezas de la <a href="#nave">nave</a> y de la <a href="#gruas">grúa</a>.</p>
   <article class="esf">
     <h3 id="ansys-1">Qué calcula: el método de los elementos finitos</h3>
     <p>Ansys usa el método de los elementos finitos, que es la idea del <a href="#metodo">método de la rigidez</a> aplicada a cualquier forma. En un cálculo estático lineal también monta K, resuelve F = K·u y después calcula las tensiones. La diferencia es que no solo trabaja con barras: puede dividir la pieza en miles de elementos (la malla), cada uno con su rigidez.</p>
@@ -873,7 +873,7 @@
     <div class="scroll"><table class="stack"><thead><tr><th></th><th>Esta web</th><th>Ansys</th></tr></thead><tbody>
       <tr><td><b>Ecuación</b></td><td>F = K·u</td><td>F = K·u en estático lineal</td></tr>
       <tr><td><b>Piezas</b></td><td>Barras en 2D, y en 3D en la nave</td><td>Barras, placas y sólidos en 3D</td></tr>
-      <tr><td><b>Movimientos por nudo</b></td><td>3 en 2D (dos desplazamientos y un giro) y 6 en la nave</td><td>Hasta 6 en barras y placas (tres desplazamientos y tres giros); 3 en sólidos</td></tr>
+      <tr><td><b>Movimientos por nudo</b></td><td>3 en 2D: dos desplazamientos y un giro; 6 en la nave</td><td>Hasta 6 en barras y placas (tres desplazamientos y tres giros); 3 en sólidos</td></tr>
       <tr><td><b>Tamaño</b></td><td>Decenas de nudos</td><td>De miles a millones de nudos</td></tr>
       <tr><td><b>Exactitud</b></td><td>Exacto dentro de la teoría de vigas, si la barra es de sección constante</td><td>Aproximado: mejora al afinar la malla. Hay que repetir con una malla más fina y ver que el resultado casi no cambia</td></tr>
       <tr><td><b>Además</b></td><td>Solo cálculo estático lineal</td><td>Pandeo, vibraciones, fatiga, temperatura, plasticidad y contactos</td></tr>
@@ -1138,7 +1138,7 @@
 <div class="wrap tw"><div class="cuerpo th">
     <p>Una grúa de 33 toneladas pesa mucho menos que un puente, y la presión media sobre el suelo es baja. La comprobación determinante es el vuelco, por el momento en la base. La función principal de la zapata es aportar peso y anchura, como la <b>base de una sombrilla</b>.</p>
     <dl class="facts">
-      <dt>Excentricidad</dt><dd><span class="f">e = M / V</span> dice a qué distancia del eje cae el peso. Con 662 kN·m y 325 kN son 2,0 m, muy fuera del mástil. La zapata añade peso y anchura hasta que cae dentro.</dd>
+      <dt>Excentricidad</dt><dd><span class="f">e = M / V</span> dice a qué distancia del eje cae el peso. En veleta y con viento de 150 km/h, 662 kN·m y 325 kN dan 2,0 m, muy fuera del mástil. La zapata añade peso y anchura hasta que cae dentro.</dd>
       <dt>Dos situaciones</dt><dd>Trabajando (con carga y viento de hasta 72 km/h) y parada (sin carga y con temporal). Se calculan las dos y se dimensiona con la más desfavorable.</dd>
       <dt>Empotrada o con lastre</dt><dd>Si el mástil va metido en la zapata, el peso lo pone el hormigón. Si se apoya en una base con ruedas o en cruz, lo ponen bloques de lastre abajo.</dd>
       <dt>Normativa</dt><dd>El fabricante da las fuerzas sobre el cimiento y la norma española exige calcular la fundación con el caso más desfavorable.</dd>
@@ -1167,7 +1167,7 @@
 <button type="button" id="vuelve" hidden></button>
 <footer><div class="wrap"><div><b>Por qué no se cae</b><p>Una web para entender estructuras jugando con ellas. Los cálculos son propios y simplificados: sirven para aprender, no para construir.</p></div><nav aria-label="Estructuras"><a href="#inicio">Analizar una foto</a><a href="#puente">Puente</a><a href="#nave">Nave industrial</a><a href="#gruas">Grúa</a><a href="#calculadora">Cimentación</a></nav><nav aria-label="Teoría"><a href="#teoria">Conceptos teóricos</a><a href="#esfuerzos">Esfuerzos</a><a href="#estructuras">Estructuras</a><a href="#cimentaciones">Cimentaciones</a></nav></div></footer>
 <script src="solver.js?v=8dbf4720"></script>
-<script src="demo.js?v=3cb398f2"></script>
+<script src="demo.js?v=1403e3e0"></script>
 <script src="piezas.js?v=bbe2b57d"></script>
 <script src="colapso.js?v=359e5b1e"></script>
 <script src="calc.js?v=14ec0578"></script>
@@ -1176,20 +1176,20 @@
 <script src="grua.js?v=d552a767"></script>
 <script src="ansys-grua.js?v=e0f0b0be"></script>
 <script src="grua-zona.js?v=5e9309ab"></script>
-<script src="celosia.js?v=6deefb3c"></script>
+<script src="celosia.js?v=da5b7b01"></script>
 <script src="canto.js?v=053355f0"></script>
 <script src="seccion-ha.js?v=3f775fbd"></script>
-<script src="nave.js?v=20bca165"></script>
+<script src="nave.js?v=7a83da9c"></script>
 <script src="nave-pandeo-datos.js?v=da221d26"></script>
 <script src="nave-pandeo.js?v=913735bb"></script>
 <script src="materiales.js?v=537f08c1"></script>
 <script src="torsion.js?v=ae85c581"></script>
 <script src="ansys.js?v=ca079e94"></script>
-<script src="ansys-nave.js?v=9bf3cd41"></script>
+<script src="ansys-nave.js?v=9e98c9cd"></script>
 <script src="visor.js?v=4ee92e68"></script>
 <script src="foto.js?v=830ba189"></script>
 <script src="cimientos.js?v=ab295fcb"></script>
 <script src="theory.js?v=62a4bca1"></script>
-<script src="web.js?v=d6a15362"></script>
+<script src="web.js?v=ece916ef"></script>
 </body>
 </html>

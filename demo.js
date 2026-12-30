@@ -758,7 +758,7 @@ window.DEMO={
     "material": "Acero estructural tipo S355: límite elástico de unos 355 MPa [Estimado]. No es un cable, sino una pieza rígida [Fuente 1].",
     "limite_MPa": 215,
     "limite_texto": "60 % del límite elástico",
-    "por_que_seccion": "Con acero normal, que resiste unas cuatro veces menos que el de los cables, hace falta mucha más área. A cambio es más rígida y la cabeza del pilono se mueve menos.",
+    "por_que_seccion": "Con acero normal, que en servicio trabaja a una tensión unas cuatro veces menor que la de los cables, hace falta mucha más área. A cambio es más rígida y la cabeza del pilono se mueve menos.",
     "etiqueta": "Estimado"
    },
    {

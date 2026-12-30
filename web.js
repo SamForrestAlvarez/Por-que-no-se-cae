@@ -114,7 +114,7 @@
 
   // ---------- Teoría: términos de las figuras que enlazan con su concepto ----------
   // Los dibujos se repintan al mover un control, así que se vuelve a mirar cada vez que cambia su texto.
-  const TERM = [[/^(Flector|Momento en la base|Tensión en los pórticos)/, "flector"], [/^(Axil|La diagonal$)/, "axil"], [/^Cortantes/, "cortante"], [/^(Pandea|Esbeltez)/, "pandeo"], [/^(Cruz|Cruces) /, "celosias"], [/^(Lo que llega a la zapata|¿Cómo se unen al suelo)/, "pies"], [/^(La f|F)atiga/, "fatiga"], [/^Sin zapata volcaría/, "gr-zapata"], [/^(Con zapata de|Que el suelo no|Que no baje|Que no vuelque)/, "cim-fallos"], [/^(Que no se |Que el hormigón)/, "cim-pilotes"], [/^¿Sobre qué terreno/, "cim-suelo"], [/^Sección, cortada/, "inercia"], [/^Diagramas/, "esfuerzos"]];
+  const TERM = [[/^(Flector|Momento en la base|Tensión en los pórticos)/, "flector"], [/^(Axil|La diagonal$)/, "axil"], [/^Cortantes/, "cortante"], [/^(Pande[ao]|Esbeltez)/, "pandeo"], [/^(Cruz|Cruces) /, "celosias"], [/^(Lo que llega a la zapata|¿Cómo se unen al suelo)/, "pies"], [/^(La f|F)atiga/, "fatiga"], [/^Sin zapata volcaría/, "gr-zapata"], [/^(Con zapata de|Que el suelo no|Que no baje|Que no vuelque)/, "cim-fallos"], [/^(Que no se |Que el hormigón)/, "cim-pilotes"], [/^¿Sobre qué terreno/, "cim-suelo"], [/^Sección, cortada/, "inercia"], [/^Diagramas/, "esfuerzos"]];
   function enlaza(raiz) {
     raiz.querySelectorAll(".gout b,figcaption b,.pz b,legend,.chkb .h").forEach((e) => {
       const n = e.firstChild; if (!n || (n.nodeType !== 3 && !(e.matches(".h") && n.tagName !== "A"))) return; const t = n.textContent.trim(), r = TERM.find((x) => x[0].test(t)); if (!r || e.closest("a")) return;

@@ -401,7 +401,7 @@ section:is(#grua-calc,#gr-partes){padding-bottom:26px}section:is(#gr-partes,#gr-
 
 /* piezas de la nave en 3D (ansys-nave.js) */
 .na-b{display:flex;gap:1%;height:12px}.na-b i{border-radius:4px;flex:1 1 88%}.na-b i+i{flex:0 0 11%}.na .ag-n b{font-weight:700}.na .ag-m canvas{color:var(--ink)}.na .ag-e{margin-bottom:0}.na .ag-msj:empty{display:none}.na .ag-msj{margin:0 0 6px}
-.nv-zv{display:inline-flex;gap:5px;margin:-4px 0 -4px 12px;vertical-align:middle}.nv-zv[hidden]{display:none}.nv-zv .alt{min-height:28px;padding:1px 10px;font-size:13px}.nv-zv .alt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nv-zv{display:inline-flex;flex-wrap:wrap;gap:5px;margin:-4px 0 -4px 12px;vertical-align:middle}.nv-zv[hidden]{display:none}.nv-zv.mu{margin-left:0;gap:4px}.nv-zv.mu .alt{padding:1px 7px}.nv-zv .alt{min-height:28px;padding:1px 10px;font-size:13px}.nv-zv .alt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .nv-esq .an-g[hidden],.nv-esq .ts-r[hidden]{display:none}.nv-esq .ts-r .ts-b{margin-top:6px}
 @media(min-width:1000px) and (max-width:1239px){.nv.nv.conzona .chkb .h{font-size:10.5px;letter-spacing:-.01em}}
-.na .ag-n span{white-space:nowrap}.ag-z.na-iz{right:auto;left:10px}
+.na-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start;margin-top:6px}.na-h[hidden]{display:none}.na-h .ag-t{margin:-2px 0 0}.na-hb{height:12px;border-radius:4px}.na .ag-n span{white-space:nowrap}.ag-z.na-iz{right:auto;left:10px}

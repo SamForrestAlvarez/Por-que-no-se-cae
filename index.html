@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://samforrestalvarez.github.io/Por-que-no-se-cae/portada.jpg">
 <meta name="theme-color" content="#1f5f5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8141f'/%3E%3Cpath d='M4 25H28M4 25L15 6L9 25M15 6L18 25M15 6L23 25M15 6L28 25' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="web.css?v=c4b4be0b">
+<link rel="stylesheet" href="web.css?v=94ea9fd7">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -157,11 +157,11 @@
 <header class="portadilla n"><div class="wrap"><div class="txt"><h1>Nave industrial</h1><p>Quita y pon cruces, correas y esquinas rígidas, y mira qué hacen el viento y la nieve.</p></div><svg data-arte="nave" aria-hidden="true"></svg></div></header>
 <nav class="toc" aria-label="En esta página"><div class="wrap"><a href="#nave-prueba">Prueba la nave</a><a href="#nave-ansys">La esquina en Ansys</a><a href="#nave-cartela">La cartela</a><a href="#nave-piezas">Qué hace cada pieza</a><a href="#nave-datos">Con qué datos se ha calculado</a><a href="#nave-fuentes">Fuentes</a></div></nav>
 <div class="wrap cuerpo th">
-    <div class="gi" id="nave-prueba"><div><h2>Prueba la nave</h2><p>Una nave tiene que resistir en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Elige los pilares, quita o pon piezas, cambia el viento y la nieve, y mira si resiste. También puedes rodear una zona de un pórtico para ver sus esfuerzos y, en la esquina, las tensiones calculadas con Ansys.</p></div><details class="gi-b gi-e"><summary>Ejemplos para empezar <small>Pulsa uno para verlo en la figura</small></summary><div id="nave-ej"></div></details><details class="gi-b gi-t"><summary>Teoría de esta figura</summary><ul><li><a href="#flector">Momento flector</a></li><li><a href="#axil">Axil</a></li><li><a href="#celosias">Cruces y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#cel-viento">Del viento a la fuerza</a></li><li><a href="#fatiga">Fatiga</a></li><li><a href="#metodo">Método de la rigidez</a></li></ul></details></div>
+    <div class="gi" id="nave-prueba"><div><h2>Prueba la nave</h2><p>Una nave tiene que resistir en dos direcciones, y en cada una lo hace de una forma distinta. De lado, doblando los pórticos. De frente, estirando las cruces. Elige los pilares, quita o pon piezas, cambia el viento y la nieve, y mira si resiste. También puedes rodear cualquier zona de un pórtico para ver sus esfuerzos y, si es de acero, sus tensiones en 3D, calculadas con Ansys.</p></div><details class="gi-b gi-e"><summary>Ejemplos para empezar <small>Pulsa uno para verlo en la figura</small></summary><div id="nave-ej"></div></details><details class="gi-b gi-t"><summary>Teoría de esta figura</summary><ul><li><a href="#flector">Momento flector</a></li><li><a href="#axil">Axil</a></li><li><a href="#celosias">Cruces y arriostramientos</a></li><li><a href="#pandeo">El pandeo</a></li><li><a href="#pies">Pies de pilar y pernos</a></li><li><a href="#cel-viento">Del viento a la fuerza</a></li><li><a href="#fatiga">Fatiga</a></li><li><a href="#metodo">Método de la rigidez</a></li></ul></details></div>
     <div id="nave-sim"><div id="nave-zona"></div></div>
     <div class="gzap"><div class="gz-mini" id="n-mini"><svg role="img"></svg></div><div class="gz-txt"><h3>Y ahora, ¿qué cimentación necesita cada pilar?</h3><p id="n-mini-t"></p><p>Cambia la nieve o el viento, o empotra el pie, y verás cómo varía la zapata. En la calculadora puedes cambiar también el terreno y la profundidad.</p><a class="btn" href="#calc-zapata" id="n-zap">Calcular su zapata</a></div></div>
     <h3 id="nave-ansys">La esquina, calculada en Ansys</h3>
-    <p>El cálculo de barras da el flector de la esquina, pero no cómo se reparte la tensión dentro de la unión. Para verlo, la esquina se ha modelado chapa a chapa en <a href="#ansys">Ansys</a>, un programa de elementos finitos. El mapa de tensiones aparece en 3D en la figura de la nave al rodear una esquina, y cambia con la carga. Si está puesto el tirante, también se ve su enganche. Aquí se comparan las doce esquinas que se han calculado, con cuatro cartelas y tres pilares.</p>
+    <p>El cálculo de barras da el flector de la esquina, pero no cómo se reparte la tensión dentro de la unión. Para verlo, la esquina se ha modelado chapa a chapa en <a href="#ansys">Ansys</a>, un programa de elementos finitos. El mapa de tensiones aparece en 3D en la figura de la nave al rodear una esquina, y cambia con la carga. Lo mismo ocurre con el resto del pórtico: el dintel, la cumbrera, el pilar, su pie y el enganche del tirante. Aquí se comparan las doce esquinas que se han calculado, con cuatro cartelas y tres pilares.</p>
     <div id="an"></div>
     <dl class="facts" id="an-lee">
       <dt>Tensión de von Mises</dt><dd>En cada punto de la unión hay a la vez tensiones <a href="#axil">normales</a> y <a href="#cortante">tangenciales</a>. Von Mises las combina en un solo número, que se compara con el límite elástico: 275 MPa en este acero. Es el criterio habitual en metales dúctiles, como el acero.</dd>
@@ -169,8 +169,12 @@
     </dl>
     <details class="todo"><summary>Cómo se ha calculado y qué no incluye</summary><dl class="facts">
       <dt>El modelo</dt><dd>12 esquinas calculadas con Ansys Student 2027 R1: cuatro cartelas y tres pilares. Dintel IPE 400 y acero S275. Los esfuerzos que recibe cada una salen del cálculo de barras de esta nave, con su propio pilar. Las chapas se modelan por su plano medio.</dd>
-      <dt>El mapa en 3D</dt><dd>Cada esquina se calculó una vez para cada esfuerzo unidad: axil, cortante, flector, flexión de lado, torsión, cargas repartidas y tirante. La web multiplica cada resultado por el esfuerzo que tiene ahora la nave, los suma y obtiene la tensión de von Mises en cada punto. La flexión de lado y la torsión son aproximadas, y solo cuentan si faltan las cruces de la cubierta.</dd>
+      <dt>El mapa en 3D</dt><dd>Cada pieza se calculó una vez para cada esfuerzo unidad: axil, cortante, flector, flexión de lado, torsión, cargas repartidas y tirante. La web multiplica cada resultado por el esfuerzo que tiene ahora la nave, los suma y obtiene la tensión de von Mises en cada punto. La flexión de lado y la torsión son aproximadas, y solo cuentan si faltan las cruces de la cubierta.</dd>
       <dt>El enganche del tirante</dt><dd>Es un supuesto: una oreja de 20 mm soldada bajo el dintel, un bulón de 32 mm y una horquilla. Se calculó en un dintel sin cartela. En el borde del agujero y en las puntas de la oreja hay picos muy locales que dependen de la malla.</dd>
+      <dt>El dintel y el pilar</dt><dd>Se ha calculado un tramo de 1 m de cada perfil. Como la barra es igual en toda su longitud, el mismo tramo vale para cualquier punto: solo cambian los esfuerzos que recibe. Si la zona rodeada es larga, se muestra la parte con más tensión.</dd>
+      <dt>La cumbrera</dt><dd>Son los dos dinteles y las chapas que los unen. Esas chapas son un supuesto: 30 mm entre las dos, sin sus tornillos.</dd>
+      <dt>El pie articulado</dt><dd>Es un supuesto: una placa de 20 mm con dos pernos de 24 mm en el eje del pilar, sobre una zapata de hormigón. No recibe flector.</dd>
+      <dt>El pie empotrado</dt><dd>También es un supuesto: una placa de 30 mm, chapas triangulares de 12 mm y cuatro pernos de 30 mm, anclados a 40 cm y sin apretar de antemano. La placa puede separarse del hormigón por un lado, y cuánto se separa depende de la relación entre el flector y el axil. Por eso no se suman esfuerzos unidad: se calculó para diez relaciones distintas y la web interpola entre las dos más próximas. Alrededor de las tuercas la tensión es orientativa.</dd>
       <dt>La tabla</dt><dd>Se calculó con 150 kg/m² de nieve, sin viento ni tirante. Las demás nieves salen por proporción, que es exacta mientras el acero no cede.</dd>
       <dt>Estimado</dt><dd>El pilar lleva dos refuerzos de 13,5 mm de espesor, descritos en <a href="#nave-cartela">el apartado siguiente</a>. El de arriba es una chapa que cierra la cabeza del pilar y sigue la inclinación del dintel, como prolongación de su ala superior. El de abajo es horizontal, con una chapa a cada lado del alma, y está a la altura del ala inferior del dintel o, si hay cartela, donde esta termina en el pilar. Cada refuerzo recibe una de las dos fuerzas.</dd>
       <dt>Comprobación</dt><dd>Lejos de la unión, Ansys y la fórmula de la viga difieren menos de un 0,5 %. En el alma del pilar, afinar la malla no cambia el resultado.</dd>
@@ -1130,11 +1134,11 @@
 <script src="ansys-grua.js?v=e0f0b0be"></script>
 <script src="grua-zona.js?v=5e9309ab"></script>
 <script src="celosia.js?v=6deefb3c"></script>
-<script src="nave.js?v=b262184b"></script>
+<script src="nave.js?v=ec87c021"></script>
 <script src="materiales.js?v=537f08c1"></script>
 <script src="torsion.js?v=ae85c581"></script>
 <script src="ansys.js?v=456364a6"></script>
-<script src="ansys-nave.js?v=0374a758"></script>
+<script src="ansys-nave.js?v=9aa64821"></script>
 <script src="visor.js?v=4ee92e68"></script>
 <script src="foto.js?v=830ba189"></script>
 <script src="cimientos.js?v=ab295fcb"></script>

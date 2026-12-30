@@ -155,6 +155,7 @@
     porEnlace = null; actual = location.hash.slice(1); pags.forEach((q) => { q.hidden = q !== p; }); if (p.id === "p-puente") puentePag(); if (teo && cambia) indice(p); cierra();
     nav.querySelectorAll("[data-z]").forEach((a) => (a.dataset.z === p.dataset.z ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"))); document.title = p.dataset.t ? p.dataset.t + ". " + BASE.split(".")[0] : BASE;
     { const c = el.closest("[data-tipo]"); if (c) Pilotes.elige(c.dataset.tipo, true); }
+    const plg = el.querySelector(":scope>.wrap>.plg"); if (plg) plg.open = true; // un apartado plegado se abre al llegar por un enlace
     for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
     if (y != null) requestAnimationFrame(() => requestAnimationFrame(() => scrollTo({ top: y, behavior: "instant" })));
     else if (el === p) { if (!ini) scrollTo({ top: 0, behavior: "instant" }); if (cambia && !ini) { const h = p.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); } } else requestAnimationFrame(() => el.scrollIntoView({ behavior: suave && !cambia && !quieto ? "smooth" : "instant" })); ini = false; marca();
